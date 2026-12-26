@@ -1,0 +1,241 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=116
+CACHE221 miss zone=meadow mem_mb=180.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5296
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=208.2
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=21
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=99
+StaticGeometryBatch: @Node3D@3378 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3475 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3480 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3485 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3490 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3565 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3566 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3576 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3641 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3644 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3656 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3682 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3683 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3728 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=242.8
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+QA444 grove old_book=false shrine=true landmark=true
+PASS: 444 the old grove-storybook.glb model is retired (GroveStorybook gone)
+PASS: 444 the GroveStorybookShrine stays as the one storybook on the glade
+QA444 grove landmark_shrine_gap=0.00
+PASS: 444 the Grove landmark interaction stands on the shrine (gap 0.00 m)
+PASS: 444 the Grove landmark keeps its ray target and spoken wonder
+QA444 grove landmark own_bodies=1 own_shapes=1 total_shapes=2 low_only=true
+PASS: 444 the Grove landmark collider is the low dais only (no tall invisible book box)
+QA444 grove wick=(-4.62,3.20,3.33) shrine_gap=2.36 explorer_gap=29.04
+PASS: 444 the star-wick gold curl waits at the storybook shrine (2.36 m from the shrine, was 17.8 m away)
+QA444 grove edges=false
+PASS: 444 the 18 GroveEdges kerb box stones are deleted
+QA444 grove tufts=150
+PASS: 444 the Grove clearing tufts are cut from 420 to about 150 (got 150)
+QA444 grove guardian x=-5.20 axis=5.20
+PASS: 444 the Grove guardian stands 2.5 m further off the arrival axis (x -5.20, axis 5.20 m, was x -2.70 / axis 2.70)
+QA444 grove keyhole x=-2.80 axis=2.80 spawn=7.54
+PASS: 444 the gold keyhole hoop moves 2.8 m off the arrival axis (x -2.80, axis 2.80 m, was x 0.00 / axis 0.00)
+PASS: 444 the keyhole hoop still waits where the child lands (7.5 m from spawn)
+QA444 grove friend0 at=(-16.0,28.0) axis=16.00
+PASS: 444 the Grove Friend0 moves from (-10, 28) to (-16, 28) off the entry axis (axis 16.0 m, was 10.0)
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=261.3
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Closed 56 meshes -> 15 draw(s)
+StaticGeometryBatch: Puzzle1Open 53 meshes -> 13 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 147 source mesh(es) -> 40 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=1
+GROUP265 build=friends zone=peaks ms=7
+GROUP265 build=curios zone=peaks ms=9
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=292.0
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+QA444 peaks crown=false spire=true
+PASS: 444 the PeaksSummitCrown at (0, 14) is retired so there is one summit hero
+PASS: 444 the pattern spire stays as the one Peaks summit hero
+PASS: 444 the Peaks spire keeps its ray target and spoken wonder
+QA444 peaks crystals=8
+PASS: 444 the Peaks star-crystal clusters are cut from 16 to 8 (got 8)
+QA444 peaks dress pieces=281 families=6
+PASS: 444 the Peaks dress is cut from 605 pieces to about 282 (got 281)
+PASS: 444 the Peaks dress keeps its 6 families (got 6)
+QA444 peaks friend0 at=(-16.0,29.5) axis=16.00
+PASS: 444 the Peaks Friend0 moves from (-10, 30) to (-16, 29.5) off the entry axis (axis 16.0 m, was 10.0)
+QA444 peaks hearth x=-22.20 axis=22.20 flame_target=true
+PASS: 444 the Snow Puff hearth keeps its flame and zappable target
+PASS: 444 the Peaks hearth moves at least 3 m further off the lane (x -22.20, axis 22.2 m, was x -13.20 / axis 13.20)
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=309.9
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=5
+GROUP265 build=curios zone=falls ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=353.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+QA444 falls friend0 at=(-18.0,30.0) axis=18.00 node=(-18.0,30.0)
+PASS: 444 the Falls Friend0 moves from (-12, 30) to (-18, 30) off the entry axis (axis 18.0 m, was 12.0)
+PASS: 444 the Falls Friend0 node stands at the new measured spot
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=288.6
+QA qa_444_look_cuts_2: 24 check(s), 0 failure(s), 15 s

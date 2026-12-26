@@ -1,0 +1,9 @@
+suite run 2026-12-26 (gate_run.sh, resumable runner, same list and rules as qa.ps1)
+clone commit=99b79732a4f34244ace94a1b1c86339a726bc0e1
+clone tree=clean
+entries=124
+pass-lines=5072
+fail-lines=2
+exit=1
+verdict=SUITE FAILED: 1 script(s) (island_hours; guard_fixture is the expected loud crash and counts ok)
+runner wall seconds=2791

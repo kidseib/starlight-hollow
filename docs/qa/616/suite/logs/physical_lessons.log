@@ -1,0 +1,157 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=120
+CACHE221 miss zone=meadow mem_mb=177.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5342
+SPEECH388 park clip=opening-one-21bd69ea playing=story-open-three
+PERF opening_found total=1.7 tree=0.1 nav=0.0 line=1.2 status=0.4
+SPEECH388 drop clip=opening-one-21bd69ea playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-two-8bf026f4 playing=story-open-three
+PERF opening_found total=2.2 tree=0.1 nav=0.0 line=1.8 status=0.3
+SPEECH388 drop clip=opening-two-8bf026f4 playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-three-addf58c5 playing=story-open-three
+PERF opening_found total=2.4 tree=0.1 nav=0.0 line=1.8 status=0.5
+SPEECH388 drop clip=opening-three-addf58c5 playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-grove-c5a4a514 playing=story-open-three
+PERF opening_complete total=3.2 tree=0.0 cheer=0.3 line=1.8 visibility=1.0 bloom=0.0
+PASS: The colour lesson is a carry lesson
+SPEECH388 drop clip=hour-hint playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=secret-crate-2f9a1c40 playing=story-open-three why=non_story_cuts_story
+PASS: Walking up starts the colour lesson
+PASS: Three loose stones and a hollow exist in the world
+PASS: Loose stone 0 sits outside the hollow's reach (4.18 m)
+PASS: Loose stone 1 sits outside the hollow's reach (2.80 m)
+PASS: Loose stone 2 sits outside the hollow's reach (4.18 m)
+PASS: Walking to the hollow does not pick up or deliver a stone
+PASS: Walking onto a loose stone picks it up
+PASS: The wrong stone is put down without solving the lesson
+PASS: A wrong delivery is a loss-free miss
+PASS: The refused stone returns to its plinth
+PASS: The blue stone can be picked up
+SPEECH388 drop clip=praise-47aa2927 playing=story-open-three why=non_story_cuts_story
+PASS: Carrying the blue star completes the colour lesson
+PASS: The physical solve survives a reload
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=205.2
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=25
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=99
+StaticGeometryBatch: @Node3D@3388 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3485 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3490 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3495 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3500 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3575 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3576 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3586 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3651 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3654 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3666 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3692 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3693 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3738 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=239.7
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: The spelling lesson is a stepping lesson
+PASS: Stepping N first is refused and resets the word
+PASS: Stepping S advances the word
+PASS: Stepping back on S keeps the word and is not a miss
+PASS: Walking across a wrong stone keeps the word
+PASS: Stepping U advances the word
+PASS: Stepping N advances the word
+PASS: S, U and N complete the word on foot
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=discoveries,solved,story
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-crate-bell":true,"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true}
+CACHE227 field zone=meadow key=solved before={} after={"grove-sun":true,"meadow-color":true}
+CACHE227 field zone=meadow key=story before={} after={"opening-lantern-ask":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=271.8
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=6
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=119
+CACHE221 miss zone=meadow mem_mb=278.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: Standing on the triangle stone solves the shape tutorial
+PASS: The shape tutorial is saved
+CACHE234 drop cached=1 mem_mb=224.4
+Physical lessons smoke: 0 failure(s)

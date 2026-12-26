@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Q605 run=1 exit=0 leak=false bytes=0 ms=7697
+Q605 run=2 exit=0 leak=false bytes=0 ms=7649
+Q605 run=3 exit=0 leak=false bytes=0 ms=7644
+Q605 run=4 exit=0 leak=false bytes=0 ms=7651
+Q605 run=5 exit=0 leak=false bytes=0 ms=7662
+Q605 run=6 exit=0 leak=false bytes=0 ms=7743
+Q605 run=7 exit=0 leak=false bytes=0 ms=7751
+Q605 run=8 exit=0 leak=false bytes=0 ms=7570
+Q605 run=9 exit=0 leak=false bytes=0 ms=7759
+Q605 run=10 exit=0 leak=false bytes=0 ms=7655
+Q605 run=11 exit=0 leak=false bytes=0 ms=7753
+Q605 run=12 exit=0 leak=false bytes=0 ms=7652
+Q605_SUMMARY runs=12 leaks=0 booted=12 clean_exits=12 median_ms=7662
+PASS: every boot run reached the game with all three audio beds playing (12 of 12)
+PASS: every boot run exited 0 (12 of 12)
+PASS: no boot run printed the exit audio leak warning (0 of 12 leaked)
+QA qa_605_exit_audio_leak: 3 check(s), 0 failure(s), 92 s

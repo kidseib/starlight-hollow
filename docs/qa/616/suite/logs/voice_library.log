@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Voice directory opens
+PASS: At least 500 shipped voice clips are present (853)
+PASS: Every shipped voice clip decodes to audio (0 silent)
+PASS: Shortest shipped clip is audible (1.17s)
+PASS: Every referenced line has a shipped clip (0 missing)
+Voice library: 853 files, 609 referenced ids, shortest 1.17s

@@ -1,0 +1,111 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(5.050,-0.501,0.250) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=121
+CACHE221 miss zone=meadow mem_mb=180.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5229
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: The child is in control
+PASS: The sail node is built on the free hand
+PASS: The sail is hidden while she stands
+PASS: The body is not on the glide clip while standing (idle)
+PASS: The first fall with room shows the hint once (1 event(s))
+HINT237 shown=true text='↑  Hold to float down on your sail' hinted=true
+PASS: The HUD carries the hint line
+PASS: The hint is under twelve words (9)
+PASS: The child is marked as taught
+PASS: A second fall does not show the hint again
+PASS: Captions off: the timer runs with no card
+PASS: A caption card is on screen
+PASS: The hint is still pending while the card is up
+PASS: keyboard: the press reaches the jump input (true)
+PASS: keyboard: the held press opens the glide after 30 frame(s)
+PASS: keyboard: one glide opened
+PASS: keyboard: the sail is on screen while gliding
+PASS: keyboard: the body plays the glide clip (glide)
+GLIDE237 input=keyboard sink=1.33 m/s vy=-1.35 air=7.80 m/s glide_ms=303
+PASS: keyboard: she drifts down at 1.33 m/s, not a fall
+PASS: keyboard: the air keeps a forward speed of 7.80 m/s
+PASS: keyboard: the sink settles near the glide's own 1.35 m/s (-1.35)
+PASS: keyboard: the sail is gone in the first frame the glide ends
+PASS: keyboard: the sail is hidden again on the ground
+PASS: pad: the press reaches the jump input (true)
+PASS: pad: the held press opens the glide after 30 frame(s)
+PASS: pad: one glide opened
+PASS: pad: the sail is on screen while gliding
+PASS: pad: the body plays the glide clip (glide)
+GLIDE237 input=pad sink=1.37 m/s vy=-1.35 air=7.80 m/s glide_ms=296
+PASS: pad: she drifts down at 1.37 m/s, not a fall
+PASS: pad: the air keeps a forward speed of 7.80 m/s
+PASS: pad: the sink settles near the glide's own 1.35 m/s (-1.35)
+PASS: pad: the sail is gone in the first frame the glide ends
+PASS: pad: the sail is hidden again on the ground
+PASS: touch: the press reaches the jump input (true)
+PASS: touch: the held press opens the glide after 30 frame(s)
+PASS: touch: one glide opened
+PASS: touch: the sail is on screen while gliding
+PASS: touch: the body plays the glide clip (glide)
+GLIDE237 input=touch sink=1.37 m/s vy=-1.35 air=7.80 m/s glide_ms=296
+PASS: touch: she drifts down at 1.37 m/s, not a fall
+PASS: touch: the air keeps a forward speed of 7.80 m/s
+PASS: touch: the sink settles near the glide's own 1.35 m/s (-1.35)
+PASS: touch: the sail is gone in the first frame the glide ends
+PASS: touch: the sail is hidden again on the ground
+PASS: A glide is open before the beat
+PASS: Losing the hand ends the glide
+PASS: Losing the hand closes the sail in the same frame
+PASS: The sail stays shut after the beat
+APEX237 glide=false apex_y=1.29 start_y=-0.46 rise=1.75 from_apex=4.05 m frames=60 end_y=-0.30 released=true glide_frames=30
+APEX237 glide=true apex_y=1.42 start_y=-0.33 rise=1.75 from_apex=10.89 m frames=112 end_y=-0.30 released=true glide_frames=83
+EXTRA237 plain=4.05 m glide=10.89 m extra=6.84 m
+PASS: A plain jump carries 4.05 m past its apex
+PASS: The sail carries 10.89 m past the apex against 4.05 m (6.84 m more)
+STEER237 glide=false before=0.00 after=-3.87 gain=3.87 vy=0.00 frames=4 ms=69.0 rate=58.0 m/s^2
+STEER237 glide=true before=0.00 after=-5.65 gain=5.65 vy=-1.35 frames=4 ms=69.0 rate=84.7 m/s^2
+STEER237 ground=58.0 m/s^2 air=84.7 m/s^2
+PASS: Both steering rates are real (58.0 ground, 84.7 air)
+PASS: The sail steers a little sharper than the ground (84.7 against 58.0)
+ROUTE_RUN reset
+PASS: The hint fired exactly once in the whole run (1)
+PASS: The sail is hidden at the end of the run
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_237_glide: 53 check(s), 0 failure(s), 21 s
