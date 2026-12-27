@@ -54,6 +54,7 @@ func _run() -> void:
 	await _frames(4)
 	top_y = plat.global_position.y + 0.2
 	await _speed_tests()
+	await _stop_sweep()
 	await _jump_sweep()
 	await _edge_tests()
 	await _buffer_tests()
@@ -184,6 +185,43 @@ func _speed_tests() -> void:
 	_release_all()
 	print("M629 RUN steady_speed_ms=%.2f" % run_speed)
 	await _frames(20)
+
+
+## 630: stop from 25, 50, 75 and 100 percent of top speed. She runs from rest,
+## forward is released on the tick the speed reaches the band, then the time
+## and flat distance to rest are measured from that tick.
+func _stop_sweep() -> void:
+	for pct in [25, 50, 75, 100]:
+		await _reset()
+		var target: float = explorer.WALK_SPEED * pct / 100.0
+		Input.action_press("forward")
+		var speed_at_release := 0.0
+		var reached := false
+		for i in 120:
+			await physics_frame
+			var s := _hspeed()
+			if s >= target - 0.02:
+				speed_at_release = s
+				reached = true
+				break
+		var from: Vector3 = explorer.global_position
+		Input.action_release("forward")
+		var t05 := -1.0
+		var t0 := -1.0
+		for i in 120:
+			await physics_frame
+			var s := _hspeed()
+			var t := (i + 1) * DT
+			if t05 < 0.0 and s <= 0.05 * explorer.WALK_SPEED:
+				t05 = t
+			if s <= 0.0005:
+				t0 = t
+				break
+		var d := _flat_dist(from)
+		print("M630 STOP pct=%d speed_ms=%.2f reached=%s to5pct_ms=%.0f to_zero_ms=%.0f slide_m=%.3f" % [
+			pct, speed_at_release, str(reached), t05 * 1000.0, t0 * 1000.0, d])
+		_release_all()
+		await _frames(10)
 
 
 ## Jump held for `hold_frames` physics frames after launch, then released.

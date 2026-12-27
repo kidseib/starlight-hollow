@@ -1,0 +1,39 @@
+# Piece 630 stop and ledge evidence (from godot/build/qa/630).
+# Probe: godot/tools/qa/qa_629_movement.gd (M629/M630 lines; real Meadow, real Explorer, 60 Hz headless)
+# BEFORE = HEAD e1ae699 (GROUND_ACCEL 78, GROUND_FRICTION 62, 629 tree)
+# AFTER  = 630 tree (GROUND_ACCEL 78, GROUND_FRICTION 110, 630 camera fix)
+
+## STOP BEFORE (HEAD e1ae699)
+M629 INFO physics_hz=60 third_person=true walk_speed=6.80 accel=78.0 friction=62.0 gravity=16.50 jump_speed=7.40 jump_cut=0.55 apex_gravity=0.58 apex_window=1.25 coyote=0.200 buffer=0.200 air_accel=34.0
+M629 START top_speed_ms=6.80 t50_ms=50 t90_ms=83 t99_ms=100 dist50_m=0.130 dist90_m=0.325 dist99_m=0.438 drift_m=0.0000
+M629 STOP to5pct_ms=117 to_zero_ms=117 slide_m=0.318
+M629 BACK t90_ms=83
+M629 RUN steady_speed_ms=6.80
+M630 STOP pct=25 speed_ms=2.60 reached=true to5pct_ms=50 to_zero_ms=50 slide_m=0.035
+M630 STOP pct=50 speed_ms=3.90 reached=true to5pct_ms=67 to_zero_ms=67 slide_m=0.092
+M630 STOP pct=75 speed_ms=5.20 reached=true to5pct_ms=83 to_zero_ms=100 slide_m=0.175
+M630 STOP pct=100 speed_ms=6.80 reached=true to5pct_ms=117 to_zero_ms=117 slide_m=0.318
+
+## STOP AFTER (630)
+M629 INFO physics_hz=60 third_person=true walk_speed=6.80 accel=78.0 friction=110.0 gravity=16.50 jump_speed=7.40 jump_cut=0.55 apex_gravity=0.58 apex_window=1.25 coyote=0.200 buffer=0.200 air_accel=34.0
+M629 START top_speed_ms=6.80 t50_ms=50 t90_ms=83 t99_ms=100 dist50_m=0.130 dist90_m=0.325 dist99_m=0.438 drift_m=0.0000
+M629 STOP to5pct_ms=67 to_zero_ms=67 slide_m=0.157
+M629 BACK t90_ms=83
+M629 RUN steady_speed_ms=6.80
+M630 STOP pct=25 speed_ms=2.60 reached=true to5pct_ms=33 to_zero_ms=33 slide_m=0.013
+M630 STOP pct=50 speed_ms=3.90 reached=true to5pct_ms=33 to_zero_ms=50 slide_m=0.038
+M630 STOP pct=75 speed_ms=5.20 reached=true to5pct_ms=50 to_zero_ms=50 slide_m=0.082
+M630 STOP pct=100 speed_ms=6.80 reached=true to5pct_ms=67 to_zero_ms=67 slide_m=0.157
+
+## JUMP AFTER (630, same numbers as 629)
+M629 JUMP hold_ms=17 air_ms=683 rise_ms=267 hang_ms=233 fall_ms=417 peak_m=1.045 launch_ms=7.40
+M629 JUMP hold_ms=50 air_ms=717 rise_ms=283 hang_ms=233 fall_ms=433 peak_m=1.147 launch_ms=7.40
+M629 JUMP hold_ms=100 air_ms=767 rise_ms=317 hang_ms=233 fall_ms=450 peak_m=1.290 launch_ms=7.40
+M629 JUMP hold_ms=150 air_ms=783 rise_ms=333 hang_ms=233 fall_ms=450 peak_m=1.402 launch_ms=7.40
+M629 JUMP hold_ms=200 air_ms=833 rise_ms=350 hang_ms=233 fall_ms=483 peak_m=1.507 launch_ms=7.40
+M629 JUMP hold_ms=250 air_ms=867 rise_ms=367 hang_ms=233 fall_ms=500 peak_m=1.583 launch_ms=7.40
+M629 JUMP hold_ms=300 air_ms=900 rise_ms=400 hang_ms=233 fall_ms=500 peak_m=1.651 launch_ms=7.40
+M629 JUMP hold_ms=400 air_ms=950 rise_ms=450 hang_ms=250 fall_ms=500 peak_m=1.728 launch_ms=7.40
+M629 JUMP hold_ms=500 air_ms=1017 rise_ms=483 hang_ms=283 fall_ms=533 peak_m=1.747 launch_ms=7.40
+M629 JUMP hold_ms=700 air_ms=1100 rise_ms=483 hang_ms=333 fall_ms=617 peak_m=1.747 launch_ms=7.40
+M629 JUMP hold_ms=-1 air_ms=1917 rise_ms=483 hang_ms=333 fall_ms=1433 peak_m=1.747 launch_ms=7.40

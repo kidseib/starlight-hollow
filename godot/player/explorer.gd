@@ -298,11 +298,12 @@ var _camera_probe: SphereShape3D
 ## Movement targets, kept here so the feel harness and the game cannot drift.
 ## 6.8 m/s is a run a child can steer, not a walk. 629: 58 m/s^2 took 0.117 s
 ## and 0.451 m to reach 90% of it; 78 takes 0.083 s and 0.325 m (qa_629_movement).
-## GROUND_FRICTION stays 62: trials of 72/80/88/95 (with accel 78) moved the
-## Falls ledge approach enough that qa_third_person's camera-at-ledge check read
-## 32 hits at 72, 80 and 95 (88 passed that run only), the same failure that
-## reverted 331's 62/66 trial. Top speed, stop, jump, gravity, glide and air
-## steering are unchanged.
+## 630: GROUND_FRICTION 62 -> 110 takes the stop from 0.117 s and 0.318 m to
+## 0.067 s and 0.157 m (4 physics frames at 60 Hz), the same top speed, start
+## ramp, jump, gravity, glide and air steering. The earlier 72/80/88/95 trials
+## failed qa_third_person's Falls ledge camera check; 630 traced that to the camera
+## not updating during the grab (it rode the snapped body through rock) and
+## fixed it in _begin_grab / _physics_process, not in the check.
 const WALK_SPEED := 6.8
 ## 340: crouch. Slightly slower walk (0.70x), a visibly lower body (0.62x tall,
 ## 1.10x wide) blended over 0.12 s, and a 0.45 m lower first-person eye. No new
@@ -317,7 +318,7 @@ const CROUCH_EYE_DROP := 0.45
 const GRAB_MIN_HANG := 0.28
 const GROUND_ACCEL := 78.0
 const AIR_ACCEL := 34.0
-const GROUND_FRICTION := 62.0
+const GROUND_FRICTION := 110.0
 const GRAVITY := 16.5
 const JUMP_SPEED := 7.4
 const JUMP_CUT := 0.55
@@ -873,6 +874,11 @@ func _begin_grab(shelf: Node3D, rise := 0.0) -> void:
 		global_position = shelf.hang_point()
 	var f: Vector3 = shelf.face
 	rotation.y = atan2(-f.x, -f.z)
+	# 630: the body now faces the cliff. The chase camera is a child of the body,
+	# so without a reset the old boom offset is rotated through the ledge rock and
+	# the grab has no camera update. Re-seat the boom on the next chase tick from
+	# the cast-safe point instead.
+	_chase_started = false
 	grab_latency_ms = (Time.get_ticks_usec() - last_jump_usec) / 1000.0 if last_jump_usec > 0 else -1.0
 	_rumble(0.16, 0.24, 80)
 	if ledge_log:
@@ -915,6 +921,10 @@ func _physics_process(delta: float) -> void:
 		_grab(delta)
 		_set_glide_look(delta)
 		_drive_body(delta)
+		# 630: keep the chase camera casting and following while she hangs and
+		# climbs, instead of letting it ride the snapped body through the rock.
+		if third_person:
+			_update_chase_camera(delta)
 		return
 	var holding_beat := beat_look_time > 0.0
 	if holding_beat:
@@ -1043,6 +1053,10 @@ func _physics_process(delta: float) -> void:
 					_begin_grab(shelf, 0.24)
 					jump_buffer = 0.0
 					pending_jump = false
+					# 630: the grab tick returns early; put the chase camera on the
+					# cast-safe point now so it never rides the snapped body into rock.
+					if third_person:
+						_update_chase_camera(delta)
 					return
 		velocity.y = JUMP_SPEED
 		crouching = false
