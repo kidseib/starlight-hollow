@@ -90,6 +90,10 @@ var guide_draws := 0
 ## and it follows the caption card, not the caption timer (piece 232's rule).
 var hint_text := ""
 var hint_time := 0.0
+## 636: one clear "you did it" banner for the first sign completed in a save.
+var first_done_title := ""
+var first_done_sub := ""
+var first_done_timer := 0.0
 ## Preview text drawn for one covered warmup frame so every glyph the task
 ## card, goal, prompt and solve badge need is rasterized at the real sizes.
 var glyph_warm_text := ""
@@ -368,6 +372,11 @@ func _process(delta: float) -> void:
 		milestone_timer = maxf(0.0, milestone_timer - delta)
 		if milestone_timer <= 0.0:
 			milestone_text = ""
+		if first_done_timer > 0.0:
+			first_done_timer = maxf(0.0, first_done_timer - delta)
+			if first_done_timer <= 0.0:
+				first_done_title = ""
+				first_done_sub = ""
 		for flight: Dictionary in star_flights:
 			flight["age"] = float(flight["age"]) + delta
 		for i in range(star_flights.size() - 1, -1, -1):
@@ -457,6 +466,10 @@ func _input(event: InputEvent) -> void:
 		if absf((event as InputEventJoypadMotion).axis_value) > 0.35:
 			pad_active = true
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
+		pad_active = false
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		# 637: a touch is never the pad, even after a pad press; the explorer's
+		# touch_mode then decides between touch and keyboard words.
 		pad_active = false
 	# This Godot build's GUI never forwards a joypad accept to the focused
 	# control, so A answered nothing in every menu. Press the focused button
@@ -610,6 +623,10 @@ func say(line: String, duration: float) -> void:
 	# 261: caption work (text set, card fit, first glyph draws) gets a mark so a
 	# stall frame at a new line can be named instead of assumed.
 	var mark_started := Time.get_ticks_usec()
+	# 637: every caption goes through the device-word helper, like prompts and
+	# hints. Keyboard text is unchanged; a pad reads X where a line says
+	# "hold E" and a touch screen reads ✦.
+	line = _device_words(line)
 	# 261 measurement only, default off: an A/B on whether a stall rides on the
 	# caption. The line is still spoken; only the words on screen are skipped.
 	if OS.get_environment("STARLIGHT_QA_NO_CAPTION") == "1":
@@ -665,7 +682,7 @@ func _draw() -> void:
 	# covered frame, not on the first story beat.
 	if not glyph_warm_text.is_empty():
 		var warm_font := get_theme_default_font()
-		for warm_size in [16, 17, 19, 20, 26]:
+		for warm_size in [16, 17, 19, 20, 26, 34, 40]:
 			draw_string(warm_font, Vector2(24, 140 + warm_size), glyph_warm_text, HORIZONTAL_ALIGNMENT_LEFT, -1, warm_size, Color.WHITE)
 	if glyph_warm_pickup:
 		# 343: every glyph and font size the star flight, tally chip bump and
@@ -723,6 +740,22 @@ func _draw() -> void:
 			draw_circle(center, 10.0, Color(ink, 0.62), true, -1, true)
 			draw_circle(center, 6.0, Color(reticle, 0.72), false, 2.4, true)
 			draw_circle(center, 1.6, Color(reticle, 0.50), true, -1, true)
+	if first_done_timer > 0.0 and not first_done_title.is_empty():
+		# 636: the first sign's "you did it". Fades in, holds, fades out; drawn
+		# only while its timer runs. All glyphs and sizes are warmed at boot.
+		var age := 1.0 - clampf(first_done_timer / 2.6, 0.0, 1.0)
+		var appear := clampf(age / 0.07, 0.0, 1.0)
+		var done_alpha := clampf(first_done_timer / 0.4, 0.0, 1.0) * appear
+		var pop := 0.88 + 0.12 * appear
+		var done_center := Vector2(size.x * 0.5, size.y * 0.30)
+		var done_font := get_theme_default_font()
+		var done_w := maxf(
+			done_font.get_string_size(first_done_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x,
+			done_font.get_string_size(first_done_sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x) + 76.0
+		var done_box := Rect2(done_center - Vector2(done_w * 0.5, 46.0) * pop, Vector2(done_w, 92.0) * pop)
+		draw_style_box(_panel(Color(0.145, 0.153, 0.243, 0.92 * done_alpha), Color(1.0, 0.85, 0.55, done_alpha), 22), done_box)
+		_text(Vector2(done_center.x, done_center.y - 5.0), first_done_title, int(round(40.0 * pop)), Color(1.0, 0.95, 0.80, done_alpha))
+		_text(Vector2(done_center.x, done_center.y + 29.0), first_done_sub, 20, Color(1.0, 0.82, 0.62, done_alpha))
 	if guide_active:
 		_draw_first_guide()
 	if not adventure_title.is_empty() and not adventure_hidden:
@@ -952,8 +985,10 @@ func _draw_first_guide() -> void:
 	_text(Vector2(middle, lay.card_title_y), guide_title.to_upper(), lay.title_size, cream)
 	_text(Vector2(middle, lay.card_objective_y), guide_objective, lay.objective_size, cream)
 	_text(Vector2(middle, lay.card_step_y), guide_step, lay.step_size, Color("#ffd29e"))
-	if not guide_prompt.is_empty():
+	if not guide_prompt.is_empty() and hint_text.is_empty():
 		# 581: stays up under a caption too; the caption card sits above it.
+		# 636: while the one-time controls line is in the band, the small guide
+		# prompt waits, so the child reads one controls line at a time.
 		var prompt: Rect2 = lay.prompt
 		guide_prompt_rect = prompt
 		draw_style_box(_panel(BADGE_FILL, BADGE_RIM, 14), prompt)
@@ -1121,6 +1156,14 @@ func prize_flight(world_pos: Vector3, big: bool, streak: int, total: int) -> voi
 	queue_redraw()
 
 
+## 636: one clear "you did it" banner for the first sign a save completes.
+func first_done(title: String, sub: String) -> void:
+	first_done_title = title
+	first_done_sub = sub
+	first_done_timer = 2.6
+	queue_redraw()
+
+
 ## 634: every fifth pickup of a visit. One pulse of the top-right chip, one
 ## short star line under it. `total` pulses, never more, for a burst of takes.
 func pickup_milestone(total: int) -> void:
@@ -1199,9 +1242,9 @@ func third_reticle_state() -> String:
 
 func _device_words(value: String) -> String:
 	if pad_active:
-		return value.replace("Q  ", "B  ").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A")
+		return value.replace("Q  ", "B  ").replace("Q:", "B:").replace("Press Q", "Press B").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A").replace("hold E", "hold X")
 	if is_instance_valid(explorer) and explorer.touch_mode:
-		return value.replace("Q  ", "↻  ").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦")
+		return value.replace("Q  ", "↻  ").replace("Q:", "↻:").replace("Press Q", "Press ↻").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦").replace("hold E", "hold ✦")
 	return value
 
 

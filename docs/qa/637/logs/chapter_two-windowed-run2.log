@@ -1,0 +1,126 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.75 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=483 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=531
+CACHE221 miss zone=meadow mem_mb=183.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=7
+PERF warm unhidden=47 of 1460 radius=8
+PERF warm unhide=11
+PERF warm turn_pose yaw=-0.61 ms=36.0 draws=137 prims=555110 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=20.8 draws=148 prims=562909 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=60
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=400
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=9.1
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=140
+PERF warm previews=77
+PERF warmup total=719
+PERF control total=2801 veil=719 started=10580
+PASS: The cold open hands control to the explorer
+TURN_INJECTION current=0.000 want=0.880 mouse=2
+LOOK_GAIN per_px=0.005184 source=measured window_scale=1.0417 sensitivity=2.00
+TURN_INJECTION current=0.880 want=0.983 mouse=2
+PASS: Before chapter 1 the lantern does not ask, even standing at it
+PASS: Before chapter 1 the little lantern has no live zap target
+PASS: A cold run must start on a fresh save base: this one already has chapter 1 done (set STARLIGHT_QA_SAVE_BASE to a new value, or unset STARLIGHT_QA_KEEP_SAVE)
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+PASS: The baked clip meadow-return-ask ships with the build
+PASS: The baked clip meadow-return-hint ships with the build
+PASS: The baked clip meadow-return-lit ships with the build
+ROUTE_RUN reset
+SPEECH388 drop clip=opening-spark-hint playing=story-first-wick why=owed_prompt
+PASS: The ask is visible in words (caption='Point at the little lantern and hold E. Keep your hand there until it catches.')
+PASS: The ask is actually spoken, not only captioned
+PASS: The hint names the key and the verb (caption='Point at the little lantern and hold E. Keep your hand there until it catches.')
+PASS: The hint is not the ask repeated
+AIM2 third_person=true attempt=1 dot=1.0000 aim_hit=true collider=@StaticBody3D@2492
+PASS: The paper sits on the real aim ray
+PASS: A tap does not pay it: holding is a different verb (hold=0.55)
+PASS: The hold reads the shared zap input (explorer.zap_held)
+SPEECH388 drop clip=honey-the-trees-are-doing-that-thing-a-5e0902b1bb55 playing=meadow-return-hint why=owed_prompt
+PASS: Releasing early cools the hold instead of leaving it primed (hold=0.00)
+SPEECH388 drop clip=meadow-return-lit playing=meadow-return-hint why=owed_prompt
+CHAPTER2_OVER ms=25.41 waking=true t=32680
+PASS: The flame leaves the post on the paid frame
+PASS: The flame is in the air, closing on the sleeper (39.2 m left)
+PASS: The flame lands and wakes the first sleeping return lantern
+PASS: The payoff writes its own story flag
+PASS: The payoff reaches the disk checkpoint
+PITCH_INJECTION current=-0.316 want=0.286 mouse=2
+CHAPTER2_OVER ms=24.60 waking=false t=34507
+PASS: The payoff still holds the lit post and the sky lantern (post (578.0, 445.0), sky (607.0, 295.0))
+TURN_INJECTION current=0.818 want=-2.348 mouse=2
+CHAPTER2_SKY point=(-61.0, 25.0, -31.0) screen=(591.0, 303.0) dist=93.5 post=(-6.0, 1.0, 24.0)
+PASS: The first sleeper is on the camera in the wide still
+PASS: The first sleeper is not hidden behind scenery from the wide still
+PASS: The lit post stays lit for the wide still
+CHAPTER2_WIDE max=21.39 over=0 samples=99 (walk to the wide view, reported apart from the payoff)
+PASS: A reload keeps meadow-return-lit instead of losing it
+PASS: A reloaded lantern arrives already paid
+PASS: A reloaded lantern does not ask a second time
+PASS: A reloaded lantern has no second zap target
+CHAPTER2_LEDGER ask=15.7 hint=16.5 payoff=19.3 gap_ask_hint=0.8 gap_hint_payoff=2.8 interactions=4 fun=0 per_minute=12.5 payoff_frame_max=25.41 payoff_over=2 paid_samples=161
+PASS: The chapter 2 route reaches its payoff inside two minutes (19.3 s)
+ERROR: FAIL: The chapter 2 payoff has no frame over budget (max 25.4 ms over 161 paid frames)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:626)
+       [1] _scenario (res://tools/qa/qa_chapter_two.gd:326)
+       [2] _capture (res://tools/qa/qa_base.gd:615)
+PASS: The chapter 2 route contains real interactions (4)
+CHAPTER2_CLOCK control_to_gate_end=4.8 s ask_queued=4.8 s ask_shown=15.7 s hint=16.5 s payoff=19.3 s
+CHAPTER2_RETURNING (chapter 1 already done, from that moment): ask_queued=0.0 s ask_shown=10.9 s hint=11.7 s payoff=14.5 s
+QA_TURN_INJECTIONS=4 PITCH_INJECTIONS=1 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_chapter_two: 32 check(s), 1 failure(s), 36 s

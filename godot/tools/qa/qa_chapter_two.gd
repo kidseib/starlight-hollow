@@ -21,6 +21,8 @@ class PayoffProbe:
 	var last_usec := 0
 	var lantern: Node
 	var samples: Array[Dictionary] = []
+	var prev_paid := false
+	var first_paid_ms := -1.0
 
 	func _process(_delta: float) -> void:
 		if not watching:
@@ -32,13 +34,22 @@ class PayoffProbe:
 			# lantern was already paid on that frame, and only paid frames are
 			# counted. The walk-up frames are a different cost.
 			var ms := float(now - last_usec) / 1000.0
-			samples.append({"ms": ms, "paid": is_instance_valid(lantern) and bool(lantern.paid)})
-			if ms > 22.2 and is_instance_valid(lantern) and bool(lantern.paid):
+			var paid_now: bool = is_instance_valid(lantern) and bool(lantern.paid)
+			samples.append({"ms": ms, "paid": paid_now})
+			# 637: the first paid sample is the payoff frame itself (the frame
+			# the hold finishes and paid flips), named so its number is known
+			# even when it is under budget.
+			if paid_now and not prev_paid:
+				first_paid_ms = ms
+			prev_paid = paid_now
+			if ms > 22.2 and paid_now:
 				print("CHAPTER2_OVER ms=%.2f waking=%s t=%d" % [ms, str(lantern.get("waking")), Time.get_ticks_msec()])
 		last_usec = now
 
 	func mark() -> void:
 		samples.clear()
+		prev_paid = false
+		first_paid_ms = -1.0
 		last_usec = Time.get_ticks_usec()
 		watching = true
 
@@ -76,9 +87,18 @@ var interactions := 0
 var fun_before := 0
 
 
+var control_ok := false
+
+
 func _scenario() -> void:
-	if not await _wait_control():
+	await _wait_control()
+	if not control_ok:
 		return
+	# 637: this probe drives the keyboard and mouse path (KEY_E hold, mouse
+	# look). A host that reports a touchscreen boots the explorer in touch mode,
+	# where a key hold does not zap; pin the desktop mode like qa_340 and
+	# qa_opening_loop do.
+	explorer.touch_mode = false
 	# One clock from the moment the child can move: the gate proof below is part
 	# of the cold start, and is reported separately rather than hidden.
 	route_start = Time.get_ticks_msec()
@@ -309,15 +329,18 @@ func _scenario() -> void:
 	var fun: int = int(game.island.fun_pass.interactions) - fun_before if is_instance_valid(game.island) and is_instance_valid(game.island.fun_pass) else 0
 	var total := interactions + fun
 	var per_minute := 0.0 if payoff_seconds <= 0.0 else float(total) * 60.0 / payoff_seconds
-	print("CHAPTER2_LEDGER ask=%.1f hint=%.1f payoff=%.1f gap_ask_hint=%.1f gap_hint_payoff=%.1f interactions=%d fun=%d per_minute=%.1f payoff_frame_max=%.2f payoff_over=%d paid_samples=%d" % [
+	print("CHAPTER2_LEDGER ask=%.1f hint=%.1f payoff=%.1f gap_ask_hint=%.1f gap_hint_payoff=%.1f interactions=%d fun=%d per_minute=%.1f paid_frame=%.2f payoff_frame_max=%.2f payoff_over=%d paid_samples=%d" % [
 		ask_seconds, hint_seconds, payoff_seconds, hint_seconds - ask_seconds, payoff_seconds - hint_seconds,
-		total, fun, per_minute, probe.paid_max(), probe.paid_over(), probe.paid_samples(),
+		total, fun, per_minute, probe.first_paid_ms, probe.paid_max(), probe.paid_over(), probe.paid_samples(),
 	])
 	_check(payoff_seconds < 120.0, "The chapter 2 route reaches its payoff inside two minutes (%.1f s)" % payoff_seconds)
 	_check(probe.paid_over() == 0, "The chapter 2 payoff has no frame over budget (max %.1f ms over %d paid frames)" % [probe.paid_max(), probe.paid_samples()])
 	_check(total >= 3, "The chapter 2 route contains real interactions (%d)" % total)
 	print("CHAPTER2_CLOCK control_to_gate_end=%.1f s ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [gate_done_seconds, ask_queued_seconds, ask_seconds, hint_seconds, payoff_seconds])
 	print("CHAPTER2_RETURNING (chapter 1 already done, from that moment): ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [ask_queued_seconds - gate_done_seconds, ask_seconds - gate_done_seconds, hint_seconds - gate_done_seconds, payoff_seconds - gate_done_seconds])
+	# 637: stamp the probe's own end, like qa_first_fifteen and qa_opening_loop;
+	# it never called this, so the base guard always added a false red.
+	_complete()
 
 
 ## Second boot on the save the first run left behind (STARLIGHT_QA_RESUME=1).
@@ -344,7 +367,7 @@ func _resume_check() -> void:
 	print("CHAPTER2_RESUME paid=%s asked=%s target=%s sky_awake=%s" % [str(lantern.paid), str(lantern.asked_once), str(lantern.target == null), str(sky_awake)])
 
 
-func _wait_control() -> bool:
+func _wait_control() -> void:
 	for i in 120:
 		await _frames(1)
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
@@ -353,18 +376,35 @@ func _wait_control() -> bool:
 		if explorer.active:
 			break
 		await _frames(1)
-	var ok: bool = explorer.active
-	_check(ok, "The cold open hands control to the explorer")
-	return ok
+	control_ok = explorer.active
+	_check(control_ok, "The cold open hands control to the explorer")
 
 
 func _aim_at(point: Vector3) -> void:
+	# 637: the old copy aimed the child's head with _turn_to/_pitch_to and then
+	# read the camera's forward. In the default third-person view the game aims
+	# along the chase camera's centre ray (explorer.gd, piece 491), which starts
+	# 4 m behind, 1.8 m up and 0.85 m to the side of the head; a head aim leaves
+	# that ray off the paper. Solve the shot the way 497 does (qa_base
+	# `_aim_shot_at`) and let the chase camera snap onto it. First person keeps
+	# the head aim.
 	for attempt in 3:
-		await _turn_to(point, 0.02)
-		await _pitch_to(point)
+		if explorer.third_person:
+			_aim_shot_at(point)
+		else:
+			await _turn_to(point, 0.02)
+			await _pitch_to(point)
+		for i in 6:
+			await physics_frame
 		var forward := -explorer.camera.global_transform.basis.z
 		var want := (point - explorer.camera.global_position).normalized()
-		if forward.dot(want) > 0.995:
+		var dot := forward.dot(want)
+		var aim_hit := explorer.aim.is_colliding() and explorer.aim.get_collider() != null
+		print("AIM2 third_person=%s attempt=%d dot=%.4f aim_hit=%s collider=%s" % [
+			str(explorer.third_person), attempt + 1, dot, str(aim_hit),
+			str(explorer.aim.get_collider().name) if aim_hit else "-",
+		])
+		if dot > 0.995:
 			break
 	await _frames(2)
 

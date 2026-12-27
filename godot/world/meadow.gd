@@ -1371,8 +1371,14 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# any clip), and never clears that parked story line.
 	if not force and clip != null and voice.playing:
 		var incoming := clip.resource_path.get_file().get_basename()
+		if not _is_story_clip(incoming) and not _is_owed_prompt_clip(incoming) and _prompt_on_channel():
+			_note_speech_drop(incoming, "owed_prompt")
+			return
 		if not _is_story_clip(incoming):
-			if _parked_story_waits():
+			# 637: an owed action prompt is never dropped for a parked story line;
+			# it takes the channel and the story plays after it (queued_recording
+			# is kept below for it).
+			if not _is_owed_prompt_clip(incoming) and _parked_story_waits():
 				_note_speech_drop(incoming, _parked_story_waits_reason())
 				return
 			if (_opening_speech_protected() or not _opening_arc()) \
@@ -1381,7 +1387,9 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 				return
 	# A find cuts in, but it must not swallow a story line that was holding for
 	# its turn: a forced line leaves `queued_recording` for its finish handler.
-	if not force:
+	# 637: an owed action prompt leaves it too, so the parked story is not lost.
+	var incoming_clip_id := clip.resource_path.get_file().get_basename() if clip != null else ""
+	if not force and not _is_owed_prompt_clip(incoming_clip_id):
 		queued_recording = []
 	if clip == null:
 		# Commentary must never cut a spoken objective: if the narrator is
@@ -1428,11 +1436,22 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 576 (B3): a voice clip on the channel is never ended by an older chirp's
 	# hold timer.
 	_chirp_seq += 1
+	var cost_len_start := Time.get_ticks_usec()
+	var clip_length := clip.get_length()
+	var cost_voice_start := Time.get_ticks_usec()
 	if not skip_voice:
 		voice.stream = clip
 		voice.play()
+	var cost_hud_start := Time.get_ticks_usec()
 	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "voice", caption.left(56))
-	hud.say(caption.left(8) if short_caption else caption, clip.get_length())
+	hud.say(caption.left(8) if short_caption else caption, clip_length)
+	var cost_done := Time.get_ticks_usec()
+	if clip.resource_path.get_file().get_basename() == "opening-lantern-lit":
+		print("SPEAK_COST len=%.2f voice=%.2f hud=%.2f ms" % [
+			float(cost_voice_start - cost_len_start) / 1000.0,
+			float(cost_hud_start - cost_voice_start) / 1000.0,
+			float(cost_done - cost_hud_start) / 1000.0,
+		])
 	QaFirstFive.mark("speak.voice", mark_started)
 
 
@@ -1444,8 +1463,20 @@ func _record(line: Array) -> void:
 	# conversation; FORCE takes the channel now, because the line is the reward
 	# of the touch that asked for it. An array with fewer than two slots parses
 	# to null, which is the old early return.
+	var parse_started := Time.get_ticks_usec()
 	var parsed := SpeechPolicy.parse(line)
+	last_record_parse_ms = float(Time.get_ticks_usec() - parse_started) / 1000.0
 	if parsed == null:
+		return
+	# 637: the owed prompt rules (same as _queue_or_record): a prompt takes the
+	# channel over a scenery line and waits only behind a story line; scenery is
+	# dropped while a prompt is on the channel or owed.
+	if _is_owed_prompt_clip(parsed.clip):
+		if voice.playing and _is_story_clip(_voice_stream_id()) and parsed.policy != SpeechPolicy.Mode.FORCE:
+			line_queue.append([parsed.clip, parsed.caption])
+			return
+	elif not _is_story_clip(parsed.clip) and parsed.policy == SpeechPolicy.Mode.CUT and _prompt_on_channel():
+		_note_speech_drop(parsed.clip, "owed_prompt")
 		return
 	# WAIT is an explicit conversation line: it waits in line_queue (it never
 	# cuts) and speaks after the story line ends (qa_voice_channel, 392).
@@ -1475,7 +1506,7 @@ func _record(line: Array) -> void:
 	# non-story line must not cut the clip or clear the parked story line. It is
 	# dropped with its own reason; a newer story line still parks above (the
 	# story-vs-story single-slot rule).
-	if not _is_story_clip(parsed.clip) and _parked_story_waits():
+	if not _is_story_clip(parsed.clip) and not _is_owed_prompt_clip(parsed.clip) and _parked_story_waits():
 		_note_speech_drop(parsed.clip, _parked_story_waits_reason())
 		return
 	# 404: a non-story line never cuts a playing story line anywhere in play and
@@ -1511,6 +1542,19 @@ func _cancel_narration(reason: String) -> void:
 ## id, or "" for a chirp) takes it. Nothing is kept when the channel is quiet or
 ## already holds the same clip.
 func _capture_cut(next_id: String) -> void:
+	# 637: an owed prompt that takes the channel from a scenery line drops the
+	# scenery instead of replaying it after the prompt (scenery can wait).
+	if _is_owed_prompt_clip(next_id):
+		if (voice.playing or voice.stream_paused) and not _is_story_clip(_voice_stream_id()):
+			cut_line = []
+			cut_clip = ""
+			cut_resume = -1.0
+			return
+		if not (voice.playing or voice.stream_paused) and not _voice_caption.is_empty() and Time.get_ticks_msec() < _chirp_until_msec:
+			cut_line = []
+			cut_clip = ""
+			cut_resume = -1.0
+			return
 	var by := next_id if not next_id.is_empty() else CUT_CHIRP
 	# 576 (B3): a chirp that replaces a chirp keeps the voice clip the older
 	# chirp had cut. The player lost that clip and the newer quip does not
@@ -1606,6 +1650,7 @@ func _complete() -> void:
 	progress.write()
 	_refresh_status()
 	_celebrate(station)
+	_first_done()
 	if progress.solved.has("meadow-color"):
 		queued_recording = catalog.lines.arches
 
@@ -1698,6 +1743,31 @@ func _opening_speech_protected() -> bool:
 	return _opening_arc() and play_started_ms > 0
 
 
+## 637: the chapter 2 action prompts (the ask and the hold hint). They are the
+## lines that tell the child what to do at the little lantern, so an owed prompt
+## outranks scenery: scenery lines are dropped while one plays or waits, and a
+## prompt cuts a scenery line instead of queueing behind it.
+const OWED_PROMPT_CLIPS := ["meadow-return-ask", "meadow-return-hint"]
+
+func _is_owed_prompt_clip(clip_id: String) -> bool:
+	return not clip_id.is_empty() and clip_id in OWED_PROMPT_CLIPS
+
+
+## True while an owed prompt is playing, is waiting in the queue, or was cut and
+## is owed a replay.
+func _prompt_on_channel() -> bool:
+	if voice.playing and _is_owed_prompt_clip(_voice_stream_id()):
+		return true
+	if not cut_line.is_empty() and _is_owed_prompt_clip(str(cut_line[0])):
+		return true
+	if queued_recording is Array and not queued_recording.is_empty() and _is_owed_prompt_clip(str(queued_recording[0])):
+		return true
+	for queued in line_queue:
+		if queued is Array and not queued.is_empty() and _is_owed_prompt_clip(str(queued[0])):
+			return true
+	return false
+
+
 ## 392: hints and directions inside opening-* are not story lines. The Grove
 ## storybook look-ahead hint (opening-lantern-grove) is dropped at arrival so
 ## the guardian's story line (story-grove-arrive) is heard whole; the Words
@@ -1755,11 +1825,26 @@ func _is_zone_intro_clip(clip_id: String) -> bool:
 
 ## 388: one pending line only. A newer story beat replaces an older pending line
 ## whose moment has passed; the older line is dropped, not played late.
+## 637: cost marks for the payoff frame's `line` stretch (read by
+## starlight_lantern.gd's PERF line; diagnostics only, no behaviour change).
+var last_record_parse_ms := 0.0
+var last_park_total_ms := 0.0
+
+
 func _park_story_line(line: Array, why: String) -> void:
+	var park_started := Time.get_ticks_usec()
 	if not queued_recording.is_empty() and queued_recording is Array and queued_recording.size() > 0:
 		_note_speech_drop(str(queued_recording[0]), why)
 	queued_recording = line
-	print("SPEECH388 park clip=%s playing=%s" % [str(line[0]), _voice_stream_id()])
+	# 637: the payoff frame parks `opening-lantern-lit` here, and the console
+	# print was 0.84 ms of that frame's script (the largest single piece of the
+	# `line` stretch). Keep the same log line, written on the next idle instead.
+	_print_park_line.call_deferred(str(line[0]), _voice_stream_id())
+	last_park_total_ms = float(Time.get_ticks_usec() - park_started) / 1000.0
+
+
+func _print_park_line(clip_id: String, playing: String) -> void:
+	print("SPEECH388 park clip=%s playing=%s" % [clip_id, playing])
 
 
 ## 388/392: one line in the log for every dropped line or superseded pending
@@ -1916,11 +2001,35 @@ func _quest_completed(quest: IslandQuest) -> void:
 	_refresh_status()
 
 
+## 636: true when the child is at the sleepy vines (within 6.2 m of a tangle).
+func _at_vines(opening_node: Node3D) -> bool:
+	if not is_instance_valid(explorer) or not is_instance_valid(opening_node):
+		return false
+	for tangle: Node3D in opening_node.tangles:
+		if is_instance_valid(tangle) and tangle.global_position.distance_to(explorer.global_position) <= 6.2:
+			return true
+	return false
+
+
+## 636: one clear "you did it" on the first sign completed in this save. It
+## plays the 634 milestone clip and shows the HUD banner once, then never again.
+func _first_done() -> void:
+	if bool(progress.story.get("first-sign-done", false)):
+		return
+	progress.story["first-sign-done"] = true
+	progress.write()
+	if is_instance_valid(sound):
+		sound.effect("milestone")
+	if is_instance_valid(hud):
+		hud.first_done("You did it!", "First sign solved")
+
+
 func _complete_lesson(lesson: LessonStation) -> void:
 	progress.record_learning(lesson.definition.get("study", ""), lesson.total_misses)
 	progress.solved[lesson.definition.id] = true
 	progress.write()
 	_celebrate(lesson)
+	_first_done()
 	if island.update_berry():
 		queued_recording = catalog.lines.collect
 	elif island.id == "meadow" and progress.solved.has("meadow-color") and station.solved:
@@ -2424,6 +2533,12 @@ func _load_island(id: String, previous := "", leave: Array = []) -> void:
 	else:
 		_build_island(id)
 	_enter_island(id, previous)
+	# 637: the payoff reveal turn in Words first-draws the lit sky lantern, its
+	# pylon and the two next-want lanterns. Draw that view once from the payoff
+	# spot while the travel veil still covers the screen (deferred, like
+	# `_warm_words_far_view`), so the payoff frame only swaps state.
+	if id == "words" and is_instance_valid(star_lantern) and not star_lantern.lit:
+		star_lantern.warm_payoff_view.call_deferred()
 
 
 func _build_island(id: String) -> void:
@@ -2464,6 +2579,20 @@ func _build_island(id: String) -> void:
 		_build_bridge_lantern()
 	if is_instance_valid(star_lantern):
 		star_lantern.refresh_island(island)
+	# 637: the sky lantern payoff switches the sound to `wishing-lights`, whose
+	# 19.2 s theme and 7 s ambience are synthesized sample by sample in GDScript
+	# on first use. Building them on the Words arrival (the travel is still
+	# behind its veil) moves 635 ms of audio work off the exact payoff frame;
+	# it is the same prewarm 11.22 did at boot, now done per landing.
+	if id == "words" and is_instance_valid(sound) and sound.has_method("prewarm_themes"):
+		sound.prewarm_themes(["wishing-lights"])
+	if id == "words" and is_instance_valid(star_lantern) and not star_lantern.lit and is_instance_valid(catalog):
+		# 637: the payoff voice lines decode their length on first use (Ogg page
+		# scan, 1.4-4.2 ms on the reward frame). Do that here, behind the veil.
+		for clip_id: String in ["opening-lantern-lit", "opening-lantern-next"]:
+			var stream := catalog.clip(clip_id)
+			if stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).get_length()
 	if is_instance_valid(island.hour):
 		island.hour.turned.connect(func() -> void: sound.effect("coin"))
 	if is_instance_valid(island.quest):
@@ -3682,7 +3811,14 @@ func _update_prompt() -> void:
 		# hat/shade choice posts. They were skipped here, so the child saw the
 		# floating labels but no prompt pill.
 		message = ""
-		if island.id == "meadow" and is_instance_valid(star_finale):
+		# 636: at the sleepy vines themselves, one plain action and one key. This
+		# is the one prompt the opening arc shows in the Meadow, and only when the
+		# child is standing at the vines with the Leafwhisk stowed.
+		if island.id == "meadow" and is_instance_valid(opening) and not progress.opening_ready() \
+				and progress.sunbeam_count() == 0 and not opening.rescue_ready \
+				and not explorer.using_whisk and _at_vines(opening):
+			message = "Q  Take out the Leafwhisk"
+		if message.is_empty() and island.id == "meadow" and is_instance_valid(star_finale):
 			message = star_finale.prompt(explorer.position)
 		if message.is_empty() and island.id in ["grove", "words"] \
 				and is_instance_valid(island.regional_ending):
@@ -3697,11 +3833,15 @@ func _update_prompt() -> void:
 		_name_prompt(message, named, named_anchor, named_range)
 		return
 	if island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
-		if explorer.position.distance_to(opening.current_position()) < 9.0:
-			var count := progress.sunbeam_count()
-			if count == 0 and not opening.rescue_ready:
-				message = "Q  Hold ✦ on the vines"
-			elif count == 0:
+		var count := progress.sunbeam_count()
+		if count == 0 and not opening.rescue_ready:
+			# 636: shown only at the vines themselves, and only while the Leafwhisk
+			# is stowed. One action, one key. With the whisk out the gold ring shows
+			# the reach, so no second line sits in the band.
+			if not explorer.using_whisk and _at_vines(opening):
+				message = "Q  Take out the Leafwhisk"
+		elif explorer.position.distance_to(opening.current_position()) < 9.0:
+			if count == 0:
 				message = "✦  Zap Mossy Puff"
 			elif count == 1:
 				message = "↑  Catch the sunbeam"
@@ -4800,6 +4940,22 @@ func _queue_line(line: Array) -> void:
 func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
 		return
+	# 637: an owed action prompt (the chapter 2 ask and its hold hint) outranks
+	# scenery. Scenery lines (the arch line, the hourglass line, Honey's quips)
+	# are dropped while a prompt plays or waits, and a prompt cuts a scenery line
+	# instead of queueing behind it, so the line that tells the child what to do
+	# is never pushed out by scenery.
+	var incoming := SpeechPolicy.parse(line)
+	if incoming != null:
+		if _is_owed_prompt_clip(incoming.clip):
+			if voice.playing and _is_story_clip(_voice_stream_id()):
+				line_queue.append([incoming.clip, incoming.caption])
+				return
+			_record(line)
+			return
+		if not _is_story_clip(incoming.clip) and incoming.policy == SpeechPolicy.Mode.CUT and _prompt_on_channel():
+			_note_speech_drop(incoming.clip, "owed_prompt")
+			return
 	if voice.playing:
 		# 406/408: while a clip plays with a story line parked behind it, a later
 		# non-story line is dropped instead of queued (the parked story line and

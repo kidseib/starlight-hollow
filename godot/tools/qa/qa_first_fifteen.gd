@@ -185,3 +185,7 @@ func _route_from_control() -> void:
 		settle += 1
 	await _frames(20)
 	await _capture("first-fifteen-gate")
+	# 636: stamp the probe's own completion. Without this the base harness's
+	# completion guard failed on every run, hiding a real mid-route abort behind
+	# a red that could never pass.
+	_complete()

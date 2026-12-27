@@ -26,7 +26,7 @@ class FrameProbe:
 			# Never walk the scene on the measured frame: that inflated the next
 			# frame's process time in 11.21. Record the frame now and name its new
 			# meshes after the frame has been submitted.
-			if frame_ms > 100.0 and not report_pending:
+			if (frame_ms > 100.0 or (star_lit and frame_ms > 22.2)) and not report_pending:
 				report_pending = true
 				_report_slow.call_deferred(frame_ms, star_lit, star_payoff)
 		last_usec = now
@@ -99,6 +99,13 @@ class FrameProbe:
 			if bool(sample.lit) and float(sample.ms) > 22.2:
 				count += 1
 		return count
+
+	func lit_over_ms() -> String:
+		var parts: Array[String] = []
+		for sample in samples:
+			if bool(sample.lit) and float(sample.ms) > 22.2:
+				parts.append("%.1f" % float(sample.ms))
+		return ", ".join(parts)
 
 ## Honest cold-start measure for the 11.19 opening loop.
 ##
@@ -192,6 +199,10 @@ func _scenario() -> void:
 	# The product default. Keep the hand-off still honest if an earlier QA run
 	# happened to leave captions disabled in the shared settings file.
 	game.hud.captions_enabled = true
+	# 637: this probe drives the keyboard and mouse path (KEY_E hold, mouse
+	# look). A host that reports a touchscreen boots the explorer in touch mode,
+	# where a key hold does not zap; pin the desktop mode like qa_340 does.
+	explorer.touch_mode = false
 	# A child may solve an optional lesson before the lantern. That must not
 	# switch the opening's quiet rule off halfway through the first ten minutes.
 	var solved_backup: Dictionary = game.progress.solved.duplicate()
@@ -381,7 +392,10 @@ func _scenario() -> void:
 	frame_probe.game = game
 	root.add_child(frame_probe)
 	frame_probe.mark()
-	for point: Vector3 in [Vector3(-12, 0, 12), Vector3(-34, 0, -16), Vector3(-38, 0, -35)]:
+	# 637: the last leg walks to the game's own payoff point (the Words plinth),
+	# not the old ground point (-38, -35) which the rim wall made unreachable.
+	var payoff_leg: Vector3 = game.star_lantern.destination_ground() if is_instance_valid(game.star_lantern) else Vector3(-38, 0, -35)
+	for point: Vector3 in [Vector3(-12, 0, 12), Vector3(-34, 0, -16), payoff_leg]:
 		var ground := Vector3(point.x, game.island._ground_at(point.x, point.z), point.z)
 		if not await _walk_to(ground, 1.8, 55.0):
 			_check(false, "The measure walks the last open path to the sky lantern")
@@ -407,7 +421,7 @@ func _scenario() -> void:
 	await _seconds(0.25)
 	var payoff_frame_max: float = frame_probe.lit_max_ms()
 	var payoff_over_budget: int = frame_probe.lit_over_budget()
-	print("PAYOFF_FRAME max=%.2f over_budget=%d samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.samples.size()])
+	print("PAYOFF_FRAME max=%.2f over_budget=%d over=[%s] samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.lit_over_ms(), frame_probe.samples.size()])
 	_check(payoff_over_budget == 0, "The lit payoff has no frame over budget (max %.1f ms)" % payoff_frame_max)
 	await _capture("11.21-opening-payoff")
 	# The brief's missing hand-off check: five seconds after the lit payoff, the
@@ -462,10 +476,15 @@ func _scenario() -> void:
 					break
 				await _frames(1)
 			chapter2.ask = bool(lantern.asked_once)
-			var ask_caption := str(game.hud.caption.text)
-			chapter2.ask_visible = game.hud.caption_card.visible and ask_caption.to_lower().contains("little lantern")
+			# 637: pin the ask and hint captions to the lines the game really queues,
+			# read through the HUD's own device-word helper (same as qa_495), and wait
+			# for the caption to show them (a queued voice line lands after the ask
+			# fires; reading on the trigger frame caught ambience lines instead).
+			var ask_want: String = str(game.hud._device_words(str(lantern.ASK_LINE[1])))
+			var ask_caption: String = await _wait_caption_line(ask_want, 300)
+			chapter2.ask_visible = game.hud.caption_card.visible and ask_caption == ask_want
 			_check(chapter2.ask, "Approaching the little lantern triggers the second ask")
-			_check(chapter2.ask_visible, "The second ask is visible in words on screen (caption='%s')" % ask_caption)
+			_check(chapter2.ask_visible, "The second ask is visible in words on screen (caption='%s' expect='%s')" % [ask_caption, ask_want])
 			await _capture("11.26-return-ask")
 			# The hint must escalate: it is not the ask again, and it has to arrive
 			# on its own while the child stands there without zapping.
@@ -474,25 +493,67 @@ func _scenario() -> void:
 					break
 				await _frames(1)
 			chapter2.hint = bool(lantern.hinted_once)
-			var hint_caption := str(game.hud.caption.text)
-			chapter2.hint_visible = hint_caption.to_lower().contains("press e")
+			# The game now says "hold E", not "press e": the chapter 2 lantern is a
+			# hold until the ember catches (meadow_lantern.gd HINT_LINE, HOLD_TIME).
+			var hint_want: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			var hint_caption: String = await _wait_caption_line(hint_want, 360)
+			chapter2.hint_visible = hint_caption == hint_want and hint_caption != ask_want
 			_check(chapter2.hint, "Standing at the lantern escalates to a hint without a second action")
-			_check(chapter2.hint_visible and not hint_caption.to_lower().contains("climb up to the sleeping one"), "The hint escalates rather than repeating the ask (caption='%s')" % hint_caption)
+			_check(chapter2.hint_visible, "The hint escalates rather than repeating the ask (caption='%s' expect='%s')" % [hint_caption, hint_want])
+			# 637: the same helper words the hint for all three inputs, and the
+			# caption on screen is the helper's output for the live device (hud.say).
+			var pad_before: bool = game.hud.pad_active
+			var touch_before: bool = explorer.touch_mode
+			game.hud.pad_active = true
+			explorer.touch_mode = false
+			var pad_hint: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			game.hud.pad_active = false
+			explorer.touch_mode = true
+			var touch_hint: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			explorer.touch_mode = false
+			var key_hint: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			game.hud.pad_active = pad_before
+			explorer.touch_mode = touch_before
+			_check(pad_hint.contains("hold X") and touch_hint.contains("hold ✦") and key_hint.contains("hold E") and not pad_hint.contains("hold E") and not touch_hint.contains("hold E") and hint_caption == key_hint, "The hint wording follows the device (pad='%s' touch='%s' keyboard='%s' on screen='%s')" % [pad_hint, touch_hint, key_hint, hint_caption])
 			await _capture("11.26-return-hint")
 			var payoff_point: Vector3 = lantern.global_position + Vector3(0.58, 1.78, 0)
+			# 637: the verb is a hold on the paper, not a single zap. A tap does
+			# nothing to this lantern; keep the zap button down for HOLD_TIME.
+			var hold_seconds: float = float(lantern.HOLD_TIME) + 0.5
 			for attempt in 6:
-				await _real_zap_at(payoff_point)
+				await _real_hold_at(payoff_point, hold_seconds)
 				if bool(lantern.paid):
 					break
 			chapter2.payoff = bool(lantern.paid)
 			chapter2.seconds = (Time.get_ticks_msec() - route_start) / 1000.0
-			var sky_awake := false
-			if is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.next_wants) and game.star_lantern.next_wants.get_child_count() > 0:
-				sky_awake = game.star_lantern.next_wants.get_child(0).has_meta("awake")
-			_check(chapter2.payoff, "A real zap pays off the second ask")
+			var sleeper: Node3D = null
+			var lamps_total := 0
+			var lamps_awake := 0
+			if is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.next_wants):
+				for lamp in game.star_lantern.next_wants.get_children():
+					lamps_total += 1
+					if lamp is Node3D and (lamp as Node3D).has_meta("awake"):
+						lamps_awake += 1
+				for lamp in game.star_lantern.next_wants.get_children():
+					if lamp is Node3D:
+						sleeper = lamp as Node3D
+						break
+			# The sleeper wakes when the flame lands, not on the press: wait for the flight.
+			for i in 300:
+				if sleeper != null and sleeper.has_meta("awake"):
+					break
+				await _frames(1)
+			var sky_awake := sleeper != null and sleeper.has_meta("awake")
+			lamps_awake = 0
+			if is_instance_valid(game.star_lantern) and is_instance_valid(game.star_lantern.next_wants):
+				for lamp in game.star_lantern.next_wants.get_children():
+					if lamp is Node3D and (lamp as Node3D).has_meta("awake"):
+						lamps_awake += 1
+			_check(chapter2.payoff, "A real hold pays off the second ask")
 			_check(sky_awake, "The payoff lights the first sleeping return lantern in the sky")
-			await _turn_to(game.star_lantern.next_wants.get_child(0).global_position, 0.08)
-			await _pitch_to(game.star_lantern.next_wants.get_child(0).global_position)
+			_check(lamps_total == 2 and lamps_awake == 1, "The second payoff wakes exactly one of the sleeping return lanterns (awake %d of %d)" % [lamps_awake, lamps_total])
+			await _turn_to(sleeper.global_position, 0.08)
+			await _pitch_to(sleeper.global_position)
 			await _seconds(0.3)
 			await _capture("11.26-return-payoff")
 			_check(game.progress.story.get("meadow-return-lit", false), "The second payoff is written to its own story flag")
@@ -529,6 +590,9 @@ func _scenario() -> void:
 	_check(teleport_frames == 0, "The route makes no teleport-sized movement (max step %.2f m, %d fall rescues)" % [max_horizontal_step, fall_rescues])
 	_check(forced_control_frames == 0, "The route never forces the explorer active (inactive frames %d)" % forced_control_frames)
 	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=%d forced_control=%d max_step=%.2f" % [teleport_frames, forced_control_frames, max_horizontal_step])
+	# 637: the probe never called `_complete()`, so its own end guard always failed
+	# (the second of the two 636 reds). Same fix as qa_first_fifteen in 636.
+	_complete()
 
 
 func _check_wick_reload() -> void:
@@ -655,6 +719,37 @@ func _portal(destination: String) -> Node3D:
 		if String(portal.get_meta("destination", "")) == destination:
 			return portal
 	return null
+
+
+## Bounded wait for the HUD caption to show a pinned line (queued speech lands
+## after the trigger); returns the last caption seen.
+func _wait_caption_line(want: String, frames: int) -> String:
+	for i in frames:
+		var now := str(game.hud.caption.text)
+		if now == want:
+			return now
+		await _frames(1)
+	return str(game.hud.caption.text)
+
+
+## Chapter 2's lantern is a hold, not a tap: aim at the paper and keep the zap
+## button down while the ember climbs (meadow_lantern.gd `_hold_step`).
+func _real_hold_at(point: Vector3, seconds: float) -> void:
+	for attempt in 3:
+		await _turn_to(point, 0.02)
+		await _pitch_to(point)
+		var forward := -explorer.camera.global_transform.basis.z
+		var want := (point - explorer.camera.global_position).normalized()
+		if forward.dot(want) > 0.995:
+			break
+		await _frames(2)
+	await _frames(2)
+	_key(KEY_E, true)
+	var started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < int(seconds * 1000.0):
+		await _frames(1)
+	_key(KEY_E, false)
+	await _frames(12)
 
 
 func _real_zap_at(point: Vector3) -> void:

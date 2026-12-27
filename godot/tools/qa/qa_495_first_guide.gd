@@ -132,8 +132,12 @@ func _marker_checks(tag: String) -> Dictionary:
 	return {"on_screen": on_screen, "screen": screen}
 
 
+## 636: read the line the game shows for the active input device instead of
+## keeping a stale copy of the sentence here. The game owns the words and the
+## device transform (WASD/Mouse/Q: -> stick/B: on a pad); the guard checks that
+## the line on screen is that line and that it names the first action.
 func opening_line_guard() -> String:
-	return "Move with WASD, look with the mouse, and click to fire at the sunbeam!"
+	return game.hud._device_words(game.opening.guide_intro_line())
 
 
 func _scenario() -> void:
@@ -189,6 +193,12 @@ func _scenario() -> void:
 		quiet_wait, str(game._speech_busy()), hud.hint_text, str(hud.caption_card.visible), hud.guide_prompt, str(game.progress.story.get("first-guide-intro", false))])
 	_check(not game._speech_busy(), "the existing load-in speech finishes instead of being cut or looped (quiet after %.2f s)" % quiet_wait)
 	_check(hud.hint_text == opening_line_guard(), "after the lantern/Moss speech is quiet, the one-time controls line shows: '%s' (got '%s')" % [opening_line_guard(), hud.hint_text])
+	_check(hud.hint_text.contains("vines") and hud.hint_text.contains("Q:"), "the one-time controls line names step 0's real action and key ('%s')" % hud.hint_text)
+	var pad_was: bool = hud.pad_active
+	hud.pad_active = true
+	var pad_intro: String = hud._device_words(game.opening.guide_intro_line())
+	hud.pad_active = pad_was
+	_check(pad_intro.contains("Left stick") and pad_intro.contains("B:") and not pad_intro.contains("WASD") and not pad_intro.contains("Q:"), "the pad reads the one-time controls line in pad words ('%s')" % pad_intro)
 	_check(hud.guide_active and not hud.guide_prompt.is_empty(), "the small guide prompt stays on screen after the one-time line")
 
 	# --- First sunbeam: free the vines, then collect through the real path. ---

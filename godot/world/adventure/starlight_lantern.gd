@@ -9,7 +9,15 @@ extends Node3D
 ## destination; the storybook's gold curl is the object; Honey carries the ask.
 
 const SKY := Vector3(-38.0, 34.0, -38.0)
-const DEST := Vector2(-38.0, -38.0)
+## 637: the payoff point and plinth stand on the Words plateau, inside the rim.
+## The old point (-38, -38) is outside the Words rim outline (the rim chamfer
+## runs along x + z = -66, nearest point 7.50 m from (-38, -38)), and the rim
+## wall (piece 241) stopped the child 0.44 m in front of it, while the lantern
+## lights at a gap under 5.0 m. The point now sits on the walk from the Words
+## arrival toward the lantern, 3.5 m inside the chamfer, so the 2.65 m plinth
+## base stays inside the rim. The sky lantern and its pylon stay at SKY, so the
+## landmark in the sky does not move.
+const DEST := Vector2(-34.0, -27.0)
 const OPENING_ZONES := ["meadow", "grove", "words"]
 
 var game: Node
@@ -50,6 +58,9 @@ var spoke_no_wick := false
 var spoke_grove_arrival := false
 var spoke_words_arrival := false
 var payoff_started := false
+## 637: frames left until the deferred payoff save flush; -1 when none is owed.
+var payoff_save_due := -1
+var payoff_save_marked_usec := 0
 
 var warm_body: StandardMaterial3D
 var dark_body: StandardMaterial3D
@@ -325,8 +336,12 @@ func _build_sky() -> void:
 	# which is its own pipeline. The ring is built in that state so the covered
 	# warmup compiles the pass the reveal actually uses, instead of compiling the
 	# opaque one and paying for the second at the payoff.
+	# 637: drawn at a thousandth of its size from boot (same trick as the sleeper
+	# halo), so its mesh and transparent-pass pipeline compile behind the load
+	# warmup and the payoff frame only scales it up.
 	payoff_ring.transparency = 0.0
-	payoff_ring.visible = false
+	payoff_ring.scale = Vector3(0.001, 0.001, 0.001)
+	payoff_ring.visible = true
 	payoff_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -440,13 +455,66 @@ func _apply_lit() -> void:
 	upper_beam.material_override = beam_warm if lit else beam_dark
 	light.light_energy = 2.4 if lit else 0.18
 	motes.visible = lit
-	if lit:
-		_free_carried()
 	if is_instance_valid(plinth_socket):
 		plinth_socket.material_override = socket_lit_mat if lit else socket_dark_mat
 	if is_instance_valid(plinth_ring):
 		plinth_ring.visible = lit
 
+
+
+## 637: first-draw the lit payoff view in Words while the travel veil is still up.
+## The payoff frame used to draw the lit lantern, its pylon batches and the two
+## next-want lanterns for the first time (22 new materials, 51 new meshes,
+## 26.7 ms on a quiet host): the child never faces the sky in Words before the
+## reveal turn. One covered SubViewport render from the payoff spot, with the lit
+## look applied for that frame only, moves that work behind the veil.
+func warm_payoff_view() -> void:
+	if lit or not is_inside_tree() or not is_instance_valid(island):
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	if OS.get_environment("STARLIGHT_QA_NO_SKY_WARM") == "1":
+		print("SKY_WARM skipped")
+		return
+	var started := Time.get_ticks_msec()
+	var view := SubViewport.new()
+	view.name = "PayoffSkyWarm"
+	view.size = Vector2i(320, 180)
+	view.own_world_3d = false
+	view.world_3d = get_world_3d()
+	view.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+	var camera := Camera3D.new()
+	camera.fov = 70.0
+	camera.near = 0.05
+	camera.far = 400.0
+	view.add_child(camera)
+	add_child(view)
+	camera.current = true
+	var eye_x := DEST.x - 0.1
+	var eye_z := DEST.y + 1.6
+	var eye_y := island._ground_at(eye_x, eye_z) + 1.45
+	if is_instance_valid(game.world):
+		eye_y = game.world.height_at(eye_x, eye_z) + 1.45
+	camera.global_position = Vector3(eye_x, eye_y, eye_z)
+	camera.look_at(SKY, Vector3.UP)
+	# The lit look for this one covered frame only; restored below. The carried
+	# wick is not freed here (`_apply_lit` no longer frees it).
+	var was_lit := lit
+	lit = true
+	_apply_lit()
+	var ring := payoff_ring
+	if is_instance_valid(ring):
+		ring.visible = true
+		ring.scale = Vector3.ONE
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	lit = was_lit
+	_apply_lit()
+	if is_instance_valid(ring):
+		ring.scale = Vector3(0.001, 0.001, 0.001)
+	print("SKY_WARM ms=%d" % (Time.get_ticks_msec() - started))
+	view.queue_free()
 
 
 ## Builds the awake halo and its spill for a sleeping lantern ahead of time, kept
@@ -534,6 +602,17 @@ func next_want_points() -> Array[Vector3]:
 func _process(delta: float) -> void:
 	if not is_instance_valid(sky):
 		return
+	# 637: flush the payoff checkpoint two frames after the reward frame, so the
+	# save write (2.2-2.5 ms) is not on the frame the light lands. The story flag
+	# is already in memory; a quit before the flush writes it in _exit_tree.
+	if payoff_save_due >= 0:
+		payoff_save_due -= 1
+		if payoff_save_due <= 0:
+			payoff_save_due = -1
+			var flush_started := Time.get_ticks_usec()
+			progress.write()
+			var flush_ms := float(Time.get_ticks_usec() - flush_started) / 1000.0
+			print("PAYOFF_SAVE after_payoff_ms=%.1f write_ms=%.2f" % [float(flush_started - payoff_save_marked_usec) / 1000.0, flush_ms])
 	pulse += delta
 	# The waiting lantern breathes a little. This is the only motion the child
 	# needs to read "waiting" instead of "scenery"; it stops when the lantern is
@@ -648,25 +727,38 @@ func _light_lantern() -> void:
 	carrying = false
 	_free_carried()
 	progress.story["star-lantern-lit"] = true
-	progress.write()
+	# 637: mark the save dirty here and flush on a later frame (see _process).
+	payoff_save_marked_usec = Time.get_ticks_usec()
+	payoff_save_due = 2
 	var perf_write := Time.get_ticks_usec()
 	_apply_lit()
 	var perf_lit := Time.get_ticks_usec()
 	if is_instance_valid(plinth):
 		game._celebrate(plinth, false)
+	var perf_celebrate := Time.get_ticks_usec()
+	var perf_restore := perf_celebrate
 	if is_instance_valid(game.sound):
 		game.sound.effect("restore")
+		perf_restore = Time.get_ticks_usec()
 		game.sound.set_zone("wishing-lights")
+	var perf_effect := Time.get_ticks_usec()
 	if is_instance_valid(island) and is_instance_valid(island.honey):
 		island.honey.cheer(2.8)
 	var perf_audio := Time.get_ticks_usec()
 	# The beam and the little orbit stay: a permanent, visible change in the
 	# Words skyline. The next want arrives behind the payoff line, queued so the
 	# child hears the chapter close before the next chapter opens.
+	# 637: split the `line` stretch so its cost is named instead of guessed:
+	# the two _record calls, the hand-off, the parse and the park print.
+	var perf_record_start := Time.get_ticks_usec()
 	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
+	var perf_record_one := Time.get_ticks_usec()
 	game._record(SpeechPolicy.waiting(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them."]))
+	var perf_record_two := Time.get_ticks_usec()
 	game._protect_handoff(12.0)
 	var perf_line := Time.get_ticks_usec()
+	var perf_parse_ms := float(game.get("last_record_parse_ms")) if game.get("last_record_parse_ms") != null else -1.0
+	var perf_park_total_ms := float(game.get("last_park_total_ms")) if game.get("last_park_total_ms") != null else -1.0
 	# Honey does not only say the next want; she turns toward the way out and
 	# flies there. The two sleeping lanterns remain the visible horizon want.
 	if zone == "words":
@@ -694,11 +786,24 @@ func _light_lantern() -> void:
 			ring.queue_free()
 	)
 	var perf_done := Time.get_ticks_usec()
-	print("PERF payoff total=%.1f write=%.1f lit=%.1f audio=%.1f line=%.1f guide=%.1f ring=%.1f" % [
+	# 637: park_print is not reported: the park print runs deferred, so its cost
+	# belongs to a later idle and is not measured on the payoff frame.
+	print("PERF payoff total=%.1f write=%.1f lit=%.1f audio=%.1f line=%.1f guide=%.1f ring=%.1f rec1=%.2f rec2=%.2f handoff=%.2f parse=%.2f park_total=%.2f celebrate=%.2f effect=%.2f set_zone=%.2f cheer=%.2f" % [
 		float(perf_done - perf) / 1000.0, float(perf_write - perf) / 1000.0, float(perf_lit - perf_write) / 1000.0,
 		float(perf_audio - perf_lit) / 1000.0, float(perf_line - perf_audio) / 1000.0,
 		float(perf_guide - perf_line) / 1000.0, float(perf_done - perf_guide) / 1000.0,
+		float(perf_record_one - perf_record_start) / 1000.0, float(perf_record_two - perf_record_one) / 1000.0,
+		float(perf_line - perf_record_two) / 1000.0, perf_parse_ms, perf_park_total_ms,
+		float(perf_celebrate - perf_lit) / 1000.0, float(perf_restore - perf_celebrate) / 1000.0,
+		float(perf_effect - perf_restore) / 1000.0, float(perf_audio - perf_effect) / 1000.0,
 	])
+
+
+## 637: a quit (or tree exit) before the deferred flush still keeps the lantern.
+func _exit_tree() -> void:
+	if payoff_save_due >= 0 and is_instance_valid(progress):
+		payoff_save_due = -1
+		progress.write()
 
 
 func destination_world_position() -> Vector3:

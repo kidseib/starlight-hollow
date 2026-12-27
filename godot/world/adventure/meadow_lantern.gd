@@ -64,6 +64,9 @@ var spark: MeshInstance3D
 var mote: MeshInstance3D
 var sleeper: Node3D
 var target: ZapTarget
+## 637: frames until the deferred payoff save flush; -1 when none is owed.
+var save_due := -1
+var save_marked_usec := 0
 
 
 func setup(owner_game, who: Explorer, sky: StarlightLantern) -> void:
@@ -139,10 +142,30 @@ func _build() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(game):
 		return
+	# 637: flush the payoff checkpoint two frames after the paid frame, the same
+	# rule chapter 1 uses, so the write is not on the frame the flame leaves.
+	if save_due >= 0:
+		save_due -= 1
+		if save_due <= 0:
+			save_due = -1
+			var flush_started := Time.get_ticks_usec()
+			game.progress.write()
+			var flush_ms := float(Time.get_ticks_usec() - flush_started) / 1000.0
+			print("CHAPTER2_SAVE after_payoff_ms=%.1f write_ms=%.2f" % [float(flush_started - save_marked_usec) / 1000.0, flush_ms])
 	if paid:
 		# The flame's own journey. Its arrival, not the button, wakes the sleeper.
 		if waking:
 			_flight_step(delta)
+		return
+	# 637: this lantern lives on the Meadow, and this node runs in every zone.
+	# In Words the explorer's coordinates pass inside ASK_RADIUS of this node's
+	# Meadow position (both islands share the origin area), so the ask fired in
+	# Words and was used up before the child ever saw the lantern. The ask, the
+	# hint, the hold and the zap target exist only while the child is in Meadow.
+	if not is_instance_valid(game.island) or game.island.id != "meadow":
+		if gate_open or is_instance_valid(target):
+			gate_open = false
+			_set_target(false)
 		return
 	# Chapter 2 starts when chapter 1 pays. The lantern is visible from spawn, but
 	# its ask and its zap target wait for `star-lantern-lit`, or a child could wake
@@ -236,7 +259,10 @@ func _pay() -> void:
 	paid = true
 	hold = 1.0
 	game.progress.story["meadow-return-lit"] = true
-	game.progress.write()
+	# 637: mark it here and flush on a later frame (see _process); a quit
+	# before that flush still writes it in _exit_tree.
+	save_marked_usec = Time.get_ticks_usec()
+	save_due = 2
 	_apply_lit()
 	if is_instance_valid(game.sound):
 		game.sound.effect("coin")
@@ -253,6 +279,12 @@ func _pay() -> void:
 	mote.global_position = global_position + Vector3(0.58, 1.78, 0)
 	waking = true
 	flight = 0.0
+
+
+func _exit_tree() -> void:
+	if save_due >= 0 and is_instance_valid(game):
+		save_due = -1
+		game.progress.write()
 
 
 func _flight_step(delta: float) -> void:
