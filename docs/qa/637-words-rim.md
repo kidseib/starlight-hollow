@@ -1,0 +1,166 @@
+# Piece 637 — bring the Words sky lantern payoff inside the playable rim
+
+Branch `636-onboarding` off `cb1e407`, worktree `build/worktrees/636-onboarding`.
+No build, no export. `godot/VERSION`, `MISSION_STATE.md`, `docs/qa/build-*`
+untouched. Main tree untouched (High is building 11.111 there).
+Evidence: `docs/qa/637/` (`stills/`, `logs/`).
+
+## 1. The problem (piece 636 evidence)
+
+- The child walked the Words waypoints and stopped at `(-36.99, -0.72, -28.46)`,
+  0.44 m in front of `RimWall/RimWall_col` at `(-37, 0, -29)`.
+- The Words rim outline (96 points, `RIM_WALL_ZONES`) has its nearest point to
+  the old lantern ground point `(-38, -38)` **7.50 m** away, at `(-35, -31)`;
+  `(-38, -38)` is outside the rim.
+- `starlight_lantern.gd:_check_route` lights the lantern at a gap under
+  **5.0 m** from `DEST`. So the payoff could not be reached on foot.
+
+## 2. What I chose and why
+
+**Moved the payoff point and the plinth inside the rim** (`DEST` from
+`(-38, -38)` to `(-34, -27)`). The rim wall is **not opened**.
+
+- Why this and not opening the rim: an opening needs new floor, step or rail
+  geometry and a change to the walkable collision at a cliff edge, which is the
+  exact place piece 241 built the wall to stop a fall. Moving the point is one
+  constant: the rim wall, the walkable mesh, the collision layers and the
+  fall-out protection stay exactly as they were.
+- Why this point: `(-34, -27)` is on the straight walk from the Words arrival
+  toward the lantern (the old waypoint line was `(-34, -16)` then south), 11.70 m
+  from the old point, and **2.83 m inside the rim outline** (the rim chamfer
+  runs along `x + z = -66`), so the 2.65 m plinth base fits inside the rim.
+  Ground there: island `_ground_at` -0.33 m, world `height_at` -0.85 m.
+- The look: the sky lantern and its pylon stay at `SKY (-38, 34, -38)`, so the
+  landmark in the sky does not move. The plinth (gold socket dais, deco only,
+  no collider) now stands on the grass ahead of the lantern column, where the
+  child walks. Same trigger radius (5.0 m), same `star-lantern-lit` flag, same
+  payoff (ring, sparkles, beam, `opening-lantern-lit` line), same sound.
+
+One constant changed in `godot/world/adventure/starlight_lantern.gd`:
+`const DEST := Vector2(-34.0, -27.0)` (was `(-38.0, -38.0)`). Every use reads
+`DEST`: the plinth position, `_check_route` gap and the 17.0 m near line,
+`destination_ground()`.
+
+Probe changes:
+- `qa_opening_loop.gd`: the last walk leg now goes to
+  `game.star_lantern.destination_ground()` (the payoff point) instead of the old
+  ground point `(-38, -35)`, which the rim wall makes unreachable. The look
+  target `DESTINATION (-38, 34, -38)` is unchanged.
+- `qa_opening_loop.gd`: added `_complete()` at the end of `_scenario()`. It never
+  called it, so its own end guard always failed — the same probe bug as
+  `qa_first_fifteen.gd` in 636; the second of the two 636 reds was this, not an
+  abort.
+
+## 3. Walk proof (`qa_637_words_rim.gd`, `logs/walker-637.log`, 13 / 0)
+
+The probe starts where the Words arch drops the child, `(0, 0, 32)`, with the
+wick in the save (the Grove half is walked with real input by
+`qa_opening_loop`), and holds real forward input to the payoff:
+
+- Walk from Words arrival to the payoff: **11.3 s**, 66.7 m of path, stopped at
+  `(-33, 0, -26)`.
+- **Final gap to the lantern heart (DEST): 1.45 m** — inside the 5.0 m reach.
+  `star-lantern-lit` set on the walk, no button. (The other run: 11.8 s, same
+  1.45 m.)
+- Smallest rim gap along the whole walk: **3.34 m** (607 samples, never
+  outside the rim).
+- Plinth at `(-34, -1, -27)` rounded, **2.83 m inside the rim**.
+- Push test at the payoff point: 2.5 s holding W straight at the old point
+  `(-38, -38)` over the rim. The child stopped at `(-35, -31)`, rim gap 0.33 m,
+  **never outside**, minimum y -0.66 m against plinth y -0.33 m, on the floor
+  all 150 frames. The rim wall holds.
+- `RIM_WALL island=words points=96 walls=1`; sky lantern still at
+  `(-38, 34, -38)`.
+
+**Can a child still fall out near the fix?** No. The rim wall and the walkable
+mesh are untouched, there is no opening, and the push test shows the wall holds
+a child running straight at the old spot. The only new thing at the payoff is
+the plinth (no collider, no hole). Before this piece the child could not get
+there at all; now the walk stays at least 3.34 m from the rim.
+
+## 4. Stills (1920x1050, same pose)
+
+`docs/qa/637/stills/637-payoff-before.png` and `637-payoff-after.png`.
+Pose: child at `(-34, 0, -18)`, looking at `(-36, 2.5, -31)` (child placed at
+one fixed pose so the camera is identical). Logs: `logs/still-before.log`,
+`logs/still-after.log` (`plinth=(-38, 1, -38)` before, `(-34, -1, -27)` after,
+`sky=(-38, 34, -38)` in both).
+
+Seen in the downscaled previews: the lantern column, the sky and the HUD are the
+same in both. After, the plinth's gold socket ring stands on the grass ahead of
+the lantern column (a small gold ring just above the caption card); before, that
+spot is empty grass and the plinth sat beyond the rim behind the pedestal.
+Limits: the plinth reads small at that distance; an earlier pair looking steeply
+up at the lantern showed no visible difference and was dropped. Only these two
+stills were viewed.
+
+## 5. Checks (all in `docs/qa/637/logs/`)
+
+| Check | Result | Notes |
+|---|---|---|
+| `qa_637_words_rim.gd` (new) | **13 / 0** | walk 11.3 s, gap 1.45 m, min rim gap 3.34 m, push held |
+| `qa_637_still.gd` (new) | **1 / 0** | before and after stills |
+| `qa_first_fifteen.gd` | **20 / 0** | unchanged |
+| `qa_495_first_guide.gd` | **91 / 0** | unchanged |
+| `qa_579_vines_pointer.gd` | **12 / 0** | unchanged |
+| `qa_327_reach.gd` | **128 / 0** | `REACH327_SUMMARY taken=126/126 failures=0` |
+| `qa_541_cam_occluders.gd` | **11 / 0** | refresh scheduled (never `STARLIGHT_QA_NO_MERGE=1`) |
+| `qa_636_first_fifteen.gd` | **11 / 0** | unchanged |
+| `island_hours_smoke.gd` (headless) | **290 pass / 0 failure** | matches baseline |
+| `qa_opening_loop.gd` | **4 runs: 36/12, 35/11, 25/5, 35/12** | see below |
+
+### Where the 2 reds of `qa_opening_loop` now stand
+
+- (a) `The measure walks the last open path to the sky lantern` — **PASS in all
+  four runs**. The walk reaches the payoff: `LANTERN_AT_DEST ... lit=true
+  payoff=true ... player=(-33.9, -0.3, -25.4)`; cold start to payoff 95.3 s,
+  97.1 s, 111.8 s (was 95.3 s in 636 at the abort).
+- (b) `the probe reached its own end` — **PASS**. It was the probe's own missing
+  `_complete()`; added. No expectation was relaxed.
+- With the abort gone the probe now runs further than any run since 11.19 and
+  shows reds that were hidden behind the early return:
+  - `The destination is projected on screen at the first third` and `... at the
+    second third`: **pre-existing probe drift**, not 637: the 636 after log
+    (`docs/qa/636/logs/after-opening_loop.log`) has the same numbers
+    (`screen=(344,743) rect=false`) for the unchanged sky target `(-38,34,-38)`.
+    11.19 had them true. Not fixed here.
+  - `PAYOFF_COST audio=1133.7 / 1259.7 / 1757.4 ms` and payoff frames of
+    1159 / 1287 / 1811 ms in every run: the host is running two other Godot
+    builds (High's 11.111, 0.8–1.3 GB). Other frames stalled 0.6–5.5 s. This is
+    the host, not a 637 change (the audio step is untouched); **not re-measured
+    on a quiet host**.
+  - Chapter 2 (Meadow's return lantern): the ask/hint captions are overwritten
+    by ambience lines under the stalls, and the probe still expects the old
+    "press e" and a single zap while the game's hint now reads `Point at the
+    little lantern and hold E. Keep your hand there until it catches.`
+    **Stale probe against the hold-E lantern** (also hidden behind the abort in
+    636). Not fixed here; it is the first thing the next 637 follow-up or a
+    11.x probe pass should look at.
+  - Run 3 aborted the chapter-2 walk back under a stall; runs 1 and 4 reached
+    chapter 2.
+
+So after 637, chapter 1 of `qa_opening_loop` is green (walk, payoff, handoff,
+reload, route ledger); the probe as a whole is still red on its chapter-2 and
+projection sections and on the host-hitched frame-budget check.
+
+## 6. Not proven
+
+- No person has played this; no hand or ear check. One walker run each
+  (two for `qa_637_words_rim`), one still pair.
+- `qa_opening_loop` did not get a clean quiet-host run; chapter-2 reds are not
+  separated from the stale "press e" / single-zap expectation.
+- The plinth's look at the new spot was judged from one downscaled 1920x1050
+  pair, not in motion and not from other approaches.
+- The old diagnostic `qa_636_words_walk.gd` still measures against the old point
+  `(-38, -38)`; it is the 636 artifact and was not re-run.
+- Pad and touch paths were not re-run for the payoff (no input change made).
+
+## 7. Files changed
+
+- `godot/world/adventure/starlight_lantern.gd` — `DEST` moved to
+  `(-34.0, -27.0)` with the 637 comment.
+- `godot/tools/qa/qa_opening_loop.gd` — last walk leg uses
+  `destination_ground()`; `_complete()` added.
+- `godot/tools/qa/qa_637_words_rim.gd`, `qa_637_still.gd`, `qa_637_scan.gd` —
+  new probes.
+- `docs/qa/637-words-rim.md`, `docs/qa/637/`.

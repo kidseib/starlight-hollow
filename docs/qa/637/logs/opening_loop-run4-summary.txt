@@ -1,0 +1,2 @@
+opening_loop exit=1 secs=201 PASS=23 FAIL=0 QA qa_opening_loop: 35 check(s), 12 failure(s)
+DONE

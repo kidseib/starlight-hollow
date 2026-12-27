@@ -1,0 +1,149 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.75 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=483 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=402
+CACHE221 miss zone=meadow mem_mb=183.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044) mode=0 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=5
+PERF warm unhidden=47 of 1461 radius=8
+PERF warm unhide=8
+PERF warm turn_pose yaw=-0.61 ms=96.0 draws=142 prims=560168 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=14.1 draws=148 prims=564103 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=123
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=451
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=9.9
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=216
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=312.4
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=2
+GROUP265 build=friends zone=words ms=12
+GROUP265 build=curios zone=words ms=18
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=334
+CACHE221 miss zone=words mem_mb=343.5
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@2749 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@2749 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1895 from=(16.0,-30.3)
+PERF warm previews=4325
+PERF warmup total=5273
+PERF control total=5347 veil=5273 started=11976
+SCAN637 rim_points=96 old_dest_inside=false old_dest_rim_gap=7.50
+SCAN637 rimpt (-38.0, -26.0) d_old=12.45
+SCAN637 rimpt (-37.0, -29.0) d_old=9.41
+SCAN637 rimpt (-35.0, -31.0) d_old=7.50
+SCAN637 rimpt (-31.0, -35.0) d_old=7.50
+SCAN637 rimpt (-29.0, -37.0) d_old=9.41
+SCAN637 rimpt (-26.0, -38.0) d_old=12.45
+SCAN637 grid z=-36: x-42 h=-11.27o x-40 h=-8.96o x-38 h=-6.46o x-36 h=-4.26o x-34 h=-2.47o x-32 h=-1.26o x-30 h=-0.50.
+SCAN637 grid z=-34: x-42 h=-9.40o x-40 h=-6.80o x-38 h=-4.45o x-36 h=-2.57o x-34 h=-1.31o x-32 h=-0.56o x-30 h=-0.23.
+SCAN637 grid z=-32: x-42 h=-7.38o x-40 h=-4.85o x-38 h=-2.80o x-36 h=-1.43o x-34 h=-0.64o x-32 h=-0.30o x-30 h=-0.18o
+SCAN637 grid z=-30: x-42 h=-5.44o x-40 h=-3.17o x-38 h=-1.63o x-36 h=-0.75. x-34 h=-0.38. x-32 h=-0.25o x-30 h=-0.17o
+SCAN637 grid z=-28: x-42 h=-3.85o x-40 h=-2.05o x-38 h=-0.98o x-36 h=-0.50i x-34 h=-0.33i x-32 h=-0.24. x-30 h=-0.15.
+SCAN637 grid z=-26: x-42 h=-2.67o x-40 h=-1.32o x-38 h=-0.67. x-36 h=-0.43i x-34 h=-0.33i x-32 h=-0.23i x-30 h=-0.14i
+SCAN637 cand (-35.0, -31.0) inside=false rim_gap=0.17 ground=-0.70 world_h=-0.70 d_old=7.62 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-34.0, -30.0) inside=true rim_gap=0.21 ground=-0.38 world_h=-0.85 d_old=8.94 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-34.0, -29.0) inside=true rim_gap=1.08 ground=-0.35 world_h=-0.86 d_old=9.85 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-33.0, -29.0) inside=true rim_gap=0.59 ground=-0.29 world_h=-0.94 d_old=10.30 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-32.0, -28.0) inside=true rim_gap=0.98 ground=-0.24 world_h=-1.00 d_old=11.66 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-35.0, -30.0) inside=true rim_gap=0.70 ground=-0.56 world_h=-0.74 d_old=8.54 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-36.0, -31.0) inside=false rim_gap=0.52 ground=-1.08 world_h=-0.57 d_old=7.28 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+SCAN637 cand (-33.0, -31.0) inside=false rim_gap=1.15 ground=-0.34 world_h=-0.90 d_old=8.60 colliders=["SunbeamMeadow/@Node3D@2420/words/Node86/Walkable/Walkable_col (L5)", "SunbeamMeadow/@Node3D@2420/RimWall/RimWall_col (L1)"]
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=366.3
+QA qa_637_scan: 1 check(s), 0 failure(s), 14 s

@@ -9,7 +9,15 @@ extends Node3D
 ## destination; the storybook's gold curl is the object; Honey carries the ask.
 
 const SKY := Vector3(-38.0, 34.0, -38.0)
-const DEST := Vector2(-38.0, -38.0)
+## 637: the payoff point and plinth stand on the Words plateau, inside the rim.
+## The old point (-38, -38) is outside the Words rim outline (the rim chamfer
+## runs along x + z = -66, nearest point 7.50 m from (-38, -38)), and the rim
+## wall (piece 241) stopped the child 0.44 m in front of it, while the lantern
+## lights at a gap under 5.0 m. The point now sits on the walk from the Words
+## arrival toward the lantern, 3.5 m inside the chamfer, so the 2.65 m plinth
+## base stays inside the rim. The sky lantern and its pylon stay at SKY, so the
+## landmark in the sky does not move.
+const DEST := Vector2(-34.0, -27.0)
 const OPENING_ZONES := ["meadow", "grove", "words"]
 
 var game: Node

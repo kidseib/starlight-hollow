@@ -381,7 +381,10 @@ func _scenario() -> void:
 	frame_probe.game = game
 	root.add_child(frame_probe)
 	frame_probe.mark()
-	for point: Vector3 in [Vector3(-12, 0, 12), Vector3(-34, 0, -16), Vector3(-38, 0, -35)]:
+	# 637: the last leg walks to the game's own payoff point (the Words plinth),
+	# not the old ground point (-38, -35) which the rim wall made unreachable.
+	var payoff_leg: Vector3 = game.star_lantern.destination_ground() if is_instance_valid(game.star_lantern) else Vector3(-38, 0, -35)
+	for point: Vector3 in [Vector3(-12, 0, 12), Vector3(-34, 0, -16), payoff_leg]:
 		var ground := Vector3(point.x, game.island._ground_at(point.x, point.z), point.z)
 		if not await _walk_to(ground, 1.8, 55.0):
 			_check(false, "The measure walks the last open path to the sky lantern")
@@ -529,6 +532,9 @@ func _scenario() -> void:
 	_check(teleport_frames == 0, "The route makes no teleport-sized movement (max step %.2f m, %d fall rescues)" % [max_horizontal_step, fall_rescues])
 	_check(forced_control_frames == 0, "The route never forces the explorer active (inactive frames %d)" % forced_control_frames)
 	print("OPENING_LOOP_ROUTE: spawn=0%% grove=33%% words=66%% payoff=100%% teleports=%d forced_control=%d max_step=%.2f" % [teleport_frames, forced_control_frames, max_horizontal_step])
+	# 637: the probe never called `_complete()`, so its own end guard always failed
+	# (the second of the two 636 reds). Same fix as qa_first_fifteen in 636.
+	_complete()
 
 
 func _check_wick_reload() -> void:
