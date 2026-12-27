@@ -400,3 +400,85 @@ Same numbers as section 9; not tuned.
 - `godot/world/adventure/starlight_lantern.gd` — payoff ring warmed at boot.
 - `godot/tools/qa/qa_opening_loop.gd` — diagnostic print of over-budget frames.
 - `docs/qa/637-words-rim.md` §10, `docs/qa/637/logs/opening_loop-quiet-after-fix*`.
+
+## 11. Sky payoff warm, `qa_chapter_two` fix, quiet-host re-runs (27 December 2026)
+
+Tree: `636-onboarding`, `cb0c111` + code commit `fd5f82c`. Two quiet-host runs
+(no Godot process before each), windowed D3D12 1200x690 Dummy audio, same
+command as §9: **20:59:22 UTC** (164 s) and **21:03:26 UTC** (164 s). Logs:
+`logs/opening_loop-quiet-skywarm-run1.log`,
+`logs/opening_loop-quiet-skywarm-run2.log`.
+
+### Counts before and after
+
+| | §10 (`cb0c111`) | §11 run 1 | §11 run 2 |
+|---|---|---|---|
+| Checks / failures | 36 / 3 | **36 / 3** | **36 / 3** |
+| `PASS:` lines | 33 | 33 | 33 |
+| Payoff max frame | 26.70 ms | **23.05 ms** | **25.22 ms** |
+| Lit frames over 22.2 ms | 2 (`26.7`, `23.6`) | **1** (`23.1`) | **2** (`25.2`, `24.1`) |
+| Payoff audio step | 0.77 ms | 0.68 ms | 0.58 ms |
+| Payoff script total | 8.7 ms | 5.6 ms | 8.1 ms |
+| Ask caption read | ask line (PASS) | ask line (PASS) | ask line (PASS) |
+| `SKY_WARM` (behind travel veil) | — | 367 ms | 436 ms |
+
+`CHAPTER2: seconds=138.4 ask=true ask_visible=true hint=true hint_visible=true
+payoff=true` in run 2 (same in run 1). Hint caption still
+`Point at the little lantern and hold E. Keep your hand there until it catches.`
+The two projection reds are unchanged (`DESTINATION_ONE-THIRD_GROVE
+screen=(320,757)`, `DESTINATION_TWO-THIRDS_WORDS screen=(319,759)`, both
+`visible=false rect=false`) and were not touched.
+
+### What changed
+
+- `starlight_lantern.gd`: new `warm_payoff_view()`. One 320x180 SubViewport
+  render (same pattern as `_warm_words_far_view`) from the payoff spot toward
+  `SKY (-38, 34, -38)` with the lit look applied for that covered frame only:
+  lit body/halo/beacon/beam/socket materials, motes, the full-size payoff ring,
+  the pylon batches and the two next-want lanterns. Then the dark look is
+  restored. `_apply_lit()` no longer frees the carried wick (its callers already
+  do), so the warm does not remove the wick from the child's hand.
+- `meadow.gd`: `_load_island` calls `warm_payoff_view.call_deferred()` when
+  Words loads with the lantern unlit. It ran behind the travel veil
+  (`SKY_WARM ms=367/436`, before `TRAVEL_VEIL down zone=words`).
+- Result: the 26.70 ms first-draw frame and the 23.64/26.41 ms frame 0.6 s later
+  are gone as first-draw stalls. The remaining over-budget frames are:
+
+  - **Payoff frame** (game clock 86.3): **25.22 ms** run 2 / **23.05 ms** run 1.
+    Its script is 8.1 / 5.6 ms: save write 2.2-2.5, `_record` voice + caption
+    1.4-4.2, ring tween ~1.0, audio 0.6-0.7, lit swap 0.1. The rest is the base
+    frame (~17 ms, 122 draws in the Words view). Lit swap, motes, ring and the
+    sky materials were drawn in the warm.
+  - **Frame 0.58 s later** (game clock 86.9): **24.10 ms** run 2 (129 draws,
+    `process=24.83`), 0.58 s after the payoff during the turn/pitch to the lit
+    lantern. It did not appear in run 1 (max was 23.05, one frame over).
+  - The probe's `FRAME_NEW_MATERIALS 22 / FRAME_NEW_MESHES 51` on the payoff
+    frame is the probe's own frustum bookkeeping (it scans with the explorer
+    camera; the warm render is a SubViewport), not a claim that those meshes
+    were never drawn.
+
+**Bar 1 is NOT met.** The 660 ms audio freeze is gone and the first-draw of the
+sky view is warmed, but one or two frames stay over the 22.2 ms budget by
+0.85-3.0 ms (23.05-25.22 ms). Nothing was hidden: the window, the budget and
+the checks are unchanged; the clock was not stopped. What is left is the payoff
+frame's own script (save write + caption/voice + ring) on a ~17 ms base frame,
+and the turn/pitch frame 0.58 s later.
+
+### `qa_chapter_two.gd`
+
+The `_wait_control` signature mismatch with `qa_base.gd` is fixed:
+`_wait_control() -> void` now stores the result in `control_ok`, and `_scenario`
+checks it after the await. Same waits (120 + 1200 frames), same check text
+("The cold open hands control to the explorer"), no assertion changed.
+`--headless --check-only` exit 0. A headless run was started once: it printed 5
+PASS lines (the gate checks) and then sat at `ROUTE_RUN reset` for more than 4
+minutes with no progress, so I stopped it (log
+`logs/chapter_two-headless.log`). It needs a windowed run later; its counts are
+not known.
+
+### Still not proven
+
+- No frame over 22.2 ms inside the payoff window on a quiet host: not reached
+  (23.05 / 25.22 ms, 1-2 frames over).
+- `qa_chapter_two.gd` loads and parses; it has not completed a run.
+- Pad and touch hold: keyboard only, no controller used.
