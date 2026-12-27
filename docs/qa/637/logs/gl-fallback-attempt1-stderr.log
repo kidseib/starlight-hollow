@@ -1,0 +1,4 @@
+ERROR: Can't save PNG at path: 'C:\Users\error\freebuff\build\qa\637\export\boot\gl-fallback\stills/start-picture.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)
+ERROR: Can't save PNG at path: 'C:\Users\error\freebuff\build\qa\637\export\boot\gl-fallback\stills/control.png'.
+   at: save_image (drivers/png/resource_saver_png.cpp:56)

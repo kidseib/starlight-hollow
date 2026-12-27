@@ -1,0 +1,4 @@
+headless exit=0 sec=26 cache_before=absent cache_after=present stderr_bytes=0
+window exit=0 sec=45 cache_before=absent cache_after=present stderr_bytes=0
+gl-fallback exit=0 sec=73 cache_before=absent cache_after=present stderr_bytes=354
+gl-fallback attempt2 exit=0 sec=49 cache_after=present stderr_bytes=0
