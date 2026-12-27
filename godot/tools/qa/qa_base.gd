@@ -79,10 +79,43 @@ var look_gain_model_spoken := false
 # --- lifecycle -------------------------------------------------------------
 
 
+## 633: name the binary this probe ran against, with its hash, so a log can
+## prove which engine and which pack/EXE produced its numbers. Sealed-EXE
+## probes run `--main-pack <EXE>` under the console engine: both are hashed.
+## A normal build run is the exported EXE itself (template feature). A
+## `--path godot` run is the editor binary over loose project files: pack is
+## `-` and only the engine is hashed. Self-contained on purpose: sealed probes
+## copy only this file and the probe beside it.
+func _report_bin() -> void:
+	var exe := OS.get_executable_path()
+	var args := OS.get_cmdline_args()
+	var pack := ""
+	for i in range(args.size() - 1):
+		if args[i] == "--main-pack":
+			pack = args[i + 1]
+	var mode := "project"
+	var exe_sha := FileAccess.get_sha256(exe) if FileAccess.file_exists(exe) else "missing"
+	var pack_sha := "-"
+	if not pack.is_empty():
+		mode = "main-pack"
+		pack_sha = FileAccess.get_sha256(pack) if FileAccess.file_exists(pack) else "missing"
+	elif OS.has_feature("template"):
+		mode = "exported-exe"
+		pack = exe
+		pack_sha = exe_sha
+	var version := "?"
+	if FileAccess.file_exists("res://VERSION"):
+		version = FileAccess.get_file_as_string("res://VERSION").strip_edges()
+	print("PROBE_BIN mode=%s engine=%s engine_sha256=%s pack=%s pack_sha256=%s version=%s engine_version=%s" % [
+		mode, exe, exe_sha, (pack if not pack.is_empty() else "-"), pack_sha, version,
+		str(Engine.get_version_info().get("string", "?"))])
+
+
 func _initialize() -> void:
 	# Register before anything runs so a script error during boot or in the
 	# scenario is seen even if the probe later reaches `_complete()`.
 	OS.add_logger(script_error_logger)
+	_report_bin()
 	started_msec = Time.get_ticks_msec()
 	base = "user://qa-%d-%d" % [Time.get_unix_time_from_system(), Time.get_ticks_usec() % 100000]
 	# A parent capture can hand a written save to a *separate* OS process for

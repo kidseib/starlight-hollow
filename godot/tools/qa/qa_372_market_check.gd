@@ -157,6 +157,71 @@ func _shape_aabb(cs: CollisionShape3D) -> Array:
 	return [mn, mx, sh.get_class(), _owner_label(cs), layer]
 
 
+## 633: extra data for an exact jar-vs-collider measurement (see `_jar_col_gap`).
+## A BoxShape3D keeps its own half extents and inverse transform so a yaw-only
+## box is measured as the oriented box it is, not as its world AABB. FunPickup
+## boxes are children of a bobbing, spinning pick-up node (fun_pass.gd
+## _process: rotation.y += delta * 1.2 or 0.75, y = base + sin * 0.11), so
+## their world AABB changes every frame; they are flagged `anim` and measured
+## by their worst case over any yaw instead (a fixed number for the same tree).
+func _shape_extra(cs: CollisionShape3D, path: String) -> Dictionary:
+	var sh := cs.shape
+	if sh is BoxShape3D:
+		var xf: Transform3D = cs.global_transform
+		var up: Vector3 = xf.basis.y.normalized()
+		return {
+			"box": true,
+			"yaw_only": absf(up.dot(Vector3.UP)) >= 0.9999,
+			"inv": xf.affine_inverse(),
+			"half": Vector2((sh as BoxShape3D).size.x * 0.5, (sh as BoxShape3D).size.z * 0.5),
+			"half_y": (sh as BoxShape3D).size.y * 0.5,
+			"anim": path.contains("/FunPass/") and path.contains("FunPickup"),
+		}
+	return {}
+
+
+## 633: horizontal gap from a jar's circular footprint (radius `rad` at
+## (px, pz), jar spanning world y `jar_lo..jar_hi`) to one collider shape.
+## Negative = overlap. A collider whose height range does not meet the jar's
+## range cannot touch it and is skipped (it never counted in `col_hits`
+## either). A yaw-only BoxShape3D is measured exactly in its own frame; an
+## animated FunPickup box is measured by its swept worst case over all yaws
+## (centre distance - half diagonal - rad), so the number is the same on every
+## run and every spin phase, and a real overlap still gives a negative gap.
+## Every other shape keeps the AABB footprint measure.
+func _jar_col_gap(px: float, pz: float, rad: float, jar_lo: float, jar_hi: float, col: Dictionary) -> float:
+	if col.mx.y <= jar_lo or col.mn.y >= jar_hi:
+		return 1.0e9
+	var extra: Dictionary = col.get("extra", {})
+	if not extra.is_empty() and bool(extra.get("box", false)) and bool(extra.get("yaw_only", false)):
+		var half: Vector2 = extra.half
+		if bool(extra.get("anim", false)):
+			var c: Vector3 = col.at
+			return Vector2(px - c.x, pz - c.z).length() - rad - sqrt(half.x * half.x + half.y * half.y)
+		var inv: Transform3D = extra.inv
+		var lp: Vector3 = inv * Vector3(px, float(col.at.y), pz)
+		var qx := clampf(lp.x, -half.x, half.x)
+		var qz := clampf(lp.z, -half.y, half.y)
+		return Vector2(lp.x - qx, lp.z - qz).length() - rad
+	return _aabb_overlap_xz_dist(px, pz, rad, col.mn, col.mx)
+
+
+## 633: true when world point `wv` is strictly inside the collider shape
+## (same shapes as `_jar_col_gap`; yaw-only boxes exact, animated FunPickup
+## boxes by their swept worst case, other shapes by their world AABB).
+func _point_inside_col(wv: Vector3, col: Dictionary) -> bool:
+	var extra: Dictionary = col.get("extra", {})
+	if not extra.is_empty() and bool(extra.get("box", false)) and bool(extra.get("yaw_only", false)):
+		var half: Vector2 = extra.half
+		var lp: Vector3 = (extra.inv as Transform3D) * wv
+		if absf(lp.y) >= float(extra.half_y):
+			return false
+		if bool(extra.get("anim", false)):
+			return Vector2(lp.x, lp.z).length() < sqrt(half.x * half.x + half.y * half.y)
+		return absf(lp.x) < half.x and absf(lp.z) < half.y
+	return wv.x > col.mn.x and wv.x < col.mx.x and wv.y > col.mn.y and wv.y < col.mx.y and wv.z > col.mn.z and wv.z < col.mx.z
+
+
 func _owner_label(cs: CollisionShape3D) -> String:
 	var p := cs.get_parent()
 	if p == null:
@@ -230,6 +295,11 @@ func _scenario() -> void:
 	if is_instance_valid(game.hud):
 		game.hud.visible = false
 	await _seconds(0.6)
+	# 633: read the finished scene. The meadow build schedules its camera occluders
+	# deferred and re-checks them after 0.5 s; reading earlier let the spire's
+	# CameraOccluder be missing in some runs (bodies=0/1/2 on the same tree).
+	if is_instance_valid(game.island) and game.island.has_method("await_scene_settled"):
+		await game.island.await_scene_settled()
 	var island: Node3D = game.island
 	var world: Node3D = game.world
 	_check(island.id == "meadow", "the probe is in the Meadow hub (island=%s)" % island.id)
@@ -249,7 +319,8 @@ func _scenario() -> void:
 				var mx0: Vector3 = info[1]
 				var sz := mx0 - mn0
 				if sz.x < 40.0 and sz.z < 40.0 and sz.y < 12.0:
-					cols.append({"mn": mn0, "mx": mx0, "kind": info[2], "owner": info[3], "layer": info[4]})
+					var cpath := String(cur.get_path())
+					cols.append({"mn": mn0, "mx": mx0, "kind": info[2], "owner": info[3], "layer": info[4], "path": cpath, "at": (cur as CollisionShape3D).global_position, "extra": _shape_extra(cur as CollisionShape3D, cpath)})
 		for ch in cur.get_children():
 			stack.append(ch)
 	print("AUD372_COLLIDERS scanned=%d" % cols.size())
@@ -711,6 +782,7 @@ func _scenario() -> void:
 		var find_min2_i := -1
 		var col_min := 1.0e9
 		var col_min_i := -1
+		var col_min_label := "none"
 		var col_hits := 0
 		var vo_inside := 0
 		var vo_labels := {}
@@ -785,19 +857,23 @@ func _scenario() -> void:
 					find_min2 = fd
 					find_min2_i = j
 			for col: Dictionary in cols:
-				var dc: float = _aabb_overlap_xz_dist(px, pz, foot, col.mn, col.mx)
+				var dc: float = _jar_col_gap(px, pz, foot, xf.origin.y, xf.origin.y + jar_top * sc, col)
 				if dc < col_min:
 					col_min = dc
 					col_min_i = i
+					col_min_label = "%s:%s @ %s" % [col.owner, col.kind, String(col.path).replace("/root/SunbeamMeadow/", "")]
+				if dc < 0.08:
+					print("AUD372_JAR_NEAR i=%d gap=%.4f owner=%s kind=%s layer=%d path=%s shape_at=%s mn=(%.4f,%.4f,%.4f) mx=(%.4f,%.4f,%.4f)" % [
+						i, dc, col.owner, col.kind, int(col.layer), String(col.path), _v(col.at, 4), col.mn.x, col.mn.y, col.mn.z, col.mx.x, col.mx.y, col.mx.z])
 				if dc < 0.0 and xf.origin.y < col.mx.y and xf.origin.y + jar_top * sc > col.mn.y:
 					col_hits += 1
 					print("AUD372_JAR_COL i=%d pos=(%.2f,%.2f) scale=%.2f owner=%s mn=(%.2f,%.2f,%.2f) mx=(%.2f,%.2f,%.2f) gap=%.3f" % [
 						i, px, pz, sc, col.owner, col.mn.x, col.mn.y, col.mn.z, col.mx.x, col.mx.y, col.mx.z, dc])
-			# Actual jar vertices against every collider box.
+			# Actual jar vertices against every collider shape.
 			for v in jar_verts:
 				var wv: Vector3 = xf * v
 				for col: Dictionary in cols:
-					if wv.x > col.mn.x and wv.x < col.mx.x and wv.y > col.mn.y and wv.y < col.mx.y and wv.z > col.mn.z and wv.z < col.mx.z:
+					if _point_inside_col(wv, col):
 						vo_inside += 1
 						vo_labels["%s:%s" % [col.owner, col.kind]] = true
 			var d_lantern := Vector2(px, pz).distance_to(Vector2(lantern_pos.x, lantern_pos.z)) - foot
@@ -823,6 +899,7 @@ func _scenario() -> void:
 			bottom_gap_max = maxf(bottom_gap_max, bgap)
 		print("AUD372_RNG seed=0x%x yaw_first=%d/%d max_err=%.6f wrong_order=%d/%d min_wrong_err=%.4f" % [
 			SPICE_SEED, seed_ok, SPOTS.size(), seed_worst, wrong_ok, SPOTS.size(), wrong_worst])
+		print("AUD372_JAR_NEAREST gap=%.4f i=%d %s" % [col_min, col_min_i, col_min_label])
 		print("AUD372_JAR placed=%d path_min=%.3f(i%d) path_under1.25=%d lane_min=%.3f(i%d) lane_under1.25=%d pad_bed_min=%.3f(i%d) pickup_min=%.3f(i%d) find_min=%.3f(i%d) collider_foot_min=%.3f(i%d) collider_hits=%d jar_verts_inside=%d labels=%s hub_min=%.3f(%s) y_err_max=%.4f bottom_gap=[%.4f..%.4f]" % [
 			matches, path_min, path_min_i, path_bad, lane_min, lane_min_i, lane_bad, pad_min, pad_min_i, pick_min, pick_min_i,
 			find_min2, find_min2_i, col_min, col_min_i, col_hits, vo_inside, str(vo_labels.keys()), hub_min, hub_label,

@@ -2418,16 +2418,47 @@ static func _is_station_prop_solid_541(mi: MeshInstance3D) -> bool:
 ## 541: runs after the deferred merge pass, then on the next frames and once more
 ## half a second later; attach_camera_occluder rebuilds a shape whose mesh has
 ## changed since, so a batch merged late (words-story) ends up covered.
+## 633: true from the moment a build schedules the occluder refresh until the
+## last pass of `_refresh_camera_occluders_541` has finished. Probes also read
+## other late build state (the market spire's bodies); waiting on this one flag
+## is the finished-scene handshake, instead of guessing that 0.8 s is enough
+## for whatever the machine is doing.
+var occluder_refresh_pending := true
+signal occluder_refresh_finished
+
+
 func _refresh_camera_occluders_541() -> void:
+	occluder_refresh_pending = true
 	_add_camera_occluders_541()
 	for i in 4:
 		await get_tree().process_frame
 		if not is_inside_tree():
+			_finish_occluder_refresh()
 			return
 		_add_camera_occluders_541()
 	await get_tree().create_timer(0.5).timeout
 	if is_inside_tree():
 		_add_camera_occluders_541()
+	_finish_occluder_refresh()
+
+
+func _finish_occluder_refresh() -> void:
+	occluder_refresh_pending = false
+	occluder_refresh_finished.emit()
+
+
+## 633: probe handshake. Returns when every deferred build pass that the
+## probes read (the camera occluders, on the final batches, with the last
+## 0.5 s re-check done) has finished, and after one more process frame and one
+## physics frame so the bodies and layers set above are in the physics space.
+## Not used by gameplay. A cached island readded to the tree was already
+## settled when it was built and is not flagged pending again.
+func await_scene_settled() -> void:
+	if occluder_refresh_pending:
+		await occluder_refresh_finished
+	if is_inside_tree():
+		await get_tree().process_frame
+		await get_tree().physics_frame
 
 
 func _add_camera_occluders_541() -> void:

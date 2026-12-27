@@ -70,6 +70,12 @@ func _travel_to(id: String) -> bool:
 	await _seconds(0.8)
 	_ensure_playing()
 	await _frames(8)
+	# 633: read the finished scene. The zone build schedules its camera occluders
+	# deferred and re-checks them over the next frames and once after 0.5 s; under
+	# load that could land after the fixed waits above, so the sweep used a
+	# different collider set on the same tree. Wait for the build's own signal.
+	if is_instance_valid(game.island) and game.island.has_method("await_scene_settled"):
+		await game.island.await_scene_settled()
 	return is_instance_valid(game.island) and game.island.id == id
 
 
@@ -258,6 +264,9 @@ func _sweep(zone: String) -> void:
 			var body := child as StaticBody3D
 			if body != null and body.collision_layer == 0:
 				body.collision_layer = int(lesson.focus_layers.get(body, 2 if body is ZapTarget else 1))
+	# 633: the layer writes above must be in the physics space before the casts
+	# read it; a physics frame commits them and runs before the next process tick.
+	await physics_frame
 	var space: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
 	var explorer_rid: RID = game.explorer.get_rid()
 	# --- 1. triangle pool of solid scenery meshes in scope ---

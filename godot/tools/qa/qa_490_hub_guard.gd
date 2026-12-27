@@ -28,7 +28,35 @@ var errors := 0
 var checks := 0
 
 
+## 633: name the binary and its hash in the log (same line as qa_base's
+## PROBE_BIN); this probe extends SceneTree directly.
+func _report_bin() -> void:
+	var exe := OS.get_executable_path()
+	var args := OS.get_cmdline_args()
+	var pack := ""
+	for i in range(args.size() - 1):
+		if args[i] == "--main-pack":
+			pack = args[i + 1]
+	var mode := "project"
+	var exe_sha := FileAccess.get_sha256(exe) if FileAccess.file_exists(exe) else "missing"
+	var pack_sha := "-"
+	if not pack.is_empty():
+		mode = "main-pack"
+		pack_sha = FileAccess.get_sha256(pack) if FileAccess.file_exists(pack) else "missing"
+	elif OS.has_feature("template"):
+		mode = "exported-exe"
+		pack = exe
+		pack_sha = exe_sha
+	var version := "?"
+	if FileAccess.file_exists("res://VERSION"):
+		version = FileAccess.get_file_as_string("res://VERSION").strip_edges()
+	print("PROBE_BIN mode=%s engine=%s engine_sha256=%s pack=%s pack_sha256=%s version=%s engine_version=%s" % [
+		mode, exe, exe_sha, (pack if not pack.is_empty() else "-"), pack_sha, version,
+		str(Engine.get_version_info().get("string", "?"))])
+
+
 func _initialize() -> void:
+	_report_bin()
 	call_deferred("_run")
 
 

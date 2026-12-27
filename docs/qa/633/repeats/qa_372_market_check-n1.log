@@ -1,0 +1,190 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.75 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=483 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=12
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=303
+CACHE221 miss zone=meadow mem_mb=183.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044) mode=0 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=16
+PERF warm unhidden=47 of 1461 radius=8
+PERF warm unhide=10
+PERF warm turn_pose yaw=-0.61 ms=36.6 draws=137 prims=557002 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=18.8 draws=148 prims=562923 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=58
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=330
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=8.7
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=113
+PERF warm previews=73
+PERF warmup total=620
+PERF control total=717 veil=620 started=9281
+PASS: the probe is in the Meadow hub (island=meadow)
+PASS: MarketLanternSpire exists under game.world
+PASS: MarketSpiceJars exists under game.world
+AUD372_COLLIDERS scanned=260
+PASS: MarketLanternSpire is one mesh node (1 found)
+PASS: MarketLanternSpire has one surface
+PASS: MarketLanternSpire uses the runtime vertex-colour material
+PASS: spire material reads vertex colours as albedo
+PASS: spire material matches the zone look-pass material (roughness 0.88, spec 0.10, rim 0.10/0.40)
+PASS: MarketLanternSpire casts no shadow
+PASS: market-lantern-spire.glb carries vertex colours (4102 entries)
+AUD372_SPIRE verts=4102 tris=2068 colours=4102 local_bb=[-1.070,-0.140,-1.042..1.070,9.255,1.042] local_size=(2.140,9.395,2.085) world_bb=[3.530,-0.721,-2.442..5.670,8.674,-0.358] world_h=9.395
+AUD372_SPIRE_NODE pos=4.6000,-0.5814,-1.4000 scale=1.0000,1.0000,1.0000 yaw=0.0000 children=2 surface_material=set
+PASS: MarketLanternSpire is at (4.6, -0.5814, -1.4)
+PASS: MarketLanternSpire scale is 1.0 and yaw 0
+AUD372_GROUND spire_y=-0.5814 height_at=-0.5814 origin_gap=0.0000 bottom_local_y=-0.140 bottom_verts=24 base_gap_min=-0.1749 mean=-0.1392 max=-0.1049
+PASS: the spire base meets the terrain (bottom gap -0.1749..-0.1049 m over 24 bottom vertices, origin on height_at)
+AUD372_SPIRE_PATH real_all_min=2.1043(line4[1]) real_walk_min=2.7224(line4[1] at (4.05,-0.72,-1.40)) real_walk_under1.25=0 real_pillar_min=2.7224(line4[1] at (4.050,-0.721,-1.400)) real_pillar_under1.25=0 overhead_lowest_above_base=1000000000.000()
+AUD372_SPIRE_LANE lane_all_min=2.1822(lane[0-1]) lane_walk_min=3.0693(lane[0-1] at (4.989,-0.721,-1.011)) lane_walk_under1.25=0 lane_pillar_min=3.0693(lane[0-1] at (4.989,-0.721,-1.011)) lane_pillar_under1.25=0 pillar_verts=893 lane_overhead_lowest_above_base=1000000000.000()
+PASS: every spire vertex in the 0-3 m walking band is at least 1.25 m from the real PATHS centrelines (nearest 2.722 m at line4[1] at (4.05,-0.72,-1.40))
+PASS: the spire pillar and shaft (within 0.62 m of the axis, 0-4.85 m, 893 vertices) reach no closer than 1.25 m to the real PATHS centrelines (nearest 2.722 m at line4[1] at (4.050,-0.721,-1.400))
+PASS: every spire vertex in the 0-3 m walking band is at least 1.25 m from the bowed lane centreline (nearest 3.069 m at lane[0-1] at (4.989,-0.721,-1.011))
+PASS: the spire pillar and shaft reach no closer than 1.25 m to the bowed lane centreline (nearest 3.069 m at lane[0-1] at (4.989,-0.721,-1.011))
+PASS: all spire geometry within 1.25 m of a real PATHS centreline is overhead, at least 1000000000.000 m above the base ()
+PASS: all spire geometry within 1.25 m of the bowed lane centreline is overhead, at least 1000000000.000 m above the base ()
+AUD372_SPIRE_COL inside=0 nearest=0.0050(SpireFoot:CylinderShape3D) labels=[]
+PASS: no spire vertex is inside any existing collider box (nearest 0.0050 m from SpireFoot:CylinderShape3D)
+AUD372_SPIRE_KEYCOL Curio nearest=5.3439(@StaticBody3D@1675<Curio0>:BoxShape3D)
+AUD372_SPIRE_KEYCOL FunPickup nearest=4.7975(@StaticBody3D@1812<FunPickup26>:BoxShape3D)
+AUD372_HUB pickups=40 pads=3 pots=3 puffs=2 finds=2 portals=6 stalls=3 lantern=-8.50,-0.24,10.50 bell=5.30,2.40,6.20 moon=11.00,-0.49,10.00
+AUD372_SPIRE_CLEAR pickup_3d=5.772(pickup26) pickup_low_h=5.688(pickup26) pad_disc_clear=11.081(centre 11.741, pad0) find=16.072(MarketFoundDrop) stone_circle=27.160 dark_lantern=17.149 bell=7.085 stall_centre=4.366(stall0) focal=11.983 moon_market=12.545
+PASS: the spire keeps clear of every pickup (nearest 3D 5.77 m to pickup26, low-band horizontal 5.69 m)
+PASS: the spire keeps clear of every pad disc in the walking band (nearest 11.081 m beyond the 0.66 m radius, pad0)
+PASS: the spire keeps clear of every find including MarketFoundDrop (nearest 16.07 m to MarketFoundDrop)
+PASS: the spire keeps clear of the stone circle (27.16 m from its centre)
+PASS: the spire keeps clear of the dark lantern (17.15 m)
+PASS: the spire keeps clear of the market bell (7.08 m)
+AUD372_NEW MarketLanternSpire bodies=2 areas=0 zaps=0 lights=0 scripts=0 geoms=1 no_shadow=true
+AUD372_SPIRE_BODIES shapes=2 bodies=2 layer1_shapes=1 layer128_shapes=1 other_layer_shapes=0 play=[SpireFoot CylinderShape3D r=0.480 h=0.460 centre=4.600,-0.351,-1.400 bottom_gap=0.0000 axis_xy=0.0000 up_dot=1.0000] cam=[CameraOccluder ConcavePolygonShape3D] areas=0 zaps=0 lights=0 scripts=0
+PASS: MarketLanternSpire has exactly two bodies: one play footprint on layer 1 (cylinder r 0.480, h 0.460, base on the ground) and one camera occluder on layer 128, and no other body, Area3D, ZapTarget, light or script
+PASS: MarketLanternSpire geometry casts no shadow (1 nodes)
+AUD372_NEW MarketSpiceJars bodies=0 areas=0 zaps=0 lights=0 scripts=0 geoms=1 no_shadow=true
+PASS: MarketSpiceJars adds no collider, Area3D, ZapTarget, light or script
+PASS: MarketSpiceJars geometry casts no shadow (1 nodes)
+PASS: MarketSpiceJars has 16 instances (got 16)
+PASS: market-spice-jar.glb has one surface
+PASS: MarketSpiceJars takes its colours from vertex colours
+PASS: MarketSpiceJars uses the runtime vertex-colour material
+PASS: jar material reads vertex colours as albedo at roughness 0.88
+PASS: market-spice-jar.glb carries vertex colours
+AUD372_JAR_MESH verts=936 foot_radius=0.394 height=1.119 bottom_y=-0.020
+AUD372_RNG seed=0x3721 yaw_first=16/16 max_err=0.000000 wrong_order=0/16 min_wrong_err=1.2707
+AUD372_JAR_NEAREST gap=0.1765 i=0 SpireFoot:CylinderShape3D @ @Node3D@78/MarketLanternSpire/SpireFoot/Foot
+AUD372_JAR placed=16 path_min=1.775(i4) path_under1.25=0 lane_min=3.390(i0) lane_under1.25=0 pad_bed_min=0.272(i14) pickup_min=0.303(i7) find_min=1.898(i1) collider_foot_min=0.176(i0) collider_hits=0 jar_verts_inside=0 labels=[] hub_min=3.552(bell) y_err_max=0.0000 bottom_gap=[-0.0332..-0.0320]
+PASS: all 16 jars stand at their fixed spots and scales (16 matched)
+PASS: seed 0x3721 with yaw-then-Y-scale draw order reproduces all 16 MultiMesh transforms (16 matched, worst basis/origin error 0.000000)
+PASS: the reverse Y-scale-then-yaw draw order does not reproduce the transforms (0/16 matched, closest error 1.2707)
+PASS: every jar footprint is at least 1.25 m from the real PATHS centrelines (nearest edge 1.77 m, instance 4)
+PASS: every jar footprint is at least 1.25 m from the bowed lane centreline (nearest edge 3.39 m, instance 0)
+PASS: every jar is outside every 1.6 m pad bed (nearest gap 0.27 m, instance 14)
+PASS: every jar clears every pickup and find (pickup 0.30 m at instance 7, find 1.90 m at instance 1)
+PASS: no jar overlaps or puts a vertex inside any collider box (nearest footprint gap 0.18 m at instance 0, 0 vertices inside)
+PASS: no jar overlaps the dark lantern, stone circle, bell, portal, spawn, pot or puff (nearest 3.55 m to bell)
+PASS: every jar is placed at height_at - 0.02 (max error 0.00000 m)
+PASS: every jar base meets the terrain (bottom gap -0.0332..-0.0320 m)
+AUD372_CAM arrival_path=(15.0, -4.666667) cam=18.310,0.799,-7.654 child=15.000,-0.940,-4.667
+AUD372_FRAME spire_verts_in_frustum=4102/4102 screen=[605.4..687.7]x[220.6..504.8] cover_w=0.064 cover_h=0.395
+PASS: every spire vertex is inside the arrival camera frustum (4102/4102)
+PASS: the whole spire sits inside the arrival frame (x 605..688, y 221..505 of 1280x720)
+PASS: the spire reads as a tall shape in the arrival frame (6% wide, 39% tall)
+PASS: the spire does not hide or block dark_lantern from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block stone_circle_centre from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block market_bell from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block find_MeadowFoundStone from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block find_MarketFoundDrop from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block portal0 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block portal1 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block portal2 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block portal3 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block portal4 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block portal5 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block pad0 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block pad1 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block pad2 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block stall0 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block stall1 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block stall2 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block focal_canopy from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block moon_market from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block sun_gate_centre from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block star_tree_trunk from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane0 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane1 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane2 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane3 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane4 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane5 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane6 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane7 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane8 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block lane9 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block hub_way_z11 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block hub_way_z14 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block hub_way_z17 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block hub_way_z8 from the PATH5 arrival camera (hits=0)
+PASS: the spire does not hide or block hub_way_z5 from the PATH5 arrival camera (hits=0)
+AUD372_OCCLUSION_ARRIVAL targets=76 blocked=1 blocked_pickups=1 list=["pickup27(2)"]
+AUD372_OCCLUSION_ARRIVAL_EXPECTED hidden=["pickup27"] measured_now=["pickup27"]
+PASS: the PATH5 arrival camera loses only the measured pickups behind the spire (measured ["pickup27"], got ["pickup27"])
+AUD372_OCCLUSION_HUB cam=0.718,1.574,34.322 targets=76 blocked=0 blocked_pickups=0 list=[]
+PASS: the spire does not hide any hub or market target from the hub arrival camera (0,30): 0 of 76 blocked
+PASS: the spire does not hide any pickup from the hub arrival camera (0,30)
+AUD372_WALK start=6.97,-0.56,1.37 end=7.09,-0.84,10.60 frames=92 reached_end=true lane_worst=0.617(sample 54) path_worst=6.637 solid_inside=0 pickup_trigger_samples=13 spire_axis_min=3.648 spire_low_min=3.100 end_ground_gap=0.022
+PASS: holding forward with steering walks the child up the bowed lane from entry to the canopy end ((6.95, 1.35) -> 7.09,-0.84,10.60)
+PASS: every walk sample stays within 0.8 m of the bowed lane centreline (worst 0.617 m at sample 54)
+PASS: the walk enters no solid collider box at any sample (0 solid hits)
+PASS: the real walk never comes closer than 1.25 m to the spire's 0-3 m geometry (nearest 3.100 m)
+AUD372_CHECK_DONE spire_ok=true jars_ok=true path_clear=1.25 colliders=260 pickups=40 pads=3 finds=2 portals=6 checks=94 errors=0
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_372_market_check: 94 check(s), 0 failure(s), 16 s
