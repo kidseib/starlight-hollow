@@ -1,0 +1,6 @@
+first_fifteen exit=1 secs=66 PASS=14 FAIL=0 QA qa_first_fifteen: 21 check(s), 7 failure(s)
+closing_card exit=0 secs=29 PASS=23 FAIL=0 QA qa_599_closing_card: 23 check(s), 0 failure(s)
+desktop_menus exit=0 secs=47 PASS=23 FAIL=0 QA qa_599_desktop_menus: 23 check(s), 0 failure(s)
+first_guide exit=0 secs=50 PASS=89 FAIL=0 QA qa_495_first_guide: 89 check(s), 0 failure(s)
+opening_loop exit=1 secs=31 PASS=5 FAIL=0 QA qa_opening_loop: 7 check(s), 2 failure(s)
+DONE

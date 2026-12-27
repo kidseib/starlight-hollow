@@ -306,7 +306,7 @@ func _build_rescue() -> void:
 	range_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	range_mat.albedo_color.a = 0.55
 	range_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	range_ring = Scenery.ring(self, 5.7, 0.09, Vector3.ZERO, range_mat)
+	range_ring = Scenery.ring(self, 5.0, 0.09, Vector3.ZERO, range_mat)
 	range_ring.name = "VineRangeRing"
 	range_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	range_ring.visible = false
@@ -620,11 +620,11 @@ func guide_prompt() -> String:
 			return "WASD Move • Mouse Look • Click: zap Mossy"
 		# 508: one rule, said plainly. Q brings out the Leafwhisk; standing inside
 		# the shown ring tickles the nearest vine free, with no click.
-		return "WASD Move • Mouse Look • Q: Leafwhisk tickles vines"
+		return "WASD Move • Mouse Look • Q: tickle the vines"
 	if count == 1:
 		return "WASD Move • Mouse Look • Space: jump"
 	if count == 2:
-		return "WASD Move • Mouse Look • Click: zap bud"
+		return "WASD Move • Mouse Look • Click: zap the golden bud"
 	return "Walk through the Grove arch"
 
 
@@ -755,8 +755,11 @@ func _rescue_tick(delta: float) -> void:
 	for tangle in tangles:
 		if not is_instance_valid(tangle):
 			continue
-		var distance := tangle.global_position.distance_to(player.camera.global_position)
-		if distance > 5.8:
+		# 636: the reach is measured from the child, not from the camera 3.5 m
+		# behind them, and it is 5.0 m: standing at the vines tickles all three
+		# vines without shuffling. The gold ring is drawn at the same 5.0 m.
+		var distance := tangle.global_position.distance_to(player.global_position)
+		if distance > 5.0:
 			continue
 		near = true
 		if distance < best_distance:

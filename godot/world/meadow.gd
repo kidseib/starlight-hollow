@@ -1606,6 +1606,7 @@ func _complete() -> void:
 	progress.write()
 	_refresh_status()
 	_celebrate(station)
+	_first_done()
 	if progress.solved.has("meadow-color"):
 		queued_recording = catalog.lines.arches
 
@@ -1916,11 +1917,35 @@ func _quest_completed(quest: IslandQuest) -> void:
 	_refresh_status()
 
 
+## 636: true when the child is at the sleepy vines (within 6.2 m of a tangle).
+func _at_vines(opening_node: Node3D) -> bool:
+	if not is_instance_valid(explorer) or not is_instance_valid(opening_node):
+		return false
+	for tangle: Node3D in opening_node.tangles:
+		if is_instance_valid(tangle) and tangle.global_position.distance_to(explorer.global_position) <= 6.2:
+			return true
+	return false
+
+
+## 636: one clear "you did it" on the first sign completed in this save. It
+## plays the 634 milestone clip and shows the HUD banner once, then never again.
+func _first_done() -> void:
+	if bool(progress.story.get("first-sign-done", false)):
+		return
+	progress.story["first-sign-done"] = true
+	progress.write()
+	if is_instance_valid(sound):
+		sound.effect("milestone")
+	if is_instance_valid(hud):
+		hud.first_done("You did it!", "First sign solved")
+
+
 func _complete_lesson(lesson: LessonStation) -> void:
 	progress.record_learning(lesson.definition.get("study", ""), lesson.total_misses)
 	progress.solved[lesson.definition.id] = true
 	progress.write()
 	_celebrate(lesson)
+	_first_done()
 	if island.update_berry():
 		queued_recording = catalog.lines.collect
 	elif island.id == "meadow" and progress.solved.has("meadow-color") and station.solved:
@@ -3682,7 +3707,14 @@ func _update_prompt() -> void:
 		# hat/shade choice posts. They were skipped here, so the child saw the
 		# floating labels but no prompt pill.
 		message = ""
-		if island.id == "meadow" and is_instance_valid(star_finale):
+		# 636: at the sleepy vines themselves, one plain action and one key. This
+		# is the one prompt the opening arc shows in the Meadow, and only when the
+		# child is standing at the vines with the Leafwhisk stowed.
+		if island.id == "meadow" and is_instance_valid(opening) and not progress.opening_ready() \
+				and progress.sunbeam_count() == 0 and not opening.rescue_ready \
+				and not explorer.using_whisk and _at_vines(opening):
+			message = "Q  Take out the Leafwhisk"
+		if message.is_empty() and island.id == "meadow" and is_instance_valid(star_finale):
 			message = star_finale.prompt(explorer.position)
 		if message.is_empty() and island.id in ["grove", "words"] \
 				and is_instance_valid(island.regional_ending):
@@ -3697,11 +3729,15 @@ func _update_prompt() -> void:
 		_name_prompt(message, named, named_anchor, named_range)
 		return
 	if island.id == "meadow" and not progress.ended and is_instance_valid(opening) and not progress.opening_ready():
-		if explorer.position.distance_to(opening.current_position()) < 9.0:
-			var count := progress.sunbeam_count()
-			if count == 0 and not opening.rescue_ready:
-				message = "Q  Hold ✦ on the vines"
-			elif count == 0:
+		var count := progress.sunbeam_count()
+		if count == 0 and not opening.rescue_ready:
+			# 636: shown only at the vines themselves, and only while the Leafwhisk
+			# is stowed. One action, one key. With the whisk out the gold ring shows
+			# the reach, so no second line sits in the band.
+			if not explorer.using_whisk and _at_vines(opening):
+				message = "Q  Take out the Leafwhisk"
+		elif explorer.position.distance_to(opening.current_position()) < 9.0:
+			if count == 0:
 				message = "✦  Zap Mossy Puff"
 			elif count == 1:
 				message = "↑  Catch the sunbeam"
