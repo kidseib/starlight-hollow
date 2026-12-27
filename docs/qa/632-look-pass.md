@@ -119,8 +119,7 @@ arrival chase camera (hub return point, child (21, -1, 2), fov 70):
   collider, honey-nest anchors, quest hooks and the star-seed target follow
   it. Scaling or lowering it to buy top-edge margin would move a pinned hub
   landmark and its gameplay anchors — declined.
-- 170-06 is the real gameplay camera, not a review lens; no camera cheat in
-  the still was used to hide the cut. Unchanged from HEAD: both plates whole
+- 170-06 is the real gameplay camera, not a review lens; no camera cheat in the still was used to hide the cut. **634g note:** the evidence frame `632-after-170-06.png` is the real chase camera (fov 70) at the arrival stand with the aim on hub centre, but not the exact boot pose: its camera is at `(25.06, 2.28, 1.53)` (`docs/qa/632/after.log`), while the 11.110 build still logged `camera=(25, 2, 1)` (`docs/qa/624f/logs/window.log`), about 0.5 m further back and 0.28 m higher from a different settle path. The top-edge touches are on the real camera; do not call this frame the exact boot still. Unchanged from HEAD: both plates whole
   and clean (Grove box x 1075.0..1237.5, y 350.3..436.8; Cove box
   x 833.2..988.3, y 360.5..443.0).
 
@@ -182,12 +181,15 @@ are from later passes' dumps differing in animated-node poses/caches, not from
 `qa_372_market_check` this pass: the guard-batch run failed ONE check, and it
 was not 625's red: `no jar overlaps or puts a vertex inside any collider box
 (nearest footprint gap -0.01 m at instance 6, 0 vertices inside)`
-(`collider_foot_min=-0.006`), while 625's `MarketLanternSpire adds no
-collider…` check passed that run (`MarketLanternSpire bodies=0`). An immediate
+(`collider_foot_min=-0.006`), while the `MarketLanternSpire` check passed that
+run with `bodies=2` (`qa_372.log` lines 106-108: `AUD372_NEW
+MarketLanternSpire bodies=2`, `PASS: MarketLanternSpire has exactly two
+bodies…`). The `bodies=0` line in that log belongs to `MarketSpiceJars`
+(`AUD372_NEW MarketSpiceJars bodies=0`), which has no body. An immediate
 rerun on the same tree (`docs/qa/632/guards/qa_372_rerun.log`) read **94 / 0
 exit 0**: `collider_foot_min=0.003`, `MarketLanternSpire bodies=2` (the
 play-footprint cylinder + camera occluder checks both pass). Across recent
-runs the same probe read bodies=1 (625), 0 (632 batch) and 2 (632 rerun), and
+runs the same probe read bodies=1 (625) and 2 (632 batch, 632 rerun), and
 jar foot gap +0.032, +0.023, +0.026, +0.024, +0.017, −0.006, +0.003 m — the
 probe's collider attribution / foot-gap sample varies run to run. No art or
 collider changed in 632 (no model bytes changed), so this is reported as a

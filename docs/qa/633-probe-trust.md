@@ -166,10 +166,17 @@ in a fresh run; see Not proven.
 * `qa_base.gd::_report_bin()` prints one line per probe run, before the
   probe's own output:
 
-  `PROBE_BIN mode=<project|main-pack|exported-exe> engine=<running exe> engine_sha256=<sha256> pack=<EXE or -> pack_sha256=<sha256> version=<res://VERSION> engine_version=<...>`
+  `PROBE_BIN mode=<project|main-pack|packed|exported-exe> engine=<running exe> engine_sha256=<sha256> pack=<EXE or -> pack_sha256=<sha256> version=<res://VERSION or project setting> engine_version=<...>`
 
   It reads `--main-pack` from `OS.get_cmdline_args()`; an exported build reports
-  itself as pack. Examples (`docs/qa/633/bin/`):
+  itself as pack. **635 fix (634g audit):** the engine strips `--main-pack` from
+  `OS.get_cmdline_args()`, so a bare `--main-pack` run read `mode=project
+  pack=- version=?`. `_report_bin()` now detects a mounted pack
+  (`res://project.binary`, no `res://project.godot`), takes the pack path from
+  `STARLIGHT_PROBE_PACK` (exported by `scripts/probes.sh`), and reads the
+  version from the project setting when `res://VERSION` is not packed; a pack
+  run without that env var reports `mode=packed pack=-`. Examples
+  (`docs/qa/633/bin/`):
   `PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.75 engine_version=4.7.2-stable (official)`.
   It is in every `qa_base.gd` probe (including `qa_372`, `qa_541` and all fast
   guards) and in all five `qa_372`/`qa_541` repeat logs.
@@ -190,6 +197,12 @@ in a fresh run; see Not proven.
 
 ## 4. Still load-sensitive (residue)
 
+* `await_scene_settled()` waits until `occluder_refresh_finished`, and the flag
+  defaults to true. If the refresh is never scheduled, the wait never returns:
+  do not run `qa_372` or `qa_541` with `STARLIGHT_QA_NO_MERGE=1` (its
+  `_batch_static_art()` returns before the refresh is scheduled), nor on an
+  island removed from the tree before its deferred `_batch_static_art` runs.
+  Gameplay never calls it.
 * `qa_541` OUT_OF_SCOPE lists three auto-names (`@Node3D@974/`, `@Node3D@1236/`,
   `@Node3D@1970/`). They depend on Godot's auto-name counter at build time; the
   build order is deterministic, but if a future change creates nodes in a
@@ -241,8 +254,11 @@ With the 5 repeat runs each of `qa_372` and `qa_541` (10 runs, all green), `qa_3
   0.256..1.256), not by reproducing the exact −0.006 red.
 * `scripts/probes.sh` was not run against a sealed EXE (no build permitted);
   only its syntax, engine hash derivation and the probe-side `PROBE_BIN` line
-  (project mode) were exercised. The `--main-pack` branch of `_report_bin()`
-  was not exercised.
+  (project mode) were exercised. Since 635 the main-pack path is exercised on
+  the sealed 11.110 EXE (634g): `PROBE_BIN mode=main-pack ... pack=<11.110
+  EXE> pack_sha256=<sha256> version=godot-alpha.11.110` when
+  `STARLIGHT_PROBE_PACK` is set, `mode=packed pack=-` without it. Still not
+  exercised: `probes.sh` itself end to end against a sealed EXE.
 * The machine was shared with another chat's read-only perf checks; run times
   vary for that reason as well as the artificial load.
 

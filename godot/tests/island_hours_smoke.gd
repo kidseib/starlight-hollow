@@ -30,9 +30,23 @@ func _report_bin() -> void:
 		mode = "exported-exe"
 		pack = exe
 		pack_sha = exe_sha
+	else:
+		# 635: the engine strips --main-pack from OS.get_cmdline_args(). A mounted
+		# pack (project.binary, no project.godot) gets its path from probes.sh
+		# via STARLIGHT_PROBE_PACK; a bare --main-pack run reports mode=packed.
+		var envp := OS.get_environment("STARLIGHT_PROBE_PACK")
+		if FileAccess.file_exists("res://project.binary") and not FileAccess.file_exists("res://project.godot"):
+			if not envp.is_empty() and FileAccess.file_exists(envp):
+				mode = "main-pack"
+				pack = envp
+				pack_sha = FileAccess.get_sha256(pack)
+			else:
+				mode = "packed"
 	var version := "?"
 	if FileAccess.file_exists("res://VERSION"):
 		version = FileAccess.get_file_as_string("res://VERSION").strip_edges()
+	elif mode != "project":
+		version = str(ProjectSettings.get_setting("application/config/version", "?"))
 	print("PROBE_BIN mode=%s engine=%s engine_sha256=%s pack=%s pack_sha256=%s version=%s engine_version=%s" % [
 		mode, exe, exe_sha, (pack if not pack.is_empty() else "-"), pack_sha, version,
 		str(Engine.get_version_info().get("string", "?"))])

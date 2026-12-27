@@ -50,7 +50,8 @@ run_probe() {
   [ "$mode" = "headless" ] && { log="$EV/$name.log"; err="$EV/$name-stderr.log"; }
   	local t0=$(date +%s)
   echo "PROBE_BIN_RUNNER $BIN_LINE" > "$log"
-  ( cd "$dir" && "$G" "${args[@]}" --script "$(cygpath -w "$dir/$name.gd")" -- "$(cygpath -w "$dir/out")" >> "$log" 2> "$err" )
+  # 635: the engine strips --main-pack from OS.get_cmdline_args(); name the pack for the probe.
+  ( cd "$dir" && STARLIGHT_PROBE_PACK="$(cygpath -w "$EXE")" "$G" "${args[@]}" --script "$(cygpath -w "$dir/$name.gd")" -- "$(cygpath -w "$dir/out")" >> "$log" 2> "$err" )
   local rc=$?
   local t1=$(date +%s)
   local errb=$(stat -c %s "$err")
