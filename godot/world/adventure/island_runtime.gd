@@ -2468,6 +2468,25 @@ func _add_camera_occluders_541() -> void:
 				var mi2 := (home_world as Node).get_node_or_null(rel) as MeshInstance3D
 				if _is_scenery_solid_541(mi2):
 					attach_camera_occluder(mi2)
+			# 627: the lowered bridge gate (far-bank gate posts, beam, banner and the
+			# hanging lantern) and the rest of the PondBridgeRead parts: every opaque
+			# batch under those two nodes is solid scenery the chase camera must not
+			# pass through. The lantern globe and cord are under the 1.2 m pool rule,
+			# so they are attached here by prefix, not by the MEADOW list.
+			for gnode in (home_world as Node).find_children("StaticBatch*", "MeshInstance3D", true, false):
+				var gate_mi := gnode as MeshInstance3D
+				if gate_mi == null or gate_mi.mesh == null or not gate_mi.is_visible_in_tree():
+					continue
+				var grel := str((home_world as Node).get_path_to(gate_mi))
+				if not (grel.begins_with("PondBridgeRead/") or grel.begins_with("BridgeArchLantern/")):
+					continue
+				var opaque := true
+				for s in gate_mi.mesh.get_surface_count():
+					var gm := gate_mi.mesh.surface_get_material(s) as BaseMaterial3D
+					if gm != null and gm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+						opaque = false
+				if opaque:
+					attach_camera_occluder(gate_mi)
 
 
 func _add_falls_read_366() -> void:
