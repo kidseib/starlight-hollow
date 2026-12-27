@@ -628,8 +628,12 @@ func guide_prompt() -> String:
 	return "Walk through the Grove arch"
 
 
+## 636: the one-time controls line now tells step 0's real action (Q on the
+## vines), not the old "click to fire at the sunbeam". The HUD's _device_words
+## turns WASD, Mouse and Q: into the pad or touch words; it is HUD text, not a
+## voiced clip.
 func guide_intro_line() -> String:
-	return "Move with WASD, look with the mouse, and click to fire at the sunbeam!"
+	return "Move with WASD, look with the mouse, and Q: tickle the vines!"
 
 
 func lands_open_line() -> String:

@@ -1,0 +1,3 @@
+first_guide exit=0 secs=45 PASS=91 FAIL=0 QA qa_495_first_guide: 91 check(s), 0 failure(s)
+first_fifteen exit=0 secs=65 PASS=20 FAIL=0 QA qa_first_fifteen: 20 check(s), 0 failure(s)
+DONE

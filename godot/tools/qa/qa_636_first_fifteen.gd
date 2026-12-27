@@ -80,6 +80,17 @@ func _process(_delta: float) -> bool:
 	return false
 
 
+func _rr(r: Rect2) -> String:
+	return "(%d,%d %dx%d)" % [roundi(r.position.x), roundi(r.position.y), roundi(r.size.x), roundi(r.size.y)]
+
+
+## Fast engine grab with no 0.5 s wait, for frame-by-frame banner stills.
+func _snap(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	img.save_png(out_dir.path_join(name + ".png"))
+
+
 func _frames_sample(label: String, count: int, event := false) -> void:
 	frame_samples.clear()
 	frame_last_usec = 0
@@ -202,6 +213,23 @@ func _scenario() -> void:
 				sink += 1
 		var poll_us := float(Time.get_ticks_usec() - poll_start) / 10000.0
 		print("PROBE636 at_vines_poll_us_per_call=%.3f sink=%d" % [poll_us, sink])
+	# Mid-jump: does a prompt stay up while the child is off the floor?
+	_key(KEY_SPACE, true)
+	await _frames(3)
+	_key(KEY_SPACE, false)
+	var air_frames := 0
+	var air_prompt := 0
+	var air_text := ""
+	for i in 28:
+		await _frames(1)
+		if not explorer.is_on_floor():
+			air_frames += 1
+			var now_prompt := str(game.hud.prompt_text)
+			if not now_prompt.is_empty():
+				air_prompt += 1
+				air_text = now_prompt
+	print("PROBE636 midjump air_frames=%d prompt_shown_in_air=%d prompt='%s' at_vines=%s" % [air_frames, air_prompt, air_text, str(game.has_method("_at_vines") and game._at_vines(game.opening))])
+	await _seconds(0.4)
 	if not explorer.using_whisk:
 		await _tap(KEY_Q)
 	await _frames(4)
@@ -233,6 +261,10 @@ func _scenario() -> void:
 	await _frames(6)
 	await _capture("636-first-sunbeam")
 	_check(first_sunbeam_ms > 0, "the first sunbeam wakes in the first route (%.1f s after control)" % _duration(first_sunbeam_ms))
+	game._refresh_first_guide()
+	await _frames(2)
+	print("PROBE636 card_after_first_sunbeam='%s' step='%s'" % [str(game.hud.guide_objective), str(game.hud.guide_step)])
+	_check(not str(game.hud.guide_objective).contains("Free Mossy Puff"), "the first goal line leaves the card once Mossy wakes ('%s')" % str(game.hud.guide_objective))
 
 	# The first sign: Shape Station.
 	var shape = game.station
@@ -255,19 +287,47 @@ func _scenario() -> void:
 		frame_samples.clear()
 		frame_last_usec = 0
 		frame_watching = true
+		var sign_ms := Time.get_ticks_msec()
 		shape.select(answer)
-		for i in 40:
-			await _frames(1)
+		var done_at_select := str(game.hud.get("first_done_title")) if game.hud.get("first_done_title") != null else "<null>"
+		var timer_at_select := float(game.hud.get("first_done_timer")) if game.hud.get("first_done_timer") != null else 0.0
 		frame_watching = false
 		_frame_report_only("first-sign", true)
-		await _seconds(0.35)
+		await _snap("636-banner-frame0")
+		var t_frame0 := Time.get_ticks_msec() - sign_ms
+		await _seconds(0.5)
 		done_title = str(game.hud.get("first_done_title"))
 		done_sub = str(game.hud.get("first_done_sub"))
 		done_timer = float(game.hud.get("first_done_timer")) if game.hud.get("first_done_timer") != null else 0.0
 		sign_done_caption = str(game.hud.caption.text) if game.hud.caption_card.visible else ""
+		var t_hold := Time.get_ticks_msec() - sign_ms
+		await _snap("636-banner-hold")
+		var done_font: Font = game.hud.get_theme_default_font()
+		var banner_w: float = maxf(done_font.get_string_size(done_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x, done_font.get_string_size(done_sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x) + 76.0
+		var banner_box := Rect2(Vector2(float(game.hud.size.x) * 0.5 - banner_w * 0.5, float(game.hud.size.y) * 0.30 - 46.0), Vector2(banner_w, 92.0))
+		var cap_rect: Rect2 = Rect2(game.hud.caption_card.position, game.hud.caption_card.size) if game.hud.caption_card.visible else Rect2()
+		var prompt_rect: Rect2 = game.hud.prompt_badge_rect()
+		var guide_card: Rect2 = game.hud.guide_card_rect
+		var guide_prompt: Rect2 = game.hud.guide_prompt_rect
+		print("BANNER636 at_select title='%s' timer=%.2f | frame0_t=%dms | hold_t=%dms timer=%.2f box=%s caption=%s prompt_rect=%s guide_card=%s guide_prompt=%s overlap_caption=%s overlap_prompt=%s overlap_guide_card=%s overlap_guide_prompt=%s" % [
+			done_at_select, timer_at_select, t_frame0, t_hold, done_timer, _rr(banner_box), _rr(cap_rect), _rr(prompt_rect), _rr(guide_card), _rr(guide_prompt),
+			str(banner_box.intersects(cap_rect)), str(banner_box.intersects(prompt_rect)), str(banner_box.intersects(guide_card)), str(banner_box.intersects(guide_prompt))])
 		await _capture("636-first-sign-done")
-		await _seconds(2.6)
+		await _seconds(1.0)
+		await _snap("636-banner-late")
+		var t_late := Time.get_ticks_msec() - sign_ms
+		var timer_late := float(game.hud.get("first_done_timer")) if game.hud.get("first_done_timer") != null else 0.0
+		await _seconds(1.1)
+		await _snap("636-banner-gone")
+		var t_gone := Time.get_ticks_msec() - sign_ms
 		var cleared := str(game.hud.get("first_done_title")) == ""
+		print("BANNER636 late_t=%dms timer=%.2f | gone_t=%dms cleared=%s" % [t_late, timer_late, t_gone, str(cleared)])
+		# Same save, second call of the hook: must not repeat.
+		game._first_done()
+		await _frames(8)
+		var repeat_title := str(game.hud.get("first_done_title")) if game.hud.get("first_done_title") != null else "<null>"
+		print("BANNER636 repeat_call_title='%s' story_flag=%s" % [repeat_title, str(game.progress.story.get("first-sign-done", false))])
+		_check(repeat_title == "", "the banner does not repeat when the first-sign hook runs again in the same save")
 		_print_summary(cleared)
 
 	print("PROBE636 pad_guide='%s' pad_vine='%s'" % [pad_guide_prompt, pad_vine_prompt])
