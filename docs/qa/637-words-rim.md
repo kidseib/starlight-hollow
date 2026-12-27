@@ -482,3 +482,140 @@ not known.
   (23.05 / 25.22 ms, 1-2 frames over).
 - `qa_chapter_two.gd` loads and parses; it has not completed a run.
 - Pad and touch hold: keyboard only, no controller used.
+
+## 12. Deferred save, prepared lit line, owed-prompt exemption, device wording; quiet-host run at `15ea9d8` (27 December 2026)
+
+Run: `qa_opening_loop` on the quiet host (`tasklist` showed no Godot),
+windowed d3d12 1200x690, Dummy audio, at commit **`15ea9d8`**, 21:30:55 UTC,
+160 s. Log `logs/opening_loop-quiet-afterjobs-run3.log`.
+
+### Counts
+
+- **37 checks, 3 failures** (`exit=1`): the payoff budget bar and the two
+  projection reds. §11 had 36 checks, 3 failures (same three).
+- `OPENING_LOOP: seconds=86.4 fun=9 story=5 interactions=14 per_minute=9.7`
+- `CHAPTER2: seconds=136.3 ask=true ask_visible=true hint=true hint_visible=true payoff=true`
+- The two projection reds are unchanged:
+  `DESTINATION_ONE-THIRD_GROVE: visible=false screen=(320,757) rect=false`
+  and `DESTINATION_TWO-THIRDS_WORDS: visible=false screen=(319,759) rect=false`.
+
+### Payoff frame (bar NOT met)
+
+- `PAYOFF_FRAME max=24.37 over_budget=1 over=[24.4] samples=631`
+- Budget 22.2 ms; the one over-budget frame inside the payoff window is the
+  payoff frame itself at game clock 85.49 (samples=613): **24.37 ms, 2.17 ms
+  over**. It is the only frame over inside the window.
+- Its script is **5.3 ms** (`PERF payoff total=5.3 write=0.0 lit=0.1 audio=0.5
+  line=4.0 guide=0.0 ring=0.9`; `PAYOFF_COST write=0.01 lit=0.05 audio=0.45
+  line=3.95 guide=0.01 ms`). The rest, **~19.1 ms**, is the base frame of the
+  lit Words view (129 draws on that frame, setup_cpu 0.40 ms); that part is not
+  split further.
+- **`line` (3.95 ms) is not voice or caption this time.** On the payoff frame
+  the lit line arrives while `opening-lantern-near` still plays, so it is
+  parked (`SPEECH388 park clip=opening-lantern-lit playing=opening-lantern-near`);
+  no stream starts and no caption is set. The timed stretch holds the two
+  `_record` calls and `_protect_handoff`; the `SPEECH388 park` print is inside
+  it. The stretch was not split further, so the print's share is suspected, not
+  measured. Across the four runs this turn `line` was 1.1, 1.85, 3.95 ms with
+  the same code path.
+- Frames over 22.2 ms after the payoff (outside the window, for the record):
+  24.89 ms at 85.81 (turn/pitch), 24.98 ms at 87.64 (lit line playback begins:
+  `SPEAK_COST len=0.00 voice=0.71 hud=0.20 ms`), 23.07 ms at 89.18, then the
+  known travel hitches (302 ms at 90.55, etc.).
+- `SKY_WARM ms=309` (behind the travel veil).
+
+### Save-flush timing
+
+- On the payoff frame: `write=0.01 ms`; the story flag is set in memory and
+  `payoff_save_due = 2` (two `_process` ticks later). `_exit_tree` flushes at
+  once if the node leaves before that.
+- `PAYOFF_SAVE after_payoff_ms=33.5 write_ms=1.81`: the disk write landed
+  33.5 ms after the payoff frame's mark, costing 1.81 ms on that later frame.
+- Disk proof still passes in the same run: `The disk checkpoint, not only
+  memory, contains the lit lantern`, `The disk checkpoint keeps the collected
+  star wick`, `The permanent payoff is saved on the star-lantern-lit flag`,
+  `The second payoff reaches the disk checkpoint`.
+- Quit-within-a-second before the flush was not exercised by a run; it rests
+  on `_exit_tree`.
+
+### Voice/caption preparation
+
+- `opening-lantern-lit` and `opening-lantern-next` have `get_length()` called
+  at Words load (behind the veil). First real playback reports
+  `SPEAK_COST len=0.00 voice=0.71 hud=0.20 ms` (was `get_length` inside
+  `_speak` on first use, 1.4-4.2 ms in §11). That playback now happens at
+  game clock 87.64, about 2.1 s after the payoff, because the lit line is
+  parked behind the near line.
+
+### Owed prompts (job 3)
+
+- `meadow.gd`: `_record` parked-story drop and `_speak` parked-story drop now
+  exempt owed prompts (`_is_owed_prompt_clip`), and `_speak` no longer clears
+  `queued_recording` for an owed prompt.
+- No dedicated run reproduced a parked story line behind a non-story clip with
+  an owed prompt this turn. What ran: `narration_lifecycle_smoke` (0 failures)
+  and this probe, whose ask and hint caption checks pass.
+
+### Device wording (job 4)
+
+- `hud.say` runs `_device_words` on every caption; `_device_words` maps
+  `hold E` to `hold X` on pad and `hold ✦` on touch (keyboard unchanged).
+- Probe pinned to the same helper and now also checks all three:
+  `PASS: The hint wording follows the device (pad='Point at the little lantern
+  and hold X. ...' touch='Point at the little lantern and hold ✦. ...'
+  keyboard='Point at the little lantern and hold E. ...' on screen='... hold E ...')`.
+  The ask and hint caption checks pass with keyboard `hold E` in this run.
+- The spoken clip still says the baked words ("hold E"); only the caption is
+  device-worded.
+
+### Notes on the runs before `15ea9d8`
+
+- A first quiet-host run (21:20:52 UTC) hit sustained host contention right
+  after the payoff (a 152 ms frame then 25-30 ms frames for >5 s; the top CPU
+  process afterwards was only the chat client). Discarded as a measurement:
+  `logs/opening_loop-quiet-afterjobs-run1-hostload.log`.
+- A second run (21:25:59 UTC) started with the explorer in touch mode because
+  the host reported a touchscreen. In touch mode a key hold does not zap
+  (`explorer.gd` `is_zapping`), so the second-payoff checks failed; the hint
+  caption read `hold ✦` through the helper. Payoff max was 23.11 ms (one frame,
+  0.91 ms over), save flush 32.9 ms / 2.06 ms. Log:
+  `logs/opening_loop-quiet-afterjobs-run2-touchmode.log`.
+- Fix in the probe, not the game: `qa_opening_loop` pins
+  `explorer.touch_mode = false` at the start (same as `qa_340`), because this
+  probe drives the keyboard and mouse path. No check was loosened.
+
+### `qa_chapter_two` windowed run
+
+Command: `--audio-driver Dummy --rendering-driver d3d12 --windowed --resolution
+1200x690 --qa-no-focus-pause --script res://tools/qa/qa_chapter_two.gd`;
+log `logs/chapter_two-windowed.log`. It loaded and ran, 33 s:
+**18 checks, 4 failures, did not finish.**
+
+- 14 PASS: the gate and clip-existence checks (5), the ask spoken/visible, the
+  hint names the key and verb, not the ask repeated, plus reload/after checks
+  not reached later.
+- FAIL `The paper sits on the real aim ray` (`qa_chapter_two.gd:197`) after 8
+  `_aim_at` attempts (`TURN_INJECTION current=0.983 want=0.628`,
+  `PITCH_INJECTION current=0.000 want=0.098`).
+- FAIL `A tap does not pay it: holding is a different verb (hold=0.00)`, while
+  `The hold reads the shared zap input (explorer.zap_held)` and `Releasing
+  early cools the hold` pass.
+- FAIL `Holding on the little lantern pays it off`, then the probe aborted at
+  `qa_chapter_two.gd:214` and the base guard reported `the probe reached its
+  own end` as the fourth failure.
+- It stopped at the hold section: no payoff, flight, wide view, reload or
+  ledger result.
+- Probe edit: `_complete()` added at the end of `_scenario` (the probe never
+  stamped its end; no assertion changed).
+
+### Still not proven
+
+- No frame over 22.2 ms inside the payoff window on a quiet host: not reached
+  (one frame, 24.37 ms, 2.17 ms over; script 5.3 ms on a 19.1 ms base).
+- The `line` 3.95 ms was not split; the diagnostic print is suspected.
+- Quit within a second of the payoff before the deferred flush: not run.
+- `qa_chapter_two` does not finish: stopped at the aim ray and hold checks.
+- Owed prompt vs parked story: code change only, no dedicated failing-then-
+  passing run.
+- Pad and touch: checked through `_device_words` text only; no controller or
+  touch screen was used.
