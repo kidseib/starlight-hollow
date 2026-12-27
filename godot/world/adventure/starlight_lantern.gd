@@ -61,6 +61,7 @@ var payoff_started := false
 ## 637: frames left until the deferred payoff save flush; -1 when none is owed.
 var payoff_save_due := -1
 var payoff_save_marked_usec := 0
+var payoff_tween: Tween
 
 var warm_body: StandardMaterial3D
 var dark_body: StandardMaterial3D
@@ -343,6 +344,23 @@ func _build_sky() -> void:
 	payoff_ring.scale = Vector3(0.001, 0.001, 0.001)
 	payoff_ring.visible = true
 	payoff_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# 637: build the ring's tween now, paused, so the payoff frame only plays
+	# it (create_tween and its three steps cost 0.8-4.1 ms on that frame).
+	if is_inside_tree():
+		_prepare_payoff_tween()
+
+
+func _prepare_payoff_tween() -> void:
+	if not is_instance_valid(payoff_ring) or (payoff_tween != null and payoff_tween.is_valid()):
+		return
+	payoff_tween = create_tween()
+	payoff_tween.tween_property(payoff_ring, "scale", Vector3.ONE * 9.0, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	payoff_tween.parallel().tween_property(payoff_ring, "transparency", 1.0, 1.4)
+	payoff_tween.tween_callback(func() -> void:
+		if is_instance_valid(payoff_ring):
+			payoff_ring.queue_free()
+	)
+	payoff_tween.pause()
 
 
 func _glow_texture(radial: bool) -> GradientTexture2D:
@@ -735,19 +753,31 @@ func _light_lantern() -> void:
 	var perf_lit := Time.get_ticks_usec()
 	if is_instance_valid(plinth):
 		game._celebrate(plinth, false)
+	var perf_celebrate := Time.get_ticks_usec()
+	var perf_restore := perf_celebrate
 	if is_instance_valid(game.sound):
 		game.sound.effect("restore")
+		perf_restore = Time.get_ticks_usec()
 		game.sound.set_zone("wishing-lights")
+	var perf_effect := Time.get_ticks_usec()
 	if is_instance_valid(island) and is_instance_valid(island.honey):
 		island.honey.cheer(2.8)
 	var perf_audio := Time.get_ticks_usec()
 	# The beam and the little orbit stay: a permanent, visible change in the
 	# Words skyline. The next want arrives behind the payoff line, queued so the
 	# child hears the chapter close before the next chapter opens.
+	# 637: split the `line` stretch so its cost is named instead of guessed:
+	# the two _record calls, the hand-off, the parse and the park print.
+	var perf_record_start := Time.get_ticks_usec()
 	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
+	var perf_record_one := Time.get_ticks_usec()
 	game._record(SpeechPolicy.waiting(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them."]))
+	var perf_record_two := Time.get_ticks_usec()
 	game._protect_handoff(12.0)
 	var perf_line := Time.get_ticks_usec()
+	var perf_parse_ms := float(game.get("last_record_parse_ms")) if game.get("last_record_parse_ms") != null else -1.0
+	var perf_park_total_ms := float(game.get("last_park_total_ms")) if game.get("last_park_total_ms") != null else -1.0
+	var perf_park_print_ms := float(game.get("last_park_print_ms")) if game.get("last_park_print_ms") != null else -1.0
 	# Honey does not only say the next want; she turns toward the way out and
 	# flies there. The two sleeping lanterns remain the visible horizon want.
 	if zone == "words":
@@ -767,18 +797,22 @@ func _light_lantern() -> void:
 	ring.visible = true
 	ring.scale = Vector3.ONE
 	ring.transparency = 0.0
-	var tween := create_tween()
-	tween.tween_property(ring, "scale", Vector3.ONE * 9.0, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(ring, "transparency", 1.0, 1.4)
-	tween.tween_callback(func() -> void:
-		if is_instance_valid(ring):
-			ring.queue_free()
-	)
+	# 637: the tween was built and paused at setup (see _prepare_payoff_tween);
+	# the payoff frame only starts it. Build it here only if setup ran before
+	# the node was in the tree.
+	if payoff_tween == null or not payoff_tween.is_valid():
+		_prepare_payoff_tween()
+	if payoff_tween != null and payoff_tween.is_valid():
+		payoff_tween.play()
 	var perf_done := Time.get_ticks_usec()
-	print("PERF payoff total=%.1f write=%.1f lit=%.1f audio=%.1f line=%.1f guide=%.1f ring=%.1f" % [
+	print("PERF payoff total=%.1f write=%.1f lit=%.1f audio=%.1f line=%.1f guide=%.1f ring=%.1f rec1=%.2f rec2=%.2f handoff=%.2f parse=%.2f park_total=%.2f park_print=%.2f celebrate=%.2f effect=%.2f set_zone=%.2f cheer=%.2f" % [
 		float(perf_done - perf) / 1000.0, float(perf_write - perf) / 1000.0, float(perf_lit - perf_write) / 1000.0,
 		float(perf_audio - perf_lit) / 1000.0, float(perf_line - perf_audio) / 1000.0,
 		float(perf_guide - perf_line) / 1000.0, float(perf_done - perf_guide) / 1000.0,
+		float(perf_record_one - perf_record_start) / 1000.0, float(perf_record_two - perf_record_one) / 1000.0,
+		float(perf_line - perf_record_two) / 1000.0, perf_parse_ms, perf_park_total_ms, perf_park_print_ms,
+		float(perf_celebrate - perf_lit) / 1000.0, float(perf_restore - perf_celebrate) / 1000.0,
+		float(perf_effect - perf_restore) / 1000.0, float(perf_audio - perf_effect) / 1000.0,
 	])
 
 

@@ -83,6 +83,11 @@ func _scenario() -> void:
 	await _wait_control()
 	if not control_ok:
 		return
+	# 637: this probe drives the keyboard and mouse path (KEY_E hold, mouse
+	# look). A host that reports a touchscreen boots the explorer in touch mode,
+	# where a key hold does not zap; pin the desktop mode like qa_340 and
+	# qa_opening_loop do.
+	explorer.touch_mode = false
 	# One clock from the moment the child can move: the gate proof below is part
 	# of the cold start, and is reported separately rather than hidden.
 	route_start = Time.get_ticks_msec()
@@ -365,12 +370,30 @@ func _wait_control() -> void:
 
 
 func _aim_at(point: Vector3) -> void:
+	# 637: the old copy aimed the child's head with _turn_to/_pitch_to and then
+	# read the camera's forward. In the default third-person view the game aims
+	# along the chase camera's centre ray (explorer.gd, piece 491), which starts
+	# 4 m behind, 1.8 m up and 0.85 m to the side of the head; a head aim leaves
+	# that ray off the paper. Solve the shot the way 497 does (qa_base
+	# `_aim_shot_at`) and let the chase camera snap onto it. First person keeps
+	# the head aim.
 	for attempt in 3:
-		await _turn_to(point, 0.02)
-		await _pitch_to(point)
+		if explorer.third_person:
+			_aim_shot_at(point)
+		else:
+			await _turn_to(point, 0.02)
+			await _pitch_to(point)
+		for i in 6:
+			await physics_frame
 		var forward := -explorer.camera.global_transform.basis.z
 		var want := (point - explorer.camera.global_position).normalized()
-		if forward.dot(want) > 0.995:
+		var dot := forward.dot(want)
+		var aim_hit := explorer.aim.is_colliding() and explorer.aim.get_collider() != null
+		print("AIM2 third_person=%s attempt=%d dot=%.4f aim_hit=%s collider=%s" % [
+			str(explorer.third_person), attempt + 1, dot, str(aim_hit),
+			str(explorer.aim.get_collider().name) if aim_hit else "-",
+		])
+		if dot > 0.995:
 			break
 	await _frames(2)
 

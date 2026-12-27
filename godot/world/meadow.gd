@@ -1463,7 +1463,9 @@ func _record(line: Array) -> void:
 	# conversation; FORCE takes the channel now, because the line is the reward
 	# of the touch that asked for it. An array with fewer than two slots parses
 	# to null, which is the old early return.
+	var parse_started := Time.get_ticks_usec()
 	var parsed := SpeechPolicy.parse(line)
+	last_record_parse_ms = float(Time.get_ticks_usec() - parse_started) / 1000.0
 	if parsed == null:
 		return
 	# 637: the owed prompt rules (same as _queue_or_record): a prompt takes the
@@ -1823,11 +1825,29 @@ func _is_zone_intro_clip(clip_id: String) -> bool:
 
 ## 388: one pending line only. A newer story beat replaces an older pending line
 ## whose moment has passed; the older line is dropped, not played late.
+## 637: cost marks for the payoff frame's `line` stretch (read by
+## starlight_lantern.gd's PERF line; diagnostics only, no behaviour change).
+var last_record_parse_ms := 0.0
+var last_park_total_ms := 0.0
+var last_park_print_ms := 0.0
+
+
 func _park_story_line(line: Array, why: String) -> void:
+	var park_started := Time.get_ticks_usec()
 	if not queued_recording.is_empty() and queued_recording is Array and queued_recording.size() > 0:
 		_note_speech_drop(str(queued_recording[0]), why)
 	queued_recording = line
-	print("SPEECH388 park clip=%s playing=%s" % [str(line[0]), _voice_stream_id()])
+	# 637: the payoff frame parks `opening-lantern-lit` here, and the console
+	# print was 0.84 ms of that frame's script (the largest single piece of the
+	# `line` stretch). Keep the same log line, written on the next idle instead.
+	_print_park_line.call_deferred(str(line[0]), _voice_stream_id())
+	last_park_total_ms = float(Time.get_ticks_usec() - park_started) / 1000.0
+
+
+func _print_park_line(clip_id: String, playing: String) -> void:
+	var started := Time.get_ticks_usec()
+	print("SPEECH388 park clip=%s playing=%s" % [clip_id, playing])
+	last_park_print_ms = float(Time.get_ticks_usec() - started) / 1000.0
 
 
 ## 388/392: one line in the log for every dropped line or superseded pending
