@@ -68,12 +68,14 @@ verdict=SUITE PASSED
 lines**, **0 `^FAIL` lines** (11.108 gate: 5,074 / 0 / exit 0). `git status
 --porcelain` in the clone: empty (0 B) before and after the gate.
 
-**ERROR lines:** 16 logs with `^ERROR` lines, 12 exit-time
-`resources still in use at exit` leak logs (`collision`, `collision_audit`,
-`facing`, `hollow_chapter`, `honey_personality`, `input_remap`,
-`lesson_conversion`, `loading_splash`, `movement`, `movement_feel`,
-`opening_quiet`, `parent_gate`), 19 logs with the `ObjectDB instances were
-leaked at exit` WARNING. 11.108 gate: 15 / 11 / 17. Same known classes as
+**ERROR lines:** 16 of the 124 kept gate logs hold `^ERROR` lines; 12 of
+those hold the exit-time `resources still in use at exit` message (`collision`,
+`collision_audit`, `facing`, `hollow_chapter`, `honey_personality`,
+`input_remap`, `lesson_conversion`, `loading_splash`, `movement`,
+`movement_feel`, `opening_quiet`, `parent_gate`), and 19 of the 124 hold the
+`ObjectDB instances were leaked at exit` WARNING (the same 12 plus 7 others).
+These are gate test logs that print those messages at exit; there is no
+separate leak log in the repo. 11.108 gate: 15 / 11 / 17. Same known classes as
 11.108: `guard_fixture` (deliberate; the only log with a SCRIPT ERROR line),
 `island_hours` (deliberate `LandmarkArt: KINDS.book must declare rotor_rest`
 red checks), `storage_paths` (planned read-only `Could not create directory`),
@@ -119,12 +121,22 @@ Audio driver was **Dummy** on all three runs.
 |---|---|---|---|---|
 | Headless | 0 (27 s) | `BUILD170_EXPORT ok=true checks=37 failures=0 stills=[]`, 0 ERROR, 0 SCRIPT ERROR, `version=godot-alpha.11.109` | `cache_before=absent` / `cache_after=present` | 0 B |
 | Windowed D3D12 `--resolution 1200x690` | 0 (50 s) | `BUILD170_EXPORT ok=true checks=38 failures=0`, window `(1200, 690)`, adapter `AMD Radeon Graphics`, 9 stills at 1200x690, 0 ERROR, 0 SCRIPT ERROR | `cache_before=absent` / `cache_after=present` | 0 B |
-| GL fallback (`opengl3`, `gl_compatibility`, `--qa-start294 --qa-tag=gl`) | 0 (48 s) | try 1: `START294 summary tag=gl first_frame_ms=42278 enter_ms=42785 control_ms=-1 veil_ms=-1 frames=193 mean_dt_ms=196.66 worst_dt_ms=35044.13 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00`, `START294 end`, 0 ERROR, 0 SCRIPT ERROR | `cache_before=absent` / `cache_after=present` | 0 B |
+| GL fallback (`opengl3`, `gl_compatibility`, `--qa-start294 --qa-tag=gl`) | 0 (48 s) | one GL run: `START294 summary tag=gl first_frame_ms=42278 enter_ms=42785 control_ms=-1 veil_ms=-1 frames=193 mean_dt_ms=196.66 worst_dt_ms=35044.13 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00`, `START294 end`, 0 ERROR, 0 SCRIPT ERROR | `cache_before=absent` / `cache_after=present` | 0 B |
 
-Logs: `logs/headless.log`, `logs/window.log`, `logs/gl-fallback.log` and the
-`-stderr.log` files (0 B each). **Measured difference from 11.108:** the GL
-fallback reached `control_ms=-1` and `veil_ms=-1` with `frames=193` (11.108:
-`control_ms=40199`, `veil_ms=2546`, `frames=538`); the run still printed
+The kept boot logs are `docs/qa/624c/logs/headless.log`,
+`docs/qa/624c/logs/window.log` and `docs/qa/624c/logs/gl-fallback.log`, with
+the 0 B stderr files `headless-stderr.log`, `window-stderr.log` and
+`gl-fallback-stderr.log`. `docs/qa/624c/logs/gl-fallback.log` is the log of the
+one GL run; no per-attempt GL log is kept in this repo and none is cited here
+(earlier records named a `logs/gl-attempt1.log`; it does not exist in this
+tree). The exit codes and the seconds in the table (27 s, 50 s, 48 s) are the
+runner wall times in `docs/qa/624c/logs/boots-console.log` (`exit=` and
+`sec=`). The measured GL timings are the probe's own stamps in the kept
+`gl-fallback.log`: `first_frame_ms=42278` (42.278 s) and `enter_ms=42785`
+(42.785 s). **Measured difference from 11.108:** the GL
+fallback reached `control_ms=-1` and `veil_ms=-1` with `frames=193` (11.108,
+from `docs/qa/622/logs/gl-fallback.log`: `control_ms=40199`, `veil_ms=2546`,
+`frames=538`); the run still printed
 `START294 end`, 0 ERROR lines and exit 0. Not diagnosed. The windowed boot ran
 at the 1200x690 resolution asked for in this piece, so the 9 boot stills in the
 seal are **1200x690** (11.108: 1920x1050); that is why the seal folder is
@@ -230,8 +242,12 @@ run exit 0, 1 check / 0 failures, 0 B stderr (`docs/qa/624c/probes/stills-*.log`
   the known still-framing issue, not a plate change.
 - `624c-arrival-spawn.png` — spawn chase camera: "Pebblecount / Cove" reads
   whole (2x crop), "Letterleaf / Grove" reads whole (a bright mote passes in
-  front of the "l", the word reads), "Storysong / Glade", "Pattern / Peaks"
-  and "Lantern / Hollow" read whole (2x crop).
+  front of the "l", the word reads), "Storysong / Glade" and "Pattern / Peaks"
+  read whole (2x crop). The "Lantern / Hollow" plate does **not** read whole:
+  the blue-roofed pavilion roof peak and its orange finial stand in front of
+  the first letters of "Hollow" (3x crop: "Lantern" reads whole, "Hollow"
+  reads only "…llow"). That is still framing of the pavilion roof, not an art
+  change; the plate is not proven to read whole from this camera.
 - `624c-cove-arch-path.png` — Cove arch from the worn path at 1.5 m eye
   height: both plates read whole ("Pebblecount / Cove" over its arch, "Letterleaf
   / Grove" at right); 2x/4x crops: the arch top and its keystone touch the
@@ -241,9 +257,14 @@ run exit 0, 1 check / 0 failures, 0 B stderr (`docs/qa/624c/probes/stills-*.log`
   crest mast with the golden bud above the leafy crown, the "…erleaf / …ove"
   arch plate behind the tree at left; clean, no missing mesh.
 - `624c-market-lane-1p5m.png` — market lane at 1.5 m looking at the spire at
-  (4.6, -1.4): Sun Tree trunk at left, stalls and awning, the spire shaft at
-  right; the "Lantern / …low" plate is partly behind the stall awning and a
-  post (same lane framing as before, not one of the changed plates); clean.
+  (4.6, -1.4): Sun Tree trunk at left, stalls and awning; the market lantern
+  spire stands behind the stalls near the centre of the frame, with only its
+  teal lantern head and golden sun finial showing above the stall awning and
+  its shaft behind the awning and posts. It is not at the right: the
+  blue-roofed pavilion sits at the right edge. The "Lantern / …low" plate is
+  partly behind the stall awning and a post ("Lantern" reads whole, the first
+  letters of "Hollow" are hidden; same lane framing as before, not one of the
+  changed plates); clean.
 - `624c-pickup6-1p5m.png` — looking at FunPickup 6 from the clearing
   beside the pavilion: the big glowing orb sits on open grass in front of the
   blue-roofed pavilion (VillageStall2); 2x crop: the orb stands beside the
@@ -303,9 +324,9 @@ Logs in `docs/qa/624c/probes/` (per-probe `.log` and `-stderr.log`,
 | `qa_599_closing_card` (closing) | windowed | **23 / 0** | 0 | 0 B | green | |
 | `qa_599_desktop_menus` (menus) | windowed | **23 / 0** | 0 | 0 B | green | |
 | `qa_574_a5_seed_aim_redirect` (extra) | windowed | **11 / 0** | 0 | 0 B | green | named seed aim |
-| `qa_541_cam_occluders` | windowed | **11 / 0** | 0 | 0 B | green | 94 s |
+| `qa_541_cam_occluders` | windowed | **11 / 0** | 0 | 0 B | green | 94 s (probe log; runner wall 97 s in `probe-runs.txt`) |
 | `qa_534_whisk_clicks` (extra) | windowed | **59 / 0** | 0 | 0 B | green | seed target clicks |
-| `qa_327_reach` (reach) | headless | **128 / 0** | 0 | 0 B | green | 222 s |
+| `qa_327_reach` (reach) | headless | **128 / 0** | 0 | 0 B | green | 220 s (probe log; runner wall 222 s in `probe-runs.txt`) |
 | `island_hours_smoke` | headless | **290 PASS / 0 failures** | 0 | 1414 B | green | stderr is the deliberate `LandmarkArt: KINDS.book must declare rotor_rest` line (same as the gate log) |
 | `qa_first_fifteen` | windowed | **21 / 7** | 1 | 3791 B | **HEAD** | same as 11.108 (21/7) |
 | `qa_opening_loop` | windowed | **7 / 2** | 1 | 1002 B | **HEAD** | same as 11.108 (7/2) |
