@@ -1,0 +1,6 @@
+wrote C:/Users/error/freebuff/build/qa/634/exp-a/grove-puzzles.glb
+wrote C:/Users/error/freebuff/build/qa/634/exp-a/falls-puzzles.glb
+wrote C:/Users/error/freebuff/build/qa/634/exp-a/peaks-puzzles.glb
+wrote C:/Users/error/freebuff/build/qa/634/exp-a/words-puzzles.glb
+wrote C:/Users/error/freebuff/build/qa/634/exp-a/cove-puzzles.glb
+wrote C:/Users/error/freebuff/build/qa/634/exp-a/hollow-puzzles.glb

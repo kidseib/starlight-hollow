@@ -1,0 +1,21 @@
+ERROR: LandmarkArt: KINDS.book must declare rotor_rest
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] rotor_rest (res://world/adventure/landmark_art.gd:95)
+       [1] _run (C:/Users/error/freebuff/build/qa/634/run/island_hours_smoke-headless/island_hours_smoke.gd:68)
+       [2] _frames (C:/Users/error/freebuff/build/qa/634/run/island_hours_smoke-headless/island_hours_smoke.gd:948)
+ERROR: LandmarkArt: refusing to expose a wheel with no authored rest angle
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] configure_rotor (res://world/adventure/landmark_art.gd:109)
+       [1] expose_rotor (res://world/adventure/landmark_art.gd:119)
+       [2] _run (C:/Users/error/freebuff/build/qa/634/run/island_hours_smoke-headless/island_hours_smoke.gd:72)
+       [3] _frames (C:/Users/error/freebuff/build/qa/634/run/island_hours_smoke-headless/island_hours_smoke.gd:948)
+ERROR: LandmarkArt: authored model is missing required part StagePennantMissing
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] find_required_part (res://world/adventure/landmark_art.gd:132)
+       [1] _run (C:/Users/error/freebuff/build/qa/634/run/island_hours_smoke-headless/island_hours_smoke.gd:518)
+       [2] _frames (C:/Users/error/freebuff/build/qa/634/run/island_hours_smoke-headless/island_hours_smoke.gd:948)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

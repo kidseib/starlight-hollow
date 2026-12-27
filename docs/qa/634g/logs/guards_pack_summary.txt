@@ -1,0 +1,9 @@
+start 17:10:47 godot_before=2
+windowed qa_541_cam_occluders exit=0 sec=119 stderr=0 at=17:12:47 :: QA qa_541_cam_occluders: 11 check(s), 0 failure(s), 115 s
+headless qa_490_hub_guard exit=0 sec=5 stderr=250 at=17:12:52 :: Hub clarity guard: 39 check(s), 0 failure(s)
+headless qa_553_d29_star_seed exit=0 sec=8 stderr=0 at=17:13:01 :: QA qa_553_d29_star_seed: 19 check(s), 0 failure(s), 6 s
+headless qa_611_windperch exit=0 sec=13 stderr=0 at=17:13:14 :: QA qa_611_windperch: 40 check(s), 0 failure(s), 10 s
+cp: cannot stat '/c/Users/error/freebuff/build/qa/634/tree/godot/tests/qa_base.gd': No such file or directory
+headless island_hours_smoke exit=0 sec=27 stderr=1510 at=17:13:42 :: Island hours smoke: 0 failure(s)
+done 17:13:42 godot_after=2
+DONE
