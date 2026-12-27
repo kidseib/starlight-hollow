@@ -120,22 +120,23 @@ stills were viewed.
 - With the abort gone the probe now runs further than any run since 11.19 and
   shows reds that were hidden behind the early return:
   - `The destination is projected on screen at the first third` and `... at the
-    second third`: **pre-existing probe drift**, not 637: the 636 after log
-    (`docs/qa/636/logs/after-opening_loop.log`) has the same numbers
-    (`screen=(344,743) rect=false`) for the unchanged sky target `(-38,34,-38)`.
-    11.19 had them true. Not fixed here.
+    second third`: **pre-existing probe drift on an unchanged sky target**, not
+    637: the 636 after log (`docs/qa/636/logs/after-opening_loop.log`) has the
+    same numbers (`screen=(344,743) rect=false`) for the unchanged sky target
+    `(-38,34,-38)`. 11.19 had them true. Left red; the tolerance was not tuned.
   - `PAYOFF_COST audio=1133.7 / 1259.7 / 1757.4 ms` and payoff frames of
     1159 / 1287 / 1811 ms in every run: the host is running two other Godot
     builds (High's 11.111, 0.8–1.3 GB). Other frames stalled 0.6–5.5 s. This is
     the host, not a 637 change (the audio step is untouched); **not re-measured
-    on a quiet host**.
+    on a quiet host**. **The payoff frame-budget and payoff audio-step numbers
+    in these runs are not usable because two Godot builds were running; they
+    will be re-measured on a quiet host after 11.111 is sealed.**
   - Chapter 2 (Meadow's return lantern): the ask/hint captions are overwritten
     by ambience lines under the stalls, and the probe still expects the old
     "press e" and a single zap while the game's hint now reads `Point at the
     little lantern and hold E. Keep your hand there until it catches.`
     **Stale probe against the hold-E lantern** (also hidden behind the abort in
-    636). Not fixed here; it is the first thing the next 637 follow-up or a
-    11.x probe pass should look at.
+    636). Fixed in the follow-up patch below.
   - Run 3 aborted the chapter-2 walk back under a stall; runs 1 and 4 reached
     chapter 2.
 
@@ -164,3 +165,41 @@ projection sections and on the host-hitched frame-budget check.
 - `godot/tools/qa/qa_637_words_rim.gd`, `qa_637_still.gd`, `qa_637_scan.gd` —
   new probes.
 - `docs/qa/637-words-rim.md`, `docs/qa/637/`.
+
+## 8. Follow-up patch: the `qa_opening_loop` chapter-2 pin (not re-run yet)
+
+**The stale pin was hiding a real gameplay change.** The chapter-2 lantern in
+`meadow_lantern.gd` no longer pays on a single zap: it is a **hold** — aim at
+the paper and keep the zap button down for `HOLD_TIME` 1.1 s while the ember
+climbs; a tap sparkles and does nothing (`zapped` is not connected). The payoff
+then sends a flame across the meadow for `FLIGHT_TIME` 1.8 s and the first
+sleeping return lantern wakes on arrival, not on the press. The probe still
+tapped E once, expected the caption to say `press e`, and read `awake` on the
+frame after the tap. So "a single zap pays off the second ask" could never
+pass on the current game, and it was not a 637 regression.
+
+What the probe checks now (`godot/tools/qa/qa_opening_loop.gd`, parse-checked
+with `--headless --check-only`, exit 0):
+
+- Ask caption pinned to `game.hud._device_words(lantern.ASK_LINE[1])`; hint
+  caption pinned to `game.hud._device_words(lantern.HINT_LINE[1])`
+  (`Point at the little lantern and hold E. Keep your hand there until it
+  catches.`, through the same HUD device-word helper as `qa_495`, so a pad or
+  touch read goes through it too — the helper leaves `E` as it is). Both use a
+  bounded wait for the caption to show the queued line instead of reading on
+  the trigger frame.
+- The hint must equal the device-word hint line and differ from the device-word
+  ask line (the escalation check, kept).
+- The payoff step is a real hold: `_real_hold_at()` keeps KEY_E down for
+  `HOLD_TIME + 0.5` s with the aim on the paper, up to 6 attempts.
+- The sky-lamp check waits up to 300 frames for the flame to land
+  (`has_meta("awake")`), then checks the lamp count: 2 sleeping return
+  lanterns, exactly 1 awake.
+- Every old check is kept: ask triggered, ask visible, hint arrived without a
+  second action, hint visible and not the ask, payoff, first sky lamp awake,
+  story flag, disk checkpoint, reload keeps it, a lit lamp cannot pay twice.
+  The payoff check text now says "A real hold pays off the second ask".
+
+Not run: `qa_opening_loop` itself. It needs the quiet host; run it after High's
+11.111 build stops. Everything in section 5 about the loop probe stays as
+measured on the loaded host.
