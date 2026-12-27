@@ -449,23 +449,60 @@ func _clear_of_props(point: Vector3, index: int) -> Vector3:
 	var dirs: Array = [tangent, -tangent,
 		Vector3(-tangent.z, 0.0, tangent.x), Vector3(tangent.z, 0.0, -tangent.x)]
 	var portals: Array = definition.get("portals", [])
-	for radius: float in [1.6, 2.4, 3.2, 4.0, 4.8]:
-		for dir: Vector3 in dirs:
-			var cx := point.x + dir.x * radius
-			var cz := point.z + dir.z * radius
-			var clear_of_portal := true
-			for spec: Dictionary in portals:
-				var at := AdventureContent.vec(spec.at)
-				if Vector2(cx - at.x, cz - at.z).length() < 4.0:
-					clear_of_portal = false
-					break
-			if not clear_of_portal:
-				continue
-			if not _open_ground(island, cx, cz):
-				continue
-			if _portal_safe_at(island, cx, cz, _is_elevated_index(index)):
-				return Vector3(cx, _ground_at(cx, cz), cz)
+	# 624b: first take the nearest walkable spot the child can reach from the
+	# route point before this one without meeting a solid (see _approach_clear).
+	# The route point at (10.67, 8.18) lands on the market pavilion counter; the
+	# plain nearest-spot slide pushed pickup 6 through the pavilion to its far
+	# side (12.66, 6.42), so the trail from pickup 5 crossed the stall and
+	# first_sixty fell from 31 to 6.0 touches a minute. The same candidate
+	# search without that test is the fallback, unchanged.
+	for need_approach: bool in [true, false]:
+		for radius: float in [1.6, 2.4, 3.2, 4.0, 4.8]:
+			for dir: Vector3 in dirs:
+				var cx := point.x + dir.x * radius
+				var cz := point.z + dir.z * radius
+				var clear_of_portal := true
+				for spec: Dictionary in portals:
+					var at := AdventureContent.vec(spec.at)
+					if Vector2(cx - at.x, cz - at.z).length() < 4.0:
+						clear_of_portal = false
+						break
+				if not clear_of_portal:
+					continue
+				if not _open_ground(island, cx, cz):
+					continue
+				if need_approach and not _approach_clear(island, cx, cz, index):
+					continue
+				if _portal_safe_at(island, cx, cz, _is_elevated_index(index)):
+					return Vector3(cx, _ground_at(cx, cz), cz)
 	return point
+
+
+## 624b: true when a child can walk from the route point before `index` to
+## (cx, cz) without meeting a solid body at ankle, waist or eye height. Terrain
+## hits are ignored: the ground is the walk itself.
+func _approach_clear(island: Node3D, cx: float, cz: float, index: int) -> bool:
+	var from: Vector3 = route_points[maxi(index - 1, 0)]
+	var a := Vector3(from.x, _ground_at(from.x, from.z), from.z)
+	var b := Vector3(cx, _ground_at(cx, cz), cz)
+	var flat := Vector3(b.x - a.x, 0.0, b.z - a.z)
+	if flat.length() < 0.6:
+		return true
+	var dir := flat.normalized()
+	var base_y := maxf(a.y, b.y)
+	var space := island.get_world_3d().direct_space_state
+	for lift: float in [0.35, 1.0, 1.55]:
+		var p := Vector3(a.x, base_y + lift, a.z) + dir * 0.45
+		var q := Vector3(b.x, base_y + lift, b.z) - dir * 0.45
+		if p.distance_to(q) < 0.05:
+			continue
+		var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(p, q, 1))
+		if hit.is_empty():
+			continue
+		var body := hit.get("collider") as Node
+		if body == null or String(body.name) != "GroundCollision":
+			return false
+	return true
 
 
 ## 623d: a route point moved `metres` along the route's own polyline (+ toward

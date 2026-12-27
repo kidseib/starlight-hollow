@@ -398,7 +398,13 @@ func _steep_up_look() -> void:
 	_check(bud_target != null, "the golden bud is a zap target in the world")
 	if bud_target == null:
 		return
-	await _stand_at(0.0, 9.0)
+	# 624b: re-pin of the stand only. 11.108 stood at z 9.0 = 5.0 m south of
+	# the bud at z 4.0. 623b moved the Sun Tree and bud north to z 5.4, so the
+	# old stand was 3.6 m from the bud and the bud centre sat at 1.335 rad,
+	# above the game's 1.32 rad look limit (look stopped at 1.320). The same
+	# 5.0 m south of the bud is now z 10.4; the distance (15.3 m), the angle
+	# (1.249 rad) and every check and threshold are unchanged.
+	await _stand_at(0.0, 10.4)
 	var up_stand: Vector3 = ex.global_position
 	var reached_up: bool = await _look_to(bud_target.global_position)
 	await _frames(2)

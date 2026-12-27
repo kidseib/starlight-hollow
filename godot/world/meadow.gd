@@ -2881,7 +2881,12 @@ func _update_star_reward() -> void:
 	add_child(star_reward)
 	# The star waits on the path in front of the trunk. Placing it against the
 	# tree put it on top of the trunk collider, buried in the canopy.
-	star_reward.position = Vector3(0, _ground_at(0, 9.6), 9.6)
+	# 624b: the Star Tree moved north z 4.0 -> 5.4 (623b) and the TreeWorkshop
+	# hook board moved with it to z 10.9; at the old spot z 9.6 the seed sat
+	# behind the hook board from the path and the board's hooks caught the zap.
+	# The seed moves with the tree: 9.6 + 1.4 = 11.0, 0.1 m in front of the
+	# board as before.
+	star_reward.position = Vector3(0, _ground_at(0, 11.0), 11.0)
 	var gold := Scenery.material(Color("#ffd45e"), 1.9)
 	var star := PrismMesh.new()
 	star.size = Vector3(0.34, 0.5, 0.16)
@@ -3863,7 +3868,7 @@ func _guide(speak := true, from_replay := false) -> void:
 			navigation = _guide_to_arch("hollow")
 			line = catalog.finale.lines.home if progress.wishing_lights_complete() else catalog.finale.lines.invite
 		elif _carrying_seed():
-			navigation = star_reward.global_position if is_instance_valid(star_reward) else Vector3(0, 0, 9.6)
+			navigation = star_reward.global_position if is_instance_valid(star_reward) else Vector3(0, 0, 11.0)
 			line = catalog.finale.lines.seed_carried
 		elif not progress.opening_ready() and progress.stars.is_empty() and not progress.island_unlocked("grove"):
 			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 5.4)

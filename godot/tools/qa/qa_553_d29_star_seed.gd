@@ -95,10 +95,13 @@ func _scenario() -> void:
 	# 1. Reticle on the second workshop ornament hook from the middle: the hook
 	# stands in front of the Star Seed on the south side of the trunk, so the
 	# centre ray meets the hook, not the seed.
-	var hook := _hook_near(Vector3(1.65, 1.32, 9.5))
+	# 624b: the Tree Workshop hook row moved with the Star Tree z 9.5 -> 10.9
+	# (623b) and the Star Seed moved z 9.6 -> 11.0 (624b); the stand and aim
+	# points below moved +1.4 m with them, same distances and angles as 11.108.
+	var hook := _hook_near(Vector3(1.65, 1.32, 10.9))
 	_check(hook != null, "D29: the Tree Workshop ornament hook is there in front of the Star Tree")
 	if hook != null:
-		_stand(Vector3(0.9, 0, 12.3), hook.global_position)
+		_stand(Vector3(0.9, 0, 13.7), hook.global_position)
 		await _frames(26)
 		print("P553_D29 a target=%s hit=%s hook=%s prompt='%s'" % [str(explorer.current_target.name) if explorer.current_target != null else "null", _hit_name(), str(hook.name), str(hud.prompt_text)])
 		_check(hud.prompt_text.contains("plant the Star Seed"), "D29: the pill shows at 2.8 m from the seed ('%s')" % hud.prompt_text)
@@ -107,7 +110,9 @@ func _scenario() -> void:
 
 	# 2. Reticle on the ground a pace in front of the seed: a plain solid stops
 	# the ray short of the seed. In third person the named plant still resolves.
-	_stand(Vector3(0, 0, 12.1), Vector3(0, game.island._ground_at(0, 10.5) + 0.02, 10.5))
+	# 624b: stand 2.5 m and aim point 0.9 m south of the seed (was z 12.1 and
+	# 10.5 for the seed at z 9.6; now 13.5 and 11.9 for the seed at z 11.0).
+	_stand(Vector3(0, 0, 13.5), Vector3(0, game.island._ground_at(0, 11.9) + 0.02, 11.9))
 	await _frames(26)
 	print("P553_D29 b target=%s hit=%s blocked=%s gap=%.2f prompt='%s'" % [str(explorer.current_target.name) if explorer.current_target != null else "null", _hit_name(), str(explorer.aim_blocked), explorer.position.distance_to(star.global_position), str(hud.prompt_text)])
 	_check(hud.prompt_text.contains("plant the Star Seed"), "D29: the pill still shows with the reticle on the ground in front ('%s')" % hud.prompt_text)
@@ -116,7 +121,7 @@ func _scenario() -> void:
 
 	# 3. Back to the hook stance and one ordinary press: the seed plants.
 	if hook != null:
-		_stand(Vector3(0.9, 0, 12.3), hook.global_position)
+		_stand(Vector3(0.9, 0, 13.7), hook.global_position)
 		await _frames(26)
 	await _tap(KEY_E)
 	await _frames(24)
