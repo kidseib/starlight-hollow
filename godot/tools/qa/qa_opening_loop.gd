@@ -26,7 +26,7 @@ class FrameProbe:
 			# Never walk the scene on the measured frame: that inflated the next
 			# frame's process time in 11.21. Record the frame now and name its new
 			# meshes after the frame has been submitted.
-			if frame_ms > 100.0 and not report_pending:
+			if (frame_ms > 100.0 or (star_lit and frame_ms > 22.2)) and not report_pending:
 				report_pending = true
 				_report_slow.call_deferred(frame_ms, star_lit, star_payoff)
 		last_usec = now
@@ -99,6 +99,13 @@ class FrameProbe:
 			if bool(sample.lit) and float(sample.ms) > 22.2:
 				count += 1
 		return count
+
+	func lit_over_ms() -> String:
+		var parts: Array[String] = []
+		for sample in samples:
+			if bool(sample.lit) and float(sample.ms) > 22.2:
+				parts.append("%.1f" % float(sample.ms))
+		return ", ".join(parts)
 
 ## Honest cold-start measure for the 11.19 opening loop.
 ##
@@ -410,7 +417,7 @@ func _scenario() -> void:
 	await _seconds(0.25)
 	var payoff_frame_max: float = frame_probe.lit_max_ms()
 	var payoff_over_budget: int = frame_probe.lit_over_budget()
-	print("PAYOFF_FRAME max=%.2f over_budget=%d samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.samples.size()])
+	print("PAYOFF_FRAME max=%.2f over_budget=%d over=[%s] samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.lit_over_ms(), frame_probe.samples.size()])
 	_check(payoff_over_budget == 0, "The lit payoff has no frame over budget (max %.1f ms)" % payoff_frame_max)
 	await _capture("11.21-opening-payoff")
 	# The brief's missing hand-off check: five seconds after the lit payoff, the

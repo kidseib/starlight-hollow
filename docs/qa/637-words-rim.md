@@ -286,3 +286,117 @@ tuned and no code was changed. It was not investigated further in this turn.
   `HOLD_TIME + 0.5` s on the paper and the lantern paid.
 - **Pad and touch: not proven.** No controller or touch input was used. The
   probe drives the keyboard path only; the pad/touch hold path was not run.
+
+## 10. Payoff audio and chapter-2 ask fixes, quiet-host re-run (27 December 2026)
+
+Tree: `636-onboarding`, base `40c89df` plus the changes listed below (this
+commit). Run once, alone, on the quiet host (`tasklist` showed no Godot process),
+windowed D3D12 1200x690 Dummy audio, same command as section 9. Finished
+**2026-12-27 20:51:29 UTC**, 161 s wall. Log:
+`logs/opening_loop-quiet-after-fix.log`, summary
+`logs/opening_loop-quiet-after-fix-summary.txt`.
+
+### Counts before and after
+
+| | Section 9 (`08e6b35`) | §10 (this commit) |
+|---|---|---|
+| Checks / failures | **36 / 4** | **36 / 3** |
+| `PASS:` lines | 32 | 33 |
+| Payoff max frame | 660.13 ms | **26.70 ms** |
+| Lit frames over 22.2 ms | 3 (624 samples) | **2** (`26.7`, `23.6`) |
+| Payoff audio step | 635.44 ms | **0.77 ms** |
+| Payoff total (script) | 641.0 ms | **8.7 ms** |
+| Chapter-2 ask caption read by the probe | `Choose a glowing arch. Each one leads somewhere new.` (FAIL) | `This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.` (**PASS**) |
+| `CHAPTER2:` | `ask=true ask_visible=false hint=true hint_visible=true payoff=true` | `ask=true ask_visible=true hint=true hint_visible=true payoff=true` |
+
+`PAYOFF_COST write=2.67 lit=0.35 audio=0.77 line=4.13 guide=0.02 ms`;
+`PERF payoff total=8.7 write=2.7 lit=0.4 audio=0.8 line=4.1 guide=0.0 ring=0.8`.
+`PAYOFF_FRAME max=26.70 over_budget=2 over=[26.7, 23.6] samples=631`.
+
+### Red 1 (payoff freeze): the audio stall is fixed, the budget bar is NOT met
+
+- **Audio: fixed.** 635.44 ms -> **0.77 ms**. `_light_lantern` calls
+  `game.sound.set_zone("wishing-lights")`; that 19.2 s theme and 7 s ambience
+  were synthesized sample by sample on the payoff frame. `meadow.gd` now calls
+  `sound.prewarm_themes(["wishing-lights"])` when the Words island is loaded, so
+  the synthesis happens on the Words landing behind the travel veil. The payoff
+  frame no longer builds any audio.
+- **Payoff ring:** now drawn at a thousandth of its size from boot (same trick
+  as the sleeper halo) so it is not first-drawn at the payoff.
+- **Still red: 2 lit frames over 22.2 ms**, measured on the quiet host:
+  - **26.70 ms** at game clock 86.48 (`draws=122`, `process=15.75`), the payoff
+    frame itself. Its script cost is now 8.7 ms. The probe's deferred report
+    names 22 new materials / 51 new meshes on this frame: the sky lantern, its
+    pylon batches and the two next-want lanterns are first drawn on the reveal
+    turn after the payoff (they were never in the camera frustum in Words before
+    that).
+  - **23.64 ms** at game clock 87.06 (`process=24.24`), 0.58 s later, during the
+    turn/pitch to the lit lantern.
+  - **Bar 1 is not met.** The audio stall (the 660 ms freeze) is gone, but the
+    frame budget is still red by 4.5 ms on the payoff frame and 1.4 ms on the
+    next. What is left: warm the sky lantern view and its lit materials in Words
+    before the payoff (for example a covered warm camera pose toward `SKY` at
+    the Words landing behind the travel veil), and find the cost of the 23.64 ms
+    frame 0.58 s after the payoff. That was not done in this turn because the
+    time box ran out; no tolerance, window or check was changed.
+
+### Red 2 (ask caption): fixed in the game, and the real cause was found
+
+The ask was not being pushed out by the arch line in Meadow: it had **already
+fired in Words**. The narration log of the section 9 run shows
+`meadow-return-ask ... zone=words` at 126050 ms, then `travel to meadow`
+cancelled it at 130371 ms, and the ask was never spoken again in Meadow
+(`asked_once` was already true). `meadow_lantern.gd` runs in every zone (the node
+hangs under the game root) and did not check its island; in Words the explorer's
+coordinates pass within `ASK_RADIUS` 7.5 m of the lantern's Meadow position
+`(-6.5, 0, 24)` because both islands share the origin area.
+
+Two game fixes:
+
+1. `meadow_lantern.gd`: the chapter-2 lantern now does nothing unless
+   `game.island.id == "meadow"` (no ask, no hint, no hold, no zap target in
+   other zones). The ask now fires where the child can see the lantern.
+2. `meadow.gd` caption queue: the chapter-2 ask and hint (`meadow-return-ask`,
+   `meadow-return-hint`) are **owed action prompts**. Scenery lines (the arch
+   line, the hourglass line, Honey's quips) are dropped while a prompt is
+   playing or waiting (`SPEECH388 drop ... why=owed_prompt`), and a prompt cuts
+   a scenery line instead of queueing behind it; a scenery line the prompt cuts
+   is dropped, not replayed after the prompt. A prompt still waits behind a
+   story line. The probe was not relaxed: it still waits 300 frames, pins the
+   ask and hint to the device-word lines, and keeps "the hint must differ from
+   the ask".
+
+The probe now reads the ask line as shown in the table above; hint check still
+passes; the hold, payoff, 1-of-2 lamps, story flag, checkpoint, reload and
+"cannot pay twice" checks still pass.
+
+### The two projection reds (left red, untouched)
+
+- first third: `DESTINATION_ONE-THIRD_GROVE: visible=false screen=(320,757)
+  rect=false frustum=false` — red.
+- second third: `DESTINATION_TWO-THIRDS_WORDS: visible=false screen=(319,759)
+  rect=false frustum=false` — red.
+Same numbers as section 9; not tuned.
+
+### Checks run this turn
+
+- `tests/narration_lifecycle_smoke.gd` headless: 0 failures.
+- `--headless --check-only` on the four changed scripts: exit 0.
+- `tools/qa/qa_chapter_two.gd` does not load in the tree as it stands
+  (`_wait_control` signature mismatch with its base class, pre-existing); it was
+  not run and nothing in it was changed.
+- The probe's frame report now also prints lit frames over 22.2 ms and the
+  `over=[...]` list (print only; no check, window or budget changed).
+- Still not proven: pad and touch hold (no controller used; keyboard only), and
+  no quiet-host run of the full loop after the remaining sky warm is added
+  because that warm is not done.
+
+### Files changed in this commit
+
+- `godot/world/meadow.gd` — prewarm `wishing-lights` at Words landing; owed
+  prompt protection in `_queue_or_record`, `_record`, `_speak`, `_capture_cut`;
+  `_is_owed_prompt_clip`, `_prompt_on_channel`.
+- `godot/world/adventure/meadow_lantern.gd` — Meadow-only gate.
+- `godot/world/adventure/starlight_lantern.gd` — payoff ring warmed at boot.
+- `godot/tools/qa/qa_opening_loop.gd` — diagnostic print of over-budget frames.
+- `docs/qa/637-words-rim.md` §10, `docs/qa/637/logs/opening_loop-quiet-after-fix*`.

@@ -333,8 +333,12 @@ func _build_sky() -> void:
 	# which is its own pipeline. The ring is built in that state so the covered
 	# warmup compiles the pass the reveal actually uses, instead of compiling the
 	# opaque one and paying for the second at the payoff.
+	# 637: drawn at a thousandth of its size from boot (same trick as the sleeper
+	# halo), so its mesh and transparent-pass pipeline compile behind the load
+	# warmup and the payoff frame only scales it up.
 	payoff_ring.transparency = 0.0
-	payoff_ring.visible = false
+	payoff_ring.scale = Vector3(0.001, 0.001, 0.001)
+	payoff_ring.visible = true
 	payoff_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 

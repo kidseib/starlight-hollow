@@ -144,6 +144,16 @@ func _process(delta: float) -> void:
 		if waking:
 			_flight_step(delta)
 		return
+	# 637: this lantern lives on the Meadow, and this node runs in every zone.
+	# In Words the explorer's coordinates pass inside ASK_RADIUS of this node's
+	# Meadow position (both islands share the origin area), so the ask fired in
+	# Words and was used up before the child ever saw the lantern. The ask, the
+	# hint, the hold and the zap target exist only while the child is in Meadow.
+	if not is_instance_valid(game.island) or game.island.id != "meadow":
+		if gate_open or is_instance_valid(target):
+			gate_open = false
+			_set_target(false)
+		return
 	# Chapter 2 starts when chapter 1 pays. The lantern is visible from spawn, but
 	# its ask and its zap target wait for `star-lantern-lit`, or a child could wake
 	# the sleeper before the sky lantern that names it is awake.
