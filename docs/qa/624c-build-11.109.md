@@ -127,9 +127,8 @@ The kept boot logs are `docs/qa/624c/logs/headless.log`,
 `docs/qa/624c/logs/window.log` and `docs/qa/624c/logs/gl-fallback.log`, with
 the 0 B stderr files `headless-stderr.log`, `window-stderr.log` and
 `gl-fallback-stderr.log`. `docs/qa/624c/logs/gl-fallback.log` is the log of the
-one GL run; no per-attempt GL log is kept in this repo and none is cited here
-(earlier records named a `logs/gl-attempt1.log`; it does not exist in this
-tree). The exit codes and the seconds in the table (27 s, 50 s, 48 s) are the
+one GL run; no per-attempt GL log is kept in this repo and none is cited here.
+The exit codes and the seconds in the table (27 s, 50 s, 48 s) are the
 runner wall times in `docs/qa/624c/logs/boots-console.log` (`exit=` and
 `sec=`). The measured GL timings are the probe's own stamps in the kept
 `gl-fallback.log`: `first_frame_ms=42278` (42.278 s) and `enter_ms=42785`
