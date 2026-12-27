@@ -622,3 +622,145 @@ log `logs/chapter_two-windowed.log`. It loaded and ran, 33 s:
   passing run.
 - Pad and touch: checked through `_device_words` text only; no controller or
   touch screen was used.
+
+## 13. Payoff `line` split, ring tween, `qa_chapter_two` aim fix (27 December 2026)
+
+Code commit **`39b7815`** on `636-onboarding` (`bd70c72` plus the changes in
+`39b7815`). Quiet host (`tasklist /FI "IMAGENAME eq Godot*"` showed no Godot
+before each run), windowed d3d12 1200x690, Dummy audio, same command as §9.
+Three opening-loop runs, then the windowed `qa_chapter_two` run.
+
+### Payoff frame: split, move, result
+
+| Run | UTC | Tree | Checks / failures | `PAYOFF_FRAME` max | Over |
+|---|---|---|---|---|---|
+| A (split) | 22:24:59 | `bd70c72` + aim fix + timing marks | 37 / 3 | 22.24 ms | 1 (`22.2`, 0.04 over) |
+| B (print deferred) | 22:29:36 | A + deferred park print | 37 / 3 | 23.51 ms | 2 (`22.8`, `23.5`) |
+| C (final) | 22:34:47 | `39b7815` | **37 / 2** | **22.08 ms** | **0 (`[]`)** |
+
+Runs A and B were drafts of `39b7815`; their scratch logs in
+`build/qa/637/opening_quiet/` were overwritten by the next run. The measured
+lines are quoted below. Run C log:
+`logs/opening_loop-quiet-afterjobs-run4.log` (summary
+`logs/opening_loop-quiet-afterjobs-run4-summary.txt`).
+
+**What was inside `line` (run A).** That run `line` was 0.97 ms (not 3.95 ms;
+the stretch varies with frame noise on the same path: 1.1, 1.85, 3.95, 0.97
+ms across this and the last turn). The split:
+
+- `rec1=0.93 ms` (the `opening-lantern-lit` `_record`): of that the
+  `SPEECH388 park` print was **0.84 ms** (`park_total=0.84`,
+  `park_print=0.84`); the `SpeechPolicy.parse` was 0.01 ms; the rest ~0.08 ms.
+- `rec2=0.05 ms` (the `opening-lantern-next` `_record`, queues behind).
+- `handoff=0.00 ms` (`_protect_handoff`).
+
+So the park print was about 87% of the timed stretch. Run A payoff frame:
+22.24 ms at game clock 86.99, `draws=129 process=15.49 setup_cpu=0.41`;
+`PERF payoff total=2.3 write=0.0 lit=0.1 audio=0.5 line=1.0 guide=0.0 ring=0.8`.
+
+**What changed in `39b7815` (game side):**
+
+- `meadow.gd` `_park_story_line`: the `SPEECH388 park clip=... playing=...`
+  line is now printed on the next idle through `_print_park_line.call_deferred`.
+  Same text, same order relative to the other speech lines, but after the
+  `PAYOFF_COST` / `PERF` lines. It cost 0.98 ms (run C) / 1.23 ms (run B) on
+  that next idle instead of on the payoff frame.
+- `starlight_lantern.gd`: `payoff_tween` is built and paused at setup
+  (`_prepare_payoff_tween`); the payoff frame only calls `play()` (the old
+  `create_tween()` on the frame is the fallback if setup ran outside the tree).
+- `PERF payoff` now carries the split: `rec1 rec2 handoff parse park_total
+  park_print celebrate effect set_zone cheer`; `_light_lantern` marks the audio
+  step's four parts. Diagnostics only, no behaviour change.
+
+**Run C result (bar met).**
+
+- `PAYOFF_FRAME max=22.08 over_budget=0 over=[] samples=631` — no lit frame
+  over 22.2 ms in the payoff window; the max is **22.08 ms, 0.12 ms under**.
+- `PAYOFF_COST write=0.01 lit=0.06 audio=0.55 line=0.11 guide=0.01 ms`;
+  `PERF payoff total=4.9 write=0.0 lit=0.1 audio=0.6 line=0.1 guide=0.0
+  ring=4.1 rec1=0.08 rec2=0.02 handoff=0.00 parse=0.01 park_total=0.01
+  park_print=0.98 celebrate=0.37 effect=0.03 set_zone=0.04 cheer=0.12`.
+  The rest of the frame, ~17.2 ms, is the base lit Words view (not split).
+- The `ring` step is still 4.1 ms in runs B and C (0.8 ms in A) even with the
+  tween pre-built: after the change it holds `ring.visible`, `ring.scale`,
+  `ring.transparency` and `play()`. Not split further this turn.
+- `SKY_WARM ms=353`, `PAYOFF_SAVE after_payoff_ms=33.5 write_ms=2.05`,
+  `SPEAK_COST len=0.00 voice=0.84 hud=0.22 ms`,
+  `OPENING_LOOP: seconds=87.3 fun=9 story=5 interactions=14 per_minute=9.6`,
+  `CHAPTER2: seconds=137.6 ask=true ask_visible=true hint=true hint_visible=true
+  payoff=true`.
+- 37 checks, **2 failures**: the two unchanged projection reds
+  (`DESTINATION_ONE-THIRD_GROVE screen=(320,757)`,
+  `DESTINATION_TWO-THIRDS_WORDS screen=(319,759)`, both `visible=false`).
+- Run B's two over frames, for the record: the payoff frame at 22.80 ms
+  (`draws=122 process=15.65`, script 5.0 ms of which ring 4.1) and the
+  turn/pitch frame 0.57 s later at 23.51 ms (`draws=129 process=21.72`).
+
+**Limits of this result:** it is one run, and the margin is 0.12 ms. Run B had
+the same script shape and reached 22.8 ms on the payoff frame, so a repeat can
+tip over on host noise. The ring step and the ~17 ms base frame are not split.
+
+### `qa_chapter_two`: probe bug, not a game bug
+
+Proof line from the finished run:
+`AIM2 third_person=true attempt=1 dot=1.0000 aim_hit=true collider=@StaticBody3D@2492`
+(the lantern's zap target) — the paper sits on the real aim ray on the first
+try once the probe aims the game's shot ray.
+
+- **Cause.** `qa_chapter_two` overrode the base `_aim_at` with a copy that
+  aimed the child's head (`_turn_to` / `_pitch_to`) and then read the camera's
+  forward. The default view is third person (`explorer.third_person := true`),
+  where the game's shot runs along the chase camera's centre ray, focused 16 m
+  ahead of the head, with the camera 4 m behind, 1.8 m up and 0.85 m to the
+  side (`explorer.gd`, piece 491). The head aim leaves that camera ray below
+  and beside the paper, so `explorer.aim.get_collider()` was never the target
+  and `hold` stayed 0.00. In the §12 failing run `explorer.zap_held()` passed,
+  so touch mode was not what blocked the hold there.
+- **Fix (probe only, no assertion changed).** `_aim_at` now calls
+  `qa_base._aim_shot_at()` in third person (the 497 solver for the chase ray),
+  waits 6 physics frames for the camera snap, prints the `AIM2` line; first
+  person keeps the head aim. The scenario also pins `explorer.touch_mode =
+  false` at the start, like `qa_opening_loop` and `qa_340`, so a host that
+  reports a touchscreen cannot flip this keyboard-driven run. No game aim code
+  was changed.
+
+**Windowed run** at 22:25:55 UTC, 36 s, tree `bd70c72` + the `qa_chapter_two`
+and park-print changes of `39b7815`. Log
+`logs/chapter_two-windowed-run2.log`. **32 checks, 1 failure** (31 PASS):
+
+- PASS: title screen, cold open hands control, before chapter 1 the lantern
+  does not ask and has no live zap target, fresh-save note, 3 baked clips, ask
+  visible in words and spoken, hint names key and verb, hint is not the ask
+  repeated, paper sits on the real aim ray, a tap does not pay (`hold=0.55`),
+  the hold reads the shared zap input, early release cools (`hold=0.00`), flame
+  leaves the post on the paid frame, flame in the air `39.2 m left`, flame
+  lands and wakes the first sleeper, story flag, disk checkpoint, payoff still
+  holds post `(578,445)` and sky `(607,295)`, sleeper on camera and not hidden,
+  lit post stays lit, reload keeps `meadow-return-lit`, reloaded lantern is
+  paid / does not ask / has no second target, route reaches payoff in `19.3 s`
+  (< 120 s), 4 real interactions.
+- FAIL (its own measured value): `The chapter 2 payoff has no frame over budget
+  (max 25.4 ms over 161 paid frames)` — `CHAPTER2_OVER ms=25.41 waking=true
+  t=32680` (the payoff frame, 3.21 ms over) and `CHAPTER2_OVER ms=24.60
+  waking=false t=34507` (1.8 s later, arrival, 2.40 ms over).
+  `CHAPTER2_WIDE max=21.39 over=0 samples=99` (reported apart, under budget).
+  `CHAPTER2_LEDGER ask=15.7 hint=16.5 payoff=19.3 gap_ask_hint=0.8
+  gap_hint_payoff=2.8 interactions=4 fun=0 per_minute=12.5
+  payoff_frame_max=25.41 payoff_over=2 paid_samples=161`.
+- The chapter-2 frame budget was not part of this job and was not tuned or
+  investigated; it is left red at 25.41 / 24.60 ms.
+
+### Checks run this turn
+
+- `--headless --check-only` exit 0 on `starlight_lantern.gd`, `meadow.gd`,
+  `qa_chapter_two.gd` (after each edit).
+- `tests/narration_lifecycle_smoke.gd` headless: exit 0, 0 failures.
+
+### Still not proven
+
+- One quiet-host opening-loop run only; 0.12 ms margin; a repeat can tip over.
+- The ring step (4.1 ms) and the ~17 ms base frame are not split.
+- The chapter-2 payoff frame is 25.41 ms / 2 frames over (3.21 and 2.40 ms).
+- Pad and touch hold were not used; `qa_chapter_two` and `qa_opening_loop`
+  drive the keyboard path only.
+- No person played any of this.
