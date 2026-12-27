@@ -403,3 +403,97 @@ the new collider) and the lane walk (`solid_inside=0`, `spire_low_min=3.092`).
   timing race in the probe's HUD-text sample (loaded runs differ only in
   `hud=''`, the clean run is 128/0 with the same gameplay fields), not a
   gameplay bug. Unproven.
+
+## 10. 627c — qa_372's spire body check re-pinned, qa_327's HUD text read fixed
+
+Two commits on `627-camera-clear`, from `76bec42`; not pushed, not merged;
+`godot/VERSION` untouched. Only two QA probes and this record changed; no
+gameplay file was touched.
+
+### 10.1 `qa_372_market_check`: the spire body check
+
+Commit `1217936` ("627c: re-pin qa_372's spire body check to the two bodies
+the spire has today").
+
+- Old wording: `MarketLanternSpire adds no collider, Area3D, ZapTarget, light
+  or script`. It counted every `CollisionShape3D` under the spire and
+  demanded 0.
+- Why it could never pass again: piece 372 wrote it when the spire had no
+  body. Piece 541 put the camera occluder there and 627b the play footprint.
+- Old count at HEAD `76bec42`: `AUD372_NEW MarketLanternSpire bodies=2`
+  (SpireFoot on layer 1 + CameraOccluder on layer 128) → red: 94 checks,
+  1 failure. Before 627b the count was already 1 (the occluder).
+- New wording: `MarketLanternSpire has exactly two bodies: one play footprint
+  on layer 1 (cylinder r 0.480, h 0.460, base on the ground) and one camera
+  occluder on layer 128, and no other body, Area3D, ZapTarget, light or
+  script`.
+- What it tests: shapes == 2 and bodies == 2; one `StaticBody3D` on layer 1,
+  mask 0, no script, `CylinderShape3D` with radius 0.480 ± 0.0005 and height
+  0.460 ± 0.0005, axis up (up_dot ≥ 0.9999), centre on the spire's own axis
+  (≤ 0.005 m) with its base on the spire's ground (bottom within 0.005 m of
+  the spire origin y); one `StaticBody3D` on layer 128, mask 0, no script,
+  not a cylinder; no shape on any other layer; no Area3D, ZapTarget, light or
+  script. `MarketSpiceJars` keeps the old wording.
+- New count (measured in the run): `AUD372_SPIRE_BODIES shapes=2 bodies=2
+  layer1_shapes=1 layer128_shapes=1 other_layer_shapes=0
+  play=[SpireFoot CylinderShape3D r=0.480 h=0.460 centre=4.600,-0.351,-1.400
+  bottom_gap=0.0000 axis_xy=0.0000 up_dot=1.0000] cam=[CameraOccluder
+  ConcavePolygonShape3D] areas=0 zaps=0 lights=0 scripts=0`.
+- Run: `QA qa_372_market_check: 94 check(s), 0 failure(s), 16 s`, runner ok,
+  exit 0.
+- The 93 other checks are unchanged, including `AUD372_SPIRE_COL inside=0
+  nearest=0.0050(SpireFoot:CylinderShape3D)` and the lane walk.
+### 10.2 `qa_327_reach`: the HUD text read (second commit)
+
+What the 627 smoke showed on a loaded machine: three runs failed only on hold
+finds that read `hud=''` while the world prompt showed `'✦  Hold to look'`
+and every other field matched a passing item (`taken=true flag=true
+pop_rise=0.400 hidden=true hold_frames 48-50`): run 1 failed 3 items
+(`find-market-stall`, `find-words-shade`, `find-peaks-cairn`), run 2 failed 1
+(`find-words-shade`), the clean run 3 failed none. The probe read
+`game.hud.prompt_text` on the same physics frame the world prompt first
+appeared, and the HUD text still trailed it under load. `prompt_ok` then
+failed on an empty `hud_prompt`.
+
+Change, in `godot/tools/qa/qa_327_reach.gd` only:
+- `_walk_to_find` stores the old at-prompt read in `hud_first` (logged, not
+  used), and after the walk stops reads the HUD text through
+  `_read_hud_prompt`.
+- The already-at-prompt ledge find (`find-falls-wind`) reads through the same
+  helper.
+- `_read_hud_prompt`: reads `game.hud.prompt_text` on each physics frame and
+  returns it once it is non-empty and the same on 3 consecutive frames
+  (`HUD_TEXT_STABLE_FRAMES`), cap 40 frames (`HUD_TEXT_WAIT_FRAMES`).
+- The bar is unchanged: `prompt_ok` still needs a non-empty prompt and a
+  non-empty HUD text; no gameplay field, check or bar changed.
+- New log lines: `REACH327_HUD_READ at_prompt=… first=… text=… waited=…
+  frames stable=3` per walked hold find, and `REACH327_HUD reads=…
+  trailed_at_prompt=… waited_frames=… stable=3 cap=40` before the summary.
+
+Proof: two `qa_327_reach` windowed runs started at the same time on the same
+machine, so each loaded the other.
+
+| run | result | time | hold finds: HUD read | `at_prompt` | `hud` in the item lines | `find-market-stall` |
+|---|---|---|---|---|---|---|
+| A | `QA qa_327_reach: 128 check(s), 0 failure(s)`, runner ok, exit 0 | 319 s | `reads=6 trailed_at_prompt=0 waited_frames=18`, 3 frames each | `'✦  Hold to look'` on all 6 | 6 hold finds `hud='✦  Hold to look'` (the other 120 item lines are 96 walk-in pickups + 24 elevated pickups, `hud=''` by design) | prompt `'✦  Hold to look'`, hud `'✦  Hold to look'`, hold 49 frames (0.80 s), taken |
+| B | `QA qa_327_reach: 128 check(s), 0 failure(s)`, runner ok, exit 0 | 289 s | `reads=6 trailed_at_prompt=1 waited_frames=18`, 3 frames each | `''` on 1 (`find-cove-pool`), `'✦  Hold to look'` on the other 5 | same: 6 hold finds `hud='✦  Hold to look'` | prompt `'✦  Hold to look'`, hud `'✦  Hold to look'`, hold 49 frames (0.80 s), taken |
+
+Run B caught the race once: `REACH327_HUD_READ at_prompt='' first='✦  Hold to
+look' text='✦  Hold to look' waited=3 frames stable=3` for `find-cove-pool`.
+The old code would have stored `hud=''` for that item and failed it; the
+helper read the settled text after 3 frames. In run A the HUD text was
+already there on the prompt frame for all 6 finds.
+
+### 10.3 Not proven
+
+- **No hand play, not on the ROG Ally.** The two loaded runs are the only
+  stress proof: the race showed once in them, and the fix held; a slower
+  machine, or a HUD text that takes longer than 40 frames, is not covered.
+- The game was not changed, so the HUD text timing in play is unchanged; only
+  the probe waits for it.
+- The 627b run 1 of `qa_327_reach` failed differently: `taken=false` after a
+  180-frame hold with prompt and hud shown. That symptom was not touched or
+  diagnosed here, and run 3 of 627b plus both loaded runs above took every
+  find.
+- The `qa_372` re-pin was checked against the one built state (HEAD plus
+  627b); it was not tested against a deliberately wrong collider.
