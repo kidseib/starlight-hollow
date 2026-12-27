@@ -2401,6 +2401,19 @@ static func _is_scenery_solid_541(mi: MeshInstance3D) -> bool:
 	return true
 
 
+## 541: a lesson station's solid prop, by the 541 scenery rule (_is_scenery_solid_541:
+## opaque, at least 1.2 m across and 0.25 m tall in its own mesh box), not a
+## merged-away source and not a runtime contact shadow. A thin vertical ring
+## (the hidden practice ring, the SortingHollow lip) is rejected because its
+## own mesh is only 0.10 m thick. Used only for lesson station meshes.
+static func _is_station_prop_solid_541(mi: MeshInstance3D) -> bool:
+	if mi == null or mi.has_meta("static_batch_source"):
+		return false
+	if String(mi.name).begins_with("ContactShadow") or mi.is_in_group("contact_shadow"):
+		return false
+	return _is_scenery_solid_541(mi)
+
+
 ## 541: one camera-only body per flagged scenery mesh, after all zone art is in.
 ## 541: runs after the deferred merge pass, then on the next frames and once more
 ## half a second later; attach_camera_occluder rebuilds a shape whose mesh has
@@ -2451,6 +2464,22 @@ func _add_camera_occluders_541() -> void:
 				for sub in par.find_children("*", "MeshInstance3D", true, false):
 					if _is_scenery_solid_541(sub as MeshInstance3D):
 						attach_camera_occluder(sub as MeshInstance3D)
+	# 541: lesson stations keep live solid props the merges leave alone. The
+	# Cove's shallow booth batch leaves the sign board and the SortingHollow
+	# base outside StaticBatch*, and those are the props the sweep proved the
+	# chase camera can enter (cove-more and cove-tide sign boards). Every solid
+	# station mesh in every zone gets the same own-triangle layer-128 camera
+	# occluder as the scenery above. The play bodies (layer 1 base, layer 2
+	# ZapTargets), the art, size and place are untouched, and
+	# LessonStation.set_focus keeps an occluder on 128 only while the station
+	# shows.
+	for lesson in lessons:
+		if not is_instance_valid(lesson):
+			continue
+		for node in lesson.find_children("*", "MeshInstance3D", true, false):
+			var station_mi := node as MeshInstance3D
+			if station_mi != null and _is_station_prop_solid_541(station_mi):
+				attach_camera_occluder(station_mi)
 	if id == "meadow":
 		var home_world: Variant = get_parent().get("world")
 		if home_world != null and home_world is Node:

@@ -883,6 +883,14 @@ func set_focus(active: bool) -> void:
 	focused = active
 	visible = active
 	for body: StaticBody3D in find_children("*", "StaticBody3D", true, false):
+		# 541: a camera-only occluder is on layer 128 only while the station
+		# shows. A hidden station (more than 34 m away, or the Meadow before
+		# the opening opens) must not pull the chase camera in around an unseen
+		# prop. Set at once so a caller reading layers in the same frame sees
+		# the same layer.
+		if body.has_meta("camera_occluder"):
+			body.collision_layer = 128 if active else 0
+			continue
 		if body is ZapTarget:
 			if leaving:
 				focus_layers[body] = body.collision_layer
