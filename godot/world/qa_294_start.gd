@@ -159,7 +159,15 @@ func _process(_delta: float) -> void:
 		print("START294 frame=%d ms=%d" % [frames, now])
 	if now > WATCH_MS and first_frame_ms >= 0 and now > first_frame_ms + WATCH_AFTER_FIRST_MS:
 		_finish()
-	if now > 45000:
+	# 626: this wall cap only bounds a boot that never draws a frame. Once a
+	# frame is drawn the WATCH window above ends the run. The GL fallback's
+	# first frame lands at 36-46 s, because the Compatibility renderer
+	# compiles its shader programs on the first draw; the old fixed 45 s cap
+	# here cut the run 2-3 s after the first frame, before the 3.8 s opening
+	# beat and the veiled warm-up could hand over control (control lands
+	# 5-10 s after the first frame). The numbers it reports are unchanged; it
+	# now has the time to measure control_ms instead of ending at -1.
+	if first_frame_ms < 0 and now > 45000:
 		_finish()
 
 
