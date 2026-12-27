@@ -1,0 +1,9 @@
+ERROR: The opening route has at least 12 interactions/minute (6.0)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/first_sixty_smoke.gd:214)
+       [1] _run (res://tests/first_sixty_smoke.gd:152)
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

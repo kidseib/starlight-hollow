@@ -1,0 +1,6 @@
+ERROR: FAIL: the look reaches the golden bud (1.320 rad up)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:593)
+       [1] _steep_up_look (res://tools/qa/qa_third_person.gd:409)
+       [2] _frames (res://tools/qa/qa_base.gd:248)

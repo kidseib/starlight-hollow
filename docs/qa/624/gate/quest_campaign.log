@@ -1,0 +1,230 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 69 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@849 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=490 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=116
+CACHE221 miss zone=meadow mem_mb=177.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+PERF control total=0 veil=-1 started=5252
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+SPEECH388 park clip=opening-one-21bd69ea playing=story-open-three
+PERF opening_found total=1.6 tree=0.1 nav=0.0 line=1.3 status=0.3
+SPEECH388 drop clip=opening-one-21bd69ea playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-two-8bf026f4 playing=story-open-three
+PERF opening_found total=2.5 tree=0.0 nav=0.0 line=2.0 status=0.4
+SPEECH388 drop clip=opening-two-8bf026f4 playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-three-addf58c5 playing=story-open-three
+PERF opening_found total=2.8 tree=0.1 nav=0.0 line=2.1 status=0.7
+SPEECH388 drop clip=opening-three-addf58c5 playing=story-open-three why=story_waits
+SPEECH388 park clip=opening-grove-c5a4a514 playing=story-open-three
+PERF opening_complete total=3.3 tree=0.0 cheer=0.4 line=2.1 visibility=0.7 bloom=0.0
+SPEECH388 drop clip=physical-prompt-meadow-shape playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=praise-47aa2927 playing=story-open-three why=non_story_cuts_story
+PASS: Solved the meadow shape sign with controls
+SPEECH388 drop clip=praise-47aa2927 playing=story-open-three why=non_story_cuts_story
+PASS: Physical practice meadow-color is solved on foot
+PASS: Meadow signs open the normal campaign path
+PASS: Arch to grove is awake
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=205.5
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=27
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=112
+StaticGeometryBatch: @Node3D@3389 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3486 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3491 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3496 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3501 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3576 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3577 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3587 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3652 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3655 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3667 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3693 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3694 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3739 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=240.0
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+TRAVEL_VEIL down zone=grove frames=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: Normal arch travel reaches grove
+PASS: Quest is present after normal travel to grove
+PASS: Quest shows three pieces in grove
+PASS: Quest target is visible in grove
+PASS: Quest has a child-facing objective in grove
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near grove-letter-s
+PASS: A real zap picks up grove-letter-s
+PASS: Q switches back to the star bolt
+SPEECH388 park clip=story-grove-arrive playing=call-site-73fe2768
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap places grove-letter-s
+SPEECH388 drop clip=call-site-648cb2db playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches to the Leafwhisk
+PASS: Quest prompt appears near grove-letter-u
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap picks up grove-letter-u
+SPEECH388 drop clip=call-site-73fe2768 playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches back to the star bolt
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap places grove-letter-u
+SPEECH388 drop clip=call-site-648cb2db playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches to the Leafwhisk
+SPEECH388 drop clip=event-whisper-3 playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=event-grove-letter playing=call-site-73fe2768 why=parked_story_waits
+PASS: Quest prompt appears near grove-letter-n
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap picks up grove-letter-n
+SPEECH388 drop clip=call-site-73fe2768 playing=call-site-73fe2768 why=parked_story_waits
+PASS: Q switches back to the star bolt
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=praise-47aa2927 playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=story-grove-arrive playing=call-site-73fe2768 why=story_waits
+SPEECH388 park clip=story-grove-complete playing=call-site-73fe2768
+SPEECH388 drop clip=chapter95-seed-revealed playing=call-site-73fe2768 why=parked_story_waits
+PASS: A real zap places grove-letter-n
+PASS: Actual controls complete grove
+PASS: Completion saves grove
+PASS: Quest speaks guidance in grove
+PASS: Honey answers quest actions in grove
+PASS: HUD objective becomes complete in grove
+SPEECH388 drop clip=opening-lantern-wick-near playing=call-site-73fe2768 why=parked_story_waits
+SPEECH388 drop clip=chapter95-seed-carried playing=call-site-73fe2768 why=parked_story_waits
+PASS: The completed word path gives the player the Grove Seed
+PASS: Arch to meadow is awake
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,quest_items,quests,solved,story
+CACHE227 field zone=meadow key=collected before={} after={"grove:15":true,"meadow:7":true}
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true}
+CACHE227 field zone=meadow key=quest_items before={} after={"grove-letter-n":true,"grove-letter-s":true,"grove-letter-u":true}
+CACHE227 field zone=meadow key=quests before={} after={"grove-lost-letters":true}
+CACHE227 field zone=meadow key=solved before={} after={"meadow-color":true,"meadow-shape":true}
+CACHE227 field zone=meadow key=story before={} after={"rescue-grove-letter-n":true,"rescue-grove-letter-s":true,"rescue-grove-letter-u":true,"star-shard":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=259.2
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=125
+CACHE221 miss zone=meadow mem_mb=265.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+TRAVEL_VEIL down zone=meadow frames=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+Quest campaign smoke: aborted on engine SCRIPT ERROR (res://tests/quest_campaign_smoke.gd:56 Invalid access to property or key 'item_nodes' on a base object of type 'Nil'.)
+CACHE234 drop cached=1 mem_mb=218.8
+ERROR: FAIL: Planting the Grove Seed opens the next region
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/quest_campaign_smoke.gd:607)
+       [1] _run (res://tests/quest_campaign_smoke.gd:115)
+       [2] _zap (res://tests/quest_campaign_smoke.gd:511)
+       [3] _frames (res://tests/quest_campaign_smoke.gd:577)
+ERROR: FAIL: The adventure earns the campaign star for grove
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/quest_campaign_smoke.gd:607)
+       [1] _run (res://tests/quest_campaign_smoke.gd:116)
+       [2] _zap (res://tests/quest_campaign_smoke.gd:511)
+       [3] _frames (res://tests/quest_campaign_smoke.gd:577)
+ERROR: FAIL: Arch to falls is awake
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/quest_campaign_smoke.gd:607)
+       [1] _cross_arch (res://tests/quest_campaign_smoke.gd:487)
+       [2] _run (res://tests/quest_campaign_smoke.gd:51)
+       [3] _zap (res://tests/quest_campaign_smoke.gd:511)
+       [4] _frames (res://tests/quest_campaign_smoke.gd:577)
+ERROR: FAIL: Normal arch travel reaches falls
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/quest_campaign_smoke.gd:607)
+       [1] _run (res://tests/quest_campaign_smoke.gd:53)
+       [2] _frames (res://tests/quest_campaign_smoke.gd:577)
+ERROR: FAIL: Quest is present after normal travel to falls
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tests/quest_campaign_smoke.gd:607)
+       [1] _run (res://tests/quest_campaign_smoke.gd:55)
+       [2] _frames (res://tests/quest_campaign_smoke.gd:577)
+SCRIPT ERROR: Invalid access to property or key 'item_nodes' on a base object of type 'Nil'.
+   at: _run (res://tests/quest_campaign_smoke.gd:56)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/quest_campaign_smoke.gd:56)
+       [1] _frames (res://tests/quest_campaign_smoke.gd:577)
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
