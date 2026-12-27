@@ -560,6 +560,18 @@ gold trim, and carries one pack-based species feature.
     `c6c783d333d8dfe4453d1e4557fd796b30d5efed96af30eaed2c98a82972d7cd`.
     Builder: `tools/build_player_448.py`, SHA-256
     `3a6ed04d764344724da6b1bf27eb422676d197ba65925aa8435a1a251149257d`.
+  - **639** re-proportioned and recoloured the body again from the same CC0
+    base with `tools/build_player_639.py` (SHA-256
+    `4bf6fa89adaa44e96c5938301318bf51d5d7dd369642a4efdaa7af762afbe190`):
+    bigger head (0.45), wider torso, thicker legs and arms, wider cape, wider
+    cream cap with gold rim and ear flaps, thick cream scarf wrap with a
+    back-left tail, chunky cream mittens, wide rounded boots with gold toe
+    bands, wide gold-buckled belt, bigger satchel and lantern charm, bigger
+    gold cape star and hem trim, warmer/saturated 512x512 atlas. Rig (22
+    bones), 18 clips, height range and `explorer.tscn` collision unchanged.
+    14,284 triangles, 9,942 exported vertices, 1.838 m. GLB 1,017,388 B,
+    SHA-256
+    `1ee23de44e988872e3922de9590314bb20583be0b8fc6bbe02c01c9e184afaec`.
   - The old original model at the 448 parent (`d2cbd1b`, built at `e3fbd3f`) was
     580,160 B, GLB SHA-256
     `73d2174a32a846215a35f76ec274a7b26b619c8068e0e0e238faf5e76497e48e`
@@ -601,6 +613,20 @@ gold trim, and carries one pack-based species feature.
   project-authored note data. No third-party music recording is shipped.
 - Alpha 8 adds `star_tree_alpha8.glb`, a project-authored model for the Star
   Tree landmark. Its reproducible Blender source script is in `godot/tools/`.
+  **639** rebuilt it with `tools/build_star_tree_639.py` (SHA-256
+  `69c246b687d299ac588c72d88d0544fc2534572ccd84f53a6a9740cae11dae63`) from
+  the Quaternius Stylized Nature MegaKit (Standard FREE, CC0 1.0, Quaternius,
+  <https://quaternius.itch.io/stylized-nature-megakit>) `glTF/CommonTree_1.gltf`
+  bark primitive: lower trunk only (pack z < 2.20), xy x0.55, z mapped to
+  0..2.25 model, radius clamped to 0.315 model, pack leaf cards dropped; new
+  root buttresses, branch forks, 20 rounded leaf clumps, 15 leaf tufts and 8
+  gold star pods; colours converted from sRGB to linear (bark 7A4A2B, bark
+  light 96602F, leaf greens 1B7046 / 279247 / 52B544 / A2D244, lantern FFC24A
+  emissive FF9A1F). 2 mesh nodes (`trunk`, `canopy`), 7 materials, 9,544
+  triangles, 183,612 B, SHA-256
+  `5484bc32526b09e66d3d523f11a05099a5a234c8b8dbc08620f5642627af6174`. The
+  runtime face, flare, roots, vines, leaf clusters and lights in
+  `meadow_world.gd` are unchanged.
   (The Alpha 8 `mossy_alpha8.glb` sculpt and `tools/build_mossy.py` were
   retired in piece 453; see the Mossy Puff entry below.)
 - Alpha 11.3's second slice adds `assets/models/falls-wheel.glb`, the authored
