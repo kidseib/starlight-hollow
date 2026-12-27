@@ -1,0 +1,152 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 90 meshes -> 27 draw(s)
+StaticGeometryBatch: @Node3D@78 134 meshes -> 37 draw(s)
+STATIC263 merge=on groups=9 sources=483 batches=102 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=413
+CACHE221 miss zone=meadow mem_mb=182.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044) mode=0 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=157
+PERF warm unhidden=47 of 1461 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=62.8 draws=141 prims=557352 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=13.5 draws=148 prims=562917 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=80
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=530
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=7.3
+PERF warm sprites=0
+PERF warm sprites=12
+PERF warm hud=129
+PERF warm previews=99
+PERF warmup total=1020
+PERF control total=1270 veil=1020 started=10976
+V623D INFO tag= pickups=40 route_points=40 gap=12.0
+V623D ROUTE 0 at=(-5.5949,-0.9138,19.5441)
+V623D ROUTE 1 at=(-0.3316,-0.8349,13.9668)
+V623D ROUTE 2 at=(2.1914,-0.4804,8.7119)
+V623D ROUTE 3 at=(-2.8752,-0.8472,12.9269)
+V623D ROUTE 4 at=(-6.3437,-0.8411,24.6071)
+V623D ROUTE 5 at=(2.3877,-0.9683,16.1183)
+V623D ROUTE 6 at=(10.6727,0.1022,8.1782)
+V623D ROUTE 7 at=(13.7760,-0.9515,3.8502)
+V623D ROUTE 8 at=(3.8695,-0.6878,10.2935)
+V623D ROUTE 9 at=(-6.5801,-1.0076,16.0968)
+V623D ROUTE 10 at=(-8.6049,-0.9563,20.1600)
+V623D ROUTE 11 at=(3.6226,-1.0666,19.8400)
+V623D ROUTE 12 at=(11.2371,-0.6070,18.4497)
+V623D ROUTE 13 at=(1.7256,-0.6194,10.4264)
+V623D ROUTE 14 at=(-7.7172,-1.2329,3.0432)
+V623D ROUTE 15 at=(-16.5456,-1.1644,-4.9800)
+V623D ROUTE 16 at=(-25.6010,-1.0897,-12.3633)
+V623D ROUTE 17 at=(-25.1885,-0.8495,-20.4721)
+V623D ROUTE 18 at=(-16.1602,-0.8703,-28.0112)
+V623D ROUTE 19 at=(-6.6715,-0.5001,-36.1904)
+V623D ROUTE 20 at=(2.3284,0.1941,-39.9504)
+V623D ROUTE 21 at=(10.9938,-1.2437,-32.4113)
+V623D ROUTE 22 at=(20.2343,-1.0182,-24.2321)
+V623D ROUTE 23 at=(29.6610,-0.2972,-16.6929)
+V623D ROUTE 24 at=(27.5848,-0.6105,-4.9201)
+V623D ROUTE 25 at=(20.9740,-0.9922,1.8599)
+V623D ROUTE 26 at=(9.3134,-0.7437,2.2300)
+V623D ROUTE 27 at=(-2.4836,-0.5301,1.9602)
+V623D ROUTE 28 at=(-14.8752,-1.0339,2.3304)
+V623D ROUTE 29 at=(-26.9770,-1.4093,2.0606)
+V623D ROUTE 30 at=(-20.8665,-1.3142,-3.2546)
+V623D ROUTE 31 at=(-11.0895,-1.0008,-10.5243)
+V623D ROUTE 32 at=(-1.7231,-1.0612,-17.1539)
+V623D ROUTE 33 at=(8.1727,-1.3420,-24.4235)
+V623D ROUTE 34 at=(18.3428,-1.1477,-31.0531)
+V623D ROUTE 35 at=(15.0491,-1.2023,-32.5443)
+V623D ROUTE 36 at=(3.0237,-1.1741,-29.5270)
+V623D ROUTE 37 at=(-0.6629,-1.0823,-20.1700)
+V623D ROUTE 38 at=(-1.9351,-1.0732,-7.9476)
+V623D ROUTE 39 at=(-3.8271,-0.6557,3.6347)
+V623D P 0 FunPickup0 base=(-5.245,-0.032,19.544) above=0.880 foot_gap=-0.000 floor=-0.912 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=true crouch=false surf=9.00 who=[] reach=0.98 reach_at=(-4.40,-0.91,20.03) eye=(-7.49,0.60,21.55) dist_eye=3.08 seen=13234 orb_px=10130 pct=65.3 near1=-1.0 near2=-1.0
+V623D P 1 FunPickup1 base=(-0.682,0.046,13.967) above=0.880 foot_gap=-0.000 floor=-0.834 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(0.05,-0.85,14.39) eye=(-2.56,0.60,16.32) dist_eye=3.06 seen=5014 orb_px=3494 pct=71.7 near1=-1.0 near2=-1.0
+V623D P 2 FunPickup2 base=(2.541,1.107,8.712) above=1.600 foot_gap=0.720 floor=-0.493 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(2.32,-0.56,9.52) eye=(0.89,0.81,11.42) dist_eye=3.18 seen=4683 orb_px=3284 pct=71.3 near1=-1.0 near2=-1.0
+V623D P 3 FunPickup3 base=(-3.225,0.015,12.927) above=0.880 foot_gap=-0.000 floor=-0.865 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-2.39,-0.83,12.93) eye=(-0.65,0.83,11.07) dist_eye=3.28 seen=4495 orb_px=3137 pct=71.6 near1=-1.0 near2=-1.0
+V623D P 4 FunPickup4 base=(-5.994,0.036,24.607) above=0.880 foot_gap=-0.000 floor=-0.844 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=0.35 who=[TrunkBody] reach=0.84 reach_at=(-5.18,-0.85,24.82) eye=(-5.56,0.61,21.97) dist_eye=2.73 seen=5537 orb_px=4466 pct=62.0 near1=-1.0 near2=-1.0
+V623D P 5 FunPickup5 base=(2.038,-0.080,16.118) above=0.880 foot_gap=-0.000 floor=-0.960 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(2.88,-0.98,16.12) eye=(0.06,0.53,18.38) dist_eye=3.07 seen=4882 orb_px=3472 pct=70.3 near1=-1.0 near2=-1.0
+V623D P 6 FunPickup6 base=(12.782,-0.072,9.811) above=0.880 foot_gap=-0.000 floor=-0.952 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=true crouch=false surf=9.00 who=[] reach=0.98 reach_at=(13.27,-0.95,10.66) eye=(8.51,0.59,10.25) dist_eye=4.35 seen=7215 orb_px=5059 pct=71.3 near1=-1.0 near2=-1.0
+V623D P 7 FunPickup7 base=(13.426,0.656,3.850) above=1.600 foot_gap=0.720 floor=-0.944 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(14.27,-0.96,3.85) eye=(12.20,0.57,6.05) dist_eye=2.52 seen=7405 orb_px=5208 pct=71.1 near1=-1.0 near2=-1.0
+V623D P 8 FunPickup8 base=(4.219,0.174,10.294) above=0.880 foot_gap=-0.000 floor=-0.706 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(4.44,-0.77,11.10) eye=(6.63,0.77,8.50) dist_eye=3.06 seen=4620 orb_px=3564 pct=64.8 near1=-1.0 near2=-1.0
+V623D P 9 FunPickup9 base=(-6.930,-0.145,16.097) above=0.880 foot_gap=-0.000 floor=-1.025 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-6.34,-0.98,16.69) eye=(-4.09,0.58,14.72) dist_eye=3.24 seen=4566 orb_px=3130 pct=72.9 near1=-1.0 near2=-1.0
+V623D P 10 FunPickup10 base=(-8.255,-0.067,20.160) above=0.880 foot_gap=-0.000 floor=-0.947 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=0.60 who=[@StaticBody3D@789] reach=0.84 reach_at=(-7.83,-0.92,20.89) eye=(-7.42,0.51,17.79) dist_eye=2.58 seen=6640 orb_px=4929 pct=67.4 near1=-1.0 near2=-1.0
+V623D P 11 FunPickup11 base=(3.273,-0.182,19.840) above=0.880 foot_gap=-0.000 floor=-1.062 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(3.69,-1.07,20.57) eye=(0.27,0.50,19.93) dist_eye=3.08 seen=4638 orb_px=3545 pct=65.4 near1=-1.0 near2=-1.0
+V623D P 12 FunPickup12 base=(9.034,0.576,16.204) above=1.600 foot_gap=0.720 floor=-1.024 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=false crouch=false surf=9.00 who=[] reach=0.98 reach_at=(10.01,-1.01,16.20) eye=(11.14,0.52,18.36) dist_eye=3.02 seen=13804 orb_px=10539 pct=65.5 near1=-1.0 near2=-1.0
+V623D P 13 FunPickup13 base=(1.376,0.268,10.426) above=0.880 foot_gap=-0.000 floor=-0.612 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(1.97,-0.67,11.02) eye=(0.07,0.71,13.13) dist_eye=3.03 seen=4678 orb_px=3590 pct=65.1 near1=-1.0 near2=-1.0
+V623D P 14 FunPickup14 base=(-7.367,-0.304,3.043) above=0.880 foot_gap=-0.000 floor=-1.184 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-6.77,-1.12,3.64) eye=(-5.14,0.62,5.06) dist_eye=3.15 seen=4661 orb_px=3296 pct=70.7 near1=-1.0 near2=-1.0
+V623D P 15 FunPickup15 base=(-16.896,-0.296,-4.980) above=0.880 foot_gap=-0.000 floor=-1.176 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-16.68,-1.18,-4.17) eye=(-14.53,0.36,-3.14) dist_eye=3.07 seen=5243 orb_px=3553 pct=73.8 near1=-1.0 near2=-1.0
+V623D P 16 FunPickup16 base=(-25.251,-0.220,-12.363) above=0.880 foot_gap=-0.000 floor=-1.100 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-24.52,-1.14,-11.94) eye=(-23.07,0.27,-10.30) dist_eye=3.05 seen=4200 orb_px=3610 pct=58.2 near1=-1.0 near2=-1.0
+V623D P 17 FunPickup17 base=(-25.539,0.751,-20.472) above=1.600 foot_gap=0.720 floor=-0.849 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-24.81,-0.86,-20.05) eye=(-25.34,0.58,-17.46) dist_eye=3.03 seen=4762 orb_px=3633 pct=65.5 near1=-1.0 near2=-1.0
+V623D P 18 FunPickup18 base=(-15.810,-0.005,-28.011) above=0.880 foot_gap=-0.000 floor=-0.885 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=true crouch=false surf=9.00 who=[] reach=0.98 reach_at=(-15.32,-0.93,-27.16) eye=(-18.26,0.67,-26.26) dist_eye=3.09 seen=12916 orb_px=9918 pct=65.1 near1=-1.0 near2=-1.0
+V623D P 19 FunPickup19 base=(-7.021,0.391,-36.190) above=0.880 foot_gap=-0.000 floor=-0.489 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-6.21,-0.55,-35.97) eye=(-9.14,0.73,-34.06) dist_eye=3.03 seen=4740 orb_px=3627 pct=65.3 near1=-1.0 near2=-1.0
+V623D P 20 FunPickup20 base=(3.049,1.021,-39.615) above=0.880 foot_gap=-0.000 floor=0.141 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(3.89,0.15,-39.61) eye=(0.27,1.50,-39.09) dist_eye=2.87 seen=5873 orb_px=4070 pct=72.1 near1=-1.0 near2=-1.0
+V623D P 21 FunPickup21 base=(10.644,-0.359,-32.411) above=0.880 foot_gap=-0.000 floor=-1.239 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(11.46,-1.27,-32.19) eye=(8.53,0.61,-34.55) dist_eye=3.16 seen=4807 orb_px=3324 pct=72.3 near1=-1.0 near2=-1.0
+V623D P 22 FunPickup22 base=(20.584,0.586,-24.232) above=1.600 foot_gap=0.720 floor=-1.014 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(21.42,-1.01,-24.23) eye=(18.19,0.41,-26.04) dist_eye=3.00 seen=4994 orb_px=3694 pct=67.6 near1=-1.0 near2=-1.0
+V623D P 23 FunPickup23 base=(27.003,0.123,-18.610) above=0.880 foot_gap=-0.000 floor=-0.757 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(27.22,-0.73,-17.80) eye=(24.76,0.53,-20.61) dist_eye=3.03 seen=4720 orb_px=3606 pct=65.4 near1=-1.0 near2=-1.0
+V623D P 24 FunPickup24 base=(27.935,0.321,-4.920) above=0.880 foot_gap=-0.000 floor=-0.559 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=true crouch=false surf=9.00 who=[] reach=0.98 reach_at=(28.91,-0.41,-4.92) eye=(28.12,0.96,-7.93) dist_eye=3.09 seen=13400 orb_px=10213 pct=65.6 near1=-1.0 near2=-1.0
+V623D P 25 FunPickup25 base=(20.624,-0.114,1.860) above=0.880 foot_gap=-0.000 floor=-0.994 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(20.84,-0.98,2.67) eye=(22.82,0.50,-0.04) dist_eye=2.97 seen=5501 orb_px=3789 pct=72.6 near1=-1.0 near2=-1.0
+V623D P 26 FunPickup26 base=(9.663,0.115,2.230) above=0.880 foot_gap=-0.000 floor=-0.765 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(8.94,-0.72,2.65) eye=(12.66,0.59,2.12) dist_eye=3.04 seen=955 orb_px=3560 pct=13.4 near1=61.0 near2=64.3
+V623D P 27 FunPickup27 base=(-2.834,1.029,1.960) above=1.600 foot_gap=0.720 floor=-0.571 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-3.43,-0.62,2.55) eye=(0.17,1.19,2.02) dist_eye=3.00 seen=4720 orb_px=3682 pct=64.1 near1=-1.0 near2=-1.0
+V623D P 28 FunPickup28 base=(-16.525,-0.818,2.286) above=0.880 foot_gap=-0.000 floor=-1.698 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=0.55 who=[@StaticBody3D@408] reach=1.12 reach_at=(-16.23,-1.51,3.37) eye=(-13.53,1.26,2.29) dist_eye=3.65 seen=2109 orb_px=2584 pct=40.8 near1=-1.0 near2=-1.0
+V623D P 29 FunPickup29 base=(-25.077,-0.574,2.109) above=0.880 foot_gap=-0.000 floor=-1.454 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-24.35,-1.48,2.53) eye=(-22.08,-0.03,2.17) dist_eye=3.05 seen=4546 orb_px=3574 pct=63.6 near1=-1.0 near2=-1.0
+V623D P 30 FunPickup30 base=(-20.517,-0.425,-3.255) above=0.880 foot_gap=-0.000 floor=-1.305 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=true crouch=false surf=9.00 who=[] reach=0.98 reach_at=(-19.54,-1.28,-3.25) eye=(-22.92,0.12,-1.47) dist_eye=3.04 seen=13526 orb_px=10228 pct=66.1 near1=-1.0 near2=-1.0
+V623D P 31 FunPickup31 base=(-11.440,-0.127,-10.524) above=0.880 foot_gap=-0.000 floor=-1.007 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-10.63,-1.00,-10.31) eye=(-13.72,0.43,-8.57) dist_eye=3.06 seen=5242 orb_px=3544 pct=74.0 near1=-1.0 near2=-1.0
+V623D P 32 FunPickup32 base=(-1.373,0.527,-17.154) above=1.600 foot_gap=0.720 floor=-1.073 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-0.56,-1.10,-16.94) eye=(-3.94,0.49,-15.58) dist_eye=3.01 seen=4981 orb_px=3657 pct=68.1 near1=-1.0 near2=-1.0
+V623D P 33 FunPickup33 base=(7.823,-0.459,-24.423) above=0.880 foot_gap=-0.000 floor=-1.339 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(8.04,-1.33,-23.61) eye=(5.53,0.21,-22.48) dist_eye=3.08 seen=4572 orb_px=3515 pct=65.0 near1=-1.0 near2=-1.0
+V623D P 34 FunPickup34 base=(18.693,-0.250,-31.053) above=0.880 foot_gap=-0.000 floor=-1.130 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(19.53,-1.09,-31.05) eye=(15.83,0.24,-29.41) dist_eye=3.33 seen=3861 orb_px=2958 pct=65.3 near1=-1.0 near2=-1.0
+V623D P 35 FunPickup35 base=(14.699,-0.332,-32.544) above=0.880 foot_gap=-0.000 floor=-1.212 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(15.54,-1.19,-32.54) eye=(17.47,0.32,-31.45) dist_eye=3.05 seen=4602 orb_px=3538 pct=65.0 near1=-1.0 near2=-1.0
+V623D P 36 FunPickup36 base=(3.374,-0.304,-29.527) above=0.880 foot_gap=-0.000 floor=-1.184 floor_col=GroundCollision big=true orb_r=0.34 ring_r=0.44 walk=true crouch=false surf=9.00 who=[] reach=0.98 reach_at=(4.07,-1.21,-28.83) eye=(6.26,0.23,-30.34) dist_eye=3.05 seen=13709 orb_px=10431 pct=65.7 near1=-1.0 near2=-1.0
+V623D P 37 FunPickup37 base=(-1.013,0.530,-20.170) above=1.600 foot_gap=0.720 floor=-1.070 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=false crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-0.17,-1.10,-20.17) eye=(0.42,0.39,-22.93) dist_eye=3.11 seen=4826 orb_px=3421 pct=70.5 near1=-1.0 near2=-1.0
+V623D P 38 FunPickup38 base=(-1.585,-0.191,-7.948) above=0.880 foot_gap=-0.000 floor=-1.071 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=false surf=9.00 who=[] reach=0.84 reach_at=(-1.37,-1.05,-7.14) eye=(-1.62,0.41,-10.97) dist_eye=3.08 seen=5045 orb_px=3464 pct=72.8 near1=-1.0 near2=-1.0
+V623D P 39 FunPickup39 base=(-4.177,-0.280,3.635) above=0.430 foot_gap=-0.450 floor=-0.710 floor_col=GroundCollision big=false orb_r=0.20 ring_r=0.28 walk=true crouch=true surf=0.45 who=[GroundCollision] reach=1.12 reach_at=(-3.89,-0.67,4.72) eye=(-3.34,0.79,0.67) dist_eye=3.26 seen=3951 orb_px=3080 pct=64.1 near1=-1.0 near2=-1.0
+V623D DONE 40
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_623d_pickups: 1 check(s), 0 failure(s), 16 s

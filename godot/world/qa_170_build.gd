@@ -429,8 +429,14 @@ func _run() -> void:
 			# 293: 3.40 m behind her at 2.90 m, fov 72, aimed 1.10 m up the gate. From
 			# the planks the lens no longer has to look over the way's lip, so it can
 			# sit lower and hold her whole body, the gate and the lantern at once.
+			# 632: the lens is 9.8 m from the gate now (was 7.8), see below.
+			# 632: at 7.8 m the Cove plate's top frame sat 46 px above the frame top
+			# (1920x1050). The lens steps back 2.0 m along the deck, same fov 72 and
+			# same aim: the whole Cove plate and its top frame are inside the frame
+			# with a 45 px margin, the Grove plate and beam keep their gap, and she
+			# stays head to feet in the lower centre.
 			gate_view.fov = 72.0
-			gate_view.global_position = gate + toward_deck * 7.8
+			gate_view.global_position = gate + toward_deck * 9.8
 			gate_view.global_position.y = ex.global_position.y + 2.9
 			gate_view.look_at(Vector3(gate.x, float(meadow_node.world.height_at(gate.x, gate.z)) + 1.1, gate.z), Vector3.UP)
 			gate_view.make_current()
