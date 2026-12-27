@@ -835,7 +835,7 @@ func _tree_material() -> StandardMaterial3D:
 func _build_fireflies() -> void:
 	var at := Vector3(0, 1.2, 3.0)
 	if zone_id == "meadow":
-		at = Vector3(0, 1.2, 4.0)
+		at = Vector3(0, 1.2, 5.4)
 	var flies := CPUParticles3D.new()
 	flies.name = "ScatterFireflies"
 	flies.amount = 12 if _hollow else int(_flow_cfg.get("fireflies", 30))

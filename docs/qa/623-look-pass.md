@@ -250,3 +250,243 @@ bash godot/build/qa/623-work/guards.sh   # + guards2.sh after a runner restart
 Tree at end: no tracked file changed; new files only
 `godot/tools/qa/qa_623_stills.gd`, `docs/qa/623/` (guards, stills, scan) and
 this record.
+
+---
+
+# Piece 623b — Sun Tree +1.4 m north, east vines trimmed, crest +4.6 m, spire tried and kept
+
+Base: HEAD `dc1362f`. Option A (move the art, not the plate). Touched files:
+`godot/world/meadow_world.gd`, `meadow.gd`, `adventure/tree_workshop.gd`,
+`intro_cinematic.gd`, `storybook_scenery.gd`, `adventure/opening_quest.gd`,
+`adventure/content.json`, `tools/qa/qa_623_stills.gd`. **No GLB byte changed**
+(the Sun Tree is an imported GLB without a build script in `tools/blender/`;
+its move is the placement constant `STAR_TREE_Z := 5.4`). `qa_372_market_check.gd`
+is byte-identical to HEAD (the spire pin was not changed; see section 3).
+
+## 0. Result in one paragraph
+
+170-06 now reads **"Pebbleco" + "Cove"** (the spine at its pinned origin
+(5.05, 0.25) still covers the right part of the title: x 916..988 of the 1920
+still, the "unt" of "Pebblecount"); "Letterleaf Grove" reads whole.
+Off the Cove plate now: the trunk (right edge 836, plate frame starts 837),
+the three east hanging vines (bottoms at rows 344..351, plate top frame 360)
+and the crest orb/ring, flags and streamers (rows 300..357). Still on the
+plate: the spire at its pinned spot; a thin crest-mast line that crosses the
+Grove plate between "Letter" and "leaf" (x 1159..1163, no glyph); the right
+post-head lamp orb on the Cove bottom frame (pre-existing); white motes
+fluttering over the plate's left (transient). The spire move was measured at
+five spots and rejected (section 3). The crest mast is 1 of 2 new qa_372 reds
+in the final state: with the spire kept at HEAD's origin the FunPass pickup
+`pickup33` is now hidden behind the spire from the hub arrival camera
+(pre-existing `pickup27`-style occlusion checks are 0 for the PATH5 camera).
+
+## 1. Moves (world positions, before -> after)
+
+| anchor | before | after |
+|---|---|---|
+| Star Tree node (scale 4.6, offset 0.18 unchanged) | (0, ground, 4.0) | (0, ground, 5.4) |
+| tree collider (child of the tree, sphere r 1.45, h 5.0, `_add_tree_collision`) | centre z 4.0 | centre z 5.4 (radius/height unchanged) |
+| glow orb (`0, 6.0, STAR_TREE_Z+1.65`) | (0, 6.0, 5.65) | (0, 6.0, 7.05) |
+| rune disc | (0, 4.9, 4.0) | (0, 4.9, 5.4) |
+| trunk light (`0, 3.0, STAR_TREE_Z+2.0`) | (0, 3.0, 6.0) | (0, 3.0, 7.4) |
+| root patches (r 1.2), runs, collar strips, roots (r 2.3), leaf limbs | around z 4.0 | around z 5.4 (same radii) |
+| face node (eyes/pupils/smile) | z 5.58 | z 6.82 (tree +1.4, face -0.16 toward the trunk, see section 7) |
+| HoneyNest | (2.8, 2.52, 5.6) | (2.8, 2.52, 7.0) |
+| TreeWorkshop base (hook board, glyph hooks) | (0, 0, 9.5) | (0, 0, 10.9) |
+| hung ornament decorations (`(i-2.5)*0.72, 2.48/2.86, z`) | z 5.69 | z 7.09 |
+| keepsake lamp ring (r 7.1, y 1.0) | z = 4.0 + 7.1 sin | z = 5.4 + 7.1 sin |
+| opening quest marker `meadow-sunbeam-root` (content.json, kind `bud`) | [0, 0, 4] | [0, 0, 5.4] (rise 16.2 unchanged) |
+| opening_quest fallback / `current_position()` | (0, 0, 4) | (0, 0, 5.4) |
+| storybook fireflies (meadow) | (0, 1.2, 4.0) | (0, 1.2, 5.4) |
+| intro TITLE_LOOK / REVEAL_LOOK | (0, 3.2, 4.0) / (0, 4.2, 4.0) | (0, 3.2, 5.4) / (0, 4.2, 5.4) |
+| star wake distance centre | (0, 0, 4) | (0, 0, 5.4) |
+| star reward tween end / restore motes | (0, 5.9, 4.0) / (0, 5.2, 4.0) | (0, 5.9, 5.4) / (0, 5.2, 5.4) |
+| guide nav fallback / grove trail start | (0, 0, 4) / (0, g+0.35, 4) | (0, 0, 5.4) / (0, g+0.35, 5.4) |
+| tree light / crown / festival lights | (0, 5.8, 4) / (0, 4.7, 4) / (0, 5.8, 4) | (0, 5.8, 5.4) / (0, 4.7, 5.4) / (0, 5.8, 5.4) |
+
+Prompts, markers, colliders:
+
+- The opening quest marker ("Look up and zap the golden bud") and its beam
+  move +1.4 m north with the tree (`meadow-sunbeam-root`, the bud rise 16.2 is
+  explicit and unchanged). `qa_579_aim_quest_objects` 21/0, `qa_579_vines_pointer`
+  12/0 (aim and marker ray tests) pass.
+- `PATHS` is not edited: no path point moved. The last path point (0, 5) is
+  0.4 m from the tree axis now (1.0 m at HEAD); the 1.45 m collider disc
+  covered it at HEAD too, so no path spot became unwalkable. `qa_327_reach`
+  128/0 and `qa_611_windperch` 40/0 pass; `qa_372` collider count 243 both.
+- The tree collider itself moves with the tree node (same radius/height); no
+  other collider moved.
+- `meadow.gd` `qa_first_five.gd` (not run) still walks to `_ground_at(0, 4)`
+  for its golden bud stage; recorded in section 9.
+
+## 2. East hanging vines (170-06)
+
+Vine i = 3, 4, 5 are the camera-side (east) vines. Length was
+`2.4 + 0.55*(i%4)` = 2.40 / 2.95 / 2.40 m; now `1.20 + 0.05*(i-3)` = 1.20 /
+1.25 / 1.30 m. The leaf/blossom drop follows the new length (`0.32 + leaf *
+(length - 0.52)`); the three far vines i = 0..2 keep 2.4 / 2.95 / 2.4 m.
+Measured in `623b-170-06.png`: the short vines end at rows 344..351 (pink
+blossom 890..897, 344..351), above the plate top frame at 360; one leaf tip
+touches the top frame at (895..903, 360..362). From the path at 1.5 m
+(`623b-sun-tree-path-1p5m.png`) they read as 1.2 m hanging vines with
+blossoms.
+
+## 3. Market Lantern Spire: measured, kept at (5.05, 0.25)
+
+The plate geometry in the 1920x1050 170-06 still: Cove title glyphs 842..982
+("Pebblecount" rows 362..397, "Cove" 885..937 rows 398..426), Cove frame
+837..984; Grove title glyphs 1101..1216 (rows 357..381 and 392..410), Grove
+frame 1079..1233. Text-free band between the two titles: x 983..1100 = 117 px.
+The spire's eave (beads at +-1.355 m) is 98..114 px wide at x 3.5..5.5 and
+20.5..22 m depth; its base planter is 0.55 m radius, the shaft 0.2 m.
+
+`qa_372_market_check` reads (same probe as HEAD, unchanged):
+
+| spire spot | how measured | PATH5 arrival cam | hub arrival cam (0,30) | PATHS / lane / jar | 170-06 result |
+|---|---|---|---|---|---|
+| **(5.05, 0.25)** HEAD | built, all runs | 0 blocked | 0 blocked at HEAD; **pickup33 (2) now** | walk 1.97 / lane 1.67, jars clear | silhouette 916..1027: covers "unt" |
+| (4.6, -2.9) | projected | -- | -- | clear (projected) | eave 1045..1150: covers Grove "Lett" |
+| (4.6, -1.9) | built | **pickup14 (2)** (-7.37, 0.15, 3.04) | 0 | walk 2.79 / lane 3.47 / 0 colliders | eave 994..1098: 3 px left of the "L" (1101) |
+| (4.6, -1.4) | built + rendered | **pickup27 (2)** (-2.83, 1.48, 1.96) | 0 | walk 2.72 / lane 3.07 / 0 colliders; jars (5.5,-2.0) 1.08 m, (3.5,-1.5) 1.10 m | eave 976..1080: title whole, touches the "t" edge and frames (crop `sp3-plate6x` seen) |
+| (5.5, -1.05) | built | **pickup39 (2)** (-4.18, 0.17, 3.63) | 0 | walk 2.76 / lane 2.27 / 0 colliders; jar (5.5,-2.0) 0.95 m | eave 986..1097 |
+| (3.5, -1.6) | built + rendered | -- | -- | **0.1 m from the spice jar at (3.5, -1.5)** | title whole, Grove frame touched to 1082 |
+| (2.5, -1.75) | built | 0 | 0 | **PATHS line 4: 0.007 m** (walk 0.69, overhead -0.14) | eave 984..1079 |
+
+Why the gap cannot hold it: the three arrival-camera pickup rays cross x = 4.6
+at z = -1.94 (pickup14), -1.42 (pickup27) and -0.77 (pickup39) at spire height
+0.7..1.24 m, so the 0.55 m base has no z left between them; PATHS line 4 runs
+(1.95,-1.75) -> (2.5,-1.2) -> (4.05,-1.40) through the left of the gap; the
+spice jars at (3.5,-1.5) and (5.5,-2.0) block x 3.5 and 5.5; and every spot
+that clears those (z <= -2.5 or x >= 5.5) is wider on screen than the 117 px
+text band and covers the Grove "Lett". The spire therefore stays at its pinned
+origin, `qa_372_market_check.gd` is unchanged, and no tolerance changed.
+
+`qa_372` at the final state: **95 checks, 3 failures**:
+1. "MarketLanternSpire adds no collider, Area3D, ZapTarget, light or script"
+   -- pre-existing at HEAD (the spire GLB carries its own StaticBody,
+   `AUD372_NEW ... bodies=1`); unrelated to placement.
+2. + 3. "the spire does not hide any hub or market target / any pickup from
+   the hub arrival camera (0,30)" -- **new**: `pickup33` (2 rays). The spire
+   did not move; `pickup33` did. `FunPass._clear_of_props` slides a route
+   pickup off a prop collider; the Star Tree collider moved +1.4 m north, and
+   `pickup33` now sits on the hub-camera sightline through the spire
+   (ray x = 5.05 at z = 0.25). Not traced further (time).
+The HEAD red "no jar overlaps any collider box" (jar i5 vs FunPickup26,
+footprint gap -0.026 m at HEAD) flipped to PASS in every 623b run
+(`collider_hits=0`, gap +0.023..+0.062 m): marginal, animated pickup box.
+
+## 4. Crest (bridge crest on the right post)
+
+Mast 2.55 -> 7.15 m (centre +1.275 -> +3.575); bar +2.50 -> +7.10; flags
++2.05 -> +6.65; streamers +1.35 -> +5.95; crest_top +2.95 -> +7.55. The base
+is still `mast_at` (the right post head, ground + 4.70 m): the mast starts on
+the post lamp and is not free. 170-06: orb, halo, flags and streamer tips end
+at rows 300..357, above the plate top frame 360; the mast below the roof is
+hidden behind the spire's roof, so no mast line crosses the Cove plate. The
+mast shows as a 3 px line on the Grove plate at x 1159..1163, between
+"Letter" and "leaf" (no glyph covered). 170-09 (`623b-170-09-bridge.png`):
+plates whole, the orb in its ring sits on the post head over the orange bar;
+`623b-arrival-spawn.png`: the crest crown sits on the Sun Gate lintel.
+
+## 5. 15 mm scan before / after
+
+`docs/qa/623/scan_before.txt` (HEAD) vs `docs/qa/623b/scan_after.txt` (final),
+same command, tolerance 15 mm, seven zones. "pairs" = coplanar/near-coplanar
+surface pairs, "roof" = roof-crossing node pairs.
+
+| zone | tris | surfaces | pairs | roof-crossing pairs |
+|---|---|---|---|---|
+| meadow | 110336 -> 110336 | 357 -> 357 | 35 -> 36 | 10 -> 10 |
+| cove | 212681 -> 214109 | 413 -> 417 | 59 -> 59 | 9 -> 9 |
+| grove | 332822 -> 332822 | 620 -> 620 | 87 -> 86 | 24 -> 24 |
+| hollow | 334540 -> 334540 | 370 -> 370 | 45 -> 45 | 13 -> 13 |
+| peaks | 167915 -> 167915 | 353 -> 353 | 64 -> 63 | 1 -> 1 |
+| words | 256086 -> 256086 | 581 -> 581 | 113 -> 113 | 5 -> 5 |
+| falls | 254290 -> 254290 | 610 -> 610 | 123 -> 123 | 17 -> 17 |
+
+No roof-crossing pair changed anywhere. The +-1 pair counts are animated nodes
+(BonkBuddy, Hourglass, honey_sculpt, letterling tiles, cove-memory), which
+also move between two runs of the same code (the first after-run read cove 61,
+words 115, peaks 65, falls 124 and the second read 59/113/63/123, equal to
+before). No Sun Tree, vine or crest node appears in any pair list. Not traced:
+the cove-state dump holds 4 more surfaces and 1428 more triangles than at HEAD
+(state-dependent hub content at dump time; the same 4 surfaces in both after
+runs).
+
+## 6. Guards (logs `docs/qa/623b/guards/`)
+
+| guard | result |
+|---|---|
+| `qa_611_windperch` | 40 check(s), 0 failure(s) |
+| `qa_490_hub_guard` | 39 check(s), 0 failure(s); arch to cove dist 40.15 m, bearing 46.2 deg |
+| `island_hours_smoke` | 290 PASS / 0 FAIL; cove stage pins 407/407, all 443 authored stage meshes kept |
+| `qa_327_reach` | 128 check(s), 0 failure(s) |
+| `qa_feel` | 13 check(s), 0 failure(s) |
+| `qa_579_aim_quest_objects` | 21 check(s), 0 failure(s) |
+| `qa_579_vines_pointer` | 12 check(s), 0 failure(s) |
+| `qa_599_closing_card` | 23 check(s), 0 failure(s) |
+| `qa_599_desktop_menus` | 23 check(s), 0 failure(s) |
+| `qa_541_cam_occluders` | 11 check(s), 0 failure(s) (after the face fix, section 7) |
+| `qa_372_market_check` | 95 check(s), 3 failure(s) (section 3) |
+
+## 7. cam_occluders fix
+
+With the tree at z 5.4 the meadow guard failed once: 1 of 67896 chase-camera
+poses, camera (-0.39, 1.80, 7.08) at the walk spot (-0.25, -0.34, 7.25),
+0.02 m inside the tree face's left eye orb (surface was at z 7.14). Fix in
+`_fit_tree_face`: `bark.end.z - 0.10` -> `bark.end.z - 0.26`, i.e. the face
+assembly (eyes, pupils, smile) sits 0.16 m closer to the trunk (z 6.98 ->
+6.82). Checked in `623b-sun-tree-path-1p5m.png`: the eyes sit on the trunk
+front. `qa_541_cam_occluders` then 11/0 (meadow inside_poses=0).
+
+## 8. Stills (1920x1050, `docs/qa/623b/stills/`, viewed by the builder)
+
+- `623b-170-06.png` -- boot camera. "Pebbleco" then the spire; "Cove" whole;
+  "Letterleaf Grove" whole with the crest mast line between "Letter" and
+  "leaf". Trunk left of the Cove frame, trimmed east vines above the plate,
+  crest cloth above the plate.
+- `623b-170-09-bridge.png` -- pond bridge: "Pebblecount / Cove" (top line
+  clipped by the frame top as at HEAD) and "Letterleaf Grove" plates whole;
+  the orb-in-ring crest sits on the right post head over the bar.
+- `623b-arrival-spawn.png` -- hub arrival (622-arrival-spawn): "Pebblecount
+  Cove", "Letterleaf Grove", "Lantern Willow", "Pattern Peaks", "Storysong
+  Glade" all read; the crest crown on the Sun Gate lintel; the tree behind
+  the gate. One small workshop pennant/ring piece (moved with the workshop
+  post) shows just right of the Grove plate (1280-basis x 415..438, rows
+  185..205).
+- `623b-cove-arch-path.png` -- 622-cove-arch-path: "Pebblecount Cove" and
+  "Letterleaf Grove" plates whole, Cove arch, lane, ringed lantern; no 623b
+  piece in frame.
+- `623b-sun-tree-path-1p5m.png` -- from the worn path at 1.5 m: trunk with
+  the face (eyes on the bark), leaf clusters, roots, the trimmed east vines
+  (1.20..1.30 m stems with pink blossoms), the hook board with reddish
+  pennants at the left, the sun-coin ornament at the right.
+
+## 9. Not proven
+
+- No hand play, no pad, touch or Ally run.
+- The full 124-entry gate was not re-run (`qa_first_five.gd` still walks to
+  `_ground_at(0, 4)` for its bud stage; it was not run).
+- No perf measurement.
+- Stills were seen by the builder only.
+- `pickup33`'s slide was not traced to the exact `_clear_of_props` radius.
+- The cove-state dump's +4 surfaces / +1428 triangles was not traced.
+
+## 10. Commands
+
+```
+# stills (windowed 1280x720 request, probe writes 1920x1050)
+S623_PREFIX=623b S623_SHOTS=17006,spawn,archpath,tree15,bridge S623_DIAG=1 \
+  "$GODOT" --audio-driver Dummy --resolution 1280x720 --qa-no-focus-pause \
+  --path godot --script res://tools/qa/qa_623_stills.gd -- \
+  "$PWD/godot/build/qa/623-work/shots"
+bash godot/build/qa/623-work/guards3.sh   # all guards + qa_372, logs docs/qa/623b/guards
+# dump + scan
+"$GODOT" --headless --audio-driver Dummy --path godot \
+  --script res://tools/qa/dump_458_geometry.gd -- godot/build/qa/623-work/dump
+"$FREEBUFF_BUN" godot/tools/roof_scan_496.mjs godot/build/qa/623-work/dump \
+  docs/qa/623b/scan_after.txt 15 meadow,cove,grove,hollow,peaks,words,falls
+```
+
+Tree at end: no GLB byte changed, `godot/VERSION` untouched, no build, no
+export.

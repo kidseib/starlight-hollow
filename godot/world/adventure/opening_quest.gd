@@ -663,7 +663,7 @@ func current_position() -> Vector3:
 		if is_instance_valid(node):
 			return node.global_position
 		return _beam_point(spec)
-	return Vector3(0, 0, 4)
+	return Vector3(0, 0, 5.4)
 
 
 func _marker_lift() -> float:

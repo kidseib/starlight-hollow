@@ -55,6 +55,8 @@ func _scenario() -> void:
 		await _shot_arch(tree, prefix + suffix, Vector2(-20.4, 2.0), Vector3(-31.2, 4.63, -6.3), 76.0, "cove-arch-path")
 	if want.has("archwalk"):
 		await _shot_arch(tree, prefix + suffix, Vector2(-23.5, 2.0), Vector3(-29.0, 1.25, 2.23), 70.0, "cove-arch-walk")
+	if want.has("tree15"):
+		await _shot_tree15(tree, prefix + suffix)
 	if want.has("bridge"):
 		await _shot_bridge(tree, prefix + suffix)
 	if want.has("crown"):
@@ -180,6 +182,59 @@ func _diag(tag: String) -> void:
 						wp.x, wp.y, wp.z, sp.x, sp.y, d])
 
 
+func _w2(cam: Camera3D, wp: Vector3) -> Vector2:
+	var s: Vector2 = cam.unproject_position(wp)
+	return Vector2(s.x * 1920.0 / 1185.0, s.y * 1050.0 / 648.0)
+
+
+func _proj(cam: Camera3D) -> void:
+	# S623_PROJ="x,z;x,z;..." (plan positions): projected window box of the
+	# market lantern spire there (local half-width 1.30 at the eave y 5.52,
+	# 1.16 at the eave drops y 5.04, 0.915 at the banner hem y 4.19, 0.25 at
+	# the shaft). Window coordinates are 1920x1050.
+	for a in game.island.portals:
+		if String(a.get_meta("destination", "")) in ["cove", "grove"]:
+			var pl: MeshInstance3D = a.get_meta("title_plate", null) as MeshInstance3D
+			if pl != null:
+				var c: Vector3 = pl.global_position
+				var r: Vector3 = cam.global_transform.basis.x
+				var u: Vector3 = cam.global_transform.basis.y
+				var p0 := _w2(cam, c)
+				var rx: float = absf(_w2(cam, c + r * 5.63).x - p0.x)
+				var ry: float = absf(_w2(cam, c + u * 3.16).y - p0.y)
+				print("V623_PL %s at=(%.3f,%.3f,%.3f) box=[%.1f..%.1f, %.1f..%.1f]" % [
+					String(a.get_meta("destination")), c.x, c.y, c.z, p0.x - rx, p0.x + rx, p0.y - ry, p0.y + ry])
+	var proj := OS.get_environment("S623_PROJ")
+	if proj.is_empty():
+		return
+	for pair in proj.split(";"):
+		var parts := pair.split(",")
+		if parts.size() < 2:
+			continue
+		var sx := float(parts[0])
+		var sz := float(parts[1])
+		var gy: float = float(game.world.height_at(sx, sz))
+		var txt := ""
+		for band in [[1.30, 5.52, 6.56, "roof"], [1.16, 5.04, 5.20, "drop"], [0.915, 4.13, 5.49, "banner"], [0.25, 0.0, 4.90, "shaft"]]:
+			var hw: float = float(band[0])
+			var y0: float = float(band[1])
+			var y1: float = float(band[2])
+			var x0 := 1e9
+			var x1 := -1e9
+			var r0 := 1e9
+			var r1 := -1e9
+			for szs in [-1.0, 1.0]:
+				for sxs in [-1.0, 0.0, 1.0]:
+					for yy in [y0, y1]:
+						var p := _w2(cam, Vector3(sx + sxs * hw, gy + yy, sz + szs * hw))
+						x0 = minf(x0, p.x)
+						x1 = maxf(x1, p.x)
+						r0 = minf(r0, p.y)
+						r1 = maxf(r1, p.y)
+			txt += " %s x=%.0f..%.0f rows=%.0f..%.0f" % [String(band[3]), x0, x1, r0, r1]
+		print("V623_SP (%.2f,%.2f) ground=%.3f%s" % [sx, sz, gy, txt])
+
+
 func _bbox_screen(cam: Camera3D, tag: String, node: Node3D, mn: Vector3, mx: Vector3) -> void:
 	var x0 := 1e9
 	var x1 := -1e9
@@ -216,6 +271,7 @@ func _shot_17006(name: String) -> void:
 	if OS.get_environment("S623_DIAG") == "1":
 		_world_list()
 		_diag("17006")
+	_proj(explorer.camera)
 	_apply_hide()
 	await _capture(name + "-170-06")
 	print("V623_STILL %s-170-06 window=%s cam=(%.5f,%.5f,%.5f) child=(%.4f,%.4f,%.4f) fov=%.1f yaw=%.4f" % [
@@ -252,8 +308,14 @@ func _shot_arch(tree: Node, name: String, at: Vector2, target: Vector3, fov: flo
 
 
 func _shot_bridge(tree: Node, name: String) -> void:
-	root.size = Vector2i(1280, 720)
+	# Same free camera as boot still 170-09 (621a-bridge): from the bridge deck
+	# toward the far-bank gate, fov 72, 1920x1050.
+	root.size = Vector2i(W, H)
 	await _frames(4)
+	var lantern: Node = game.find_child("BridgeLantern", true, false)
+	if is_instance_valid(lantern):
+		var ln: Node = lantern.get_parent().get_parent()
+		ln._apply_bridge_lantern(true, false)
 	var meadow_node: Node = game.world
 	var gate: Vector3 = meadow_node.arch_point()
 	var toward_deck := Vector3(PondBridgeFrame.CENTRE.x - gate.x, 0.0, PondBridgeFrame.CENTRE.z - gate.z).normalized()
@@ -265,7 +327,18 @@ func _shot_bridge(tree: Node, name: String) -> void:
 	var eye_a: Vector3 = gate + toward_deck * 7.8
 	eye_a.y = stand.y + 2.9
 	var target_a := Vector3(gate.x, float(meadow_node.height_at(gate.x, gate.z)) + 1.1, gate.z)
-	await _shot(tree, eye_a, target_a, "%s-bridge" % name, 72.0)
+	await _shot(tree, eye_a, target_a, "%s-170-09-bridge" % name, 72.0)
+
+
+func _shot_tree15(tree: Node, name: String) -> void:
+	# Player eye height (1.5 m) on the worn path south of the Star Tree, looking
+	# at the tree: shows the trunk, face, workshop board/ornaments and vines.
+	root.size = Vector2i(W, H)
+	await _frames(4)
+	var at := Vector2(1.1, 11.0)
+	var eye := Vector3(at.x, float(game.world.height_at(at.x, at.y)) + 1.5, at.y)
+	var target := Vector3(0.0, float(game.world.height_at(0.0, 5.4)) + 3.1, 5.4)
+	await _shot(tree, eye, target, "%s-sun-tree-path-1p5m" % name, 70.0)
 
 
 func _shot_crown(tree: Node, name: String) -> void:

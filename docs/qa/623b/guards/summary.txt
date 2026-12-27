@@ -1,0 +1,12 @@
+windperch mode=headless exit=0 secs=13 QA qa_611_windperch: 40 check(s), 0 failure(s) PASS=40 FAIL=0 
+hub_guard mode=headless exit=0 secs=5  PASS=0 FAIL=0 Hub clarity guard: 39 check(s), 0 failure(s) 
+island_hours mode=headless exit=0 secs=25  PASS=290 FAIL=0 island_hours_smoke.gd:39) island_hours_smoke.gd:919) island_hours_smoke.gd:43) island_hours_smoke.gd:919) island_hours_smoke.gd:489) island_hours_smoke.gd:919) 
+reach mode=headless exit=0 secs=221 QA qa_327_reach: 128 check(s), 0 failure(s) PASS=128 FAIL=0 
+feel mode=window exit=0 secs=47 QA qa_feel: 13 check(s), 0 failure(s) PASS=13 FAIL=0 
+aim mode=window exit=0 secs=38 QA qa_579_aim_quest_objects: 21 check(s), 0 failure(s) PASS=21 FAIL=0 
+vines mode=window exit=0 secs=26 QA qa_579_vines_pointer: 12 check(s), 0 failure(s) PASS=12 FAIL=0 
+closing mode=window exit=0 secs=32 QA qa_599_closing_card: 23 check(s), 0 failure(s) PASS=23 FAIL=0 
+menus mode=window exit=0 secs=51 QA qa_599_desktop_menus: 23 check(s), 0 failure(s) PASS=23 FAIL=0 
+cam_occluders mode=window exit=1 secs=139 QA qa_541_cam_occluders: 11 check(s), 1 failure(s) PASS=10 FAIL=0 
+qa_372 mode=window exit=1 secs=23 QA qa_372_market_check: 95 check(s), 3 failure(s) PASS=92 FAIL=0 
+GUARDS_DONE

@@ -2141,7 +2141,7 @@ func _physics_process(delta: float) -> void:
 				star_finale.honey = island.honey if is_instance_valid(island) else null
 				star_finale.player = explorer
 				star_finale.approach(explorer.global_position, explorer.reduced_motion)
-			elif explorer.position.distance_to(Vector3(0, 0, 4)) < 8.0:
+			elif explorer.position.distance_to(Vector3(0, 0, 5.4)) < 8.0:
 				_wake_star_tree()
 
 
@@ -2294,7 +2294,7 @@ func _fly_star_home() -> void:
 		star_target.collision_mask = 0
 	var flight := create_tween()
 	flight.set_parallel(true)
-	flight.tween_property(star_reward, "position", Vector3(0, 5.9, 4.0), 1.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	flight.tween_property(star_reward, "position", Vector3(0, 5.9, 5.4), 1.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	flight.tween_property(star_reward, "scale", Vector3.ONE * 0.35, 1.15)
 	flight.chain().tween_callback(func() -> void:
 		if is_instance_valid(star_reward):
@@ -2994,7 +2994,7 @@ func _add_restore_motes(calm: bool) -> void:
 	mote.material = Scenery.material(Color("#fff1bd"), 1.6)
 	motes.mesh = mote
 	add_child(motes)
-	motes.global_position = Vector3(0, 5.2, 4.0)
+	motes.global_position = Vector3(0, 5.2, 5.4)
 	motes.emitting = true
 	motes.finished.connect(motes.queue_free)
 
@@ -3866,7 +3866,7 @@ func _guide(speak := true, from_replay := false) -> void:
 			navigation = star_reward.global_position if is_instance_valid(star_reward) else Vector3(0, 0, 9.6)
 			line = catalog.finale.lines.seed_carried
 		elif not progress.opening_ready() and progress.stars.is_empty() and not progress.island_unlocked("grove"):
-			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 4)
+			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 5.4)
 			line = opening.guide_line() if is_instance_valid(opening) else catalog.lines.explore
 		elif progress.stars.size() == catalog.star_order.size():
 			navigation = Vector3(0, 0, 5)
@@ -4286,7 +4286,7 @@ func _add_grove_trail(portal: Vector3) -> void:
 	var gold := Scenery.material(Color("#ffd98b"), 1.1)
 	for i in 13:
 		var t := float(i) / 12.0
-		var at := Vector3(0, _ground_at(0, 4) + 0.35, 4).lerp(portal + Vector3.UP * 0.45, t)
+		var at := Vector3(0, _ground_at(0, 5.4) + 0.35, 5.4).lerp(portal + Vector3.UP * 0.45, t)
 		at.y = _ground_at(at.x, at.z) + 0.45
 		var mote := Scenery.orb(grove_trail, 0.20, at + Vector3.UP * 0.22, gold)
 		mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -4318,7 +4318,7 @@ func _limb(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface: M
 func _add_honey_nest() -> void:
 	honey_nest = Node3D.new()
 	honey_nest.name = "HoneyNest"
-	honey_nest.position = Vector3(2.8, 2.52, 5.6)
+	honey_nest.position = Vector3(2.8, 2.52, 7.0)
 	add_child(honey_nest)
 	var twig := Scenery.material(Color("#6b4933"), 0.0)
 	var bark := Scenery.material(Color("#76543a"), 0.0)
@@ -4509,7 +4509,7 @@ func _add_tree_sockets() -> void:
 	tree_light = OmniLight3D.new()
 	add_child(tree_light)
 	meadow_extras.append(tree_light)
-	tree_light.position = Vector3(0, 5.8, 4)
+	tree_light.position = Vector3(0, 5.8, 5.4)
 	tree_light.light_color = Color("#ffd09c")
 	tree_light.light_energy = 3.0
 	tree_light.omni_range = 25.0
@@ -4517,7 +4517,7 @@ func _add_tree_sockets() -> void:
 
 func _add_tree_crown() -> void:
 	var crown := Node3D.new()
-	crown.position = Vector3(0, 4.7, 4.0)
+	crown.position = Vector3(0, 4.7, 5.4)
 	add_child(crown)
 	meadow_extras.append(crown)
 	var glow := Scenery.material(Color("#ffe6a6"), 1.4)
@@ -4883,7 +4883,7 @@ func _add_moon_trail() -> void:
 func _add_festival_lights() -> void:
 	festival_lights = Node3D.new()
 	add_child(festival_lights)
-	festival_lights.position = Vector3(0, 5.8, 4.0)
+	festival_lights.position = Vector3(0, 5.8, 5.4)
 	var glow := Scenery.material(Color("#ffe6a6"), 1.6)
 	for i in 18:
 		var angle := TAU * i / 18.0

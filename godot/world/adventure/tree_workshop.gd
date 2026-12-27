@@ -26,7 +26,10 @@ func _ready() -> void:
 	var wood := Scenery.material(Color("#83546a"))
 	var bronze := Scenery.material(Color("#ffc487"), 0.21)
 	var stone := Scenery.material(Color("#8a748e"))
-	var base := Vector3(0, 0, 9.5)
+	# 623b: the Star Tree moved north z 4.0 -> 5.4; the hook board (5.5 m north of it),
+	# the hung ornaments (0.28 m in front of the trunk) and the lamp ring move
+	# with it.
+	var base := Vector3(0, 0, 10.9)
 	var models := preload("res://assets/models/ornaments.glb").instantiate() as Node3D
 	add_child(models)
 	for i in catalog.hub.ornaments.size():
@@ -45,7 +48,7 @@ func _ready() -> void:
 		var icon := Scenery.picture(hook, catalog.glyph(item.icon), 0.77, Vector3(0, 0, 0.195))
 		ornaments[item.id] = icon
 		var decoration := models.find_child("Ornament-%s" % item.id, true, false) as Node3D
-		decoration.position = Vector3((i - 2.5) * 0.72, 2.48 + 0.38 * (i % 2), 5.69)
+		decoration.position = Vector3((i - 2.5) * 0.72, 2.48 + 0.38 * (i % 2), 7.09)
 		decoration.scale *= 1.42
 		hung_models[item.id] = decoration
 	var shelf := Node3D.new()
@@ -77,7 +80,7 @@ func _ready() -> void:
 		souvenir.scale = Vector3(0.8, 1.2, 0.7)
 		relics[spec.id] = souvenir
 		var angle: float = TAU * i / catalog.hub.keepsakes.size()
-		var point := Vector3(cos(angle) * 7.1, 1.0, 4 + sin(angle) * 7.1)
+		var point := Vector3(cos(angle) * 7.1, 1.0, 5.4 + sin(angle) * 7.1)
 		var lamp := Node3D.new()
 		add_child(lamp)
 		lamp.position = point

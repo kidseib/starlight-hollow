@@ -4,9 +4,9 @@ extends Node3D
 signal finished
 
 const TITLE_POS := Vector3(0.0, 3.5, 30.0)
-const TITLE_LOOK := Vector3(0.0, 3.2, 4.0)
+const TITLE_LOOK := Vector3(0.0, 3.2, 5.4)
 const REVEAL_POS := Vector3(2.2, 2.8, 21.0)
-const REVEAL_LOOK := Vector3(0.0, 4.2, 4.0)
+const REVEAL_LOOK := Vector3(0.0, 4.2, 5.4)
 
 var camera: Camera3D
 var catalog: AdventureContent
