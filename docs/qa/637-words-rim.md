@@ -200,6 +200,89 @@ with `--headless --check-only`, exit 0):
   story flag, disk checkpoint, reload keeps it, a lit lamp cannot pay twice.
   The payoff check text now says "A real hold pays off the second ask".
 
-Not run: `qa_opening_loop` itself. It needs the quiet host; run it after High's
-11.111 build stops. Everything in section 5 about the loop probe stays as
-measured on the loaded host.
+Not run at that commit: `qa_opening_loop` itself. It needs the quiet host; run
+it after High's 11.111 build stops. Everything in section 5 about the loop
+probe stays as measured on the loaded host. The quiet-host run is in section 9.
+
+## 9. Quiet-host run of `qa_opening_loop` (27 December 2026)
+
+Run once, alone, on `636-onboarding` at commit
+`08e6b3543854433548a562ecb87fdcecf3489d6d` (the tree with the re-pinned
+chapter-2 probe and the hold-E lantern code). Checked first: `tasklist
+/FI "IMAGENAME eq Godot*"` reported no Godot task running. The sealed 11.111
+build, the Desktop and the stamped clone were not touched.
+
+- Started about 20:27 UTC, finished **2026-12-27 20:30:01 UTC**, 165 s wall
+  (probe self-report 160 s).
+- Exact command (windowed, D3D12, 1200x690, Dummy audio driver):
+  `STARLIGHT_QA_TAG=after637 /c/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe --audio-driver Dummy --rendering-driver d3d12 --windowed --resolution 1200x690 --qa-no-focus-pause --path /c/Users/error/freebuff/projects/StarlightHollow/build/worktrees/636-onboarding/godot --script res://tools/qa/qa_opening_loop.gd`
+- Log: `logs/opening_loop-quiet-host.log`, summary
+  `logs/opening_loop-quiet-host-summary.txt`.
+- Result: **exit 1, 36 checks, 4 failures** (32 `PASS:` lines, 4 `ERROR: FAIL:`
+  lines). Log line: `QA qa_opening_loop: 36 check(s), 4 failure(s), 160 s`.
+
+### What passed now
+
+- Chapter 1 is green: popup, walk, payoff without a button
+  (`LANTERN_AT_DEST ... lit=true payoff=true player=(-33.89, -0.31, -25.38)`),
+  payoff +5 s handoff (3 checks), disk checkpoint (2 checks), cold-start
+  chapter-1 time **85.8 s** (`OPENING_LOOP_SIM seconds=76.7 wall=85.8 gap=9.1`),
+  route checks (14 interactions, max step 0.11 m, 0 fall rescues, 0 forced
+  frames).
+- The re-pinned chapter-2 section passes its hold and payoff half:
+  `Approaching the little lantern triggers the second ask` PASS;
+  `Standing at the lantern escalates to a hint without a second action` PASS;
+  hint caption pinned and equal to
+  `Point at the little lantern and hold E. Keep your hand there until it catches.`
+  PASS; `A real hold pays off the second ask` PASS; first sleeping sky lantern
+  awake PASS; `awake 1 of 2` PASS; story flag, disk checkpoint, reload and
+  "cannot pay twice" PASS. `CHAPTER2: seconds=136.5 ask=true ask_visible=false
+  hint=true hint_visible=true payoff=true`.
+- `The destination is projected on screen at spawn`: **PASS**,
+  `DESTINATION_SPAWN: visible=true screen=(336,76) rect=true frustum=true
+  behind=false occluded=false`.
+- `The probe reached its own end` / route ledger pass (no abort).
+
+### The 4 remaining reds (measured, left red, no tolerance tuned)
+
+1. **Projection at the first and second third** (pre-existing drift on the
+   unchanged sky target, same as section 5):
+   - first third: `DESTINATION_ONE-THIRD_GROVE: visible=false screen=(320,757)
+     rect=false frustum=false behind=false occluded=false` — red.
+   - second third: `DESTINATION_TWO-THIRDS_WORDS: visible=false
+     screen=(319,759) rect=false frustum=false behind=false occluded=false` —
+     red.
+   - Both points project at y ≈ 757–759, below the 690-pixel-high window, so
+     they are off screen at those checkpoints. The probe still expects them on
+     screen; `destination={"one-third Grove":false,"spawn":true,"two-thirds
+     Words":false}`. Same red as 636, not caused by 637.
+2. **Chapter-2 ask caption**: `The second ask is visible in words on screen`
+   FAIL — after the bounded 300-frame wait the caption read
+   `Choose a glowing arch. Each one leads somewhere new.` instead of
+   `This little lantern is dark too. Point at it and hold, and its light will
+   climb up to the sleeping one.` The ask itself fired (`asked_once=true`) and
+   the hint later showed and escalated; only the ask text was not on screen
+   when the probe looked (an ambience line took the caption). Left red.
+3. **Payoff frame budget**: `The lit payoff has no frame over budget (max
+   660.1 ms)` FAIL — `PAYOFF_FRAME max=660.13 over_budget=3 samples=624`, with
+   `FRAME_SLOW ms=660.13 process=15.80 draws=121 ... zone=words lit=true
+   payoff=true`. Budget is 22.2 ms (45 fps). This is now a quiet-host
+   measurement, so the number is usable: the payoff frame really is 660 ms, and
+   3 lit frames are over budget.
+
+### Payoff audio-step number on the quiet host (usable, still red)
+
+`PAYOFF_COST write=1.88 lit=0.19 audio=635.44 line=1.67 guide=0.03 ms`;
+`PERF payoff total=641.0 write=1.9 lit=0.2 audio=635.4 line=1.7 guide=0.0
+ring=1.8`. With no other Godot build running, the audio step is still
+**635.4 ms** of the 660 ms frame — the same shape as the 11.22 stall that
+prewarming the Words theme and ambience fixed (was 583.8 ms then, brought to
+0.4 ms). So the payoff number is usable and **still red**; the budget was not
+tuned and no code was changed. It was not investigated further in this turn.
+
+### Device paths the 1.1 s hold covers
+
+- **Keyboard: proven by this run.** The probe holds real `KEY_E` for
+  `HOLD_TIME + 0.5` s on the paper and the lantern paid.
+- **Pad and touch: not proven.** No controller or touch input was used. The
+  probe drives the keyboard path only; the pad/touch hold path was not run.
