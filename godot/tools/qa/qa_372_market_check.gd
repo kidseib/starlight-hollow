@@ -584,7 +584,17 @@ func _scenario() -> void:
 		_check(lant_min > 1.5, "the spire keeps clear of the dark lantern (%.2f m)" % lant_min)
 		_check(bell_min > 1.5, "the spire keeps clear of the market bell (%.2f m)" % bell_min)
 
-	# ---- 4. No new collider, area, light, ZapTarget, script, shadow -----------
+	# ---- 4. Bodies, area, light, ZapTarget, script, shadow ---------------------
+	# 627c: the spire half of this check used to read "MarketLanternSpire adds no
+	# collider, Area3D, ZapTarget, light or script" and demanded zero
+	# CollisionShape3D under the spire. It was written in piece 372 when the
+	# spire had none; piece 541 added the camera occluder (layer 128) and 627b
+	# the play footprint (layer 1, r 0.480, h 0.460), so the old demand can
+	# never pass again. Re-pinned to today's intent: exactly two bodies under
+	# the spire, the play footprint on layer 1 (cylinder r 0.480, h 0.460, axis
+	# up, base on the ground at the spire's own origin, centred on its axis)
+	# and the camera occluder on layer 128, and no other body, Area3D,
+	# ZapTarget, light or script. MarketSpiceJars keeps the old wording.
 	for nm in ["MarketLanternSpire", "MarketSpiceJars"]:
 		var node: Node = world.find_child(nm, false, false)
 		if node == null:
@@ -613,8 +623,50 @@ func _scenario() -> void:
 				no_shadow = false
 		print("AUD372_NEW %s bodies=%d areas=%d zaps=%d lights=%d scripts=%d geoms=%d no_shadow=%s" % [
 			nm, bodies, areas, zaps, lights, scripts, geoms.size(), str(no_shadow)])
-		_check(bodies == 0 and areas == 0 and zaps == 0 and lights == 0 and scripts == 0,
-			"%s adds no collider, Area3D, ZapTarget, light or script" % nm)
+		if nm == "MarketLanternSpire":
+			# 627c: count shapes per layer and check the two bodies the spire carries today.
+			var shapes: Array = node.find_children("*", "CollisionShape3D", true, false)
+			var per_layer: Dictionary = {}
+			var body_set: Dictionary = {}
+			var play_ok := false
+			var cam_ok := false
+			var play_desc := "none"
+			var cam_desc := "none"
+			var spire_origin: Vector3 = (node as Node3D).global_position
+			for sc in shapes:
+				var cs := sc as CollisionShape3D
+				var par: Node = cs.get_parent()
+				if not (par is StaticBody3D) or cs.shape == null:
+					continue
+				var body := par as StaticBody3D
+				body_set[body] = true
+				per_layer[body.collision_layer] = int(per_layer.get(body.collision_layer, 0)) + 1
+				if body.get_script() != null:
+					continue
+				if body.collision_layer == 1 and body.collision_mask == 0 and cs.shape is CylinderShape3D:
+					var cyl := cs.shape as CylinderShape3D
+					var up: Vector3 = cs.global_transform.basis.y.normalized()
+					var bottom_gap: float = cs.global_position.y - cyl.height * 0.5 - spire_origin.y
+					var axis_xy: float = Vector2(cs.global_position.x - spire_origin.x, cs.global_position.z - spire_origin.z).length()
+					play_desc = "%s %s r=%.3f h=%.3f centre=%s bottom_gap=%.4f axis_xy=%.4f up_dot=%.4f" % [
+						body.name, cs.shape.get_class(), cyl.radius, cyl.height, _v(cs.global_position), bottom_gap, axis_xy, up.dot(Vector3.UP)]
+					play_ok = absf(cyl.radius - 0.480) <= 0.0005 and absf(cyl.height - 0.460) <= 0.0005 and absf(bottom_gap) <= 0.005 and axis_xy <= 0.005 and up.dot(Vector3.UP) >= 0.9999
+				elif body.collision_layer == 128 and body.collision_mask == 0 and not (cs.shape is CylinderShape3D):
+					cam_desc = "%s %s" % [body.name, cs.shape.get_class()]
+					cam_ok = true
+			var l1: int = int(per_layer.get(1, 0))
+			var l128: int = int(per_layer.get(128, 0))
+			var other_layers := 0
+			for k in per_layer:
+				if int(k) != 1 and int(k) != 128:
+					other_layers += int(per_layer[k])
+			print("AUD372_SPIRE_BODIES shapes=%d bodies=%d layer1_shapes=%d layer128_shapes=%d other_layer_shapes=%d play=[%s] cam=[%s] areas=%d zaps=%d lights=%d scripts=%d" % [
+				shapes.size(), body_set.size(), l1, l128, other_layers, play_desc, cam_desc, areas, zaps, lights, scripts])
+			_check(shapes.size() == 2 and body_set.size() == 2 and l1 == 1 and l128 == 1 and other_layers == 0 and play_ok and cam_ok and areas == 0 and zaps == 0 and lights == 0 and scripts == 0,
+				"MarketLanternSpire has exactly two bodies: one play footprint on layer 1 (cylinder r 0.480, h 0.460, base on the ground) and one camera occluder on layer 128, and no other body, Area3D, ZapTarget, light or script")
+		else:
+			_check(bodies == 0 and areas == 0 and zaps == 0 and lights == 0 and scripts == 0,
+				"%s adds no collider, Area3D, ZapTarget, light or script" % nm)
 		_check(not geoms.is_empty() and no_shadow, "%s geometry casts no shadow (%d nodes)" % [nm, geoms.size()])
 
 	# ---- 5. Spice jar family, fixed spots and RNG seed ------------------------

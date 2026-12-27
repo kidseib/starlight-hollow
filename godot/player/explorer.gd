@@ -1911,10 +1911,18 @@ func _update_chase_camera(delta: float) -> void:
 		query.collision_mask = 1 | CAMERA_OCCLUDER_LAYER
 		query.exclude = [get_rid()]
 		query.transform = Transform3D(Basis(), head)
-		query.motion = desired - head
-		var cast := space.cast_motion(query)
-		if cast.size() > 0:
-			cast_safe = clampf(cast[0], 0.0, 1.0)
+		# 627: a concave cast that starts in contact reports no hit, so a head
+		# inside or against an object without a play collider (the bridge gate
+		# posts, the market spire, the arch legs) let the arm run straight through
+		# it. Test the start sphere first: if it already overlaps, the camera
+		# sits in the head (fully blocked below) for this tick.
+		if not space.intersect_shape(query, 1).is_empty():
+			cast_safe = 0.0
+		else:
+			query.motion = desired - head
+			var cast := space.cast_motion(query)
+			if cast.size() > 0:
+				cast_safe = clampf(cast[0], 0.0, 1.0)
 	# 489: pull in at once, ease back out. A wall that suddenly crosses the arm
 	# still shortens it on the same tick, so the camera never enters geometry;
 	# when the post clears, the arm grows back smoothly instead of snapping.

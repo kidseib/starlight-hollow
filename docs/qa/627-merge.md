@@ -1,0 +1,82 @@
+# 627 merge into `godot-development`
+
+Date: 27 December 2026. Branch: `godot-development` (start HEAD `fe9412b`, equals `origin/godot-development`).
+Merged branch: `627-camera-clear` (local only, no remote), commits `4ea962a`, `76bec42`, `1217936`, `38a9753` on top of `1f0698c`.
+Merge commit: this commit (`git log -1 --format=%H`; parents `fe9412b` + `38a9753`; merge base `760ec28`).
+`godot/VERSION` untouched (`godot-alpha.11.75`). No check was edited to make the merge pass. The only check diffs in the merge are the two that belong to the branch being merged (`qa_372_market_check.gd` spire body re-pin, `qa_327_reach.gd` HUD prompt wait); they came in as branch content and were not reverted.
+Working tree after commit: clean except the three pre-existing untracked `.uid` files (`qa_617_stills.gd.uid`, `qa_623_stills.gd.uid`, `qa_623d_pickups.gd.uid`).
+
+## 1. Conflict resolution
+
+`git merge --no-ff --no-commit 627-camera-clear` reported "Automatic merge went well"; there were no textual conflicts. `git diff HEAD` of the merge adds only 627's 19 files; 625's and 630's main-line content is kept.
+
+`godot/player/explorer.gd` keeps both intents:
+
+- **627** (`_update_chase_camera`): the 0.22 m `_cam_sphere` is tested at the head with `space.intersect_shape(query, 1)` on mask `1 | 128` before `cast_motion`; if it overlaps, `cast_safe = 0.0` (existing fully-blocked path: camera sits at the head, body hides); otherwise the old cast runs.
+- **630**: `_chase_started = false` in `_begin_grab`; `if third_person: _update_chase_camera(delta)` on the `grab_state > 0` branch and on the jump-led grab tick; `GROUND_ACCEL := 78.0`, `GROUND_FRICTION := 110.0` unchanged.
+
+How the two fixes interact: 630's calls run `_update_chase_camera` on every grab/pull_up tick in third person, so 627's head-overlap test is active during a grab too. If the head sphere overlaps, `_cam_safe` goes to 0 and the camera takes the blocked path for that tick; when the grab clears it, `_chase_started` reset still makes the camera restart at the new target (`_begin_grab`), and the arm eases out at `CAM_EXTEND_RATE` (3.5). Neither fix removes or reorders the other's code. The merge did not alter any camera constant.
+
+## 2. Smoke on the merged working tree
+
+Logs: `godot/build/qa/627-merge/` (runner `godot/build/qa/run_627_smoke.sh`, untracked build folder).
+`GODOT=.toolchain/Godot_v4.7.2-stable_win64_console.exe`. Headless: `--headless --audio-driver Dummy --path godot --script res://tools/qa/<probe>.gd`. Windowed: `--path godot --rendering-driver d3d12 --resolution 1280x720 --audio-driver Dummy --qa-no-focus-pause --script res://tools/qa/<probe>.gd`. Boot: `--path godot --rendering-driver d3d12 --resolution 1280x720 --audio-driver Dummy --quit-after 360`.
+
+| probe | mode | checks / failures | exit | notes |
+|---|---|---|---|---|
+| `qa_627_camera_clear` | headless | 4 / 0 | 0 | 111 s |
+| `qa_627b_gaps` | headless | 20 / 0 | 0 | 26 s |
+| `qa_372_market_check` | windowed D3D12 | 94 / 0 | 0 | 14 s. A headless run first read 94 / **5** (all `MarketSpiceJars`: 0 of 16 matched, `AUD372_RNG max_err=19.891750`, path/pad/height/base checks); under the dummy renderer `mm.get_instance_transform(i)` returned identity, not the built transforms. Re-run windowed: all 16 jars matched and the re-pinned spire body check passed. The 625 guard log is also a windowed run. `qa_372_market_check` must be run windowed. |
+| `qa_327_reach` | headless | 128 / 0 | 0 | 219 s; 126/126 taken |
+| `qa_541_cam_occluders` | headless | 11 / 1 | 1 | cove only, see §3 |
+| `qa_541_cam_occluders` | headless | 11 / 0 on the 627 branch record | — | branch content, not this tree |
+| `qa_third_person` | headless | 53 / 0 | 0 | 29 s |
+| `qa_feel` | windowed D3D12 | 13 / 1 | 1 | **RED, new on merge**: `the camera settles a sharp turn in 1617 ms` (repeat 1621 ms; bar < 600 ms), see §4 |
+| `qa_629_movement` | headless | `M629 DONE` | 0 | START t90 83 ms, top 6.80 m/s, STOP 67 ms / 0.157 m, M630 stop rows 25/50/75/100 % all reached |
+| plain D3D12 windowed boot (`--quit-after 360`) | windowed D3D12 | — | 0 | `D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics`, `OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)` |
+
+## 3. `qa_541_cam_occluders` baseline settled
+
+Exactly one check fails on the merged tree:
+
+- **cove**, check `cove: the chase camera enters no solid scenery mesh`: 2 poses inside, 2 spots (`G541 cove spots=3289 poses=78936 ... inside_poses=2 inside_spots=2 meshes=2`). First sample: spot `(-22.75, 0.87, -27.25)`, cam `(-21.90, 4.12, -23.25)`, dist 0.048, mesh `@Node3D@9267/cove-more/@StaticBody3D@9523/@Node3D@9524/@MeshInstance3D@9525` — a `cove-more` prop with no `CameraOccluder` body. This is the same cove-more prop that fails at HEAD; only the auto node ids shift (+7 from the merged bodies): at `af24687` and `fe9412b` it is `@Node3D@9260/cove-more/@StaticBody3D@9516/@Node3D@9517/@MeshInstance3D@9518`.
+- **falls** passed on this merged run (`falls spots=3354 poses=80496 scenery_meshes=147 ... inside_poses=0 inside_spots=0 meshes=0`, `head_inside=7 head_touch=12`). The falls failure is intermittent: `falls: the chase camera enters no solid scenery mesh`, `@Node3D@6632/WindColumn/@MeshInstance3D@7641`, 1 pose.
+
+History of the same probe:
+
+| tree | checks / failures | failing checks |
+|---|---|---|
+| `af24687` (HEAD at 629 start, `godot/build/qa/629/qa_541_HEAD.log`) | 11 / 2 | falls WindColumn (1 pose) + cove cove-more (2 poses) |
+| `e1ae699` (629, `godot/build/qa/629/qa_541_cam_occluders.log`) | 11 / 1 | cove |
+| `fe9412b` (630, `godot/build/qa/630/qa_541_cam_occluders.log`) | 11 / 2 | falls + cove |
+| merged (`godot/build/qa/627-merge/qa_541_cam_occluders.log`) | 11 / 1 | cove |
+| `627-camera-clear` branch (`docs/qa/627-camera-clear.md`, not this tree) | 11 / 0 | none |
+
+So the cove check fails on the cove land at `af24687` as well: it is a pre-existing HEAD red, steady on the main line, not caused by this merge. Neither 627 (gate/spire/Cove arch occluders, arch leg foot colliders) nor 629/630 touches `cove-more`. The falls check fails only in some runs (red at `af24687` and `fe9412b`, green at `e1ae699` and on this merged run). The difference from the 627 branch's 11/0 is the main-line tree (625/626/629/630 content), not the merged branch edits.
+
+## 4. `qa_feel` red on merge (not green — merge not pushed)
+
+Merged `qa_feel` (windowed D3D12): 13 checks, 1 failure, exit 1, twice: `FEEL turn settle_ms=1617 err=0.05` and `settle_ms=1621 err=0.05`; check `the camera settles a sharp turn in <600 ms`. All other 12 checks pass, including land settle (178/181 ms), cam dip 0.053 m, squash 0.890, run stop 0.11 m, jump, zap, first/third view.
+
+Cause (diagnosed, not fixed): with 627's head-sphere test active, the `qa_feel` straight run from the spawn `(0.0, -0.75, 30.0)` ends at the story zone lantern (`ZoneLantern`, `world/adventure/zone_lantern.gd`: wooden post `Scenery.column 0.09 r, 1.92 h` + brass cap, no play collider) at `(-0.39, ..., 20.41)`, merged into `SunbeamMeadow/@Node3D@78/StaticBatch_-1_0_2` with a layer-128 `CameraOccluder`. At the turn the head is `(-0.06, 0.48, 20.56)`: the 0.22 m head sphere overlaps the post's occluder, while the wanted camera arm (behind, `+z`) is clear of it. 627's test therefore sets `cast_safe = 0.0` for that tick, the camera snaps to the head, and after the turn it needs ~1.6 s at `CAM_EXTEND_RATE` 3.5 to come back within 5 cm — the probe's loop gives up at 1617/1621 ms.
+
+Controls run this turn:
+- same merged world with `explorer.gd` taken from HEAD `fe9412b` (627 block absent): `qa_feel` 13/0, exit 0, `FEEL turn settle_ms=70 err=0.00`, land 163 ms, camera rest 2.44. So the red is caused by 627's head-overlap path, not by 627b colliders, the camera occluders or 630's changes. 630's own record at `fe9412b` is 13/0.
+- the route's hit is logged in `godot/build/qa/627-merge/qa_feel_dbg_hits3.log`: `DBG627 hit batch=StaticBatch_-1_0_2 gp=@Node3D@78 srcs=224 near=[[@MeshInstance3D@117, (-0.39, -0.989575, 20.41), (0.18, 1.9, 0.18)], [@MeshInstance3D@118, (-0.402, 0.845, 20.398), (0.20, 0.21, 0.20)]]`.
+
+This needs a design call because a fix is not a merge resolution:
+1. give the zone lantern post a play collider (like 627b did for the spire/gate/arch legs) so the child stops at the lantern instead of standing in it — touches `zone_lantern.gd` for every zone and needs `qa_327_reach`/story probes re-run; or
+2. refine 627's head-overlap rule so it does not collapse the camera when the head sphere only brushes an object that is not between the wanted camera spot and the head (keep `intersect_shape`, add an arm-clear check) — changes 627's camera path, and `qa_627_camera_clear`'s simulation of the rule would no longer match `explorer.gd` one-to-one.
+
+No option was implemented here. Per "push when green", the merge commit is local only: `origin/godot-development` stays at `fe9412b`, `HEAD != origin`.
+
+## 5. Not proven
+
+- No hand play: nobody played the merged build; the `qa_feel` red was not watched on screen, only read from logs.
+- No ROG Ally run.
+- Full QA suite was not run; only the nine listed probes and the plain D3D12 boot.
+- `qa_541` cove red remains (pre-existing HEAD red); falls is intermittent and was green on the merged run only.
+- `qa_627_camera_clear` is a simulation of 627's rule using its own copy in the probe; it does not execute `explorer.gd`'s `_update_chase_camera`.
+- `qa_372_market_check` result is from a windowed D3D12 run; its headless 5 failures are a dummy-renderer artifact and were not chased further.
+- 627's probe changes (`qa_372` spire re-pin, `qa_327` HUD prompt wait) were merged as branch content and not independently re-reviewed.
+- Merge commit was not pushed; the branch commits remain local.

@@ -26,6 +26,13 @@ const MAX_HOLD_FRAMES := 180
 const POST_TAKE_FRAMES := 48
 ## Full pop rise is about 0.900 m; cut pops measured 0.373-0.654 m.
 const FULL_POP_RISE := 0.85
+## 627c: HUD prompt read for the hold finds. On a loaded machine the HUD text
+## can trail the world prompt: the 627 smoke read hud='' on items whose every
+## other field matched the passing run. The probe now waits for the HUD text to
+## be non-empty and the same on this many consecutive physics frames (cap the
+## wait) before it is read. Probe wait only; no bar changes.
+const HUD_TEXT_STABLE_FRAMES := 3
+const HUD_TEXT_WAIT_FRAMES := 40
 
 var rows: Array = []
 var taken_count := 0
@@ -33,6 +40,49 @@ var total_items := 0
 var item_failures := 0
 var zone_filter := ""
 var table_path := ""
+var hud_text_reads := 0
+var hud_text_trailed := 0
+var hud_text_waited_frames := 0
+
+
+## 627c: wait for the HUD prompt text to be non-empty and stable, then return it.
+## `at_prompt` is the HUD text recorded on the prompt frame (the read the old
+## code used); it is logged, not used. The helper reads on the next physics
+## frame and loops until the same non-empty text has been read on
+## HUD_TEXT_STABLE_FRAMES consecutive physics frames (cap HUD_TEXT_WAIT_FRAMES)
+## and returns the last text read. It only waits for the text; the item bar
+## (non-empty prompt and non-empty hud text) is the same as before.
+func _read_hud_prompt(at_prompt: String = "-") -> String:
+	hud_text_reads += 1
+	if at_prompt != "-" and at_prompt.is_empty():
+		hud_text_trailed += 1
+	var last := ""
+	var same := 0
+	var first_now := ""
+	var waited := 0
+	while true:
+		await physics_frame
+		waited += 1
+		var now := ""
+		if is_instance_valid(game.hud):
+			now = str(game.hud.prompt_text)
+		if waited == 1:
+			first_now = now
+		if now.is_empty():
+			same = 0
+		elif now == last:
+			same += 1
+		else:
+			same = 1
+		last = now
+		if not last.is_empty() and same >= HUD_TEXT_STABLE_FRAMES:
+			break
+		if waited >= HUD_TEXT_WAIT_FRAMES:
+			break
+	hud_text_waited_frames += waited
+	if at_prompt != "-":
+		print("REACH327_HUD_READ at_prompt='%s' first='%s' text='%s' waited=%d frames stable=%d" % [at_prompt, first_now, last, waited, HUD_TEXT_STABLE_FRAMES])
+	return last
 
 
 func _scenario() -> void:
@@ -62,6 +112,7 @@ func _scenario() -> void:
 			continue
 		await _zone_finds(zone)
 	_write_table()
+	print("REACH327_HUD reads=%d trailed_at_prompt=%d waited_frames=%d stable=%d cap=%d" % [hud_text_reads, hud_text_trailed, hud_text_waited_frames, HUD_TEXT_STABLE_FRAMES, HUD_TEXT_WAIT_FRAMES])
 	print("REACH327_SUMMARY taken=%d/%d failures=%d" % [taken_count, total_items, item_failures])
 	_check(item_failures == 0 and taken_count == total_items,
 		"REACH327 summary: %d/%d taken, %d failures" % [taken_count, total_items, item_failures])
@@ -587,7 +638,7 @@ func _find_candidates(here: Vector3) -> Array:
 
 
 func _walk_to_find(node: Node3D, here: Vector3, on_top: bool) -> Dictionary:
-	var out := {"prompt": false, "prompt_frame": -1, "walk_frames": 0, "prompt_text": "", "hud_prompt": "", "stuck": false, "note": ""}
+	var out := {"prompt": false, "prompt_frame": -1, "walk_frames": 0, "prompt_text": "", "hud_prompt": "", "hud_first": "", "stuck": false, "note": ""}
 	var island_before: Node = game.island
 	var start: Vector3 = explorer.global_position
 	out.walk_frames = 0
@@ -618,14 +669,14 @@ func _walk_to_find(node: Node3D, here: Vector3, on_top: bool) -> Dictionary:
 				prompt_seen = true
 				out.prompt_frame = frames
 				out.prompt_text = p
-				out.hud_prompt = str(game.hud.prompt_text)
+				out.hud_first = str(game.hud.prompt_text)
 				break
 		else:
 			if node.flat_gap() <= 2.2:
 				prompt_seen = true
 				out.prompt_frame = 0
 				out.prompt_text = str(node.prompt_text())
-				out.hud_prompt = str(game.hud.prompt_text)
+				out.hud_first = str(game.hud.prompt_text)
 				break
 		if bool(node.taken):
 			break
@@ -639,6 +690,9 @@ func _walk_to_find(node: Node3D, here: Vector3, on_top: bool) -> Dictionary:
 	await _frames(4)
 	out.prompt = prompt_seen
 	out.walk_frames = frames
+	if prompt_seen:
+		# 627c: the old read on the prompt frame is in hud_first; read the settled text.
+		out.hud_prompt = await _read_hud_prompt(str(out.hud_first))
 	if not prompt_seen and str(out.note).is_empty():
 		var flat := Vector2(explorer.global_position.x - here.x, explorer.global_position.z - here.z).length()
 		out.note = "walk stopped before the prompt at flat %.2f after %d frames" % [flat, frames]
@@ -768,7 +822,7 @@ func _ledge_find_trial(zone: String, node: Node3D) -> Dictionary:
 		walked.prompt = true
 		walked.prompt_text = str(node.prompt_text())
 		walked.prompt_frame = 0
-		walked["hud_prompt"] = str(game.hud.prompt_text)
+		walked["hud_prompt"] = await _read_hud_prompt()
 	else:
 		walked = await _walk_to_find(node, here, true)
 	if not bool(walked.prompt):
