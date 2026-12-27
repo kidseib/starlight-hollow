@@ -11,11 +11,14 @@ extends SceneTree
 ##      step at least 12 dB under the peak (no edge click, no hard attack).
 ##      (515: targets moved down from 492's -20 / -29.5 dBFS because the player
 ##      still heard the pair as sharp on 11.82. See docs/qa/515-sound-and-signs.md.)
-##   B. Shape: attack to 90% of peak in 8..28 ms (515: slow, no instant
-##      transient), peak by the first quarter of the clip (old clips peaked at
-##      70-75%), last 5 ms more than 30 dB under peak, at least 85% of energy
-##      under 500 Hz, at most 3% above 2 kHz and at most 0.5% above 4 kHz in the
-##      first 50 ms (no high ping in the transient).
+##   B. Shape: attack to 90% of peak in 26..44 ms (628: slower again; 515 used
+##      8..28 ms, and the 515 clips' 19 ms rise fails the new lower bound), the
+##      first 10 ms RMS at least 21.5 dB under peak (628: no sudden loud start;
+##      the 515 clips sat at -14 dB (hit) and -20 dB (miss) and fail), peak by
+##      the first quarter of the clip (old clips peaked at 70-75%), last 5 ms
+##      more than 30 dB under peak, at least 85% of energy under 500 Hz, at most
+##      3% above 2 kHz and at most 0.5% above 4 kHz in the first 50 ms (no high
+##      ping in the transient).
 ##   C. Burst: 10 shots that hit then 10 that miss, 120 ms apart, summed as the
 ##      effects player sums them. Prints the peak, RMS and loudest 400 ms
 ##      K-weighted loudness of the whole burst; peak must stay under -8 dBFS.
@@ -35,6 +38,11 @@ const MISS_GAP_DB := 7.0
 const BURST_SPACING := 0.12
 const BURST_PEAK_HI := -8.0
 const BUSY_PEAK_HI := -6.0
+## 628: attack range moved from 8..28 ms to 26..44 ms, plus the 10 ms
+## soft-start check. See docs/qa/628-sounds.md.
+const ATTACK_MS_LO := 26.0
+const ATTACK_MS_HI := 44.0
+const START10_DB_HI := -21.5
 
 var errors := 0
 var checks := 0
@@ -288,9 +296,17 @@ func _shape(x: PackedFloat32Array) -> Dictionary:
 	var tail_peak := 0.0
 	for i in range(maxi(0, n - roundi(0.005 * RATE)), n):
 		tail_peak = maxf(tail_peak, absf(x[i]))
+	# 628: RMS of the first 10 ms against the peak: the measure of a sudden,
+	# loud start.
+	var head_n := mini(n, maxi(1, roundi(0.010 * RATE)))
+	var head_sum := 0.0
+	for i in head_n:
+		head_sum += x[i] * x[i]
+	var start10_db := _db(sqrt(head_sum / float(head_n)) / maxf(peak, 1e-9))
 	var bands := _band_shares(x)
 	return {
 		"secs": float(n) / RATE, "peak": peak, "peak_db": _db(peak),
+		"start10_db": start10_db,
 		"rms_db": _db(sqrt(sum / float(n))), "k50_db": _db(_k_max(x, 0.05)),
 		"attack_ms": 1000.0 * float(attack_at) / RATE, "len_ms": 1000.0 * float(n) / RATE,
 		"peak_ms": 1000.0 * float(peak_at) / RATE,
@@ -341,7 +357,8 @@ func _run() -> void:
 	# B. Shape.
 	for kind in [["hit", h], ["miss", m]]:
 		var s: Dictionary = kind[1]
-		_check(float(s.attack_ms) >= 8.0 and float(s.attack_ms) <= 28.0, "%s attack is soft: 90%% of peak at %.1f ms" % [kind[0], s.attack_ms])
+		_check(float(s.attack_ms) >= ATTACK_MS_LO and float(s.attack_ms) <= ATTACK_MS_HI, "%s attack is soft: 90%% of peak at %.1f ms (%.0f..%.0f)" % [kind[0], s.attack_ms, ATTACK_MS_LO, ATTACK_MS_HI])
+		_check(float(s.start10_db) <= START10_DB_HI, "%s starts gently: first 10 ms RMS %.1f dB under peak (limit %.1f dB)" % [kind[0], s.start10_db, START10_DB_HI])
 		_check(float(s.head_high) <= HEAD_HIGH_HI, "%s has no high ping in its first 50 ms: %.3f%% above 4 kHz (limit %.1f%%)" % [kind[0], 100.0 * float(s.head_high), 100.0 * HEAD_HIGH_HI])
 		_check(float(s.peak_ms) <= 0.25 * float(s.len_ms), "%s peaks in its first quarter (%.1f ms of %.0f)" % [kind[0], s.peak_ms, s.len_ms])
 		_check(float(s.tail_rel_db) <= -30.0, "%s last 5 ms is more than 30 dB under peak (%.1f dB)" % [kind[0], s.tail_rel_db])

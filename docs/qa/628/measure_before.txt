@@ -1,0 +1,8 @@
+SFX515 zap secs=0.160 peak_dbfs=-34.00 rms_dbfs=-47.66 attack90_ms=19.0 peak_ms=19.3 centroid_hz=140 over4k_pct=0.00 head50_over4k_pct=0.00 head50_centroid_hz=150 band_pct[<500=99.6 500-2k=0.4 2k-5k=0.0 >5k=0.0] first=0.00000 last=0.00000 step_over_peak_db=-26.2 clipped=0
+SFX515 zap env10ms_db rel_peak=[-20,-6,-8,-10,-11,-14,-17,-19,-22,-24,-27,-30,-35,-41,-53,-70]
+SFX515 zap_hit secs=0.240 peak_dbfs=-25.00 rms_dbfs=-36.28 attack90_ms=19.3 peak_ms=19.6 centroid_hz=180 over4k_pct=0.00 head50_over4k_pct=0.00 head50_centroid_hz=193 band_pct[<500=100.0 500-2k=0.0 2k-5k=0.0 >5k=0.0] first=0.00000 last=0.00000 step_over_peak_db=-23.7 clipped=0
+SFX515 zap_hit env10ms_db rel_peak=[-14,-5,-5,-6,-7,-8,-10,-11,-12,-13,-14,-16,-17,-18,-20,-20,-22,-24,-26,-29,-33,-40,-49,-63]
+SFX515 play_miss=zap secs=0.160 peak_dbfs=-34.00 rms_dbfs=-47.66 attack90_ms=19.0 peak_ms=19.3 centroid_hz=140 over4k_pct=0.00 head50_over4k_pct=0.00 head50_centroid_hz=150 band_pct[<500=99.6 500-2k=0.4 2k-5k=0.0 >5k=0.0] first=0.00000 last=0.00000 step_over_peak_db=-26.2 clipped=0
+SFX515 play_miss=zap env10ms_db rel_peak=[-20,-6,-8,-10,-11,-14,-17,-19,-22,-24,-27,-30,-35,-41,-53,-70]
+SFX515 play_hit=zap+zap_hit secs=0.240 peak_dbfs=-22.47 rms_dbfs=-35.91 attack90_ms=19.2 peak_ms=19.5 centroid_hz=179 over4k_pct=0.00 head50_over4k_pct=0.00 head50_centroid_hz=190 band_pct[<500=100.0 500-2k=0.0 2k-5k=0.0 >5k=0.0] first=0.00000 last=0.00000 step_over_peak_db=-24.4 clipped=0
+SFX515 play_hit=zap+zap_hit env10ms_db rel_peak=[-18,-6,-7,-8,-9,-10,-12,-13,-14,-16,-17,-18,-19,-20,-22,-23,-24,-27,-28,-31,-36,-42,-52,-65]

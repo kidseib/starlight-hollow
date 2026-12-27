@@ -442,32 +442,39 @@ func _ambient_stream(id: String) -> AudioStreamWAV:
 ## under the music bed; the shot alone, which is what a miss plays, sits 9 dB
 ## under the hit. 492's -20 / -29.5 pair read as still sharp on 11.82 and the
 ## hit mix (zap + zap_hit) peaked at -18.5 dBFS; see docs/qa/515-sound-and-signs.md.
-const ZAP_PEAK_DB := -34.0
-const ZAP_HIT_PEAK_DB := -25.0
+## 628: both move down 0.6 dB (-25.0 / -34.0 -> -25.6 / -34.6) so the slower,
+## fuller 628 swell keeps the hit's 50 ms K-weighted loudness where it was
+## (-31.18 dBFS, 1.2 dB under the -30 LUFS music bed) and the hit-miss peak gap
+## stays 9.0 dB; see docs/qa/628-sounds.md.
+const ZAP_PEAK_DB := -34.6
+const ZAP_HIT_PEAK_DB := -25.6
 
 
-## 515: the shot effect. `hit` builds the soft rounded "boop" that answers a
-## shot that found something; without it this is the dull, quiet "thup" a miss
-## plays on its own. Both are generated from shaped material: a slow raised-cosine
-## attack (18 / 22 ms) with no instant transient, a falling low glide with no
-## pitch step, two stages of low-pass on the noise, a final one-pole low-pass on
-## the whole clip, a raised-cosine tail that reaches zero, and a 4 ms fade at each
-## end so neither edge can step. The peak is normalised to a fixed target so the
-## level cannot drift.
+## 628: the shot effect, softened again after kidseib2 reported the pair as still
+## sharp ("awful and unpleasant"). The 515 clips had no treble already, but they
+## still reached 90% of peak in 19 ms and fell with a 70 / 34 ms exponential.
+## 628 slows the onset to a 32 / 36 ms raised-cosine, lengthens the fall (tau
+## 80 / 45 ms) with a raised-cosine tail over the last 90 / 60 ms, lowers the
+## air cut to ~350 Hz and the final one-pole smoothing to 0.14. `hit` builds the
+## soft rounded "boop" that answers a shot that found something (196->147 Hz
+## body, soft fifth and second harmonic); without it this is the dull, quiet
+## "thup" a miss plays on its own (147->110 Hz at 0.62 weight, mostly low-passed
+## air). A 4 ms raised-cosine fade at each end keeps first and last samples at
+## zero. Peaks: hit -25.6 dBFS, shot/miss -34.6 dBFS. Numbers: docs/qa/628-sounds.md.
 func _shot_clip(hit: bool) -> AudioStreamWAV:
-	var length := 0.24 if hit else 0.16
+	var length := 0.29 if hit else 0.17
 	var count := roundi(length * RATE)
 	var random := RandomNumberGenerator.new()
 	random.seed = 51501 if hit else 51502
-	var attack := 0.018 if hit else 0.022
-	var tau := 0.070 if hit else 0.034
+	var attack := 0.032 if hit else 0.036
+	var tau := 0.080 if hit else 0.045
 	var f0 := 196.0 if hit else 147.0
 	var f1 := 147.0 if hit else 110.0
-	var noise_mix := 0.24 if hit else 0.85
-	var fade_len := 0.075 if hit else 0.055
-	# Two cascaded one-pole low passes. The hit's air is about 420 Hz and the
-	# miss's about 456 Hz: dull breath, no white-noise edge up at 10 kHz.
-	var cut := 0.12 if hit else 0.13
+	var noise_mix := 0.18 if hit else 0.70
+	var fade_len := 0.090 if hit else 0.060
+	# Two cascaded one-pole low passes, cut 0.10: the air is about 350 Hz in
+	# both clips, dull breath with no white-noise edge up at 10 kHz.
+	var cut := 0.10
 	var samples := PackedFloat32Array()
 	samples.resize(count)
 	var phase := 0.0
@@ -491,14 +498,14 @@ func _shot_clip(hit: bool) -> AudioStreamWAV:
 		# quieter low thump so the two stay distinct.
 		var body := sin(phase)
 		if hit:
-			body = body * 0.84 + sin(phase * 2.0) * 0.06 + sin(phase * 1.5) * 0.10
+			body = body * 0.88 + sin(phase * 2.0) * 0.04 + sin(phase * 1.5) * 0.08
 		else:
-			body *= 0.55
+			body *= 0.62
 		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), cut)
 		lp2 = lerpf(lp2, lp1, cut)
 		var value := (body + lp2 * noise_mix) * env * tail
 		# A final one-pole low-pass rounds the whole wave: no edge, no ping.
-		smooth = lerpf(smooth, value, 0.22)
+		smooth = lerpf(smooth, value, 0.14)
 		samples[i] = smooth
 	# 4 ms raised-cosine fade at both ends: first and last samples are zero and
 	# the slope is zero, so the clip cannot click at start or stop.

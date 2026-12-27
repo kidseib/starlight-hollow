@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SFX zap peak_db=-34.6 rms_db=-44.7 seconds=0.170
+SFX zap_hit peak_db=-25.6 rms_db=-36.7 seconds=0.290
+SFX coin peak_db=-25.6 rms_db=-32.6 seconds=0.340
+SFX place peak_db=-26.3 rms_db=-33.4 seconds=0.460
+SFX rescue peak_db=-27.4 rms_db=-34.6 seconds=0.520
+SFX restore peak_db=-29.3 rms_db=-36.9 seconds=1.900
+SFX win peak_db=-24.9 rms_db=-32.0 seconds=0.860
+SFX trail-sun peak_db=-29.6 rms_db=-37.7 seconds=0.380
+SFX trail-star peak_db=-29.6 rms_db=-37.7 seconds=0.380
+SFX trail-leaf peak_db=-29.6 rms_db=-37.7 seconds=0.380
+SFX trail-motif peak_db=-29.6 rms_db=-37.7 seconds=1.140
+SFX find peak_db=-29.4 rms_db=-37.0 seconds=0.550
+SFX relight peak_db=-25.4 rms_db=-33.2 seconds=1.350
+SFX route-note-1 peak_db=-26.0 rms_db=-33.2 seconds=0.180
+SFX route-note-2 peak_db=-26.0 rms_db=-33.2 seconds=0.180
+SFX route-note-3 peak_db=-26.0 rms_db=-33.2 seconds=0.180
+SFX route-wake peak_db=-27.4 rms_db=-35.0 seconds=1.100
+SFX route-inside peak_db=-34.5 rms_db=-44.4 seconds=1.600
+SFX sluice peak_db=-25.7 rms_db=-34.1 seconds=0.760
+SFX step peak_db=-29.0 rms_db=-39.1 seconds=0.120
+SFX step-grass peak_db=-25.4 rms_db=-35.6 seconds=0.130
+SFX step-stone peak_db=-27.0 rms_db=-36.7 seconds=0.110
+SFX step-sand peak_db=-31.1 rms_db=-40.2 seconds=0.170
+SFX step-wood peak_db=-25.2 rms_db=-35.6 seconds=0.120
+SFX step-cave peak_db=-27.6 rms_db=-37.4 seconds=0.180
+SFX jump peak_db=-23.6 rms_db=-31.2 seconds=0.210
+SFX land peak_db=-18.0 rms_db=-28.1 seconds=0.160
+SFX boing peak_db=-23.7 rms_db=-30.9 seconds=0.400
+SFX wind peak_db=-26.9 rms_db=-40.0 seconds=0.850
+SFX gust peak_db=-22.0 rms_db=-35.6 seconds=0.620
+SFX lift peak_db=-25.1 rms_db=-32.7 seconds=0.400
+SFX tool peak_db=-21.9 rms_db=-29.7 seconds=0.100
+SFX rustle peak_db=-26.2 rms_db=-39.3 seconds=0.320
+SFX sneeze peak_db=-21.3 rms_db=-34.7 seconds=0.160
+SFX bell_market peak_db=0.0 rms_db=-5.0 seconds=0.263
+MUSIC meadow peak_db=-18.1 rms_db=-31.9 seconds=19.200
+MUSIC grove peak_db=-18.5 rms_db=-32.0 seconds=19.200
+MUSIC falls peak_db=-17.9 rms_db=-32.1 seconds=19.200
+MUSIC peaks peak_db=-18.3 rms_db=-32.2 seconds=19.200
+MUSIC words peak_db=-18.3 rms_db=-32.0 seconds=19.200
+MUSIC cove peak_db=-18.5 rms_db=-32.1 seconds=19.200
+MUSIC wishing-lights peak_db=-18.3 rms_db=-32.1 seconds=19.200
+MUSIC hollow peak_db=-18.4 rms_db=-31.9 seconds=19.200
+AMBIENCE meadow peak_db=-18.8 rms_db=-32.0 seconds=7.000
+AMBIENCE grove peak_db=-19.5 rms_db=-31.7 seconds=7.000
+AMBIENCE falls peak_db=-14.3 rms_db=-24.3 seconds=7.000
+AMBIENCE peaks peak_db=-17.2 rms_db=-32.0 seconds=7.000
+AMBIENCE words peak_db=-18.3 rms_db=-32.0 seconds=7.000
+AMBIENCE cove peak_db=-14.0 rms_db=-24.3 seconds=7.000
+AMBIENCE hollow peak_db=-19.3 rms_db=-33.2 seconds=7.000
+AUDIO_WORST_SFX bell_market peak_db=0.0
+AUDIO_DUMP done
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
