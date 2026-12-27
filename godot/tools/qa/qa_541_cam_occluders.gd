@@ -236,6 +236,28 @@ func _scenario() -> void:
 
 func _sweep(zone: String) -> void:
 	var t0 := Time.get_ticks_msec()
+	# 541: island_runtime.tick() hides a LessonStation (set_focus(false)) and
+	# clears its body layers when the child is more than 34 m away, and it does
+	# that only when not headless. At the Cove arrival spot that hid 5 of the 8
+	# stations in windowed runs, so the pool was 93 meshes there and 136
+	# headless (the extra meshes were cove-memory, cove-more, cove-pebbles,
+	# cove-match and cove-take). The sweep tests poses across the whole zone,
+	# where a child near a station sees it and collides with it, so keep every
+	# station shown and solid in both modes before the pool and poses are built.
+	var focus_stations := 0
+	for node in game.find_children("*", "", true, false):
+		var lesson := node as LessonStation
+		if lesson == null:
+			continue
+		if not lesson.focused:
+			focus_stations += 1
+		lesson.set_focus(true)
+		# set_focus uses set_deferred for body layers; apply them now so this
+		# frame's pool visibility and camera casts see the same solid bodies.
+		for child in lesson.find_children("*", "StaticBody3D", true, false):
+			var body := child as StaticBody3D
+			if body != null and body.collision_layer == 0:
+				body.collision_layer = int(lesson.focus_layers.get(body, 2 if body is ZapTarget else 1))
 	var space: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
 	var explorer_rid: RID = game.explorer.get_rid()
 	# --- 1. triangle pool of solid scenery meshes in scope ---
@@ -478,7 +500,7 @@ func _sweep(zone: String) -> void:
 			entered.append("%s x%d [%s]" % [m, ni, state])
 			inside_poses += ni
 	entered.sort()
-	print("G541 %s spots=%d poses=%d scenery_meshes=%d tris=%d inside_poses=%d inside_spots=%d meshes=%d head_inside=%d head_touch=%d pockets=%d ms=%d" % [zone, spots, pose_n, names_hit, tri_n, inside_poses, inside_spots.size(), entered.size(), head_inside_poses, head_touch_poses, pocket_poses, Time.get_ticks_msec() - t0])
+	print("G541 %s spots=%d poses=%d scenery_meshes=%d tris=%d inside_poses=%d inside_spots=%d meshes=%d head_inside=%d head_touch=%d pockets=%d focus_stations=%d ms=%d" % [zone, spots, pose_n, names_hit, tri_n, inside_poses, inside_spots.size(), entered.size(), head_inside_poses, head_touch_poses, pocket_poses, focus_stations, Time.get_ticks_msec() - t0])
 	if not pockets.is_empty():
 		print("G541 POCKET %s poses=%d meshes=%s" % [zone, pocket_poses, str(pockets).left(400)])
 	if not sample.is_empty():

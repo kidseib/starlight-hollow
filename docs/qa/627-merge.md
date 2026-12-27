@@ -149,3 +149,67 @@ Machine state: another chat's Godot process was running on a different copy (`C:
 - The fallback scan is 48 steps along the arm; a clear gap smaller than one step could be missed (then the camera collapses to the head).
 - `qa_627_camera_clear` ran headless only; its old check counts/poses changed slightly from the 627 branch record because main-line colliders/art remove some walkable spots.
 - Another chat's Godot runs overlapped the machine during part of this work; no shared files or the other copy were touched.
+
+## 7. Follow-up: `qa_541` cove pool matches in both modes, cove red in both
+
+### 7.1 What the pool was and why the modes differed
+
+Before this change `qa_541_cam_occluders` built its cove scenery pool once per sweep from the meshes visible in the live tree at the Cove arrival spot:
+
+- **headless**: 136 meshes / 100,884 tris (11 checks / 1 failure, exit 1).
+- **windowed D3D12**: 93 meshes / 65,088 tris (11 checks / 0 failures, exit 0), 43 meshes / 35,796 tris fewer.
+
+Exact cause, in `godot/world/adventure/island_runtime.gd::tick`: only when the display server is not headless, the game calls `lesson.set_focus(explorer.position.distance_to(lesson.position) < 34.0)` for each `LessonStation`. `LessonStation.set_focus(false)` sets the station `visible = false` and clears its `StaticBody3D` collision layers (`set_deferred`). Headless never calls `set_focus`, so every station stays visible and solid; windowed hides every station farther than 34 m from the explorer. At the Cove arrival spot the explorer is at `(0.0, 1.053, 32.0)` in both modes, and windowed hid 6 of the Cove's 8 lesson stations (one is `cove-more`, the failing prop's station). The 43 extra headless meshes were hidden station art (groups `cove-memory`, `cove-more`, `cove-pebbles`, `cove-match`, `cove-take` among them). It was not MultiMesh (the probe does not expand it), not opacity (skip counts nearly equal), and not node-creation order (node ids differ by +79; the common sets match after that shift). Windowed also ran its camera casts with those far stations' bodies non-solid, so its pose set was not the headless world either.
+
+### 7.2 Fix (probe only)
+
+`godot/tools/qa/qa_541_cam_occluders.gd::_sweep`, before building the pool: find every `LessonStation`, call `set_focus(true)` (counted in the new `focus_stations=` field) and apply its saved `focus_layers` collision layers synchronously (`set_focus` uses `set_deferred`). This keeps every station shown and solid for the sweep in both modes. The sweep tests poses across the whole zone; a child standing near a station sees and collides with it, so the pool holds the full station art in both modes. No gameplay file changed; no bar, check or tolerance changed. No mesh needed a placement skip, so no skip line was added; if a mesh could not be placed correctly headless, the probe would skip it in both modes with a logged line. `qa_541` does not expand MultiMesh, so no renderer-dependent mesh is in its pool.
+
+### 7.3 Before and after counts
+
+| cove pool | meshes | tris |
+|---|---|---|
+| headless before | 136 | 100,884 |
+| windowed before | 93 | 65,088 |
+| headless after | 136 | 100,884 |
+| windowed after | 136 | 100,884 |
+
+After the fix every zone pool matches across modes: hollow 121 / 213,280; meadow 184 / 173,820; grove 106 / 87,842; words 121 / 99,110; falls 147 / 133,436; peaks 109 / 82,762; cove 136 / 100,884.
+
+### 7.4 `qa_541_cam_occluders` after the fix
+
+Logs: `godot/build/qa/627-merge/fixpool2/qa_541_headless.log` and `qa_541_windowed.log`.
+
+| probe | mode | checks / failures | exit | cove |
+|---|---|---|---|---|
+| `qa_541_cam_occluders` | headless | 11 / 1 | 1 | 136 meshes / 100,884 tris; `inside_poses=2 inside_spots=2 meshes=2 head_inside=0 head_touch=18 pockets=0 focus_stations=0`; spots=3289 poses=78936; 66 s |
+| `qa_541_cam_occluders` | windowed D3D12 | 11 / 1 | 1 | 136 meshes / 100,884 tris; `inside_poses=2 inside_spots=2 meshes=2 head_inside=0 head_touch=18 pockets=0 focus_stations=6`; spots=3293 poses=79032; 81 s |
+
+Falls and the other six checks pass in both modes. The two modes now agree on the cove pool, the inside pose count (2), the mesh count (2) and the failing prop. A small pre-existing mode difference remains in standable grid spots (cove 3289 vs 3293, words 3395 vs 3394, peaks 3477 vs 3478; 0 inside poses anywhere else); it was not chased because the inside result is the same.
+
+Failing line, headless:
+
+```
+ERROR: FAIL: cove: the chase camera enters no solid scenery mesh (2 poses inside, 2 meshes: @Node3D@9267/cove-more/@StaticBody3D@9523/@Node3D@9524/@MeshInstance3D@9525 x1 [no body parent=@Node3D@9524 grand=@StaticBody3D@9523 kin=["@MeshInstance3D@9525", "@Sprite3D@9526", "@MeshInstance3D@9527"] aabb=(-22.00,4.19,-23.00) size=(1.64)
+```
+
+Windowed line is the same with node ids +79: `@Node3D@9346/cove-more/@StaticBody3D@9602/@Node3D@9603/@MeshInstance3D@9604`, kin `["@MeshInstance3D@9604", "@Sprite3D@9605", "@MeshInstance3D@9606"]`.
+
+### 7.5 Failing cove pose, prop and distance (no occluder added)
+
+- Child spot (feet): `(-22.75, 0.87, -27.25)`; head `(-22.75, 2.32, -27.25)`; yaw 0, pitch 0.
+- Camera: `(-21.90, 4.12, -23.25)`. This is the full wanted boom `head + (0.85, 1.80, 4.00)` with no cast shortening and no ground clamp, in both modes.
+- Prop: the `cove-more` lesson station's own prop (`cove-more` is the Comparing / numbers carry station at `(-22.0, 0.852, -23.0)`). Its `StaticBody3D` child holds two mesh instances (`@MeshInstance3D@9525` and `@MeshInstance3D@9527`) and a `Sprite3D`. AABB centre `(-22.00, 4.19, -23.00)`, size `(1.64, 1.58, 1.04)`, vertical span 3.40 to 4.98 (POOL541 dump: position `(-22.81821, 3.401998, -23.52039)`, size `(1.636421, 1.58, 1.040771)`).
+- Distance from camera to prop surface: `0.048 m` to the nearest triangle; camera is inside the prop (parity 5/6 rays), both modes. The probe counts 2 inside poses in 2 spots on that one prop. First sample line (windowed): `G541 FIRST cove sample spot=(-22.75,0.87,-27.25) cam=(-21.90,4.12,-23.25) dist=0.048 mesh=@Node3D@9346/cove-more/@StaticBody3D@9602/@Node3D@9603/@MeshInstance3D@9604`.
+
+### 7.6 `qa_372` windowed-only rule still applies
+
+`qa_372_market_check` still must run windowed D3D12: headless gives 94/5 from the dummy renderer's MultiMesh identity transforms, unrelated to this fix. `qa_541` does not expand MultiMesh and now reads the same pool in both modes; no rendering dependency was added. Other probes were not rerun because only `qa_541_cam_occluders.gd` changed; their results in §6.4 stand.
+
+### 7.7 Not proven
+
+- No hand play; the cove pose and prop were not viewed on screen, only read from probe logs and geometry.
+- No ROG Ally run; full suite not run.
+- Whether an occluder would clear cove is not measured; Max is measuring it and no occluder was added.
+- `qa_541` cove still fails in both modes (exit 1), so the probe is not green.
+- The 4 extra windowed spots at cove (and 1-2 in words/peaks) were not chased; inside results match.
