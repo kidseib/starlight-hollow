@@ -77,8 +77,9 @@ New, without a screen or a menu:
   with no reaction.
 - **Sound `"milestone"`**: two soft low notes (C4 261.63 Hz then G4 392.0 Hz)
   on one smooth envelope, 0.52 s, peak **−27.00 dBFS**, K50 −32.26, attack
-  33.7 ms, 0% above 2 kHz. Plus the existing low FunAudio chime
-  (`MILESTONE_NOTES = [261.63, 392.0]`) at −3.0 dB.
+  33.7 ms, 0% above 2 kHz. **This clip is the only sound the milestone plays.**
+  No low FunAudio chime plays (correction from audit 635, see the note after the
+  master-level table). The milestone stays one soft clip, no extra chime.
 - Station progress already answered per step (green ring / socket, answer
   sparkle, beacon); its step sounds are softened in section 3 and the station
   completion keeps its existing win sound and celebration. No new station
@@ -132,10 +133,26 @@ them):
 |---|---|---|---|---|
 | Hit: FunPass answer + `zap` + `zap_hit` | **−3.80 dBFS** | **−18.36 dBFS** | — | — |
 | Pickup: pickup clip + shaded FunAudio chime | −13.56 dBFS | **−16.35 dBFS** | — | — |
-| Milestone (new): milestone clip + low chime | — | −17.84 dBFS | — | — |
+| Milestone (new): `milestone` clip only (no chime plays) | — | **−27.00 dBFS** | — | — |
 | Station correct answer | −5.58 dBFS | −25.00 dBFS | −12.77 | −30.39 |
 | 628 guard busy moment (`hit+shot+coin`) | −18.59 dBFS | −18.59 dBFS (unchanged profile) | −27.16 | −27.16 |
 | Synthetic worst case: `hit+shot+coin+pickup+milestone` all at once | — | **−15.81 dBFS** | −24.56 | — |
+
+Correction (audit 635, must-fix 1): a milestone in the game plays **only** the
+`milestone` clip, at −27.00 dBFS on the zone sound's effects player (0 dB bus,
+−10 dB when the sound is ducked). The low FunAudio chime described earlier
+never plays: `_play_chime` is called only from `pickup_answer` with
+`CHIME_NOTES`, `CHIME_BIG_NOTES` or `CHIME_STREAK_NOTES`, never with
+`MILESTONE_NOTES`, so the `MILESTONE_NOTES` pre-warm (`fun_pass.gd:229`) and
+the `-3.0` gain branch (`fun_pass.gd:1086`) never run. The owner's decision:
+the milestone stays one soft clip, no extra chime. The 48 kHz clip
+`docs/qa/634/audio/634-after-milestone.wav` was re-rendered from the
+`j634-after-milestone.wav` buffer alone (peak **−27.00 dBFS**; the mix line in
+`godot/tools/audio/render_634_clips.mjs` was changed to match). Before this
+fix it also mixed the unused `fun_chime_low` buffer at −3.0 dB and read
+−17.84 dBFS, i.e. 9.2 dB louder than the game. No game code was changed by
+this correction. The synthetic all-at-once row below uses the real `milestone`
+clip and is unchanged.
 
 The loudest moment in the game drops from **−3.8 dBFS** (a hit) to
 **−15.8 dBFS** (the synthetic all-at-once sum); no real moment is louder than
@@ -167,19 +184,28 @@ the HUD + audio part of the same effects: three `prize_flight` calls +
 | cove | 3 HUD flights + pickup clip | 16.65 / 16.93 / 17.14, 0 | 15.17 / 16.75 / 17.55, 0 | 15.07, 15.43, 15.18 | 16.40, 16.75, 16.40 |
 | cove | milestone pulse + clip | 16.47 / 17.11 / 17.47, 0 | 14.57 / 17.46 / 18.09, 0 | 15.49 | 16.30 |
 
-Reading, honestly:
-- The machine's present pacing moved between the before and after sessions
-  (market idle mean 13.96 → 18.34 ms, bridge 13.98 → 16.52 ms, cove 16.65 →
-  15.20 ms), so absolute frame time is not the comparison. Within the after
-  run, the event frames sit at the idle level in all three places: market
-  event 15.95–18.55 ms against idle mean 18.34; bridge 15.86–18.11 ms against
-  16.52; cove 15.07–15.49 ms against 15.20. **No event frame is more than about
-  0.5 ms off its own run's idle mean; no effect frame went over 22.2 ms in the
-  clean after run** (the single 24.57 ms frame in the market hit sample is one
-  frame in a 24.57 max sample whose idle p95 was already 21.09).
-- **Delta: no measurable frame cost (≤ 0.2 ms).** All new work is one cached
+Reading, honestly (numbers corrected by audit 635, must-fix 2; there is no
+"delta ≤ 0.2 ms" claim any more — it was not measured):
+- The machine's present pacing moved between the before and after sessions:
+  idle mean market 13.96 → 18.34 ms (+4.38), bridge 13.98 → 16.52 ms (+2.54),
+  cove 16.65 → 15.20 ms (−1.45). The before and after idle means differ by
+  **1.5–4.4 ms**, so absolute frame time, or a sub-millisecond before/after
+  difference, cannot be read from these two runs.
+- Within the clean after run, the **event frames are 15.86–18.55 ms** (market
+  15.95–18.55 against idle mean 18.34; bridge 15.86–18.11 against 16.52; cove
+  15.07–15.49 against 15.20). The **bridge take event frame at 18.11 ms is
+  +1.59 ms over its own idle mean 16.52 ms**. The event frames sit inside the
+  run's own frame-time spread, and no event frame is the run's slowest frame.
+- **No event frame is over 22.2 ms** in the clean after run (the 45 fps floor).
+  **8 non-event frames of 871 are over 22.2 ms, max 24.57 ms** (market idle 1,
+  max 22.41; market hit 1, max 24.57; bridge take 6, max 24.49). The floor
+  still holds. The 24.57 ms frame is a non-event frame in the market hit sample
+  whose idle p95 was already 21.09 ms.
+- **Nothing here shows a frame cost from the juice.** All new work is one cached
   sound clip start, one HUD badge drawn only on a milestone, and two extra
-  `maxf` in `prize_flight`. Nothing new is created per event.
+  `maxf` in `prize_flight`. Nothing new is created per event. A
+  sub-millisecond delta is not measured here and would need a before/after run
+  at the same idle pacing.
 - One honest note: the first after run (`juice-after.log`) showed a 39.5 ms
   frame at the market milestone and later spikes; the cause was the probe's own
   `print("J634_MILESTONE …")` on the take frame (stdout capture, known from

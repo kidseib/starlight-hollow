@@ -96,7 +96,9 @@ const clips = [
   // after = the warm pickup clip (-26.6 dBFS) + chime at -4.5 dB.
   ["634-before-pickup.wav", mix([[beforeDir, "before-fun_chime", 10 ** (-1.5 / 20)]]), "before: chime only, -1.5 dB"],
   ["634-after-pickup.wav", mix([[afterDir, "after-fun_chime", 10 ** (-4.5 / 20)], [afterDir, "after-pickup", 1]]), "after: pickup clip + quieter chime"],
-  ["634-after-milestone.wav", mix([[afterDir, "after-milestone", 1], [afterDir, "after-fun_chime_low", 10 ** (-3.0 / 20)]]), "after: milestone clip + soft low chime"],
+  // milestone moment: the game plays only the `milestone` clip (no FunAudio
+  // chime; `_play_chime` never receives MILESTONE_NOTES) — see 635 audit.
+  ["634-after-milestone.wav", mix([[afterDir, "after-milestone", 1]]), "after: milestone clip only (-27.00 dBFS)"],
   // hit moment: before = loud 760 Hz FunPass blip + 628 shot pair;
   // after = soft low answer + the same 628 shot pair.
   ["634-before-hit.wav", mix([[beforeDir, "before-fun_zap_tick", 1], [beforeDir, "before-zap", 1], [beforeDir, "before-zap_hit", 1]]), "before: 760 Hz answer + 628 shot pair"],
