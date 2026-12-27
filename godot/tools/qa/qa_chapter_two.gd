@@ -21,6 +21,8 @@ class PayoffProbe:
 	var last_usec := 0
 	var lantern: Node
 	var samples: Array[Dictionary] = []
+	var prev_paid := false
+	var first_paid_ms := -1.0
 
 	func _process(_delta: float) -> void:
 		if not watching:
@@ -32,13 +34,22 @@ class PayoffProbe:
 			# lantern was already paid on that frame, and only paid frames are
 			# counted. The walk-up frames are a different cost.
 			var ms := float(now - last_usec) / 1000.0
-			samples.append({"ms": ms, "paid": is_instance_valid(lantern) and bool(lantern.paid)})
-			if ms > 22.2 and is_instance_valid(lantern) and bool(lantern.paid):
+			var paid_now: bool = is_instance_valid(lantern) and bool(lantern.paid)
+			samples.append({"ms": ms, "paid": paid_now})
+			# 637: the first paid sample is the payoff frame itself (the frame
+			# the hold finishes and paid flips), named so its number is known
+			# even when it is under budget.
+			if paid_now and not prev_paid:
+				first_paid_ms = ms
+			prev_paid = paid_now
+			if ms > 22.2 and paid_now:
 				print("CHAPTER2_OVER ms=%.2f waking=%s t=%d" % [ms, str(lantern.get("waking")), Time.get_ticks_msec()])
 		last_usec = now
 
 	func mark() -> void:
 		samples.clear()
+		prev_paid = false
+		first_paid_ms = -1.0
 		last_usec = Time.get_ticks_usec()
 		watching = true
 
@@ -318,9 +329,9 @@ func _scenario() -> void:
 	var fun: int = int(game.island.fun_pass.interactions) - fun_before if is_instance_valid(game.island) and is_instance_valid(game.island.fun_pass) else 0
 	var total := interactions + fun
 	var per_minute := 0.0 if payoff_seconds <= 0.0 else float(total) * 60.0 / payoff_seconds
-	print("CHAPTER2_LEDGER ask=%.1f hint=%.1f payoff=%.1f gap_ask_hint=%.1f gap_hint_payoff=%.1f interactions=%d fun=%d per_minute=%.1f payoff_frame_max=%.2f payoff_over=%d paid_samples=%d" % [
+	print("CHAPTER2_LEDGER ask=%.1f hint=%.1f payoff=%.1f gap_ask_hint=%.1f gap_hint_payoff=%.1f interactions=%d fun=%d per_minute=%.1f paid_frame=%.2f payoff_frame_max=%.2f payoff_over=%d paid_samples=%d" % [
 		ask_seconds, hint_seconds, payoff_seconds, hint_seconds - ask_seconds, payoff_seconds - hint_seconds,
-		total, fun, per_minute, probe.paid_max(), probe.paid_over(), probe.paid_samples(),
+		total, fun, per_minute, probe.first_paid_ms, probe.paid_max(), probe.paid_over(), probe.paid_samples(),
 	])
 	_check(payoff_seconds < 120.0, "The chapter 2 route reaches its payoff inside two minutes (%.1f s)" % payoff_seconds)
 	_check(probe.paid_over() == 0, "The chapter 2 payoff has no frame over budget (max %.1f ms over %d paid frames)" % [probe.paid_max(), probe.paid_samples()])

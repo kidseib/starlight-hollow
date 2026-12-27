@@ -394,7 +394,10 @@ func _ready() -> void:
 	floor_snap_length = 0.45
 	floor_max_angle = deg_to_rad(52.0)
 	floor_constant_speed = true
-	touch_mode = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+	# 637: a touchscreen Windows host boots in keyboard and mouse, not touch mode.
+	# Touch controls turn on with the first real touch and turn off again with
+	# the first key or pad press, so the active device follows the child.
+	touch_mode = OS.has_feature("mobile")
 	whisk = load("res://assets/models/leafwhisk.glb").instantiate()
 	camera.add_child(whisk)
 	whisk_home = Vector3(0.52, -0.41, -0.79)
@@ -682,6 +685,12 @@ func _aim_right_arm() -> void:
 ## 599: unchanged since boot means touch on a touch handheld, else keyboard.
 var input_device := "keyboard_mouse"
 var input_device_seen := false
+## 637: the held zap state from each real device, kept apart from the merged
+## action state so an emulated mouse click from a touchscreen can never count
+## as a held zap and a pad or key hold still counts while touch controls are up.
+var zap_key_held := false
+var zap_pad_held := false
+var zap_mouse_held := false
 
 
 func set_active(value: bool) -> void:
@@ -707,6 +716,9 @@ func set_active(value: bool) -> void:
 	move_finger = -1
 	look_finger = -1
 	zap_finger = -1
+	zap_key_held = false
+	zap_pad_held = false
+	zap_mouse_held = false
 	jump_finger = -1
 	crouch_finger = -1
 	crouching = false
@@ -742,32 +754,62 @@ func controls() -> Dictionary:
 
 
 func _input(event: InputEvent) -> void:
-	# 599: the device of the most recent real input, for menus that list one
-	# device's controls. A zero-length mouse motion (the pointer recapture the
-	# engine sends when a card opens) is not a device change.
+	# 599/637: the device of the most recent real input decides the active
+	# input, the HUD words and whether the touch controls are up. Emulated
+	# mouse events from a touchscreen (DEVICE_ID_EMULATION) never take
+	# ownership: a touch tap or drag stays "touch", and the emulated mouse
+	# event can even arrive before its own touch event. A zero-length mouse
+	# motion (the pointer recapture the engine sends when a card opens) is not
+	# a device change.
+	var emulated := event.device == InputEvent.DEVICE_ID_EMULATION
+	var was_touch := touch_mode
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		input_device = "touch"
 		input_device_seen = true
+		touch_mode = true
 	elif event is InputEventJoypadButton:
 		input_device = "pad"
 		input_device_seen = true
+		touch_mode = false
 	elif event is InputEventJoypadMotion:
 		if absf((event as InputEventJoypadMotion).axis_value) > 0.35:
 			input_device = "pad"
 			input_device_seen = true
-	elif event is InputEventKey or event is InputEventMouseButton:
+			touch_mode = false
+	elif event is InputEventKey:
 		input_device = "keyboard_mouse"
 		input_device_seen = true
-	elif event is InputEventMouseMotion:
-		if (event as InputEventMouseMotion).relative.length_squared() > 0.25:
+		touch_mode = false
+	elif event is InputEventMouseButton:
+		if not emulated:
 			input_device = "keyboard_mouse"
 			input_device_seen = true
+			touch_mode = false
+	elif event is InputEventMouseMotion:
+		if not emulated and (event as InputEventMouseMotion).relative.length_squared() > 0.25:
+			input_device = "keyboard_mouse"
+			input_device_seen = true
+			touch_mode = false
 	if not active:
 		return
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
-		if not touch_mode:
-			touch_mode = true
+		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif was_touch and not touch_mode:
+		# Leaving touch mode in play gives the desktop pointer its capture back,
+		# with the same one free motion event a re-capture gets.
+		if OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") != "1":
+			look_capture_grace = true
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# 637: the held zap state per real device, so a pad X hold or a key E hold
+	# works on a touchscreen host while the touch controls are also on screen.
+	if event is InputEventKey and event.is_action("zap"):
+		zap_key_held = event.pressed
+	elif event is InputEventJoypadButton and event.is_action("zap"):
+		zap_pad_held = event.pressed
+	elif event is InputEventMouseButton and not emulated and event.is_action("zap"):
+		zap_mouse_held = event.pressed
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
 		_handle_touch(event)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or qa_look_input):
@@ -1647,7 +1689,10 @@ func _zap_flash() -> void:
 
 
 func zap_held() -> bool:
-	return active and (zap_finger >= 0 or (not touch_mode and Input.is_action_pressed("zap")))
+	# 637: touch, pad, keyboard and mouse all hold the zap on the same host. The
+	# per-device flags leave out the mouse button emulated from a touchscreen,
+	# which used to be the reason the whole action was ignored in touch mode.
+	return active and (zap_finger >= 0 or zap_key_held or zap_pad_held or zap_mouse_held)
 
 
 ## Opens the view for a moment (the Meadow crest). Reduced motion skips it. The

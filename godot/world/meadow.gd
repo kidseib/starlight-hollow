@@ -1829,7 +1829,6 @@ func _is_zone_intro_clip(clip_id: String) -> bool:
 ## starlight_lantern.gd's PERF line; diagnostics only, no behaviour change).
 var last_record_parse_ms := 0.0
 var last_park_total_ms := 0.0
-var last_park_print_ms := 0.0
 
 
 func _park_story_line(line: Array, why: String) -> void:
@@ -1845,9 +1844,7 @@ func _park_story_line(line: Array, why: String) -> void:
 
 
 func _print_park_line(clip_id: String, playing: String) -> void:
-	var started := Time.get_ticks_usec()
 	print("SPEECH388 park clip=%s playing=%s" % [clip_id, playing])
-	last_park_print_ms = float(Time.get_ticks_usec() - started) / 1000.0
 
 
 ## 388/392: one line in the log for every dropped line or superseded pending

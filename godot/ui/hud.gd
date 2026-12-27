@@ -467,6 +467,10 @@ func _input(event: InputEvent) -> void:
 			pad_active = true
 	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventMouseMotion:
 		pad_active = false
+	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
+		# 637: a touch is never the pad, even after a pad press; the explorer's
+		# touch_mode then decides between touch and keyboard words.
+		pad_active = false
 	# This Godot build's GUI never forwards a joypad accept to the focused
 	# control, so A answered nothing in every menu. Press the focused button
 	# here, on the real event, and mark it handled so no second path repeats it.
@@ -1238,9 +1242,9 @@ func third_reticle_state() -> String:
 
 func _device_words(value: String) -> String:
 	if pad_active:
-		return value.replace("Q  ", "B  ").replace("Q:", "B:").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A").replace("hold E", "hold X")
+		return value.replace("Q  ", "B  ").replace("Q:", "B:").replace("Press Q", "Press B").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A").replace("hold E", "hold X")
 	if is_instance_valid(explorer) and explorer.touch_mode:
-		return value.replace("Q  ", "↻  ").replace("Q:", "↻:").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦").replace("hold E", "hold ✦")
+		return value.replace("Q  ", "↻  ").replace("Q:", "↻:").replace("Press Q", "Press ↻").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦").replace("hold E", "hold ✦")
 	return value
 
 
