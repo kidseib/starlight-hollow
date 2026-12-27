@@ -18,6 +18,8 @@ const MAX_PICKUPS_PER_ZONE := 40
 ## failed at 24 (7.2 s), 28 (5.5 s), 30 (7.1 s), 32 (6.6 s) and 34 (stuck) pickups,
 ## so the Meadow keeps all 40 route pickups (same count and order as before 441).
 const MEADOW_PICKUPS := MAX_PICKUPS_PER_ZONE
+## 623d: pickup index -> metres along the route (+ toward the next route point).
+const ROUTE_NUDGE := {28: 2.0}
 const BASE_RATE := 22050
 ## 323: the highest base a pickup can have above its own ground and still be
 ## hand-reachable for the walk-in pickup. The 32 standing/lowered pickups sit
@@ -388,6 +390,14 @@ func _build_pickups() -> void:
 		# to the shoulder instead of deleting that link in the chain, or two
 		# skipped points become one six-second hole in the opening walk.
 		var point := route_points[i]
+		# 623d: measured nudge along the route (metres, + = toward route_points[i + 1])
+		# for a pickup the clear-of-props slide took off its route. Only pickup 28
+		# of the meadow: its route point sits on the pond edge, the slide pushed it
+		# 1.66 m south into a birch crown (hidden from the route at 1.5 m and 3 m),
+		# and at +2.0 m along its own route it stands on open ground, clear of
+		# colliders and visible from the route. See docs/qa/623d-pickup-check.md.
+		if zone_id == "meadow" and ROUTE_NUDGE.has(i):
+			point = _along_route(i, float(ROUTE_NUDGE[i]))
 		if _near_station(route_points[i], 2.6):
 			for station: Dictionary in definition.get("stations", []):
 				var at := AdventureContent.vec(station.get("at", [0, 0, 0]))
@@ -456,6 +466,33 @@ func _clear_of_props(point: Vector3, index: int) -> Vector3:
 			if _portal_safe_at(island, cx, cz, _is_elevated_index(index)):
 				return Vector3(cx, _ground_at(cx, cz), cz)
 	return point
+
+
+## 623d: a route point moved `metres` along the route's own polyline (+ toward
+## route_points[i + 1], - toward route_points[i - 1]), on terrain height.
+func _along_route(i: int, metres: float) -> Vector3:
+	var cur: Vector3 = route_points[i]
+	var left := absf(metres)
+	var step := 1 if metres >= 0.0 else -1
+	var k := i
+	while left > 0.0001:
+		var j := k + step
+		if j < 0 or j >= route_points.size():
+			break
+		var nxt: Vector3 = route_points[j]
+		var seg := Vector2(nxt.x - cur.x, nxt.z - cur.z).length()
+		if seg <= 0.0001:
+			k = j
+			continue
+		if seg >= left:
+			var p: Vector3 = cur.lerp(nxt, left / seg)
+			p.y = _ground_at(p.x, p.z)
+			return p
+		left -= seg
+		cur = nxt
+		k = j
+	cur.y = _ground_at(cur.x, cur.z)
+	return cur
 
 
 func _target_pickups() -> int:
