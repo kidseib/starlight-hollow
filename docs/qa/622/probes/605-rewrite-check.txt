@@ -1,0 +1,2 @@
+83:		"--headless", "--audio-driver", "Dummy", "--main-pack", "C:/Users/error/Desktop/StarlightHollow-11.108-2026-12-26/StarlightHollow.exe", "--qa-no-focus-pause", "--data-root=C:/Users/error/freebuff/build/qa/622/probes/work/data-605child",
+84:		"--script", "C:/Users/error/freebuff/build/qa/622/probes/work/qa_605_exit_audio_leak.gd",

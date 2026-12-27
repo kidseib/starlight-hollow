@@ -1,0 +1,26 @@
+WARNING: Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback.
+   at: normalize (./core/math/vector3.h:551)
+   GDScript backtrace (most recent call first):
+       [0] _shot (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:96)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:51)
+       [2] _capture (C:/Users/error/freebuff/build/qa/622/probes/work/qa_base.gd:582)
+WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.
+   at: looking_at (core/math/basis.cpp:1045)
+   GDScript backtrace (most recent call first):
+       [0] _shot (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:96)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:51)
+       [2] _capture (C:/Users/error/freebuff/build/qa/622/probes/work/qa_base.gd:582)
+WARNING: Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback.
+   at: normalize (./core/math/vector3.h:551)
+   GDScript backtrace (most recent call first):
+       [0] _shot (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:96)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:54)
+       [2] _shot (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:103)
+       [3] _frames (C:/Users/error/freebuff/build/qa/622/probes/work/qa_base.gd:248)
+WARNING: Target and up vectors are colinear. This is not advised as it may cause unwanted rotation around local Z axis.
+   at: looking_at (core/math/basis.cpp:1045)
+   GDScript backtrace (most recent call first):
+       [0] _shot (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:96)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:54)
+       [2] _shot (C:/Users/error/freebuff/build/qa/622/probes/work/qa_622_stills.gd:103)
+       [3] _frames (C:/Users/error/freebuff/build/qa/622/probes/work/qa_base.gd:248)
