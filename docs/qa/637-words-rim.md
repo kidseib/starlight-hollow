@@ -643,6 +643,10 @@ Runs A and B were drafts of `39b7815`; their scratch logs in
 lines are quoted below. Run C log:
 `logs/opening_loop-quiet-afterjobs-run4.log` (summary
 `logs/opening_loop-quiet-afterjobs-run4-summary.txt`).
+**Correction (audit):** run C's summary line records `commit=bd70c72...`
+because that was HEAD when the run started. The working tree held the changes
+committed in `39b7815`; that is the tree the run measured. The summary file is
+left as written.
 
 **What was inside `line` (run A).** That run `line` was 0.97 ms (not 3.95 ms;
 the stretch varies with frame noise on the same path: 1.1, 1.85, 3.95, 0.97
@@ -663,11 +667,18 @@ So the park print was about 87% of the timed stretch. Run A payoff frame:
 - `meadow.gd` `_park_story_line`: the `SPEECH388 park clip=... playing=...`
   line is now printed on the next idle through `_print_park_line.call_deferred`.
   Same text, same order relative to the other speech lines, but after the
-  `PAYOFF_COST` / `PERF` lines. It cost 0.98 ms (run C) / 1.23 ms (run B) on
-  that next idle instead of on the payoff frame.
-- `starlight_lantern.gd`: `payoff_tween` is built and paused at setup
-  (`_prepare_payoff_tween`); the payoff frame only calls `play()` (the old
-  `create_tween()` on the frame is the fallback if setup ran outside the tree).
+  `PAYOFF_COST` / `PERF` lines. **Correction (audit): the deferred print's own
+  cost was never measured.** The `park_print=1.23` (run B) and `park_print=0.98`
+  (run C) values in those `PERF` lines were stale readings from an earlier
+  deferred print, not this payoff's print. The field is removed from `PERF` in
+  the follow-up. The only measured park-print cost is run A's 0.84 ms, on the
+  payoff frame, when the print was still synchronous.
+- `starlight_lantern.gd`: `payoff_tween` was built and paused at setup in
+  `39b7815`. **Correction (audit): this gave no measured saving.** The ring
+  step measured 0.8 ms in run A (on-frame `create_tween`) and 4.1 ms in runs B
+  and C; the prebuild is reverted in the follow-up. No ring saving is claimed;
+  the deeper ring and base-frame split is must-fix 4 of the audit and is left
+  alone.
 - `PERF payoff` now carries the split: `rec1 rec2 handoff parse park_total
   park_print celebrate effect set_zone cheer`; `_light_lantern` marks the audio
   step's four parts. Diagnostics only, no behaviour change.
@@ -680,10 +691,19 @@ So the park print was about 87% of the timed stretch. Run A payoff frame:
   `PERF payoff total=4.9 write=0.0 lit=0.1 audio=0.6 line=0.1 guide=0.0
   ring=4.1 rec1=0.08 rec2=0.02 handoff=0.00 parse=0.01 park_total=0.01
   park_print=0.98 celebrate=0.37 effect=0.03 set_zone=0.04 cheer=0.12`.
-  The rest of the frame, ~17.2 ms, is the base lit Words view (not split).
-- The `ring` step is still 4.1 ms in runs B and C (0.8 ms in A) even with the
-  tween pre-built: after the change it holds `ring.visible`, `ring.scale`,
-  `ring.transparency` and `play()`. Not split further this turn.
+  The `park_print=0.98` field in that log line is stale (see correction above);
+  the deferred print cost is unknown. The rest of the frame, ~17.2 ms, is the
+  base lit Words view (not split).
+- The `ring` step measured **0.8 ms in run A and 4.1 ms in runs B and C**: the
+  pre-built paused tween did not lower it, so **no ring saving is claimed**.
+  The step holds `ring.visible`, `ring.scale`, `ring.transparency` and the
+  tween start; it is not split further (must-fix 4 left alone).
+- Unmentioned in the first draft of this section: one frame over 22.2 ms just
+  outside the measured window: `FRAME_SLOW ms=23.18 process=15.73 draws=126
+  setup_cpu=0.34 game_clock=87.23 samples=632` — the turn/pitch frame 0.57 s
+  after the payoff, sample 632 against a window read at sample 631
+  (`PAYOFF_FRAME samples=631`). It is **0.98 ms over**; it is outside the bar
+  window but is recorded here.
 - `SKY_WARM ms=353`, `PAYOFF_SAVE after_payoff_ms=33.5 write_ms=2.05`,
   `SPEAK_COST len=0.00 voice=0.84 hud=0.22 ms`,
   `OPENING_LOOP: seconds=87.3 fun=9 story=5 interactions=14 per_minute=9.6`,
@@ -763,4 +783,172 @@ and park-print changes of `39b7815`. Log
 - The chapter-2 payoff frame is 25.41 ms / 2 frames over (3.21 and 2.40 ms).
 - Pad and touch hold were not used; `qa_chapter_two` and `qa_opening_loop`
   drive the keyboard path only.
+- No person played any of this.
+
+## 14. Audit GO follow-up: pad/touch/keyboard holds, device words, chapter-2 deferred write (27 December 2026)
+
+Tree: `636-onboarding`, `90677e3` plus the changes committed in `5bed0a1`.
+The quiet-host loop summary line records `commit=90677e3...` because that was
+HEAD when the run started; the measured tree is `5bed0a1`. No merge, no
+`godot/VERSION`, no main tree, no `models-art`. Audit must-fix 4 (deeper ring
+and base-frame split) and the two projection reds were left alone.
+
+### Must-fix 1: pad, keyboard and touch holds on one host
+
+`explorer.gd`:
+
+- Boot is `touch_mode = OS.has_feature("mobile")`; a touchscreen Windows host
+  no longer boots in touch mode.
+- `_input` sets `input_device` and `touch_mode` from the last real input:
+  ScreenTouch/ScreenDrag -> touch; pad button or a pad axis past 0.35 -> pad;
+  key -> keyboard; real (non-emulated) mouse button/motion -> keyboard/mouse.
+  Emulated mouse events from a touchscreen (`InputEvent.DEVICE_ID_EMULATION`)
+  never take ownership, so a tap or drag stays touch.
+- Leaving touch mode in play restores mouse capture (with the usual one free
+  motion event).
+- Held zap is per device: `zap_key_held`, `zap_pad_held`, `zap_mouse_held`,
+  set from `event.is_action("zap")` for real key / pad / non-emulated mouse
+  events, cleared in `set_active`. `zap_held()` is now `active and
+  (zap_finger >= 0 or zap_key_held or zap_pad_held or zap_mouse_held)`, so a
+  pad X hold or a key E hold works while the touch controls are on screen.
+
+`hud.gd`: a touch event sets `pad_active = false`, so after a pad press the
+touch words still win; `pad_active` is false for key/mouse as before.
+
+**New probe `qa_637_pad_touch_hold.gd`** (windowed, D3D12 1200x690, Dummy
+audio, log `logs/pad_touch_hold-run1.log`, 22:57:47 UTC, **30 checks, 0
+failures, 16 s**). It injects the input events through the engine's normal path:
+
+| Path | Injected event | Result |
+|---|---|---|
+| Pad | `InputEventJoypadButton` X (button 2), held | `zap_held=true`, device `pad`, `touch_mode=false`, `pad_active=true`; `hold=1.00`; lantern paid; flag written; disk checkpoint |
+| Touch | `InputEventScreenTouch` at the drawn zap control, held | `zap_finger=0`, `zap_held=true`, device `touch`, `touch_mode=true`, `pad_active=false`; `hold=1.00`; lantern paid; flag written; disk checkpoint |
+| Keyboard | `KEY_E`, held | `zap_held=true`, device `keyboard_mouse`, `touch_mode=false`; `hold=1.00`; lantern paid; flag written; disk checkpoint |
+
+The pad and key presses were each made while `explorer.touch_mode = true` was
+set by hand, which is the old touchscreen-host boot state. The probe also
+checks the words: pad `hold X`, touch `hold ✦`, keyboard `hold E`; after a
+touch, one key press brings back `hold E` and `Press Q` (`HOLD637_WORDS_AFTER_KEY
+touch_mode=false device=keyboard_mouse pad_active=false`).
+
+**What it proves:** the pad X event, the touch on the drawn star, and the E key
+each set the shared zap input, keep the hold climbing and pay the chapter-2
+lantern (flag and disk), with the device words switching with the input used.
+**What it cannot prove:** no real controller and no real finger were used; the
+events were injected. This host reports `touchscreen=false`
+(`HOLD637_BOOT touch_mode=false touchscreen=false mobile=false`), so the
+touchscreen-host boot was reproduced by setting `touch_mode = true`, not
+observed on touch hardware.
+
+### Must-fix 2: sticky device words and the two `Press Q` captions
+
+- `hud._device_words`: pad maps `Press Q` -> `Press B`; touch maps `Press Q` ->
+  `Press ↻`. Touch and keyboard words now follow the last input because
+  `touch_mode` resets on a key/pad/mouse event.
+- The two old captions go through that helper: the Star Seed caption
+  (`meadow.gd`, via `hud.say`) and the Grove rescue hint
+  (`grove_story.gd RESCUE_HINTS`, via narration -> `hud.say`). The probe checks
+  pad `Press B` / touch `Press ↻` for both, and keyboard `Press Q` again after
+  the key press.
+
+### Must-fix 3: chapter-2 payoff write deferred
+
+`meadow_lantern.gd`: `_pay` sets `meadow-return-lit` in memory and
+`save_due = 2`; `_process` flushes two frames later and prints
+`CHAPTER2_SAVE after_payoff_ms=... write_ms=...`; `_exit_tree` flushes if owed.
+
+`qa_chapter_two` windowed at 22:59:32 UTC, 36 s, log
+`logs/chapter_two-windowed-run3.log`: **32 checks, 1 failure** (31 PASS).
+
+- Paid payoff frame: **`paid_frame=19.38 ms`** (under 22.2).
+- `CHAPTER2_SAVE after_payoff_ms=33.1 write_ms=2.88`; the disk checkpoint check
+  passes (`The payoff reaches the disk checkpoint`).
+- The one failure: `The chapter 2 payoff has no frame over budget (max 25.3 ms
+  over 160 paid frames)`. The over paid frame is `CHAPTER2_OVER ms=25.27
+  waking=false t=34448` — **3.07 ms over**, after the flame arrived, during the
+  probe's pitch to the midpoint (the `PITCH_INJECTION` line just before it), not
+  the payoff frame. `CHAPTER2_WIDE max=23.68 over=1 samples=99` is a wide-walk
+  frame reported apart (1.48 ms over). `CHAPTER2_LEDGER ... paid_frame=19.38
+  payoff_frame_max=25.27 payoff_over=1 paid_samples=160`.
+- Everything else passes: aim ray on the first try (`AIM2 third_person=true
+  attempt=1 dot=1.0000 aim_hit=true`), tap/release/hold, flame, arrival, flag,
+  disk, stills, reload, route, interactions.
+
+### Must-fix 4: corrections to section 13 (also patched in place there)
+
+- **`park_print=0.98` (run C) and `1.23` (run B) were false.** The park print
+  runs deferred, so those values were stale readings from an earlier deferred
+  print. The deferred print's own cost was never measured; the field was removed
+  from `PERF payoff`. Only run A's synchronous 0.84 ms is measured.
+- **Ring cost: 0.8 ms in run A, 4.1 ms in runs B and C. No saving is claimed.**
+  The paused-tween prebuild did not lower it and is reverted in `5bed0a1`
+  (back to the on-frame `create_tween`). The deeper ring and base split is left
+  alone (audit must-fix 4).
+- **Run C summary names `bd70c72`.** That was HEAD at run start; the tree held
+  the changes committed in `39b7815`. The summary file is unchanged; the record
+  states the measured tree.
+- **Unmentioned 23.18 ms frame in run C** (outside the window): `FRAME_SLOW
+  ms=23.18 process=15.73 draws=126 setup_cpu=0.34 game_clock=87.23 samples=632`,
+  0.98 ms over, the turn/pitch frame 0.57 s after the payoff; sample 632 is one
+  past the window read (`PAYOFF_FRAME samples=631`).
+
+### Quiet-host `qa_opening_loop` run on `5bed0a1`
+
+Run once, alone (`tasklist` showed no Godot), windowed D3D12 1200x690 Dummy
+audio, finished **2026-12-27 23:03:06 UTC**, 164 s. Log
+`logs/opening_loop-quiet-afterjobs-run5.log`, summary
+`logs/opening_loop-quiet-afterjobs-run5-summary.txt` (records `commit=90677e3`,
+HEAD at run start; tree = `5bed0a1`).
+
+- **37 checks, 3 failures** (34 `PASS:` lines): the payoff budget and the two
+  unchanged projection reds (`DESTINATION_ONE-THIRD_GROVE screen=(320,757)`,
+  `DESTINATION_TWO-THIRDS_WORDS screen=(319,759)`, both `visible=false
+  rect=false`).
+- **Bar NOT met this run:** `PAYOFF_FRAME max=22.99 over_budget=2
+  over=[23.0, 22.8] samples=631`. Anything over 22.2 ms with its cost:
+  - **Payoff frame, 22.99 ms** at game clock 86.55 (`draws=122 process=15.63
+    setup_cpu=0.37`), **0.79 ms over**. Script 5.0 ms: ring 4.2, audio 0.6
+    (celebrate 0.40, effect 0.03, set_zone 0.04, cheer 0.14), line 0.1
+    (`rec1 0.11, rec2 0.03, handoff 0.00, parse 0.01, park_total 0.01`), lit
+    0.1, write 0.0. The rest, about 18.0 ms, is the base lit Words frame.
+    `PAYOFF_COST write=0.01 lit=0.07 audio=0.61 line=0.13 guide=0.01 ms`;
+    `PERF payoff total=5.0 ... ring=4.2`.
+  - **Turn/pitch frame, 22.76 ms** at game clock 87.14 (`draws=129
+    process=15.63 setup_cpu=0.43`), 0.59 s after the payoff, **0.56 ms over** —
+    the probe's turn and pitch to the destination after the payoff.
+  - **Outside the window (recorded):** `FRAME_SLOW ms=22.68 process=15.63
+    draws=126 setup_cpu=0.36 game_clock=87.46 samples=632` — **0.48 ms over**,
+    one sample after the window read at sample 631.
+- Other numbers: `SKY_WARM ms=341`; `PAYOFF_SAVE after_payoff_ms=38.6
+  write_ms=2.42`; `SPEAK_COST len=0.00 voice=0.59 hud=0.28 ms`;
+  `OPENING_LOOP: seconds=87.0 fun=9 story=5 interactions=14 per_minute=9.7`;
+  `CHAPTER2: seconds=137.5 ask=true ask_visible=true hint=true hint_visible=true
+  payoff=true`; `CHAPTER2_SAVE after_payoff_ms=33.1 write_ms=2.81`.
+- Device wording check and `A real hold pays off the second ask` both PASS.
+- So the 22.08 ms / 0 over result of run C (`39b7815`) did **not** repeat on the
+  follow-up tree: the same script shape (ring 4.2) landed at 22.99 ms on a
+  ~18 ms base frame. No tolerance, window or check was changed.
+
+### Checks run this turn
+
+- `--headless --check-only` exit 0 on `explorer.gd`, `hud.gd`,
+  `meadow_lantern.gd`, `starlight_lantern.gd`, `meadow.gd`,
+  `qa_chapter_two.gd`, `qa_637_pad_touch_hold.gd`.
+- `tests/narration_lifecycle_smoke.gd` headless: 0 failures.
+- Windowed runs: `qa_637_pad_touch_hold` 30/0; `qa_chapter_two` 32/1;
+  `qa_opening_loop` 37/3.
+
+### Still not proven
+
+- No real controller and no real finger: the pad, touch and key events were
+  injected; the touch run used the drawn zap control's window position.
+- The touchscreen Windows boot was not observed on a touchscreen host (this
+  host reports `touchscreen=false`); the old state was reproduced by setting
+  `touch_mode = true` before the pad and key holds.
+- The 22.2 ms payoff bar is red in this run (22.99 and 22.76 ms inside the
+  window; 22.68 ms just outside). The ring step (4.2 ms) and the ~18 ms base
+  frame are not split.
+- The chapter-2 paid payoff frame is 19.38 ms, but one later paid frame is
+  25.27 ms (3.07 ms over) and a wide-walk frame is 23.68 ms.
+- The two projection reds are unchanged and left red.
 - No person played any of this.
