@@ -124,18 +124,40 @@ func _visit_and_take(entry: Dictionary) -> void:
 	_check(not bool(node.taken), "A tap does not take the %s find" % entry.flag)
 	# The lift fires 0.8 s into the hold, so the chime is read on the frame it
 	# answers and not after it has already finished.
+	# 637: Godot releases every pressed key and action when the window loses
+	# focus (`scene_tree.cpp`, NOTIFICATION_APPLICATION_FOCUS_OUT ->
+	# `Input.release_pressed_events()`), so a desktop focus-out during the hold
+	# drops this injected key press and the game's hold decays (`found_secret.
+	# _process` reads `explorer.zap_held()`). The probe still holds the key:
+	# each frame it reads the game's own hold state (`node.holding()`, `node.
+	# hold`) and, if the game no longer sees the hand as held, sends the same
+	# key down again and keeps holding until the lift fires. The loop cap is
+	# 600 physics frames (10 s) of waiting for the game's own hold to reach 1.0
+	# (0.8 s of pressed time); it is not a wider tolerance and a miss still
+	# fails the check below.
 	await _key(KEY_E, true)
 	var chime_playing := false
 	var chime_length := 0.0
-	for i in 120:
+	var max_hold := 0.0
+	var held_frames := 0
+	var represses := 0
+	for i in 600:
 		await physics_frame
+		max_hold = maxf(max_hold, float(node.hold))
 		if bool(node.taken):
 			chime_playing = bool(game.sound.effects.playing)
 			if is_instance_valid(game.sound.effects.stream):
 				chime_length = game.sound.effects.stream.get_length()
 			break
+		if bool(node.holding()):
+			held_frames += 1
+		else:
+			_key(KEY_E, true)
+			represses += 1
 	await _key(KEY_E, false)
 	await _seconds(0.25)
+	print("S238_HOLD flag=%s held_frames=%d max_hold=%.2f represses=%d taken=%s" % [
+		entry.flag, held_frames, max_hold, represses, str(bool(node.taken))])
 	_check(bool(node.taken), "A held hand takes the %s find" % entry.flag)
 	_check(bool(game.progress.story.get(String(entry.flag), false)), "The save holds %s" % entry.flag)
 	_check(_disk_has(String(entry.flag)), "The save file on disk holds %s" % entry.flag)
@@ -263,13 +285,25 @@ func _flight(geo: Dictionary, hold: bool, release_at := 0.0) -> Dictionary:
 	await _frames(4)
 	_key(KEY_W, true)
 	var pressed := false
+	var space_held := false
 	var glided := false
 	var cross := -1.0
 	var land_y := -99.0
 	var frames := 0
+	var rekeys := 0
 	while frames < 210:
 		await physics_frame
 		frames += 1
+		# 637: a desktop focus-out makes Godot release every pressed key
+		# (`scene_tree.cpp`, NOTIFICATION_APPLICATION_FOCUS_OUT ->
+		# `Input.release_pressed_events()`). The probe still means to hold W
+		# and, once the jump is pressed, jump: put a dropped key back down.
+		if not Input.is_action_pressed("forward"):
+			_key(KEY_W, true)
+			rekeys += 1
+		if space_held and not Input.is_action_pressed("jump"):
+			_key(KEY_SPACE, true)
+			rekeys += 1
 		var from_rim := Vector2(explorer.global_position.x - rim.x, explorer.global_position.z - rim.z)
 		if bool(explorer.gliding):
 			glided = true
@@ -278,11 +312,14 @@ func _flight(geo: Dictionary, hold: bool, release_at := 0.0) -> Dictionary:
 		if not pressed and from_rim.length() < 0.40:
 			_key(KEY_SPACE, true)
 			pressed = true
+			space_held = true
 			if not hold:
 				await _frames(10)
 				_key(KEY_SPACE, false)
+				space_held = false
 		if hold and release_at > 0.0 and from_rim.length() > release_at:
 			_key(KEY_SPACE, false)
+			space_held = false
 			hold = false
 		if explorer.is_on_floor() and frames > 24:
 			land_y = explorer.global_position.y
@@ -294,9 +331,9 @@ func _flight(geo: Dictionary, hold: bool, release_at := 0.0) -> Dictionary:
 		land_y = explorer.global_position.y
 	var landed := Vector2(explorer.global_position.x - geo.target.x, explorer.global_position.z - geo.target.z).length()
 	var on_ledge := absf(land_y - top) < 0.45 and landed < float(game.island.FIND_LEDGE_SIZE.y)
-	print("S238_FLIGHT hold=%s pressed=%s glided=%s cross=%.2f land_y=%.2f on_ledge=%s end=%s" % [
+	print("S238_FLIGHT hold=%s pressed=%s glided=%s cross=%.2f land_y=%.2f on_ledge=%s end=%s rekeys=%d" % [
 		str(hold), str(pressed), str(glided), cross, land_y, str(on_ledge),
-		str(explorer.global_position.round()),
+		str(explorer.global_position.round()), rekeys,
 	])
 	return {"cross": cross, "land_y": land_y, "on_ledge": on_ledge, "glided": glided}
 
