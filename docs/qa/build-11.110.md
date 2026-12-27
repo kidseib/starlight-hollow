@@ -196,7 +196,7 @@ And the 624e bridge-camera fix, which is what made this build possible:
 ### Commits and files in the range (`a43c515..66783df`)
 
 `a43c515` is the 11.109 docs commit on `godot-development`; `66783df` is the
-start HEAD of this piece. 17 commits (newest first): `66783df` 624e bridge
+start HEAD of this piece. 16 commits (newest first): `66783df` 624e bridge
 camera fix, `333ea4b` 624d not-built record, `497fe4e` 541 station occluders,
 `6225a95` 541 pool in both modes, `598abca` chase-camera head-overlap rewrite,
 `1502d0b` merge 627-camera-clear, `fe9412b` 630 cleaner stop, `38a9753` 627c
