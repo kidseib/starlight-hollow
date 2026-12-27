@@ -208,15 +208,20 @@ func _scenario() -> void:
 	_check(start_ms > 0 and start_ms < 400, "a run reaches speed in %d ms" % start_ms)
 
 	# Jump reads: apex, air time, landing clip.
+	# 631: this read holds jump for 32 frames like `_normal_jump()`, so it reads
+	# the normal held jump (the one the player makes) and not a one-frame tap.
 	await _seconds(0.6)
 	var jump_from: float = ex.global_position.y
 	var apex := jump_from
 	var air := 0
 	var lag_max := 0.0
 	var lag_at_apex := 0.0
+	Input.action_press("jump")
 	ex.pending_jump = true
 	for i in 200:
 		await physics_frame
+		if i == 32:
+			Input.action_release("jump")
 		air = i
 		var was_apex := apex
 		apex = maxf(apex, ex.global_position.y)
@@ -226,6 +231,7 @@ func _scenario() -> void:
 			lag_at_apex = maxf(lag_at_apex, lag)
 		if i > 20 and ex.is_on_floor():
 			break
+	Input.action_release("jump")
 	print("FEEL jump apex=%.2f air=%.2fs lag_max=%.3f lag_apex=%.3f clip=%s" % [apex - jump_from,
 		air / 60.0, lag_max, lag_at_apex, ex.current_clip])
 	await _seconds(0.5)

@@ -6,6 +6,12 @@
 #     --script res://tools/qa/qa_third_person.gd
 extends "res://tools/qa/qa_base.gd"
 
+## 631: the bar for the tap-landing camera dip. Measured on the 631 tree:
+## tap landing dip 0.0253 m; normal held-jump landing dip 0.053 m (qa_feel).
+## Any dip larger than 0.05 m fails (a bad drop, like the 624d bridge camera
+## jump of 0.73 m in one tick, fails).
+const TAP631_BAR := 0.05
+
 var _probe: SphereShape3D
 
 
@@ -92,6 +98,50 @@ func _scenario() -> void:
 	print("LAND clip=%s floor=%s vy=%.2f timer=%.2f y=%.2f" % [ex.current_clip, str(ex.is_on_floor()), ex.velocity.y, ex.land_timer, ex.global_position.y])
 	_check(ex.current_clip == "land", "the landing plays land (%s)" % ex.current_clip)
 	await _seconds(0.6)
+
+	# 631: a tap landing (one-frame jump tap, not a held jump) has its own camera
+	# dip and nothing checked it. A bare pending_jump is a one-frame tap: a short
+	# hop (about 1.0 m), whose land sets landing_dip -0.05 on the chase head.
+	# Measure the camera's vertical movement across it: the dip from the settled
+	# height after the land, plus the largest single-tick vertical step, against
+	# the settled camera's own step before the tap.
+	await _seconds(0.4)
+	var tap_base: Array[float] = []
+	for i in 30:
+		await physics_frame
+		tap_base.append(ex.camera.global_position.y)
+	var tap_settled_step := 0.0
+	for i in range(1, tap_base.size()):
+		tap_settled_step = maxf(tap_settled_step, absf(tap_base[i] - tap_base[i - 1]))
+	var tap_from: float = ex.global_position.y
+	var tap_apex: float = tap_from
+	var tap_landed := [0]
+	ex.landed.connect(func() -> void: tap_landed[0] = 1, CONNECT_ONE_SHOT)
+	var tap_ys: Array[float] = []
+	ex.pending_jump = true
+	for i in 150:
+		await physics_frame
+		tap_ys.append(ex.camera.global_position.y)
+		tap_apex = maxf(tap_apex, ex.global_position.y)
+		if tap_landed[0] == 1 and ex.landing_dip == 0.0 and tap_ys.size() >= 6:
+			var span := 0.0
+			for j in range(tap_ys.size() - 6, tap_ys.size()):
+				span = maxf(span, absf(tap_ys[j] - tap_ys[j - 1]))
+			if span < 0.0002:
+				break
+	var tap_settled: float = tap_ys[tap_ys.size() - 1]
+	var tap_min: float = tap_ys[0]
+	var tap_tick_drop := 0.0
+	for i in range(1, tap_ys.size()):
+		tap_min = minf(tap_min, tap_ys[i])
+		tap_tick_drop = maxf(tap_tick_drop, tap_ys[i - 1] - tap_ys[i])
+	var tap_dip: float = tap_settled - tap_min
+	print("TAP631 dip=%.4f tick_drop=%.4f settled_step=%.5f settled_y=%.4f apex=%.3f ticks=%d" % [
+		tap_dip, tap_tick_drop, tap_settled_step, tap_settled, tap_apex - tap_from, tap_ys.size()])
+	_check(tap_dip <= TAP631_BAR,
+		"the chase camera dips %.3f m across a tap landing (bar %.2f m, tick drop %.3f m, settled step %.5f m)" % [
+			tap_dip, TAP631_BAR, tap_tick_drop, tap_settled_step])
+	await _seconds(0.3)
 
 	# Glide: jump and hold.
 	_key(KEY_SPACE, true)
