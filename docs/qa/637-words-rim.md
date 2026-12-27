@@ -591,9 +591,12 @@ Command: `--audio-driver Dummy --rendering-driver d3d12 --windowed --resolution
 log `logs/chapter_two-windowed.log`. It loaded and ran, 33 s:
 **18 checks, 4 failures, did not finish.**
 
-- 14 PASS: the gate and clip-existence checks (5), the ask spoken/visible, the
-  hint names the key and verb, not the ask repeated, plus reload/after checks
-  not reached later.
+- 14 PASS: play button leaves the title; the cold open hands control to the
+  explorer; before chapter 1 the lantern does not ask and has no live zap
+  target; the fresh-save-base note; the three baked clips (ask, hint, lit);
+  the ask visible and spoken; the hint names the key and verb; the hint is not
+  the ask repeated; the hold reads the shared zap input; releasing early
+  cools the hold.
 - FAIL `The paper sits on the real aim ray` (`qa_chapter_two.gd:197`) after 8
   `_aim_at` attempts (`TURN_INJECTION current=0.983 want=0.628`,
   `PITCH_INJECTION current=0.000 want=0.098`).
