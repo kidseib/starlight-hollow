@@ -1,13 +1,56 @@
-# Piece 636 — `godot-alpha.11.111` NOT SHIPPED: the gate is red (`finds`)
+# Pieces 636–637 — `godot-alpha.11.111`: gate red in 636 (`finds`), GREEN in 637
 
-27 December 2026 UTC. Branch `godot-development`, start HEAD
-`2dea250d5bfdfcfb0e227bd207a07b1b4f5b7616` (tree clean for tracked files,
-HEAD == origin; the four old untracked `.uid` probe files were left alone).
+27 December 2026 UTC. Branch `godot-development`. Start HEAD of 636
+`2dea250d5bfdfcfb0e227bd207a07b1b4f5b7616`, start HEAD of 637
+`710ecffd03f92d1e24253348f7072d522123d040` (= origin; tracked tree clean, the
+four old untracked `.uid` probe files left alone). `godot/VERSION` in the main
+repo stayed `godot-alpha.11.75` before and after (the stamp existed only in
+the gate clones). Evidence: `docs/qa/636/`, `docs/qa/637/`; 637 record
+`docs/qa/637-finds-hold.md`.
+
+**STATUS after 637: GATE GREEN, NOT YET BUILT — the export is the next turn.**
+The 124-entry gate on the stamped tree **`b17c561821f5d958ed08f89cac2e98cae6f74a21`**
+(`554504d` + the `godot-alpha.11.111` stamp, local clone only) exited **0**,
+`SUITE PASSED`: 124 entries / 5,075 pass lines / 0 fail lines / tree clean,
+19:29:46–20:12:24 UTC (42 min 38 s). `finds` **83 checks / 0 failures**.
+No export, no PACK check, no boots, no stills, no sealed probes
+(`scripts/probes.sh` not run), no seal, no ally zip in this turn. The Desktop
+is unchanged: `StarlightHollow-11.110-2026-12-27` and ally zips 11.94–11.110;
+11.110 was **not** moved to `build/old-builds/`. The stamped clone
+`C:\Users\error\freebuff\build\starlight-build-11.111` is kept for the export.
+
+## 637 — `finds` hold: cause, probe fix, green gate
+
+Start HEAD `710ecff` (= origin, tracked tree clean). One file changed,
+`godot/tools/qa/qa_238_secrets.gd` (commit `554504d`, +40/−3, pushed, docs
+only in this commit): the hold loop and the glide flight put a key down again
+when the engine drops it on a desktop focus-out. No game file, bar, check or
+gate expectation changed. Five of five windowed `finds` runs green (83/0
+each). Full record: `docs/qa/637-finds-hold.md`.
+
+| item | value |
+|---|---|
+| Cause (to a line) | Godot 4.7.2 `scene/main/scene_tree.cpp`, `SceneTree::_notification`: `NOTIFICATION_APPLICATION_FOCUS_OUT` → `Input::release_pressed_events()`; `found_secret._process` reads `explorer.zap_held()` (`explorer.gd:1650` → `Input.is_action_pressed("zap")`), so `hold` decays and `hold >= 1.0` never fires |
+| Game change | none — engine stuck-key safeguard; a held find must decay while the window is unfocused |
+| Probe fix | `554504d2c0dea95b2af5b88260e99f440b24adbc` (pushed): hold loop polls `node.holding()` / `node.hold`, re-presses `E`, waits up to 600 physics frames for the lift; `_flight` re-presses `W` / `SPACE`; prints `S238_HOLD … represses=N`, `S238_FLIGHT … rekeys=N` |
+| 5 windowed runs | 83 checks / 0 failures ×5, exit 0, stderr 0 B; focus-out notices 2/1/1/0/0, none inside a hold or flight; re-press proven by diagnostics (`represses=1` → `taken=true`) |
+| Clone / stamp (not pushed) | clone at `554504d` → stamp `b17c561821f5d958ed08f89cac2e98cae6f74a21` (`docs/qa/637/logs/`) |
+| Gate | **124 entries / 5,075 pass lines / 0 fail lines / exit 0 / `SUITE PASSED` / tree=clean** (`docs/qa/637/gate/`, 125 files) |
+| `finds` in the gate | 83 / 0, 100 s, no focus-out notice in the log |
+| Other key entries | `third_person` 54/0, `bridge_cross` 8/0 `cam_jump=0.04`, `version_stamp` 9/0, `first_sixty` 23/0, `quest_campaign` 0 failures, `exit_audio` 3/0 |
+| Known reds | five declared up front, sealed-EXE probes, not gate entries, not run |
+| Export / seal / Desktop | not run / not done / unchanged |
+
+One first gate attempt (started 19:25:02 UTC) was cut off by a computer
+disconnect after 7 logs; that partial folder was deleted and not counted.
+
+## Step 0 — piece 636: the gate was red (`finds`)
+
 `godot/VERSION` in the main repo stayed `godot-alpha.11.75` before and after
 (the stamp existed only in the export clone). No game file was changed in
 this piece; this was a build turn only. Evidence: `docs/qa/636/`.
 
-**STATUS: NOT BUILT, NOT DELIVERED — the gate on the stamped tree is red.**
+**STATUS after 636: NOT BUILT, NOT DELIVERED — the gate on the stamped tree is red.**
 Rule of the routine: if the gate is not green, stop and record what failed
 instead of shipping. The 124-entry gate exited **1**
 (`SUITE FAILED: 1 script(s)`): **`finds` (`qa_238_secrets.gd`) fails, 83

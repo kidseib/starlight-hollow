@@ -1,0 +1,28 @@
+# 637 diagnostic 2 (re-press rule) — lines kept from the run's tool output.
+# The full log file was deleted by a shell slip before it was saved; the run
+# itself exited 0, stderr 0 B (docs/qa/637/diag_focus_fix-stderr.log, 0 B).
+QA focus-out ignored (--qa-no-focus-pause)
+D637_FOCUS_LOST after_frames=44 focus=false
+D637_FOCUS_BACK after_frames=46 focus=true
+D637_F frame=0 pressed=true zap_held=true holding=true hold=0.031 taken=false focus=true
+D637_F frame=1 pressed=true zap_held=true holding=true hold=0.046 taken=false focus=true
+D637_F frame=2 pressed=true zap_held=true holding=true hold=0.063 taken=false focus=true
+D637_F frame=3 pressed=true zap_held=true holding=true hold=0.095 taken=false focus=true
+D637_F frame=4 pressed=true zap_held=true holding=true hold=0.111 taken=false focus=true
+D637_F frame=5 pressed=true zap_held=true holding=true hold=0.126 taken=false focus=true
+D637_F frame=6 pressed=true zap_held=true holding=true hold=0.141 taken=false focus=true
+D637_F frame=7 pressed=true zap_held=true holding=true hold=0.176 taken=false focus=true
+D637_F frame=8 pressed=true zap_held=true holding=true hold=0.192 taken=false focus=true
+D637_F frame=9 pressed=true zap_held=true holding=true hold=0.209 taken=false focus=true
+D637_F frame=12 pressed=true zap_held=true holding=true hold=0.284 taken=false focus=true
+D637_STEAL frame=12 fired=true
+D637_F frame=13 pressed=true zap_held=true holding=true hold=0.297 taken=false focus=true
+D637_F frame=14 pressed=true zap_held=true holding=true hold=0.313 taken=false focus=true
+QA focus-out ignored (--qa-no-focus-pause)
+D637_F frame=15 pressed=false zap_held=false holding=false hold=0.342 taken=false focus=false
+D637_F frame=16 pressed=true zap_held=true holding=true hold=0.358 taken=false focus=false
+D637_F frame=17 pressed=true zap_held=true holding=true hold=0.374 taken=false focus=false
+D637_F frame=18 pressed=true zap_held=true holding=true hold=0.405 taken=false focus=false
+D637_F frame=19 pressed=true zap_held=true holding=true hold=0.421 taken=false focus=false
+D637_F frame=20 pressed=true zap_held=true holding=true hold=0.436 taken=false focus=false
+D637_END taken=true max_hold=1.000 pressed_frames=47 first_drop_frame=15 represses=1 focus=false
