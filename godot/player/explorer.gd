@@ -1933,10 +1933,25 @@ static func chase_camera_safe_fraction(space: PhysicsDirectSpaceState3D, head: V
 		# that only brushes a thin post beside the child is fine when the
 		# wanted spot has room and the line back to the head is clear; if that
 		# line is crossed, the head is inside or behind the geometry.
+		# 624e: a camera-only occluder the child can walk through (a reed clump
+		# at the pond bridge) can close around the head. When the head centre is
+		# inside the very shape the sight ray hits, that wall is around the head
+		# and not an obstacle between the camera and the child. The arm outside
+		# that shape still has to be clear: a ray from the head outward ignores
+		# the shape that holds it and reports the next obstacle (a gate post
+		# beyond a reed still shortens the arm). Only when that outward ray is
+		# empty is the full boom kept. Without this the reed wall hit sent the
+		# fallback to 0 and the camera snapped to the head (bridge_cross
+		# cam_jump 0.73 m at the far gate, tick 118 of the walk).
 		if desired_free:
 			var sight := PhysicsRayQueryParameters3D.create(desired, head, mask, exclude)
-			if space.intersect_ray(sight).is_empty():
+			var sight_hit := space.intersect_ray(sight)
+			if sight_hit.is_empty():
 				return 1.0
+			if _head_inside_hit(space, head, mask, exclude, sight_hit):
+				var outward := PhysicsRayQueryParameters3D.create(head, desired, mask, exclude)
+				if space.intersect_ray(outward).is_empty():
+					return 1.0
 	# Fallback: walk back from the wanted spot toward the head to the furthest
 	# spot where the sphere fits and the line back to the head is clear, then
 	# extend that spot toward the wanted boom with the same sphere clearance.
@@ -1969,6 +1984,24 @@ static func chase_camera_safe_fraction(space: PhysicsDirectSpaceState3D, head: V
 		if cast2.size() > 0:
 			clear_f = clear_f + (1.0 - clear_f) * clampf(cast2[0], 0.0, 1.0)
 	return clampf(clear_f, 0.0, 1.0)
+
+
+## 624e: true when the head centre lies inside the same occluder shape the
+## sight ray hit (same body and same shape index), so the hit is the wall
+## around the head, not a separate obstacle along the arm.
+static func _head_inside_hit(space: PhysicsDirectSpaceState3D, head: Vector3, mask: int, exclude: Array, sight_hit: Dictionary) -> bool:
+	var q := PhysicsPointQueryParameters3D.new()
+	q.position = head
+	q.collision_mask = mask
+	q.exclude = exclude
+	q.collide_with_bodies = true
+	q.collide_with_areas = false
+	var hit_rid: RID = sight_hit.get("rid", RID())
+	var hit_shape: int = int(sight_hit.get("shape", -1))
+	for h in space.intersect_point(q, 16):
+		if h.get("rid") == hit_rid and int(h.get("shape", -2)) == hit_shape:
+			return true
+	return false
 
 
 ## 4 m behind, 1.8 m up, 0.85 m to the side, looking at the head. A sphere cast

@@ -2497,17 +2497,14 @@ func _add_camera_occluders_541() -> void:
 				var mi2 := (home_world as Node).get_node_or_null(rel) as MeshInstance3D
 				if _is_scenery_solid_541(mi2):
 					attach_camera_occluder(mi2)
-			# 627: the lowered bridge gate (far-bank gate posts, beam, banner and the
-			# hanging lantern) and the rest of the PondBridgeRead parts: every opaque
-			# batch under those two nodes is solid scenery the chase camera must not
-			# pass through. The lantern globe and cord are under the 1.2 m pool rule,
-			# so they are attached here by prefix, not by the MEADOW list.
+			# 627: the hanging bridge lantern is under the 1.2 m pool rule, so it is
+			# attached here by prefix, not by the MEADOW list.
 			for gnode in (home_world as Node).find_children("StaticBatch*", "MeshInstance3D", true, false):
 				var gate_mi := gnode as MeshInstance3D
 				if gate_mi == null or gate_mi.mesh == null or not gate_mi.is_visible_in_tree():
 					continue
 				var grel := str((home_world as Node).get_path_to(gate_mi))
-				if not (grel.begins_with("PondBridgeRead/") or grel.begins_with("BridgeArchLantern/")):
+				if not grel.begins_with("BridgeArchLantern/"):
 					continue
 				var opaque := true
 				for s in gate_mi.mesh.get_surface_count():
@@ -2516,6 +2513,40 @@ func _add_camera_occluders_541() -> void:
 						opaque = false
 				if opaque:
 					attach_camera_occluder(gate_mi)
+			# 627: the lowered bridge gate (far-bank gate posts, beam, banner and
+			# lantern). 624e: attach to the far gate's own authored mesh sources,
+			# not to the PondBridgeRead StaticBatch nodes. A batch shares one
+			# material across the far gate and the near-bank mouth (the rope and
+			# flags of BridgeThreshold347 and the low shoulder posts), so occluding
+			# the batches also put an occluder on the bunting that hangs over the
+			# path at the near bank. The boom sphere hit that bunting half way and
+			# the arm shortened in one tick (bridge_cross cam_jump 0.27 m at the
+			# near bank; 11.109, with no occluder there, read 0.04 m). Own-triangle
+			# occluders on the far-gate source meshes (within 6 m of arch_point(),
+			# outside BridgeThreshold347) keep the 627 far-gate clearance and give
+			# the near-bank mouth its 11.109 camera back. The merge hides the
+			# sources, never frees them, and a body on layer 128 does not need the
+			# mesh to draw.
+			var read_root := (home_world as Node).get_node_or_null("PondBridgeRead") as Node3D
+			if read_root != null:
+				var arch: Vector3 = (home_world as Node).call("arch_point")
+				for src_node in read_root.find_children("*", "MeshInstance3D", true, false):
+					var gate_src := src_node as MeshInstance3D
+					if gate_src == null or gate_src.mesh == null or str(gate_src.name).begins_with("StaticBatch"):
+						continue
+					var srel := str(read_root.get_path_to(gate_src))
+					if srel.begins_with("BridgeThreshold347/"):
+						continue
+					var gap := Vector2(gate_src.global_position.x - arch.x, gate_src.global_position.z - arch.z).length()
+					if gap > 6.0:
+						continue
+					var src_opaque := true
+					for s2 in gate_src.mesh.get_surface_count():
+						var gm2 := gate_src.mesh.surface_get_material(s2) as BaseMaterial3D
+						if gm2 != null and gm2.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+							src_opaque = false
+					if src_opaque:
+						attach_camera_occluder(gate_src)
 
 
 func _add_falls_read_366() -> void:
