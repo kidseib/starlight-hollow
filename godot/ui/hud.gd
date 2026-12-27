@@ -41,6 +41,11 @@ var pickup_zone := "__initial__"
 var star_flights: Array = []
 var tally_bump := 0.0
 var tally_flash := 0.0
+## 634: every fifth pickup of a visit pulses the chip once and shows a short
+## star line under it. One pulse per milestone, never a screen or a menu.
+var milestone_text := ""
+var milestone_timer := 0.0
+var milestone_pulses := 0
 var streak_text := ""
 var streak_timer := 0.0
 var star_flights_started := 0
@@ -360,6 +365,9 @@ func _process(delta: float) -> void:
 		streak_timer = maxf(0.0, streak_timer - delta)
 		if streak_timer <= 0.0:
 			streak_text = ""
+		milestone_timer = maxf(0.0, milestone_timer - delta)
+		if milestone_timer <= 0.0:
+			milestone_text = ""
 		for flight: Dictionary in star_flights:
 			flight["age"] = float(flight["age"]) + delta
 		for i in range(star_flights.size() - 1, -1, -1):
@@ -749,7 +757,20 @@ func _draw() -> void:
 		if tally_bump > 0.01:
 			var ring_r := 26.0 + (1.0 - tally_bump) * 34.0
 			draw_arc(chip_center, ring_r, 0.0, TAU, 28, Color("#ffe7aa", tally_bump * 0.85), 2.5, true)
+		if milestone_timer > 0.0:
+			# 634: one wider slow ring on each fifth take.
+			var m_t := 1.0 - clampf(milestone_timer / 1.2, 0.0, 1.0)
+			draw_arc(chip_center, 30.0 + m_t * 52.0, 0.0, TAU, 32, Color("#fff0b8", (1.0 - m_t) * 0.75), 3.0, true)
 		_text(chip_center, label, chip_font_size, Color("#ffe7aa").lerp(Color("#ffffff"), tally_flash))
+		if milestone_timer > 0.0 and not milestone_text.is_empty():
+			var m_font := get_theme_default_font()
+			var m_w := m_font.get_string_size(milestone_text, HORIZONTAL_ALIGNMENT_LEFT, -1, STREAK_FONT).x
+			var m_alpha := clampf(milestone_timer * 2.5, 0.0, 1.0)
+			var m_x := minf(chip_center.x, size.x - m_w * 0.5 - 26.0)
+			var m_y := chip_center.y + 48.0 if (streak_timer <= 0.0 or streak_text.is_empty()) else chip_center.y + 84.0
+			var m_box_w := m_w + 26.0
+			draw_style_box(_panel(Color(0.11, 0.12, 0.20, 0.86 * m_alpha), Color(1.0, 0.88, 0.58, 0.85 * m_alpha), 12), Rect2(m_x - m_box_w * 0.5, m_y - 16.0, m_box_w, 32.0))
+			_text(Vector2(m_x, m_y), milestone_text, STREAK_FONT, Color(1.0, 0.95, 0.80, m_alpha))
 		if streak_timer > 0.0 and not streak_text.is_empty():
 			var s_font := get_theme_default_font()
 			var s_w := s_font.get_string_size(streak_text, HORIZONTAL_ALIGNMENT_LEFT, -1, STREAK_FONT).x
@@ -1066,6 +1087,8 @@ func sync_pickup_tally(zone_id: String, count: int) -> void:
 	tally_flash = 0.0
 	streak_text = ""
 	streak_timer = 0.0
+	milestone_text = ""
+	milestone_timer = 0.0
 	queue_redraw()
 
 
@@ -1083,12 +1106,31 @@ func prize_flight(world_pos: Vector3, big: bool, streak: int, total: int) -> voi
 	var target := Vector2(size.x - 78.0, 50.0)
 	if star_flights.size() >= 8:
 		star_flights.pop_front()
+	# 634: the chip hears the take at once (a small bump and flash on the take
+	# frame); the number still goes up when the star lands, and the flight is
+	# shorter (0.56 -> 0.42 s, big 0.68 -> 0.52 s) so the change reads quickly.
+	# A fast double take only raises the same capped pulse, never stacks rings.
+	tally_bump = maxf(tally_bump, 0.35)
+	tally_flash = maxf(tally_flash, 0.45)
 	star_flights.append({
 		"from": start, "to": target, "age": 0.0,
-		"dur": 0.56 if not big else 0.68,
+		"dur": 0.42 if not big else 0.52,
 		"big": big, "streak": streak, "total": total,
 	})
 	star_flights_started += 1
+	queue_redraw()
+
+
+## 634: every fifth pickup of a visit. One pulse of the top-right chip, one
+## short star line under it. `total` pulses, never more, for a burst of takes.
+func pickup_milestone(total: int) -> void:
+	if not pickup_tally_visible:
+		return
+	milestone_text = "\u2726 %d!" % total
+	milestone_timer = 1.2
+	milestone_pulses += 1
+	tally_bump = 1.0
+	tally_flash = 1.0
 	queue_redraw()
 
 

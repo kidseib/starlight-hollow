@@ -7,6 +7,9 @@ signal narrated(line: Array)
 ## 331: a FunPass orb was taken. The meadow forwards this to the HUD so a star
 ## can fly to the tally and the tally can bump.
 signal prize_taken(at: Vector3, big: bool, streak: int, total: int)
+## 634: every fifth FunPass pickup of a visit, forwarded for the HUD pulse and
+## the soft two-note answer.
+signal milestone(count: int)
 ## 331: the zone lantern was lit; `opened` lists destinations whose arch opened
 ## in this island, and `hold` is true only for the real aim-and-hold path so
 ## direct QA calls keep their framing.
@@ -5049,6 +5052,7 @@ func _add_fun_pass() -> void:
 	fun_pass.prize_taken.connect(func(at: Vector3, big: bool, streak: int, total: int) -> void:
 		prize_taken.emit(at, big, streak, total)
 	)
+	fun_pass.milestone.connect(func(count: int) -> void: milestone.emit(count))
 	add_child(fun_pass)
 
 

@@ -801,22 +801,60 @@ func _warm_tones() -> void:
 		_tone(700.0 + step * 100.0, 0.16, 0.05)
 
 
+## 634: the answer and step tones were the sharpest sounds in the game: a
+## 1.1 ms attack straight to -5.3 dBFS at 700-1440 Hz, measured in
+## docs/qa/634-loop-juice.md. Same call sites, same pitch ladder (now one low
+## warm register: 500 Hz and up lands at 30% of the old pitch), but built like
+## the 628 shots: 30 ms raised-cosine onset, low-passed air, falling body,
+## smooth tail, peak normalised to -25 dBFS. No bright click.
 func _tone(frequency: float, length_seconds: float, noise_mix: float) -> AudioStreamWAV:
 	var key := "%.2f|%.3f|%.3f" % [frequency, length_seconds, noise_mix]
 	if _tone_cache.has(key):
 		return _tone_cache[key]
-	const RATE := 16000
+	const RATE := 22050
 	var frames := roundi(length_seconds * RATE)
-	var bytes := PackedByteArray()
-	bytes.resize(frames * 2)
+	var f := frequency * 0.30 if frequency >= 500.0 else maxf(frequency, 70.0)
+	var attack := minf(0.030, length_seconds * 0.22)
+	var tau := length_seconds * 0.36
+	var fade_len := minf(0.050, length_seconds * 0.30)
+	var clip_mix := clampf(noise_mix * 0.6, 0.0, 0.35)
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
 	var random := RandomNumberGenerator.new()
 	random.seed = frames * 7 + roundi(frequency)
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var smooth := 0.0
 	for frame in frames:
 		var t := float(frame) / RATE
-		var envelope := exp(-t * 30.0) * minf(1.0, t * 950.0)
-		var tone := sin(TAU * frequency * t)
-		var sound := lerpf(tone, random.randf_range(-1.0, 1.0), noise_mix) * envelope
-		bytes.encode_s16(frame * 2, roundi(sound * 19000.0))
+		var env := 0.0
+		if t < attack:
+			env = 0.5 - 0.5 * cos(PI * t / attack)
+		else:
+			env = exp(-(t - attack) / tau)
+		var tail := 1.0
+		if t > length_seconds - fade_len:
+			tail = 0.5 + 0.5 * cos(PI * (t - (length_seconds - fade_len)) / fade_len)
+		var tone := sin(TAU * f * t) * 0.90 + sin(TAU * f * 1.5 * t) * 0.05
+		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), 0.10)
+		lp2 = lerpf(lp2, lp1, 0.10)
+		var sound := (tone + lp2 * clip_mix) * env * tail
+		smooth = lerpf(smooth, sound, 0.14)
+		samples[frame] = smooth
+	var edge := maxi(1, roundi(0.004 * RATE))
+	for i in edge:
+		var w := 0.5 - 0.5 * cos(PI * float(i) / float(edge))
+		samples[i] *= w
+		samples[frames - 1 - i] *= w
+	var peak := 0.0
+	for s in samples:
+		peak = maxf(peak, absf(s))
+	var target_db := -27.0 if frequency < 300.0 else -25.0
+	var scale := db_to_linear(target_db) / maxf(peak, 1e-6)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	for frame in frames:
+		bytes.encode_s16(frame * 2, roundi(clampf(samples[frame] * scale, -1.0, 1.0) * 32767.0))
 	var clip := AudioStreamWAV.new()
 	clip.format = AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate = RATE
@@ -1264,11 +1302,14 @@ func _solve_chime() -> void:
 func _chime_stream() -> AudioStreamWAV:
 	if _chime_cache != null:
 		return _chime_cache
-	const RATE := 16000
+	# 634: softer solve chime: one octave lower notes (C4, E4, G4), 30 ms
+	# raised-cosine onset (was 3.8 ms), no bright harmonic, peak -25 dBFS.
+	const RATE := 22050
 	var frames := roundi(0.78 * RATE)
-	var bytes := PackedByteArray()
-	bytes.resize(frames * 2)
-	var notes := [523.25, 659.25, 783.99]
+	var samples := PackedFloat32Array()
+	samples.resize(frames)
+	var notes := [261.63, 329.63, 392.0]
+	var smooth := 0.0
 	for frame in frames:
 		var t := float(frame) / RATE
 		var sample := 0.0
@@ -1277,9 +1318,27 @@ func _chime_stream() -> AudioStreamWAV:
 			if t < start:
 				continue
 			var local := t - start
-			var envelope := exp(-local * 7.5) * minf(1.0, local * 260.0)
-			sample += (sin(TAU * notes[n] * local) * 0.30 + sin(TAU * notes[n] * 2.0 * local) * 0.10) * envelope
-		bytes.encode_s16(frame * 2, roundi(clampf(sample, -1.0, 1.0) * 19000.0))
+			var env := 0.0
+			if local < 0.032:
+				env = 0.5 - 0.5 * cos(PI * local / 0.032)
+			else:
+				env = exp(-(local - 0.032) / 0.095)
+			sample += (sin(TAU * notes[n] * local) * 0.85 + sin(TAU * notes[n] * 1.5 * local) * 0.05) * env
+		smooth = lerpf(smooth, sample, 0.22)
+		samples[frame] = smooth
+	var edge := maxi(1, roundi(0.006 * RATE))
+	for i in edge:
+		var w := 0.5 - 0.5 * cos(PI * float(i) / float(edge))
+		samples[i] *= w
+		samples[frames - 1 - i] *= w
+	var peak := 0.0
+	for s in samples:
+		peak = maxf(peak, absf(s))
+	var scale := db_to_linear(-25.0) / maxf(peak, 1e-6)
+	var bytes := PackedByteArray()
+	bytes.resize(frames * 2)
+	for frame in frames:
+		bytes.encode_s16(frame * 2, roundi(clampf(samples[frame] * scale, -1.0, 1.0) * 32767.0))
 	var clip := AudioStreamWAV.new()
 	clip.format = AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate = RATE

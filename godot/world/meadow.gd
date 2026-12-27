@@ -2440,6 +2440,8 @@ func _build_island(id: String) -> void:
 	island.bundle_gathered.connect(garden.gather)
 	island.lantern_lit.connect(_on_lantern_lit)
 	island.prize_taken.connect(_on_fun_prize)
+	if island.has_signal("milestone"):
+		island.milestone.connect(_on_fun_milestone)
 	island.relit_beat.connect(_on_relit_beat)
 	island.lantern_state.connect(func(dark: bool) -> void:
 		if is_instance_valid(sound):
@@ -4846,6 +4848,19 @@ func _on_fun_prize(at: Vector3, big: bool, streak: int, total: int) -> void:
 	# take frame in the QA stdout capture.
 	if OS.get_environment("STARLIGHT_QA_LOG_TOUCH") == "1":
 		print("FEEL331 TAKE at=(%.2f,%.2f,%.2f) big=%s streak=%d total=%d" % [at.x, at.y, at.z, str(big), streak, total])
+
+
+## 634: every fifth pickup of a visit: one HUD pulse and one soft two-note
+## answer. It changes no count, no reward and nothing saved.
+func _on_fun_milestone(count: int) -> void:
+	if is_instance_valid(hud):
+		hud.pickup_milestone(count)
+	if is_instance_valid(sound):
+		sound.effect("milestone")
+	# Opt-in only: a print on the take frame costs milliseconds in the QA stdout
+	# capture (piece 343), too much for a fair frame-cost sample.
+	if OS.get_environment("STARLIGHT_QA_LOG_TOUCH") == "1":
+		print("J634_MILESTONE zone=%s count=%d" % [island.id if is_instance_valid(island) else "?", count])
 
 
 func _on_relit_beat(zone: String, lantern_at: Vector3, opened: Array, hold: bool) -> void:

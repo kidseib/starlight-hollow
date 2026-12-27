@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+J634_AUD tag=after clip=zap secs=0.170 peak_db=-34.60 rms_db=-44.71 k50_db=-40.86 attack_ms=33.2 peak_ms=40.2 start10_db=-25.4 step_db=-26.8 low=0.9999 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=zap_hit secs=0.290 peak_db=-25.60 rms_db=-36.68 k50_db=-31.18 attack_ms=29.7 peak_ms=30.0 start10_db=-23.2 step_db=-24.5 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=coin secs=0.340 peak_db=-25.64 rms_db=-32.61 k50_db=-27.84 attack_ms=30.8 peak_ms=272.1 start10_db=-16.4 step_db=-4.1 low=0.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=win secs=0.860 peak_db=-24.87 rms_db=-32.02 k50_db=-27.32 attack_ms=40.5 peak_ms=59.6 start10_db=-18.0 step_db=-5.6 low=0.0213 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=pickup secs=0.340 peak_db=-26.60 rms_db=-37.54 k50_db=-31.59 attack_ms=37.8 peak_ms=39.9 start10_db=-27.7 step_db=-22.0 low=0.9997 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=milestone secs=0.520 peak_db=-27.00 rms_db=-37.49 k50_db=-32.26 attack_ms=33.7 peak_ms=192.2 start10_db=-26.1 step_db=-19.0 low=0.9996 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_pick640 secs=0.160 peak_db=-25.00 rms_db=-34.46 k50_db=-30.77 attack_ms=27.6 peak_ms=30.2 start10_db=-21.7 step_db=-25.2 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_miss150 secs=0.180 peak_db=-27.00 rms_db=-36.63 k50_db=-32.88 attack_ms=25.2 peak_ms=28.6 start10_db=-22.7 step_db=-27.1 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_correct800 secs=0.160 peak_db=-25.00 rms_db=-34.11 k50_db=-30.33 attack_ms=24.1 peak_ms=32.6 start10_db=-21.4 step_db=-23.2 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_correct1000 secs=0.160 peak_db=-25.00 rms_db=-34.25 k50_db=-30.39 attack_ms=25.9 peak_ms=27.7 start10_db=-22.1 step_db=-21.1 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_correct1100 secs=0.160 peak_db=-25.00 rms_db=-34.49 k50_db=-30.60 attack_ms=25.1 peak_ms=29.8 start10_db=-22.9 step_db=-20.4 low=0.9994 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_deposit810 secs=0.180 peak_db=-25.00 rms_db=-34.32 k50_db=-30.22 attack_ms=23.9 peak_ms=32.2 start10_db=-21.5 step_db=-23.0 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_deposit1080 secs=0.180 peak_db=-25.00 rms_db=-34.50 k50_db=-30.31 attack_ms=24.2 peak_ms=30.3 start10_db=-23.1 step_db=-20.4 low=0.9997 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_deposit1440 secs=0.180 peak_db=-25.00 rms_db=-34.47 k50_db=-30.21 attack_ms=26.3 peak_ms=28.6 start10_db=-22.3 step_db=-18.0 low=0.9986 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=st_solve secs=0.780 peak_db=-25.00 rms_db=-35.98 k50_db=-30.83 attack_ms=181.0 peak_ms=181.2 start10_db=-25.0 step_db=-19.8 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=fun_zap_tick secs=0.260 peak_db=-24.00 rms_db=-34.32 k50_db=-29.14 attack_ms=28.8 peak_ms=36.1 start10_db=-26.0 step_db=-23.5 low=1.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=fun_chime secs=0.350 peak_db=-12.53 rms_db=-23.27 k50_db=-18.40 attack_ms=124.1 peak_ms=144.6 start10_db=-25.9 step_db=-8.3 low=0.0000 high2k=0.00000 head4k=0.00000 clipped=0
+J634_AUD tag=after clip=fun_chime_low secs=0.410 peak_db=-16.85 rms_db=-25.69 k50_db=-22.51 attack_ms=140.9 peak_ms=163.9 start10_db=-23.9 step_db=-17.0 low=0.9985 high2k=0.00000 head4k=0.00000 clipped=0
+J634_MIX tag=after mix=played_hit secs=0.290 peak_db=-23.58 rms_db=-36.27 k50_db=-30.62 clipped=0
+J634_MIX tag=after mix=hit_plus_coin secs=0.340 peak_db=-18.59 rms_db=-31.25 k50_db=-27.16 clipped=0
+J634_MIX tag=after mix=hit_plus_coin_plus_pickup secs=0.340 peak_db=-17.47 rms_db=-30.34 k50_db=-25.84 clipped=0
+J634_MIX tag=after mix=hit_plus_coin_plus_pickup_plus_milestone secs=0.520 peak_db=-15.81 rms_db=-30.90 k50_db=-24.56 clipped=0
+J634_AUDIO_DONE tag=after
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -52,6 +52,9 @@ var closing := false
 
 
 func _ready() -> void:
+	# 634: the zone's FunPass finds this node to play the pickup and milestone
+	# clips on the same effects player as every other world sound.
+	add_to_group("adventure_sound")
 	music = AudioStreamPlayer.new()
 	eater = AudioStreamPlayer.new()
 	eater.stream = _eater_stream()
@@ -77,6 +80,12 @@ func _ready() -> void:
 		# docs/qa/492-hit-miss-sound.md.
 		"zap": _shot_clip(false),
 		"zap_hit": _shot_clip(true),
+		# 634: a warm low arrival for a pickup, and a soft two-note answer for
+		# every fifth pickup of a visit. Same generator shape as the 628 shot
+		# pair (slow raised-cosine onset, low body, low-passed air, smooth
+		# tail), measured in docs/qa/634-loop-juice.md.
+		"pickup": _soft_clip(0.34, 0.040, 0.090, 261.63, 196.0, 0.10, -26.6, 0.070),
+		"milestone": _milestone_clip(),
 		"coin": _tone([784.0, 1174.7, 1568.0], 0.34, 0.15),
 		"place": _tone([392.0, 523.25, 659.25], 0.46, 0.16),
 		"rescue": _tone([523.25, 659.25, 880.0], 0.52, 0.15),
@@ -461,6 +470,118 @@ const ZAP_HIT_PEAK_DB := -25.6
 ## "thup" a miss plays on its own (147->110 Hz at 0.62 weight, mostly low-passed
 ## air). A 4 ms raised-cosine fade at each end keeps first and last samples at
 ## zero. Peaks: hit -25.6 dBFS, shot/miss -34.6 dBFS. Numbers: docs/qa/628-sounds.md.
+## 634: a 628-style soft clip: falling low body (fundamental + soft fifth),
+## low-passed air, a raised-cosine onset and a raised-cosine tail, normalised
+## to a fixed dBFS peak. No treble edge, no click.
+func _soft_clip(length: float, attack: float, tau: float, f0: float, f1: float, noise_mix: float, peak_db: float, fade_len: float) -> AudioStreamWAV:
+	var count := roundi(length * RATE)
+	var random := RandomNumberGenerator.new()
+	random.seed = 63401 + count
+	var cut := 0.10
+	var samples := PackedFloat32Array()
+	samples.resize(count)
+	var phase := 0.0
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var smooth := 0.0
+	for i in count:
+		var time := float(i) / RATE
+		var f := lerpf(f0, f1, time / length)
+		phase += TAU * f / RATE
+		var env := 0.0
+		if time < attack:
+			env = 0.5 - 0.5 * cos(PI * time / attack)
+		else:
+			env = exp(-(time - attack) / tau)
+		var tail := 1.0
+		if time > length - fade_len:
+			tail = 0.5 + 0.5 * cos(PI * (time - (length - fade_len)) / fade_len)
+		var body := sin(phase) * 0.90 + sin(phase * 1.5) * 0.06 + sin(phase * 2.0) * 0.03
+		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), cut)
+		lp2 = lerpf(lp2, lp1, cut)
+		var value := (body + lp2 * noise_mix) * env * tail
+		smooth = lerpf(smooth, value, 0.14)
+		samples[i] = smooth
+	var edge := maxi(1, roundi(0.004 * RATE))
+	for i in edge:
+		var w := 0.5 - 0.5 * cos(PI * float(i) / float(edge))
+		samples[i] *= w
+		samples[count - 1 - i] *= w
+	var peak := 0.0
+	for s in samples:
+		peak = maxf(peak, absf(s))
+	var scale := db_to_linear(peak_db) / maxf(peak, 1e-6)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	for i in count:
+		bytes.encode_s16(i * 2, roundi(clampf(samples[i] * scale, -1.0, 1.0) * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
+	return stream
+
+
+## 634: the milestone answer: two soft low notes (C4 then G4) on one smooth
+## envelope, same shape as `_soft_clip`, 0.52 s, peak -27.0 dBFS.
+func _milestone_clip() -> AudioStreamWAV:
+	var length := 0.52
+	var count := roundi(length * RATE)
+	var random := RandomNumberGenerator.new()
+	random.seed = 63402
+	var samples := PackedFloat32Array()
+	samples.resize(count)
+	var phase_a := 0.0
+	var phase_b := 0.0
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var smooth := 0.0
+	for i in count:
+		var time := float(i) / RATE
+		phase_a += TAU * 261.63 / RATE
+		phase_b += TAU * 392.0 / RATE
+		var env_a := 0.0
+		if time < 0.034:
+			env_a = 0.5 - 0.5 * cos(PI * time / 0.034)
+		else:
+			env_a = exp(-(time - 0.034) / 0.080)
+		var tb := time - 0.16
+		var env_b := 0.0
+		if tb >= 0.0:
+			if tb < 0.034:
+				env_b = 0.5 - 0.5 * cos(PI * tb / 0.034)
+			else:
+				env_b = exp(-(tb - 0.034) / 0.100)
+		var tail := 1.0
+		if time > length - 0.090:
+			tail = 0.5 + 0.5 * cos(PI * (time - (length - 0.090)) / 0.090)
+		var body := (sin(phase_a) * 0.85 + sin(phase_a * 2.0) * 0.03) * env_a * 0.72
+		body += (sin(phase_b) * 0.85 + sin(phase_b * 2.0) * 0.03) * env_b * 0.80
+		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), 0.10)
+		lp2 = lerpf(lp2, lp1, 0.10)
+		var value := (body + lp2 * 0.06) * tail
+		smooth = lerpf(smooth, value, 0.14)
+		samples[i] = smooth
+	var edge := maxi(1, roundi(0.004 * RATE))
+	for i in edge:
+		var w := 0.5 - 0.5 * cos(PI * float(i) / float(edge))
+		samples[i] *= w
+		samples[count - 1 - i] *= w
+	var peak := 0.0
+	for s in samples:
+		peak = maxf(peak, absf(s))
+	var scale := db_to_linear(-27.0) / maxf(peak, 1e-6)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	for i in count:
+		bytes.encode_s16(i * 2, roundi(clampf(samples[i] * scale, -1.0, 1.0) * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = RATE
+	stream.data = bytes
+	return stream
+
+
 func _shot_clip(hit: bool) -> AudioStreamWAV:
 	var length := 0.29 if hit else 0.17
 	var count := roundi(length * RATE)

@@ -8,6 +8,9 @@ extends Node3D
 
 signal narrated(line: Array)
 signal prize_taken(at: Vector3, big: bool, streak: int, total: int)
+## 634: every MILESTONE_EVERY-th pickup of a visit. One soft HUD pulse, one
+## low two-note answer. No reward changes, no save change.
+signal milestone(count: int)
 
 const StaticBatch = preload("res://world/static_geometry_batch.gd")
 const PICKUP_GAP := 12.0
@@ -50,6 +53,8 @@ const CHIME_NOTES := [880.0, 1174.66, 1567.98]
 const CHIME_BIG_NOTES := [987.77, 1318.51, 1975.53]
 const CHIME_STREAK_NOTES := [880.0, 1174.66, 1567.98, 2093.0, 2637.0]
 const GUIDE_NOTES := [1046.5, 1318.51]
+const MILESTONE_EVERY := 5
+const MILESTONE_NOTES := [261.63, 392.0]
 
 var zone_id := ""
 var definition: Dictionary
@@ -221,8 +226,9 @@ func _build_audio() -> void:
 	add_child(audio)
 	# 331: synthesise the short rising chimes once, at boot, so a take never
 	# pays waveform generation on its own frame.
-	for notes: Array in [CHIME_NOTES, CHIME_BIG_NOTES, CHIME_STREAK_NOTES, GUIDE_NOTES]:
+	for notes: Array in [CHIME_NOTES, CHIME_BIG_NOTES, CHIME_STREAK_NOTES, GUIDE_NOTES, MILESTONE_NOTES]:
 		_chime_stream(notes)
+	_zap_tick_stream()
 
 
 func _build_burst() -> void:
@@ -880,6 +886,13 @@ func _take_pickup(index: int) -> void:
 	pickup_answer(at, item.big, streak)
 	_take_flash(at, streak)
 	prize_taken.emit(at, item.big, streak, taken_count)
+	# 634: the warm pickup arrival plays on the zone's own sound node (same
+	# effects player as the 628 shots), in addition to the quiet FunAudio chime.
+	var zone_sound := get_tree().get_first_node_in_group("adventure_sound") if is_inside_tree() else null
+	if zone_sound != null and zone_sound.has_method("effect"):
+		zone_sound.effect("pickup")
+	if taken_count % MILESTONE_EVERY == 0:
+		milestone.emit(taken_count)
 	_tween_pop(node)
 	if is_instance_valid(item.target):
 		item.target.set_deferred("collision_layer", 0)
@@ -1051,7 +1064,9 @@ func _chime_stream(notes: Array) -> AudioStreamWAV:
 				continue
 			var env := sin(PI * local / note_len) * exp(-local * 5.5)
 			var f := float(notes[i])
-			sample += (sin(TAU * f * local) * 0.72 + sin(TAU * f * 2.0 * local) * 0.16) * env
+			# 634: the octave harmonic was the one bright edge in the pickup
+			# chime (notes reach 2637 Hz); cut it from 0.16 to 0.04.
+			sample += (sin(TAU * f * local) * 0.72 + sin(TAU * f * 2.0 * local) * 0.04) * env
 		sample = clampf(sample * 0.42, -1.0, 1.0)
 		bytes.encode_s16(frame * 2, roundi(sample * 19000.0))
 	var stream := AudioStreamWAV.new()
@@ -1066,17 +1081,20 @@ func _play_chime(notes: Array, at: Vector3, pitch := 1.0) -> void:
 	if not is_instance_valid(audio):
 		return
 	var stream := _chime_stream(notes)
+	# 634: the chime is a quiet sparkle over the warm pickup clip now; it was
+	# played at -1.5 dB (buffer peak -12 dBFS) and is now at -4.5 dB.
+	var gain_db := -3.0 if notes == MILESTONE_NOTES else -4.5
 	audio.stream = stream
 	audio.pitch_scale = pitch
-	audio.volume_db = -1.5
+	audio.volume_db = gain_db
 	audio.global_position = at
 	audio.play()
 	sound_plays += 1
 	var names: Array[String] = []
 	for note in notes:
 		names.append("%.1f" % float(note))
-	last_sound = "fun-chime notes=%s pitch=%.2f dur=%.3f gain=-1.5 player=FunAudio" % [
-		",".join(names), pitch, stream.get_length(),
+	last_sound = "fun-chime notes=%s pitch=%.2f dur=%.3f gain=%.1f player=FunAudio" % [
+		",".join(names), pitch, stream.get_length(), gain_db,
 	]
 	if sound_log.size() < 16:
 		sound_log.append(last_sound)
@@ -1276,7 +1294,18 @@ func _on_zap() -> void:
 		return
 	if is_instance_valid(player.current_target) or player.aim.is_colliding():
 		var at := player.aim.get_collision_point() if player.aim.is_colliding() else player.camera.global_position
-		_play(760.0, at, 0.10, -4.0)
+		# 634: soft low answer replaces the 760 Hz blip (see _zap_tick_stream).
+		if is_instance_valid(audio):
+			var tick := _zap_tick_stream()
+			audio.stream = tick
+			audio.pitch_scale = 1.0
+			audio.volume_db = 0.0
+			audio.global_position = at
+			audio.play()
+			sound_plays += 1
+			last_sound = "fun-zap-tick dur=%.3f gain=0.0 player=FunAudio" % tick.get_length()
+			if sound_log.size() < 16:
+				sound_log.append(last_sound)
 		player.fun_feedback(0.18, "zap")
 		feedback_count += 1
 
@@ -1293,6 +1322,66 @@ func _tween_pop(node: Node3D) -> void:
 	tween.tween_property(node, "rotation:y", node.rotation.y + 2.4, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.chain().tween_property(node, "scale", Vector3(0.01, 0.01, 0.01), 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.chain().tween_callback(node.hide)
+
+
+## 634: the zap answer. Before: `_on_zap` played a 760 Hz blip built by
+## `_tone(760, 0.10, -4.0)`: peak -4.7 dBFS, K50 -7.3 dBFS, 11 ms attack,
+## a 6 dB sample step above its own peak, 4.9% of its energy above 4 kHz —
+## the loudest and sharpest sound in the game, and it played on every hit.
+## Now a 628-style soft low answer: 220 -> 165 Hz body, 36 ms raised-cosine
+## onset, tau 75 ms, low-passed air, 5 ms edge fade, peak -24.0 dBFS.
+func _zap_tick_stream() -> AudioStreamWAV:
+	if _tones.has("zap_tick"):
+		return _tones["zap_tick"]
+	var length := 0.26
+	var attack := 0.036
+	var tau := 0.075
+	var fade_len := 0.080
+	var count := roundi(length * BASE_RATE)
+	var random := RandomNumberGenerator.new()
+	random.seed = 63403
+	var samples := PackedFloat32Array()
+	samples.resize(count)
+	var phase := 0.0
+	var lp1 := 0.0
+	var lp2 := 0.0
+	var smooth := 0.0
+	for i in count:
+		var time := float(i) / BASE_RATE
+		phase += TAU * lerpf(220.0, 164.8, time / length) / BASE_RATE
+		var env := 0.0
+		if time < attack:
+			env = 0.5 - 0.5 * cos(PI * time / attack)
+		else:
+			env = exp(-(time - attack) / tau)
+		var tail := 1.0
+		if time > length - fade_len:
+			tail = 0.5 + 0.5 * cos(PI * (time - (length - fade_len)) / fade_len)
+		var body := sin(phase) * 0.88 + sin(phase * 1.5) * 0.06 + sin(phase * 2.0) * 0.03
+		lp1 = lerpf(lp1, random.randf_range(-1.0, 1.0), 0.10)
+		lp2 = lerpf(lp2, lp1, 0.10)
+		var value := (body + lp2 * 0.14) * env * tail
+		smooth = lerpf(smooth, value, 0.14)
+		samples[i] = smooth
+	var edge := maxi(1, roundi(0.005 * BASE_RATE))
+	for i in edge:
+		var w := 0.5 - 0.5 * cos(PI * float(i) / float(edge))
+		samples[i] *= w
+		samples[count - 1 - i] *= w
+	var peak := 0.0
+	for s in samples:
+		peak = maxf(peak, absf(s))
+	var scale := db_to_linear(-24.0) / maxf(peak, 1e-6)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	for i in count:
+		bytes.encode_s16(i * 2, roundi(clampf(samples[i] * scale, -1.0, 1.0) * 32767.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = BASE_RATE
+	stream.data = bytes
+	_tones["zap_tick"] = stream
+	return stream
 
 
 func _play(frequency: float, at: Vector3, length: float, noise: float) -> void:
