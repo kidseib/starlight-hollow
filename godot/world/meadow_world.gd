@@ -501,12 +501,16 @@ func _scatter_flowers() -> void:
 
 
 func _plant_trees() -> void:
+	# 625: the pine at (-32, 10) stood between the Cove close-up stand (4.5 m
+	# east, 11 m south of the name plate) and the plate's left frame. It now
+	# stands at (-32, 20), 7 m north of that stand, so the close-up sees the
+	# whole plate; same tree, scale and yaw, no path or arch moved.
 	var trees := [
 		[-10.5, 29.0, "birch", 1.6, 0.4], [10.8, 30.2, "common", 1.5, 1.1],
 		[-17.5, 26.0, "common2", 1.8, 2.2], [18.5, 25.5, "birch3", 1.7, 0.2],
 		[-2.2, 10.2, "willow", 1.0, 0.6], [8.5, 9.8, "common3", 1.35, 2.4],
 		[-22.0, 19.5, "common5", 1.8, 1.4], [32.0, 24.0, "birch", 1.5, 2.8],
-		[-32.0, 10.0, "pine", 1.7, 0.5], [34.0, 6.0, "pine4", 1.55, 1.8],
+		[-32.0, 20.0, "pine", 1.7, 0.5], [34.0, 6.0, "pine4", 1.55, 1.8],
 		[-36.0, -4.0, "willow3", 1.7, 2.3], [36.0, -2.0, "common2", 1.8, 0.9],
 		[-14.0, -15.0, "birch3", 1.5, 1.7], [14.0, -18.0, "common5", 1.6, 2.0],
 		[-25.0, -25.0, "pine", 1.9, 0.2], [25.0, -27.0, "willow", 1.7, 1.3],
@@ -1679,7 +1683,13 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	# the right post and its head lamp sit clear of the Letterleaf Grove name
 	# plate in the 170-09 bridge-deck view. No collider is added or moved (the
 	# far gate adds no collider; only the deck body collides).
-	var post_height := 4.35
+	# 625: the post drops 0.30 m (4.35 -> 4.05) and the tall single-post mast,
+	# flags and streamers are replaced by one matching gold halo ring on each
+	# post-head lamp, so both posts are crowned alike. The ring's outer top is
+	# ground + 4.05 + 0.42 + 0.045 = ground + 4.515 m (world y 2.885 at the far
+	# bank), 0.16 m below the Cove plate's bottom frame (world y 3.045) in the
+	# 170-06 boot camera: nothing of the gate crosses the plate any more.
+	var post_height := 4.05
 	for side in [-1.0, 1.0]:
 		var foot: Vector3 = arch + across * (2.65 * side)
 		foot.y = height_at(foot.x, foot.z)
@@ -1693,15 +1703,26 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 		base.add_to_group("bridge_arch")
 		# A warm lamp on each post's head: two points of light make a gateway
 		# where one makes a lamp.
-		var head := Scenery.orb(body, 0.34, foot + Vector3(0.0, post_height, 0.0), warm)
+		var head_at: Vector3 = foot + Vector3(0.0, post_height, 0.0)
+		var head := Scenery.orb(body, 0.34, head_at, warm)
 		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		head.add_to_group("bridge_arch")
+		# 625: the crest, one identical ring on each post head.
+		var crest_ring := Scenery.ring(body, 0.42, 0.045, head_at, warm)
+		crest_ring.transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, PI * 0.5), head_at)
+		crest_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		crest_ring.add_to_group("bridge_arch")
+		crest_ring.add_to_group("bridge_crest")
 
 	# 621: the crossbeam and the banner under it drop 0.55 m (beam centre
 	# ground + 3.70, was 4.25), so in the 170-09 bridge-deck view the beam sits
-	# below the "Grove" line of the name plate instead of across it. The
-	# opening is still 3.7 m over the gate ground, well clear of a child.
-	var beam_at := Vector3(arch.x, ground + 3.70, arch.z)
+	# below the "Grove" line of the name plate instead of across it. 625: the
+	# beam drops 0.18 m more (centre ground + 3.52, top ground + 3.69). In the
+	# 170-09 still at 1920x1050 the Grove plate's dark field ends at row 271,
+	# its frame at row 279, and the beam top is at row 282 (was row 262, over
+	# the frame): 2 rows of clear sky between frame and beam. The opening is
+	# still 3.5 m over the gate ground.
+	var beam_at := Vector3(arch.x, ground + 3.52, arch.z)
 	var beam := Scenery.box(body, Vector3(6.20, 0.34, 0.34), beam_at, stone)
 	beam.name = "BridgeGateBeam"
 	beam.transform = Transform3D(Basis(Vector3.UP, yaw), beam_at)
@@ -1719,53 +1740,11 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	band.transform = Transform3D(Basis(Vector3.UP, yaw), banner_at)
 	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	band.add_to_group("bridge_arch")
-	# 621: the crest (mast, crossbar, orb, halo, finial, two flags, two
-	# streamers) moved from the middle of the gate onto the right post head
-	# (across +2.65 m, base ground + 4.70 m, on top of the post lamp orb). In
-	# the 170-09 view the old central mast and streamers crossed the first
-	# line of the Letterleaf Grove plate; on the right post the crest rises
-	# beside the plate and its streamers end above the plate's top edge.
-	# 623b: the mast rises 4.60 m more (2.55 -> 7.15 m) so the crest bar, flags,
-	# orb+halo and streamers leave the Cove plate rows in the 170-06 boot view
-	# (the streamer tips end above row 360). Its base stays on the right post
-	# head (ground + 4.70 m, on the post lamp orb).
-	var mast_at := Vector3(arch.x, ground + 4.70, arch.z) + across * 2.65
-	var mast := Scenery.column(body, 0.075, 7.15, mast_at + Vector3(0.0, 3.575, 0.0), wood, 7)
-	mast.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mast.add_to_group("bridge_arch")
-	var crest_bar_at := mast_at + Vector3(0.0, 7.10, 0.0)
-	var crest_bar := Scenery.box(body, Vector3(2.20, 0.12, 0.12), crest_bar_at, wood)
-	crest_bar.transform = Transform3D(Basis(Vector3.UP, yaw), crest_bar_at)
-	crest_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	crest_bar.add_to_group("bridge_arch")
-	for side in [-1.0, 1.0]:
-		var flag_at: Vector3 = mast_at + Vector3(0.0, 6.65, 0.0) + across * (0.62 * side)
-		var flag := Scenery.box(body, Vector3(0.66, 0.90, 0.05), flag_at, market_amber if side < 0.0 else market_red)
-		flag.transform = Transform3D(Basis(Vector3.UP, yaw), flag_at)
-		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		flag.add_to_group("bridge_arch")
-		# Long streamers hang below the flags, so the crest reads as cloth from
-		# the middle of the span, not as two small boards.
-		var streamer_at: Vector3 = mast_at + Vector3(0.0, 5.95, 0.0) + across * (0.98 * side)
-		var streamer := Scenery.box(body, Vector3(0.18, 1.10, 0.04), streamer_at, market_red if side < 0.0 else market_amber)
-		streamer.transform = Transform3D(Basis(Vector3.UP, yaw), streamer_at)
-		streamer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		streamer.add_to_group("bridge_arch")
-	var crest_top := mast_at + Vector3(0.0, 7.55, 0.0)
-	var crest_orb := Scenery.orb(body, 0.24, crest_top, warm)
-	crest_orb.name = "BridgeCrestOrb"
-	crest_orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	crest_orb.add_to_group("bridge_arch")
-	crest_orb.add_to_group("bridge_crest")
-	var halo := Scenery.ring(body, 0.55, 0.06, crest_top, warm)
-	halo.transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, PI * 0.5), crest_top)
-	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	halo.add_to_group("bridge_arch")
-	halo.add_to_group("bridge_crest")
-	var finial := Scenery.column(body, 0.035, 0.55, crest_top + Vector3.UP * 0.55, warm, 6)
-	finial.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	finial.add_to_group("bridge_arch")
-	finial.add_to_group("bridge_crest")
+	# 625: the 621/623b single-post crest (a 7.15 m mast on the right post head
+	# with crossbar, two flags, two streamers, orb, halo and finial) is gone.
+	# Its mast and flags crossed the Cove plate between "o" and "u" in the
+	# 170-06 boot view, and a crest on one post read as an accident. The gate
+	# now wears the matching ring halos built above on both post heads.
 	var tail_l := Vector3(arch.x, ground + 2.58, arch.z) + across * 1.58
 	var tail_r := Vector3(arch.x, ground + 2.58, arch.z) - across * 1.58
 	_hang_strip(tail_l, Vector3(0.26, 0.52, 0.035), Color("#a8322a"), 0.3)

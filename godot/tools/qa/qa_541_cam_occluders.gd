@@ -29,7 +29,13 @@ const YAWS := 8
 const SKIP := ["Explorer/", "ContactShadow", "WornPath", "RouteLure", "RouteMarker", "Walkable"]
 ## 541 scope: scatter vegetation, flying hub/sky decor, optional oddities,
 ## stations and prop bodies are not scenery and carry no occluder.
-const OUT_OF_SCOPE := ["RootNode/", "Plant_", "Tree_", "Willow", "Birch", "Pine", "CommonTree", "@Node3D@981/", "@Node3D@1243/", "@Node3D@1977/", "StarlightLanternSky", "MeadowReturnLantern", "ShapeStation", "Oddities/", "FirstSparkSapling", "star_tree_alpha8/", "MillSluice/", "curio", "Friends", "friends", "Friend", "/Body"]
+## 625: the three auto-named flying hub/sky decor containers were @Node3D@981/,
+## @Node3D@1243/ and @Node3D@1977/. The 625 gate crest replaced the 9-node
+## single-post mast (mast, bar, 2 flags, 2 streamers, orb, halo, finial) with
+## 2 ring halos, so every later auto name shifted by -7: the same containers
+## are now @Node3D@974/, @Node3D@1236/ and @Node3D@1970/ (same decor, same
+## out-of-scope class; not a camera-occlusion change).
+const OUT_OF_SCOPE := ["RootNode/", "Plant_", "Tree_", "Willow", "Birch", "Pine", "CommonTree", "@Node3D@974/", "@Node3D@1236/", "@Node3D@1970/", "StarlightLanternSky", "MeadowReturnLantern", "ShapeStation", "Oddities/", "FirstSparkSapling", "star_tree_alpha8/", "MillSluice/", "curio", "Friends", "friends", "Friend", "/Body"]
 ## The D18 spots in Lantern Hollow: the child stands at the spot, faces yaw and
 ## holds pitch; the settled camera must stay clear of the named scenery mesh.
 const D18_SPOTS := [

@@ -818,11 +818,14 @@ function buildHollowWordTree(island, def, accent) {
   // neighbours, so all ten clumps share one material and one static batch:
   // the 621 scan showed a new roof-crossing row between the two old colour
   // batches when the ring overlapped them. Emissive stays 0x1e5a16 at 0.36.
+  // 625: the main clumps grow (big 1.65 -> 1.78, small 1.35 -> 1.47) so the
+  // big and small clumps meet (centres 3.18 m apart, radii sum 3.25 m; before
+  // 3.00 m and a V notch at every join).
   const crownMat = mat(0x5cc041, { rough: 0.85, emissive: 0x1e5a16, emissiveIntensity: 0.36 });
   for (let i = 0; i < 5; i += 1) {
     const a = (i / 5) * Math.PI * 2;
     const big = i % 2 === 1;
-    const clump = new THREE.Mesh(leafClumpGeometry(big ? 1.65 : 1.35), crownMat);
+    const clump = new THREE.Mesh(leafClumpGeometry(big ? 1.78 : 1.47), crownMat);
     const ring = big ? 2.4 : 2.95;
     clump.position.set(Math.cos(a) * ring, 8.1 + (i % 3) * 0.2 + (big ? 0 : 0.05), Math.sin(a) * ring);
     base.add(clump);
@@ -834,12 +837,24 @@ function buildHollowWordTree(island, def, accent) {
   // reads as one mass. Same leaf rosette (13 leaves x 20 tris = 260 tris each,
   // 1,300 for the ring; crown 2,600 tris, growth +1,300 this pass), same two
   // greens and slight emissive, same low-poly icosahedron facets.
+  // 625: the bridges grow 1.5 -> 1.65 to keep overlapping the bigger mains.
   for (let i = 0; i < 5; i += 1) {
     const a = ((i + 0.5) / 5) * Math.PI * 2;
-    const bridge = new THREE.Mesh(leafClumpGeometry(1.5), crownMat);
+    const bridge = new THREE.Mesh(leafClumpGeometry(1.65), crownMat);
     bridge.position.set(Math.cos(a) * 2.2, 8.18 + (i % 2 ? 0.06 : 0.0), Math.sin(a) * 2.2);
     base.add(bridge);
   }
+  // 625: the close-up showed one thin sky slit through the ring just above the
+  // trunk top, where the empty centre of the crown showed sky. One central
+  // filler clump (radius 1.75 at y 8.25, 260 tris) closes it; y 8.25 keeps
+  // the projected top of the crown just inside the 7.5 m frame (top row 14
+  // before, row 1 at y 8.35). Same crownMat and one static batch: no new
+  // roof-crossing node pair. A filler bigger than 1.3 is deliberate: a mesh
+  // under 1.0 m tall and 1.6..9.0 m wide is picked up by StageDressing as a
+  // round floor plate and replaced by a stone slab.
+  const filler = new THREE.Mesh(leafClumpGeometry(1.75), crownMat);
+  filler.position.set(0, 8.25, 0);
+  base.add(filler);
 
   let opened = false;
   let doorSwing = 0;

@@ -25,7 +25,12 @@ extends Node3D
 
 const PATH_RADIUS := 0.95
 const PATH_STEP := 3.2
-const BEACON_HEIGHT := 9.5
+const BEACON_HEIGHT := 11.0
+# 625: the beacon pole stands 1.3 m behind the gate plane (through the gate,
+# on the far side of the name plate) so it no longer reads as a mast line
+# between "Letter" and "leaf" on the Grove plate in the 170-06 boot view. The
+# raised orb and halo still rise above the plate top from the meadow.
+const BEACON_BEHIND := 1.3
 const VISTA_RADIUS := 7.0
 const VISTA_FOV := 76.0
 const VISTA_TIME := 1.2
@@ -145,8 +150,15 @@ func _sample_line(line: PackedVector2Array, distance: float) -> Vector2:
 ## child looks, at the beacon's bearing, and the share that reaches past 20 m.
 ## The highest late point that clears half the fan wins. If none does, the walk
 ## keeps its highest ground and the beat is only the lens, which is reported.
+## 625: where the beacon stands: at the gate, BEACON_BEHIND metres through it.
+func _beacon_base() -> Vector3:
+	var behind := Vector3(-sin(gate_yaw), 0.0, -cos(gate_yaw)).normalized()
+	var p: Vector3 = arch + behind * BEACON_BEHIND
+	return Vector3(p.x, _ground(p.x, p.z), p.z)
+
+
 func _choose_crest() -> void:
-	var orb := Vector3(arch.x, _ground(arch.x, arch.z) + BEACON_HEIGHT, arch.z)
+	var orb := _beacon_base() + Vector3.UP * BEACON_HEIGHT
 	var from := int(path_points.size() * 0.55)
 	var to := int(path_points.size() * 0.92)
 	var best := Vector3.ZERO
@@ -278,8 +290,8 @@ func _build_embers() -> void:
 
 
 func _build_beacon() -> void:
-	var y := _ground(arch.x, arch.z)
-	var base := Vector3(arch.x, y, arch.z)
+	var base := _beacon_base()
+	var y := base.y
 	var wood := Scenery.material(Color("#6b4a34"))
 	var brass := Scenery.material(Color("#a67c46"), 0.05)
 	Scenery.column(self, 0.14, BEACON_HEIGHT, Vector3(base.x, y + BEACON_HEIGHT * 0.5, base.z), wood, 7)
@@ -439,7 +451,7 @@ func _build_want() -> void:
 	var dir := Vector3(-sin(gate_yaw), 0.0, -cos(gate_yaw)).normalized()
 	want_to = arch + dir * WANT_BEYOND
 	want_to.y = _ground(want_to.x, want_to.z) + WANT_RISE
-	want_from = Vector3(arch.x, _ground(arch.x, arch.z) + BEACON_HEIGHT, arch.z)
+	want_from = _beacon_base() + Vector3.UP * BEACON_HEIGHT
 	want_mote = Scenery.orb(self, 0.55, want_to, Scenery.material(Color("#ffd27a"), 1.0))
 	want_mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# The ring stands upright and faces the gate: a hoop of gold light on the far
@@ -567,7 +579,7 @@ func beacon_energy() -> float:
 func beacon_point() -> Vector3:
 	if is_instance_valid(beacon_orb):
 		return beacon_orb.global_position
-	return arch + Vector3.UP * BEACON_HEIGHT
+	return _beacon_base() + Vector3.UP * BEACON_HEIGHT
 
 
 ## The run's readable state: how many discs are warm, whether the last run

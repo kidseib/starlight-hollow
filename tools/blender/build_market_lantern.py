@@ -245,49 +245,55 @@ def market_lantern_spire():
 
     # Three-band square pyramidal awning roof: teal, cream, teal, with gold
     # corner beads and four small hanging corner beads.
+    # 625: the eave half-width drops from 1.30 to 1.02 m (the roof, corner
+    # beads, drops and banners narrow together, the star shrinks with them),
+    # so in the 170-06 boot camera the spire fits the 93 px gap between the
+    # Cove and Grove name plate frames with ~6 px clear each side. No vertex
+    # count, material or origin changes; the base, shaft, lantern house and
+    # heights are untouched.
     s2 = math.sqrt(2.0)
-    cone("RoofLow", 1.30 * s2, 0.92 * s2, 0.32, (0.0, 5.68, 0.0), teal, mat, vertices=4, rot=(0, 0, math.pi * 0.25))
-    cone("RoofMid", 0.92 * s2, 0.50 * s2, 0.32, (0.0, 6.00, 0.0), cream, mat, vertices=4, rot=(0, 0, math.pi * 0.25))
-    cone("RoofHigh", 0.50 * s2, 0.06 * s2, 0.38, (0.0, 6.35, 0.0), teal, mat, vertices=4, rot=(0, 0, math.pi * 0.25))
+    cone("RoofLow", 1.02 * s2, 0.74 * s2, 0.32, (0.0, 5.68, 0.0), teal, mat, vertices=4, rot=(0, 0, math.pi * 0.25))
+    cone("RoofMid", 0.74 * s2, 0.42 * s2, 0.32, (0.0, 6.00, 0.0), cream, mat, vertices=4, rot=(0, 0, math.pi * 0.25))
+    cone("RoofHigh", 0.42 * s2, 0.06 * s2, 0.38, (0.0, 6.35, 0.0), teal, mat, vertices=4, rot=(0, 0, math.pi * 0.25))
     cylinder("RoofRidge", 0.10, 0.12, (0.0, 6.56, 0.0), gold, mat, vertices=6, top_radius=0.05)
     for sx in (1.0, -1.0):
         for sz in (1.0, -1.0):
             tag = "%s%s" % ("A" if sx > 0 else "B", "A" if sz > 0 else "B")
-            sphere("EaveBead" + tag, 0.095, (sx * 1.26, 5.52, sz * 1.26), gold, mat, segs=6, rings=3)
-            cylinder("EaveCord" + tag, 0.020, 0.34, (sx * 1.16, 5.33, sz * 1.16), slate_deep, mat, vertices=5)
-            sphere("EaveDrop" + tag, 0.085, (sx * 1.16, 5.12, sz * 1.16), cream, mat, segs=6, rings=3)
+            sphere("EaveBead" + tag, 0.095, (sx * 0.96, 5.52, sz * 0.96), gold, mat, segs=6, rings=3)
+            cylinder("EaveCord" + tag, 0.020, 0.34, (sx * 0.90, 5.33, sz * 0.90), slate_deep, mat, vertices=5)
+            sphere("EaveDrop" + tag, 0.085, (sx * 0.90, 5.12, sz * 0.90), cream, mat, segs=6, rings=3)
 
     # Four teal banners with gold hems and cream dots, hanging under the eaves
     # front and back on either side of the lantern house.
     for sx in (1.0, -1.0):
         for sz in (1.0, -1.0):
             tag = "%s%s" % ("A" if sx > 0 else "B", "A" if sz > 0 else "B")
-            bz = sz * 0.88
-            box("Banner" + tag, (0.42, 1.26, 0.07), (sx * 0.84, 4.82, bz), teal, mat)
-            box("BannerTop" + tag, (0.48, 0.11, 0.10), (sx * 0.84, 5.43, bz), slate_deep, mat)
-            box("BannerHem" + tag, (0.46, 0.14, 0.09), (sx * 0.84, 4.20, bz), gold, mat)
-            box("BannerStripe" + tag, (0.08, 0.94, 0.075), (sx * 0.84, 4.82, bz + sz * 0.015), teal_light, mat)
-            cylinder("BannerDot" + tag, 0.070, 0.085, (sx * 0.84, 4.95, bz + sz * 0.03),
+            bz = sz * 0.69
+            box("Banner" + tag, (0.34, 1.26, 0.06), (sx * 0.66, 4.82, bz), teal, mat)
+            box("BannerTop" + tag, (0.40, 0.11, 0.085), (sx * 0.66, 5.43, bz), slate_deep, mat)
+            box("BannerHem" + tag, (0.38, 0.14, 0.08), (sx * 0.66, 4.20, bz), gold, mat)
+            box("BannerStripe" + tag, (0.065, 0.94, 0.065), (sx * 0.66, 4.82, bz + sz * 0.015), teal_light, mat)
+            cylinder("BannerDot" + tag, 0.060, 0.075, (sx * 0.66, 4.95, bz + sz * 0.025),
                      cream, mat, vertices=8, rot=(math.pi * 0.5, 0, 0))
 
     # Gold and cream eight-ray star medallion above the roof, readable from
     # both +z and -z.
     cylinder("StarPost", 0.062, 0.46, (0.0, 6.78, 0.0), slate_deep, mat, vertices=6)
-    cylinder("StarDisc", 0.66, 0.20, (0.0, 7.74, 0.0), gold, mat, vertices=16, rot=(math.pi * 0.5, 0, 0))
-    cylinder("StarRing", 0.48, 0.25, (0.0, 7.74, 0.0), cream, mat, vertices=16, rot=(math.pi * 0.5, 0, 0))
-    cylinder("StarBoss", 0.27, 0.29, (0.0, 7.74, 0.0), teal, mat, vertices=12, rot=(math.pi * 0.5, 0, 0))
-    cylinder("StarCore", 0.12, 0.33, (0.0, 7.74, 0.0), gold_deep, mat, vertices=10, rot=(math.pi * 0.5, 0, 0))
+    cylinder("StarDisc", 0.58, 0.20, (0.0, 7.74, 0.0), gold, mat, vertices=16, rot=(math.pi * 0.5, 0, 0))
+    cylinder("StarRing", 0.42, 0.25, (0.0, 7.74, 0.0), cream, mat, vertices=16, rot=(math.pi * 0.5, 0, 0))
+    cylinder("StarBoss", 0.24, 0.29, (0.0, 7.74, 0.0), teal, mat, vertices=12, rot=(math.pi * 0.5, 0, 0))
+    cylinder("StarCore", 0.11, 0.33, (0.0, 7.74, 0.0), gold_deep, mat, vertices=10, rot=(math.pi * 0.5, 0, 0))
     for i in range(8):
         phi = math.tau * float(i) / 8.0
-        r = 0.84
+        r = 0.74
         rx = math.sin(phi) * r
         ry = 7.74 + math.cos(phi) * r
         col = gold if i % 2 == 0 else cream
-        box("StarRay%d" % i, (0.17, 0.50, 0.15), (rx, ry, 0.0), col, mat, rot=(0, phi, 0))
-        tip = 1.08
+        box("StarRay%d" % i, (0.15, 0.44, 0.14), (rx, ry, 0.0), col, mat, rot=(0, phi, 0))
+        tip = 0.95
         tx = math.sin(phi) * tip
         ty = 7.74 + math.cos(phi) * tip
-        cone("StarTip%d" % i, 0.105, 0.02, 0.28, (tx, ty, 0.0), gold_deep if i % 2 == 0 else gold,
+        cone("StarTip%d" % i, 0.09, 0.02, 0.24, (tx, ty, 0.0), gold_deep if i % 2 == 0 else gold,
              mat, vertices=5, rot=(0, phi, 0))
     box("StarDia", (0.20, 0.20, 0.14), (0.0, 8.99, 0.0), teal, mat, rot=(0, math.pi * 0.25, 0))
     box("StarDiaCore", (0.09, 0.09, 0.12), (0.0, 8.99, 0.0), gold, mat, rot=(0, math.pi * 0.25, 0))
