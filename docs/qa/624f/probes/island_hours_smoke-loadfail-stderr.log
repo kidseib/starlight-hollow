@@ -1,0 +1,6 @@
+ERROR: Attempt to open script 'C:/Users/error/freebuff/build/qa/624f/probes/island_hours_smoke-headless/island_hours_smoke.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1139)
+ERROR: Failed loading resource: C:/Users/error/freebuff/build/qa/624f/probes/island_hours_smoke-headless/island_hours_smoke.gd.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Can't load script: C:\Users\error\freebuff\build\qa\624f\probes\island_hours_smoke-headless\island_hours_smoke.gd
+   at: start (main/main.cpp:4370)

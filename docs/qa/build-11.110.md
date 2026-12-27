@@ -1,160 +1,176 @@
-# Piece 624d — `godot-alpha.11.110` NOT SHIPPED: the gate is red (`bridge_cross`)
+# Piece 624f — `godot-alpha.11.110` built, sealed and delivered
 
 27 December 2026 UTC. Branch `godot-development`, start HEAD
-`497fe4ee5c8481e15e8bbae0c908733237532d36` (tree clean, HEAD == origin).
-`godot/VERSION` in the main repo stayed `godot-alpha.11.75` before and after
-(the stamp existed only in the export clone). No game file was changed in this
-piece; this was a build turn only. Evidence: `docs/qa/624d/`.
+`66783dfb364453d8dd8bbbe9965476c30445f122` (piece 624e, bridge-camera fix;
+tree clean, HEAD == origin). `godot/VERSION` in the main repo stayed
+`godot-alpha.11.75` before and after (the stamp exists only in the export
+clone; nothing was pushed from the clone). No game file was changed in this
+piece; this was a build turn only. Evidence: `docs/qa/624f/`.
 
-**STATUS: NOT BUILT, NOT DELIVERED — the gate on the stamped tree is red.**
-Rule of the routine (624c): if the gate or the seal is not green, stop and
-record what failed instead of shipping. The 124-entry gate exited **1**
-(`SUITE FAILED: 1 script(s)`): **`bridge_cross` fails, 8 checks / 1 failure** —
-`ERROR: FAIL: The camera does not jump over the crown (0.73 m)` (bar
-`cam_jump < 0.12`). No export, no PACK check, no boots, no stills, no sealed
-probes, no seal, no ally zip. The Desktop is unchanged:
-`StarlightHollow-11.109-2026-12-26` and ally zips 11.94–11.109; 11.109 was
-**not** moved to `build/old-builds/`.
+**STATUS: DELIVERED.** `godot-alpha.11.110` is on the Desktop as
+`C:\Users\error\Desktop\StarlightHollow-11.110-2026-12-27` (30 files,
+216,165,639 bytes, `SHA256SUMS` 29/29 OK, seal check exit 0) with
+`StarlightHollow-ally-11.110.zip` beside it. `StarlightHollow-11.109-2026-12-26`
+was moved off the Desktop (kept at
+`C:\Users\error\freebuff\build\old-builds\StarlightHollow-11.109-2026-12-26`,
+not deleted). Ally zips 11.94–11.110 stay on the Desktop. Gate suite
+**124 / 5,074 / 0, exit 0, SUITE PASSED** on `tree=clean` at the stamped commit
+`c59f39d313d196da474cf3b301e2fbc447a852dc`.
+
+Note: the first run of this piece (624d, from `497fe4e`) was red on
+`bridge_cross` (`cam_jump=0.73 m`) and stopped before export; its record is in
+git history (`333ea4b`) and its evidence in `docs/qa/624d/`. The fix is 624e
+(`66783df`); this record covers the build from that HEAD.
 
 ## 1. Clone, stamp and pre-import
 
 - Fresh local clone `C:\Users\error\freebuff\build\starlight-build-11.110`,
   `git -c core.autocrlf=false -c core.eol=lf clone --shared -b
-  godot-development`, HEAD **`497fe4ee5c8481e15e8bbae0c908733237532d36`**,
+  godot-development`, then `core.autocrlf=false` and `core.eol=lf` set in the
+  clone's own config. HEAD **`66783dfb364453d8dd8bbbe9965476c30445f122`**,
   `godot/VERSION` = `godot-alpha.11.75`, status empty
-  (`docs/qa/624d/logs/clone.log`, `clone-head.txt`, `clone-state-before.txt`).
-- Local stamp commit (not pushed): **`1513b501baf5ebe13a5c388d47620657910d15ac`**
-  (`logs/stamp-sha.txt`) = `497fe4e` + `godot/VERSION` = `godot-alpha.11.110`
+  (`docs/qa/624f/logs/clone.log`, `clone-head.txt`, `clone-state-before.txt`).
+- Local stamp commit (not pushed): **`c59f39d313d196da474cf3b301e2fbc447a852dc`**
+  (`logs/stamp-sha.txt`) = `66783df` + `godot/VERSION` = `godot-alpha.11.110`
   and `godot/project.godot` `config/version="godot-alpha.11.110"`. Two files,
   two lines (`logs/stamp-stat.txt`, `logs/stamp.diff`: 2 files changed,
   2 insertions(+), 2 deletions(-)).
-- Pre-import `--headless --path godot --import` in the clone, exit 0
-  (`logs/preimport.log`); first attempt was cut at 83 % by the command
-  timeout, re-run to completion (exit 0, 12:29:26–12:30:04 UTC); then
-  `git reset --hard HEAD`.
+- Pre-import `--headless --path godot --import` in the clone, 13:51:05–13:52:29
+  UTC, exit 0 (`logs/preimport.log`, `preimport-start.txt`, `preimport-end.txt`);
+  then `git reset --hard HEAD`.
 - Four untracked import artifacts were generated and removed, and added to the
-  clone's `.git/info/exclude`: `qa_617_stills.gd.uid`,
-  `qa_623_stills.gd.uid`, `qa_623d_pickups.gd.uid`,
-  `qa_629_movement.gd.uid` (`logs/clone-untracked.txt`).
-  `git status --porcelain` in the clone: empty before the gate
-  (`logs/gate-status-before.txt`, 0 B).
+  clone's `.git/info/exclude`: `qa_617_stills.gd.uid`, `qa_623_stills.gd.uid`,
+  `qa_623d_pickups.gd.uid`, `qa_629_movement.gd.uid`
+  (`logs/clone-untracked.txt`). `git status --porcelain` in the clone: empty
+  before the gate (`logs/gate-status-before.txt`, 0 B) and empty after the gate
+  (`logs/gate-status-after.txt`, 0 B).
 
-## 2. Gate suite (stamped tree `1513b50`) — RED
+## 2. Gate suite (stamped tree `c59f39d3`)
 
 One run, `qa.ps1 -Godot <main toolchain 4.7.2 console> -Out
-build/qa/624d-gate` in the clone, 12:30:17–13:15:20 UTC (45 min 3 s;
+build/qa/624f-gate` in the clone, 13:52:44–14:33:19 UTC (40 min 35 s;
 `logs/gate-start-utc.txt`, `logs/gate-end-utc.txt`, `logs/gate-console.log`).
-All 124 per-test logs + summary kept in `docs/qa/624d/gate/` (125 files):
+All 124 per-test logs + summary kept in `docs/qa/624f/gate/` (125 files):
 
 ```
-suite run 2026-12-27 13:15:20 UTC
-commit=1513b501baf5ebe13a5c388d47620657910d15ac
-tree=dirty
+suite run 2026-12-27 14:33:19 UTC
+commit=c59f39d313d196da474cf3b301e2fbc447a852dc
+tree=clean
 entries=124
-pass-lines=5073
+pass-lines=5074
 fail-lines=0
-exit=1
-verdict=SUITE FAILED: 1 script(s)
+exit=0
+verdict=SUITE PASSED
 ```
 
 | run | commit | entries | pass lines | fail lines | exit | verdict |
 |---|---|---|---|---|---|---|
-| Gate in clone | `1513b501` | 124 | 5,073 | 0 (see note) | **1** | **SUITE FAILED: 1 script(s)** |
-| `qa_bridge_cross` rerun 1 (headless, same tree) | `1513b501` | 8 checks | 7 PASS | 1 | **1** | `cam_jump=0.73` |
-| `qa_bridge_cross` rerun 2 | `1513b501` | 8 checks | 7 PASS | 1 | **1** | `cam_jump=0.73` |
-| `qa_bridge_cross` rerun 3 | `1513b501` | 8 checks | 7 PASS | 1 | **1** | `cam_jump=0.73` |
+| Gate in clone | `c59f39d3` | 124 | 5,074 | 0 | **0** | **SUITE PASSED** |
 
-Console summary: 123 entries `ok`, 1 entry `FAIL bridge_cross (exit=1
-failures=1 error-lines=0)`, `gate-exit=1`. Counts recounted from the 124 kept
-logs: 124 `*.log` files, **5,073 `^PASS` lines, 0 `^FAIL` lines** — the
-failing check is printed by `qa_base._check` as `ERROR: FAIL: …` (through
-`push_error`), not as a line starting with `FAIL`, so `fail-lines=0`; the
-runner still failed the entry on its exit code 1 and its `1 failure(s)`
-summary line.
+Console summary: 124 entries `ok`, 0 `FAIL`, `gate-exit=0`. Recounted from the
+124 kept logs: 124 `*.log` files, **5,074 `^PASS` lines, 0 `^FAIL` lines**.
 
-ERROR lines: 16 logs with `^ERROR` lines, 11 exit-time `resources still in
-use at exit` leak logs, 16 logs with the `ObjectDB instances were leaked at
-exit` WARNING; `SCRIPT ERROR` only in `guard_fixture` (deliberate).
-(11.109 gate: 16 / 12 / 19.)
+ERROR lines: 19 logs with `^ERROR` lines, 15 exit-time
+`resources still in use at exit` leak logs, 23 logs with the
+`ObjectDB instances were leaked at exit` WARNING (11.109 gate: 16 / 12 / 19).
+The 8 extra leak logs this gate are `caption_layout`, `character_beats`,
+`developer_console`, `game_feel`, `moving_targets`, `narration`, `opening`,
+`quest_pad_body`; 5 logs that leaked in 11.109 did not this run
+(`collision_audit`, `facing`, `hollow_chapter`, `lesson_conversion`,
+`movement_feel`). Every non-leak ERROR line is a known deliberate class:
+`guard_fixture` (2 FAIL lines; the only log with a SCRIPT ERROR line),
+`island_hours` (3 `LandmarkArt` red checks), `storage_paths` (`Could not create
+directory`), `meadow_route` (`Condition "p.d == 0" is true`). 0 failures.
 
-**The five expected red probes are not in the gate list** and were not run:
-they are sealed-EXE probes, and no 11.110 EXE was built. Not run: every
-sealed probe, including `qa_372_market_check` (windowed) and the stills.
+Key entries:
 
-### What the gate did pass
-
-- `version_stamp`: 9 PASS / 0 failures (`godot-alpha.11.110`).
-- `first_sixty`: `FIRST_SIXTY: seconds=59.86 frames=3591 reached=40/40
-  interactions=33 per_minute=33.1 max_gap=4.3`, 0 failures.
+- `version_stamp`: 9 PASS / 0 failures (`godot/VERSION reads and is not empty
+  (godot-alpha.11.110)`, VERSION/project.godot/engine agree).
+- `first_sixty`: 23 PASS / 0 failures; `FIRST_SIXTY: seconds=59.85
+  frames=3591 reached=40/40 interactions=33 per_minute=33.1 max_gap=4.3`.
+- `bridge_cross`: **8 checks / 0 failures**, exit 0, `CROSS
+  along_start=7.0 along_end=-6.1 frames_on=76 y_min=-1.62 y_max=-1.26
+  lateral=0.02 step=0.10 cam_jump=0.04 fell=false` (624d gate: 8/1,
+  `cam_jump=0.73`).
 - `third_person`: 53 checks / 0 failures.
 - `quest_campaign`: 0 failures.
-- `exit_audio`: 3 checks / 0 failures.
-- 123 of 124 entries `ok`.
+- `exit_audio` (`qa_605_exit_audio_leak`): 3 checks / 0 failures.
+- 124 of 124 entries `ok`.
 
-### `tree=dirty` in the summary — harness cause, not a code edit
+## 3. Export, PACK guard, EXE, BUILD.txt
 
-The clone's local git config inherited `core.autocrlf=true`. The runner's
-own `--import` step rewrote **1,024 tracked `*.import` files** to LF, and
-`git status --porcelain` then listed them as ` M`
-(`logs/gate-status-after.txt`, 66,077 B; `git diff` on them is empty because
-the change is a line-ending mismatch). No tracked file's content changed.
-After the gate the clone was set to `core.autocrlf=false`, `core.eol=lf` and
-`git reset --hard HEAD`: `git status --porcelain` is empty
-(`logs/gate-status-after-fix.txt`, 0 B), and the three `bridge_cross` reruns
-were then made on that clean tree with the same result (0.73 m every time).
-`git status --porcelain -- godot/` in the main repo was not touched.
+`build.ps1 -Godot <main toolchain console> -Gate build/qa/624f-gate -Out
+build/windows-11.110-final -Transcript <docs/qa/624f/logs/export.log>`,
+exit 0 (`logs/export-start.txt` 14:33:41 UTC, `logs/export-end.txt` 14:34:20
+UTC, 39 s). Console `logs/export-console.log`; transcript `logs/export.log` =
+`logs/build.log` in the seal:
 
-## 3. The failure: `bridge_cross`
+- `GATE OK  commit=c59f39d313d196da474cf3b301e2fbc447a852dc entries=124 pass-lines=5074 fail-lines=0 exit=0 tree=clean`
+- `PACK OK  entries=2250 allowlisted=2250 unexpected=0 missing=0 forbidden=0` (2,250 / 2,250 / 0 / 0 / 0)
+- `Built ...\StarlightHollow.exe (208,882,224 bytes) godot-alpha.11.110`
+- **EXE: 208,882,224 bytes**, SHA-256
+  **`67399e1bfd4bde0e6403eb870ef1cba1279ba02c8e248a1f266391f9f84e79a1`**
+  (11.109: 208,858,480 bytes, `ded96ed2…b7b708a`; +23,744 bytes, different hash).
+- **`BUILD.txt`:** `godot-alpha.11.110` / `StarlightHollow.exe` /
+  `208882224 bytes` / `2026-12-27 14:34 UTC`.
 
-Gate log: `docs/qa/624d/gate/bridge_cross.log`.
+## 4. Boots of the stamped EXE (`docs/qa/624f/logs/`)
 
-```
-CROSS along_start=7.0 along_end=-6.1 frames_on=76 y_min=-1.62 y_max=-1.26 lateral=0.02 step=0.10 cam_jump=0.73 fell=false
-PASS: The walk starts before the near end (7.0 m)
-PASS: The child reaches the far side by walking (-6.1 m)
-PASS: The child never falls through the deck (y_min -1.62)
-PASS: The deck carries the child for most of the crossing (76 frames)
-PASS: He never walks past the parapet rail (0.02 m)
-PASS: The deck step stays small (0.10 m)
-ERROR: FAIL: The camera does not jump over the crown (0.73 m)
-QA qa_bridge_cross: 8 check(s), 1 failure(s), 14 s
-```
+Fresh copy of the stamp folder and a fresh data root for **every** run; cache
+state read from the run's own `data/data/cache` (`logs/boots-console.log`).
+Audio driver was **Dummy** on all runs.
 
-- **Check:** `qa_bridge_cross.gd:113` — `_check(cam_jump < 0.12, "The camera
-  does not jump over the crown (%.2f m)")`. `cam_jump` is the largest
-  frame-to-frame change of the chase camera's world y during the scripted
-  walk across the pond bridge at the Meadow hub.
-- **11.109 was green here:** `docs/qa/624c/gate/bridge_cross.log` reads
-  `cam_jump=0.04`, 8 checks / 0 failures. Same probe, same bar.
-- **Where the jump is** (scratch copy of the probe with one extra print per
-  physics tick, `docs/qa/624d/rerun/bc_diag.log`):
-  - tick 118 of the crossing walk, child at (-16.75792, -1.603796, 2.836659),
-    along -5.99 m (at the far bank, beside the far gate): camera y 1.661 →
-    0.934 (**-0.726 m in one tick**), camera arm 3.21 m;
-  - tick 119, child at (-16.82629, -1.624221, 2.75123): 0.934 → 0.486
-    (-0.449 m), arm 2.33 m;
-  - also smaller drops while walking in at the near-bank threshold posts
-    (ticks 22–24: -0.273, -0.160, -0.089 m; arm 3.95 → 3.58 → 3.31 m), which
-    stay under the 0.12 m bar on their own only after the first tick.
-- **Reproduced:** 3 of 3 standalone reruns on the clean stamped tree, same
-  numbers (`docs/qa/624d/rerun/bc1.log`, `bc2.log`, `bc3.log`). Not a load
-  or timing flake in these runs.
-- **Where it came from (not fixed, not proven to the line):** since 11.109
-  (`a43c515..497fe4e`) the 627 camera work changed the chase-camera arm rule
-  and the bridge gate occluders: `4ea962a` (chase camera clears the bridge
-  gate, the market spire and the Cove arch — every mesh of
-  `PondBridgeRead/` and `BridgeArchLantern/` got a layer-128 camera occluder),
-  `76bec42` (play colliders for the market spire, the arch leg bases and the
-  four bridge posts), `598abca` (`Explorer.chase_camera_safe_fraction`). In
-  the 11.109 tree the far gate was not fully in the camera-occluder pool and
-  the probe read 0.04 m. The 0.73 m drop has the shape of the arm shortening
-  at once on the new occluder while the boom's 1.8 m rise scales with the arm
-  length ("pull in at once, ease back out"). **No cause was confirmed and no
-  game file was changed in this piece** (build turn only). It needs a fix
-  piece on the editor tree, or an explicit user decision to ship with this
-  regression.
+| boot | exit | result | cache | stderr |
+|---|---|---|---|---|
+| Headless | 0 (25 s) | `BUILD170_EXPORT ok=true checks=37 failures=0 stills=[]`, 0 ERROR, 0 SCRIPT ERROR, `version=godot-alpha.11.110` | `absent` / `present` | 0 B |
+| Windowed D3D12 `--resolution 1200x690` | 0 (44 s) | `BUILD170_EXPORT ok=true checks=38 failures=0`, adapter `AMD Radeon Graphics`, window `(1200, 690)`, 9 stills at 1200x690, 0 ERROR, 0 SCRIPT ERROR | `absent` / `present` | 0 B |
+| GL fallback (`opengl3`, `gl_compatibility`, `--qa-start294 --qa-tag=gl`, 1200x690), try 1 | 0 (69 s) | `START294 end`; `START294 summary tag=gl first_frame_ms=55160 enter_ms=55694 control_ms=62574 veil_ms=3086 frames=756 mean_dt_ms=75.69 worst_dt_ms=45167.61 lum_frames=0 near_black=0`; 0 ERROR in log | `absent` / `present` | 342 B (see note) |
+| GL fallback, re-run fresh with the `--qa-out` folder created | 0 (38 s) | `START294 summary tag=gl first_frame_ms=24082 enter_ms=24155 control_ms=29015 veil_ms=1055 frames=1210 mean_dt_ms=25.62 worst_dt_ms=18982.76 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 first_lit_mean=-1.00`, `START294 end`, 0 ERROR, 0 SCRIPT ERROR | `absent` / `present` | 133 B (see note) |
 
-## 4. What went in since 11.109 — what a player would notice
+- Try 1 GL stderr 342 B: two `ERROR: Can't save PNG at path` lines
+  (`start-picture.png`, `control.png`) because the scratch `--qa-out` folder
+  was not created first — a harness slip, not a game error; kept as
+  `logs/gl-fallback-attempt1.log` and `-attempt1-stderr.log`.
+- Re-run GL stderr 133 B: one exit-time `WARNING: 6 ObjectDB instances were
+  leaked at exit` (no ERROR lines).
+- 11.109 read `control_ms=-1 veil_ms=-1 frames=193`; 11.110 reads real times
+  (626 fixed the 45 s wall cap in `qa_294_start.gd`).
+
+## 5. Seal, SHA256SUMS, Desktop and ally zip
+
+- Stamp folder `godot/build/windows-11.110-final`: **30 files, 216,165,639
+  bytes** (11.109: 216,140,520). Top level 9 (with `BUILD-NOTES.md`),
+  `licenses/` 7, `logs/` 5 (`build.log`, `headless.log`, `window.log`,
+  `gl-fallback.log`, `suite-summary.txt`), `stills/` 9 (at 1200x690).
+  `START-HERE.txt`, `DEVELOPER-CONSOLE.md`, `PORTABLE-SAVES.md` copied
+  unchanged from `godot/releases/`.
+- **`SHA256SUMS`: 29 lines over the 29 files besides itself.** `sha256sum -c`
+  exit 0, **29/29 OK** on the stamp and on the Desktop copy
+  (`logs/sha-check-stamp.log`, `logs/sha-check-desktop.log`).
+- **Seal check (`seal_check.ps1 -Seal`): exit 0** on the stamp and on the
+  Desktop folder; `SEAL LOGS OK: headless, windowed, fallback, build console
+  and the gate summary are all present`; headless.log `ERROR=0 SCRIPT
+  ERROR=0`; build.log `GATE OK=1 Built=1` (`logs/seal-console.log`,
+  `logs/verify-desktop.log`).
+- **Desktop folder** `C:\Users\error\Desktop\StarlightHollow-11.110-2026-12-27`:
+  30 files, 216,165,639 bytes (= stamp); EXE 208,882,224 bytes, SHA-256
+  `67399e1b…84e79a1` equal to the stamp; `BUILD.txt` `godot-alpha.11.110` /
+  `2026-12-27 14:34 UTC`; seal check exit 0.
+- **Ally zip** `C:\Users\error\Desktop\StarlightHollow-ally-11.110.zip` (whole
+  Desktop folder, forward-slash entries only, no top-level folder entry):
+  **139,852,743 bytes**, SHA-256
+  **`0ab272a1a2d1c92f749b9c5dc3aeb8faccfe1c89b4056d801dd713603fd077a9`**,
+  **entries 30, backslashes 0, dir entries 0**, `unzip -t` exit 0 ("No errors
+  detected"); unzipped to scratch: 30 files, `sha256sum -c` **29/29 OK**
+  (`logs/zip-console.log`, `logs/zip-hash.txt`, `logs/zip-test.log`,
+  `logs/zip-entries.txt`, `logs/sha-check-unzip.log`).
+- **Old folder moved, not deleted:** `StarlightHollow-11.109-2026-12-26` is
+  now at `C:\Users\error\freebuff\build\old-builds\StarlightHollow-11.109-2026-12-26`
+  (beside the kept 11.103–11.108 folders). `StarlightHollow-ally-11.109.zip`
+  stays on the Desktop. The Desktop now holds one playable build (11.110) and
+  ally zips 11.94–11.110.
+
+## 6. What went in since 11.109 — what a player would notice
 
 1. The chase camera no longer shows the inside of the market lantern spire,
    the bridge gate posts or the Cove arch. It also clears the Falls ledge
@@ -171,100 +187,193 @@ QA qa_bridge_cross: 8 check(s), 1 failure(s), 14 s
    117 ms over 0.32 m.
 6. The hit and miss sounds are softer, as asked.
 
-These six items were **not** put in a build. The gate met item 1 and item 2
-at the pond bridge: `bridge_cross` is red there (section 3).
+And the 624e bridge-camera fix, which is what made this build possible:
 
-### Commits and files in the range (`a43c515..497fe4e`)
+7. As the child walks across the pond bridge, the chase camera no longer drops
+   over the crown at the far gate. The gate check reads `cam_jump=0.04 m`
+   (was 0.73 m in the 624d red run; bar 0.12 m).
 
-`a43c515` is the 11.109 docs commit on `godot-development`; `497fe4e` is the
-start HEAD of this piece.
+### Commits and files in the range (`a43c515..66783df`)
 
-- Commits (newest first): `497fe4e` 541 station occluders, `6225a95` 541 pool
-  in both modes, `598abca` chase-camera head-overlap rewrite, `1502d0b` merge
-  627-camera-clear, `fe9412b` 630 cleaner stop, `38a9753` 627c qa_327 wait,
-  `1217936` 627c qa_372 spire re-pin, `76bec42` 627b play colliders,
-  `e1ae699` 629 tighter run and jump, `4ea962a` 627 chase camera clear,
-  `af24687` 628 softer sounds, `1f0698c` merge 626-gl-fallback, `a4b2ab3` 625
-  look pass, `760ec28` 626 GL fallback boot cap.
-- `102 files changed, 9633 insertions(+), 157 deletions(-)` across the range
-  (code, tools, docs and evidence). Non-docs files: `godot/player/explorer.gd`,
+`a43c515` is the 11.109 docs commit on `godot-development`; `66783df` is the
+start HEAD of this piece. 17 commits (newest first): `66783df` 624e bridge
+camera fix, `333ea4b` 624d not-built record, `497fe4e` 541 station occluders,
+`6225a95` 541 pool in both modes, `598abca` chase-camera head-overlap rewrite,
+`1502d0b` merge 627-camera-clear, `fe9412b` 630 cleaner stop, `38a9753` 627c
+qa_327 wait, `1217936` 627c qa_372 spire re-pin, `76bec42` 627b play colliders,
+`e1ae699` 629 tighter run and jump, `4ea962a` 627 chase camera clear, `af24687`
+628 softer sounds, `1f0698c` merge 626-gl-fallback, `a4b2ab3` 625 look pass,
+`760ec28` 626 GL fallback boot cap.
+
+- `253 files changed, 36,792 insertions(+), 157 deletions(-)` across the range
+  (code, tools, docs and evidence, including the 624d and 624e records).
+- Non-docs files: `godot/player/explorer.gd`,
   `godot/world/meadow_world.gd`, `godot/world/adventure/island_runtime.gd`,
   `godot/world/adventure/lesson_station.gd`,
-  `godot/world/adventure/adventure_sound.gd`,
-  `godot/world/route_lure.gd`, `godot/world/qa_draw_groups.gd`,
-  `godot/world/qa_294_start.gd`, `godot/assets/models/market-lantern-spire.glb`,
+  `godot/world/adventure/adventure_sound.gd`, `godot/world/route_lure.gd`,
+  `godot/world/qa_draw_groups.gd`, `godot/world/qa_294_start.gd`,
+  `godot/assets/models/market-lantern-spire.glb`,
   `godot/assets/models/words-puzzles.glb`,
-  `godot/tools/audio/render_628_clips.mjs`,
-  `src/world/puzzleArt.js`, `tools/blender/build_market_lantern.py`,
-  `MISSION_STATE.md`, and the QA probes `qa_327_reach.gd`,
-  `qa_372_market_check.gd`, `qa_492_hit_miss_guard.gd`, `qa_541_cam_occluders.gd`,
-  `qa_feel.gd` plus new probes `qa_625_stills.gd`, `qa_627_camera_clear.gd`,
-  `qa_627_stills.gd`, `qa_627b_gaps.gd`, `qa_629_movement.gd` (each with its
-  `.uid`).
+  `godot/tools/audio/render_628_clips.mjs`, `src/world/puzzleArt.js`,
+  `tools/blender/build_market_lantern.py`, and the QA probes
+  `qa_327_reach.gd`, `qa_372_market_check.gd`, `qa_492_hit_miss_guard.gd`,
+  `qa_541_cam_occluders.gd`, `qa_feel.gd` plus new probes
+  `qa_625_stills.gd`, `qa_627_camera_clear.gd`, `qa_627_stills.gd`,
+  `qa_627b_gaps.gd`, `qa_629_movement.gd` (each with its `.uid`).
 - `godot/tools/qa/run_suite.sh` unchanged: 124 entries.
   `godot/tools/qa/windows/pack_allowlist.txt` unchanged: 2,250 rows.
-  Two GLB files changed (`market-lantern-spire.glb` in 625,
-  `words-puzzles.glb`); triangle counts were not measured in this piece.
+  Two GLB files changed; triangle counts were not measured in this piece.
 
-## 5. Files, bytes, hashes, stills
+## 7. Sealed-EXE probe suite
+
+All runs use the sealed Desktop 11.110 EXE as `--main-pack` in the 4.7.2
+console engine (`--audio-driver Dummy --qa-no-focus-pause --data-root=<fresh
+scratch> --script <scratch copy> -- <out>`; the copy only rewrites
+`extends "res://tools/qa/qa_base.gd"` to `extends "qa_base.gd"`, with
+`qa_base.gd` beside it), one at a time, windowed `--windowed --rendering-driver
+d3d12 --resolution 1280x720 --position 0,0` or `--headless`. Logs in
+`docs/qa/624f/probes/` (per-probe `.log` and `-stderr.log`, `probe-runs.txt`);
+scripts in `docs/qa/624f/scripts/`. **22 probe runs + 2 stills runs** (the
+624c list, plus `qa_bridge_cross` in both modes).
+
+| probe | mode | checks / failures | exit | stderr | red mark | note |
+|---|---|---|---|---|---|---|
+| `qa_490_hub_guard` (hub) | headless | **39 / 0** | 0 | 249 B | green | stderr is exit-time WARNING 4 ObjectDB + ERROR 2 resources in use (624c: 0 B) |
+| `qa_553_d29_star_seed` | headless | **19 / 0** | 0 | 0 B | green | |
+| `qa_bridge_cross` | headless | **8 / 0** | 0 | 0 B | green | `cam_jump=0.04`, same `CROSS` line as the gate |
+| `qa_bridge_cross` | windowed | **8 / 0** | 0 | 0 B | green | `cam_jump=0.04`, same `CROSS` line |
+| `qa_611_windperch` | windowed | **42 / 0** | 0 | 0 B | green | |
+| `qa_372_market_check` | windowed | **94 / 0** | 0 | 0 B | **green** | 11.109 had 94 / 1 (HEAD red on the spire body check); 627c re-pinned that check to the two bodies the spire has today; 0 failures here |
+| `qa_623d_pickups` | windowed | **1 / 0** (40 pickup rows) | 0 | 0 B | green | |
+| `qa_feel` | windowed | **13 / 0** | 0 | 0 B | green | `FEEL turn settle_ms=58 err=0.00 run=6.80 m/s`, land `settle_ms=186 cam_dip=0.053` |
+| `qa_579_aim_quest_objects` (aim) | windowed | **21 / 0** | 0 | 0 B | green | |
+| `qa_579_vines_pointer` (vines) | windowed | **12 / 0** | 0 | 0 B | green | |
+| `qa_599_closing_card` (closing) | windowed | **23 / 0** | 0 | 0 B | green | |
+| `qa_599_desktop_menus` (menus) | windowed | **23 / 0** | 0 | 0 B | green | |
+| `qa_574_a5_seed_aim_redirect` (extra) | windowed | **11 / 0** | 0 | 0 B | green | |
+| `qa_541_cam_occluders` | windowed | **11 / 0** | 0 | 0 B | green | 129 s; all seven zones `inside_poses=0 inside_spots=0`; pools hollow 121, meadow 184, grove 106, words 121, falls 147, peaks 109, cove 136 meshes / 100,884 tris |
+| `qa_534_whisk_clicks` (extra) | windowed | **59 / 0** | 0 | 0 B | green | |
+| `qa_327_reach` (reach) | headless | **128 / 0** | 0 | 0 B | green | 215 s |
+| `island_hours_smoke` | headless | **290 PASS / 0 failures** | 0 | 1540 B | green | stderr is the three deliberate `LandmarkArt` ERROR lines (same as the gate: `KINDS.book must declare rotor_rest`, `StagePennantMissing`, `refusing to expose a wheel with no authored rest angle`); first launch from the wrong source path failed to load (harness, log kept as `island_hours_smoke-loadfail.log`), re-run from `godot/tests/` gave this result |
+| `qa_first_fifteen` | windowed | **21 / 7** | 1 | 4277 B | **HEAD** | same as 11.109 (21/7) |
+| `qa_opening_loop` | windowed | **7 / 2** | 1 | 1121 B | **HEAD** | same as 11.109 (7/2) |
+| `qa_331_perf` | windowed | **7 / 1** | 1 | 492 B | **HEAD** | same as 11.109 (7/1) |
+| `qa_331_stills` | windowed | **24 / 1** | 1 | 730 B | **HEAD** | same as 11.109 (24/1) |
+| `qa_356_cove_check` | windowed | **90 / 1** | 1 | 494 B | **HEAD** | same as 11.109 (90/1) |
+| stills ×2 (`qa_621_stills`, `qa_623_stills`) | windowed | **1 / 0** each | 0 | 0 B | green | 6 stills (§8) |
+
+**Totals:** 16 green probe runs (512 checks, 0 failures) + `island_hours_smoke`
+(290 PASS, 0 failures) + 2 green stills runs (2 checks) = **19 green runs**;
+5 red runs (149 checks, 12 failures: the five known reds) — **0 new red**. The
+only green runs with non-zero stderr are `qa_490_hub_guard` (249 B, exit-time
+leak lines) and `island_hours_smoke` (1540 B, deliberate `LandmarkArt` ERROR
+lines). Checks are counted as each probe reports them.
+
+### The two extra windowed runs
+
+- **`qa_bridge_cross`, windowed:** 8 checks / 0 failures, exit 0, stderr 0 B,
+  `CROSS along_start=7.0 along_end=-6.1 frames_on=76 y_min=-1.62 y_max=-1.26
+  lateral=0.02 step=0.10 cam_jump=0.04 fell=false`. The sealed headless run
+  gave the same checks and the same numbers, and the gate headless run gave the
+  same numbers. **No disagreement between windowed and headless.**
+- **`qa_541_cam_occluders`, windowed:** 11 checks / 0 failures, exit 0, stderr
+  0 B, 129 s. Every zone `inside_poses=0 inside_spots=0`; pool sizes match the
+  624e headless record (cove 136 meshes / 100,884 tris). Ultra's headless run
+  on the edited tree was also 11/0. There is no separate sealed headless run of
+  `qa_541` in this piece (not in the gate list). **No disagreement found.**
+
+## 8. Stills
+
+`docs/qa/624f/stills/`: 6 PNGs at 1920x1050 from the sealed EXE, windowed
+D3D12 (`qa_621_stills` with `S621_17006=1 S621_PREFIX=624f`; `qa_623_stills`
+with `S623_PREFIX=624f S623_SHOTS=bridge,spawn,archpath,tree15,market`). Both
+runs exit 0, 1 check / 0 failures, 0 B stderr. The agent opened all six at
+760 px previews:
+
+- `624f-170-06.png` — boot camera: "Pebblecount / Cove" and "Letterleaf /
+  Grove" both read whole; market lantern spire in the gap; Sun Tree left.
+- `624f-170-09-bridge.png` — bridge-deck view: "Letterleaf / Grove" reads
+  whole; the "Pebblecount / Cove" plate has its first line cut by the frame top
+  (known framing, unchanged from 11.109).
+- `624f-arrival-spawn.png` — spawn chase camera: all five plates read whole.
+- `624f-cove-arch-path.png` — Cove arch from the path: both plates read whole.
+- `624f-market-lane-1p5m.png` — market lane: spire shaft, stalls, Sun Tree
+  trunk at left; "Lantern / …low" plate partly behind a post and awning (same
+  lane framing as 11.109).
+- `624f-sun-tree-path-1p5m.png` — Sun Tree from the path: trunk, face,
+  workshop board, crest; "…erleaf / …ove" plate cut at the left frame edge
+  (same framing as 11.109).
+
+**No person has viewed these stills.** The 9 boot stills inside the seal
+(`stills/`, 1200x690) were not opened in this piece.
+
+## 9. Files, bytes, hashes, stills
 
 | item | value |
 |---|---|
-| Export / PACK | not run (gate red) |
-| EXE size and SHA-256 | none (no EXE built) |
-| Seal file count / bytes | none (no seal made) |
-| Ally zip size and SHA-256 | none (no zip made) |
-| Stills | none |
-| Desktop | unchanged: `StarlightHollow-11.109-2026-12-26` + ally zips 11.94–11.109 |
+| Clone stamp commit (not pushed) | `c59f39d313d196da474cf3b301e2fbc447a852dc` |
+| Gate | 124 entries / 5,074 pass lines / 0 fail lines / exit 0 / SUITE PASSED / tree clean |
+| PACK | 2,250 / 2,250 / 0 / 0 / 0 |
+| EXE size and SHA-256 | 208,882,224 bytes, `67399e1bfd4bde0e6403eb870ef1cba1279ba02c8e248a1f266391f9f84e79a1` |
+| Seal file count / bytes | 30 files, 216,165,639 bytes; SHA256SUMS 29/29 OK; seal check exit 0 |
+| Ally zip size and SHA-256 | 139,852,743 bytes, `0ab272a1a2d1c92f749b9c5dc3aeb8faccfe1c89b4056d801dd713603fd077a9`; 30 entries, 29/29 OK after unzip |
+| Stills | 6 sealed-EXE PNGs at 1920x1050 in `docs/qa/624f/stills/`; 9 boot stills in the seal at 1200x690 |
+| Desktop | `StarlightHollow-11.110-2026-12-27` (30 files, 216,165,639 bytes) + `StarlightHollow-ally-11.110.zip`; 11.109 folder moved to `build/old-builds/` |
 
-Clone-only stamp commit: `1513b501baf5ebe13a5c388d47620657910d15ac`
-(not pushed; clone deleted after this record). Main repo `godot/VERSION`
-remains `godot-alpha.11.75`.
+Main repo `godot/VERSION` remains `godot-alpha.11.75`.
 
-## 6. Known reds
+## 10. Known reds
 
-The five expected reds (`qa_first_fifteen` 21/7, `qa_opening_loop` 7/2,
-`qa_331_perf` 7/1, `qa_331_stills` 24/1, `qa_356_cove_check` 90/1) are
-sealed-EXE probes. **They were not run** in this piece because the gate
-stopped the build before export. `qa_372_market_check` was not run either.
-No count is claimed for any of them here.
+Sealed-EXE red probes, by name and count, all the same as 11.109:
 
-Gate red, new on this tree: **`bridge_cross` 8 checks / 1 failure**
-(`cam_jump=0.73 m`, bar 0.12 m; 11.109 gate: 8 / 0, `cam_jump=0.04`).
+- `qa_first_fifteen` **21 checks / 7 failures** (exit 1)
+- `qa_opening_loop` **7 checks / 2 failures** (exit 1)
+- `qa_331_perf` **7 checks / 1 failure** (exit 1)
+- `qa_331_stills` **24 checks / 1 failure** (exit 1)
+- `qa_356_cove_check` **90 checks / 1 failure** (exit 1)
 
-## 7. Not proven
+`qa_372_market_check` (windowed) is **green at 94 / 0** in this build (11.109:
+94 / 1). No new red.
 
-- No 11.110 build exists, so nothing about a shipped 11.110 is proven.
-- The cause of the `bridge_cross` camera drop was not confirmed to a line of
-  code and was not fixed.
-- No hand play, no ROG Ally run, no real gamepad or touch screen used by a
-  person, no sound checked by ear.
-- No full 124-entry gate pass on this tree; no export, boots, sealed probes,
-  stills or seal on this tree.
-- Triangle counts of the two changed GLB files were not measured here.
-- The `qa_541` follow-up commit `497fe4e` is in this tree but its own green
-  probes were not re-run in this piece; only the gate ran.
+## 11. Not proven
 
-## 8. State
+- **No hand play on 11.110.** All proof is the gate, the boots, the sealed
+  probes and the stills, with injected input or a scripted camera. No person
+  played 11.110.
+- **No ROG Ally run and no son play test.** The ally zip was verified as an
+  archive only (30 entries, 29/29 hashes after unzip).
+- **No real gamepad and no real touch screen used by a person.**
+- **Dummy audio only.** No real audio device was used, and **no sound was
+  checked by ear** (the softer hit and miss sounds are not heard here).
+- **No frame-rate measurement or frame table** in this piece; no fps claim is
+  made against 11.109.
+- **No person has viewed the stills**; the 9 boot stills in the seal were not
+  opened in this piece.
+- **Triangle counts of the two changed GLB files were not measured here.**
+- **`qa_541_cam_occluders` was run sealed windowed only** (11/0); the headless
+  evidence for it is Ultra's editor-tree run (11/0 in the 624e record), not a
+  sealed headless run.
+- **Android is untested**; Windows-first.
 
-- Main repo, `godot-development`: start `497fe4e` (no game code changed),
-  then this record, `docs/qa/624d/` (`gate/` 124 logs + summary, `logs/`,
-  `rerun/` 4 logs) and the `MISSION_STATE.md` / `HANDOFF.md` checkpoint
-  lines, committed and pushed (docs only). HEAD = origin after the push; tree
-  clean.
+## 12. State
+
+- Main repo, `godot-development`: start `66783df` (no game code changed in this
+  piece), then this record, `docs/qa/624f/` (`gate/` 124 logs + summary,
+  `logs/`, `probes/`, `stills/` 6 PNGs, `scripts/`) and the `MISSION_STATE.md`
+  / `HANDOFF.md` checkpoint lines, committed and pushed (docs only). HEAD =
+  origin after the push; tree clean.
 - Clone `C:\Users\error\freebuff\build\starlight-build-11.110` and scratch
-  `C:\Users\error\freebuff\build\qa\624d` deleted after this record; no
+  `C:\Users\error\freebuff\build\qa\624f` deleted after this record; no
   StarlightHollow or Godot process left running.
 - `godot/VERSION` in the main repo remains `godot-alpha.11.75`.
-- Desktop: `StarlightHollow-11.110-2026-12-27` is **not** present; the
-  Desktop still holds `StarlightHollow-11.109-2026-12-26` and ally zips
-  11.94–11.109; `build/old-builds/` holds 11.103–11.108 folders.
+- Desktop: `StarlightHollow-11.110-2026-12-27` and ally zips 11.94–11.110.
+  Old 11.109 folder kept at
+  `C:\Users\error\freebuff\build\old-builds\StarlightHollow-11.109-2026-12-26`
+  (with 11.103–11.108).
 
-## 9. Next step
+## 13. Next step
 
-1. Fix the bridge-crossing chase camera on the editor tree (the arm shortens
-   and the camera drops 0.73 m in one tick at the far gate of the pond bridge,
-   child at (-16.76, -1.60, 2.84)), and re-run `qa_bridge_cross` (8/0) plus
-   the camera probes (`qa_627_camera_clear`, `qa_541_cam_occluders`,
-   `qa_feel`, `qa_372_market_check` windowed).
-2. Then rebuild 11.110 from the new HEAD with this same routine.
+1. Hand play or a son play test of 11.110 on the Desktop, including a bridge
+   crossing, a market lane walk and the Cove arch.
+2. The five known red probes are unchanged and still open; `qa_372_market_check`
+   is now green windowed.

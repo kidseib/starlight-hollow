@@ -1,0 +1,24 @@
+headless qa_490_hub_guard exit=0 sec=4 stderr=249 :: Hub clarity guard: 39 check(s), 0 failure(s)
+headless qa_553_d29_star_seed exit=0 sec=7 stderr=0 :: QA qa_553_d29_star_seed: 19 check(s), 0 failure(s), 6 s
+headless qa_bridge_cross exit=0 sec=15 stderr=0 :: QA qa_bridge_cross: 8 check(s), 0 failure(s), 14 s
+windowed qa_bridge_cross exit=0 sec=29 stderr=0 :: QA qa_bridge_cross: 8 check(s), 0 failure(s), 27 s
+windowed qa_611_windperch exit=0 sec=25 stderr=0 :: QA qa_611_windperch: 42 check(s), 0 failure(s), 22 s
+windowed qa_372_market_check exit=0 sec=20 stderr=0 :: QA qa_372_market_check: 94 check(s), 0 failure(s), 16 s
+windowed qa_623d_pickups exit=0 sec=19 stderr=0 :: QA qa_623d_pickups: 1 check(s), 0 failure(s), 15 s
+windowed qa_feel exit=0 sec=43 stderr=0 :: QA qa_feel: 13 check(s), 0 failure(s), 39 s
+windowed qa_579_aim_quest_objects exit=0 sec=44 stderr=0 :: QA qa_579_aim_quest_objects: 21 check(s), 0 failure(s), 40 s
+windowed qa_579_vines_pointer exit=0 sec=20 stderr=0 :: QA qa_579_vines_pointer: 12 check(s), 0 failure(s), 16 s
+windowed qa_599_closing_card exit=0 sec=26 stderr=0 :: QA qa_599_closing_card: 23 check(s), 0 failure(s), 22 s
+windowed qa_599_desktop_menus exit=0 sec=43 stderr=0 :: QA qa_599_desktop_menus: 23 check(s), 0 failure(s), 40 s
+windowed qa_574_a5_seed_aim_redirect exit=0 sec=17 stderr=0 :: QA qa_574_a5_seed_aim_redirect: 11 check(s), 0 failure(s), 13 s
+windowed qa_541_cam_occluders exit=0 sec=133 stderr=0 :: QA qa_541_cam_occluders: 11 check(s), 0 failure(s), 129 s
+windowed qa_534_whisk_clicks exit=0 sec=65 stderr=0 :: QA qa_534_whisk_clicks: 59 check(s), 0 failure(s), 61 s
+headless qa_327_reach exit=0 sec=217 stderr=0 :: QA qa_327_reach: 128 check(s), 0 failure(s), 215 s
+headless island_hours_smoke exit=0 sec=22 stderr=1540 :: Island hours smoke: 0 failure(s) (290 PASS)
+windowed qa_first_fifteen exit=1 sec=63 stderr=4277 :: QA qa_first_fifteen: 21 check(s), 7 failure(s), 59 s
+windowed qa_opening_loop exit=1 sec=27 stderr=1121 :: QA qa_opening_loop: 7 check(s), 2 failure(s), 23 s
+windowed qa_331_perf exit=1 sec=22 stderr=492 :: QA qa_331_perf: 7 check(s), 1 failure(s), 19 s
+windowed qa_331_stills exit=1 sec=35 stderr=730 :: QA qa_331_stills: 24 check(s), 1 failure(s), 31 s
+windowed qa_356_cove_check exit=1 sec=31 stderr=494 :: QA qa_356_cove_check: 90 check(s), 1 failure(s), 27 s
+windowed stills-17006 exit=0 sec=18 stderr=0 :: QA qa_621_stills: 1 check(s), 0 failure(s), 16 s
+windowed stills-623 exit=0 sec=39 stderr=0 :: QA qa_623_stills: 1 check(s), 0 failure(s), 37 s
