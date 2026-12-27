@@ -76,8 +76,12 @@ var interactions := 0
 var fun_before := 0
 
 
+var control_ok := false
+
+
 func _scenario() -> void:
-	if not await _wait_control():
+	await _wait_control()
+	if not control_ok:
 		return
 	# One clock from the moment the child can move: the gate proof below is part
 	# of the cold start, and is reported separately rather than hidden.
@@ -344,7 +348,7 @@ func _resume_check() -> void:
 	print("CHAPTER2_RESUME paid=%s asked=%s target=%s sky_awake=%s" % [str(lantern.paid), str(lantern.asked_once), str(lantern.target == null), str(sky_awake)])
 
 
-func _wait_control() -> bool:
+func _wait_control() -> void:
 	for i in 120:
 		await _frames(1)
 	if is_instance_valid(game.cinematic) and game.cinematic.playing:
@@ -353,9 +357,8 @@ func _wait_control() -> bool:
 		if explorer.active:
 			break
 		await _frames(1)
-	var ok: bool = explorer.active
-	_check(ok, "The cold open hands control to the explorer")
-	return ok
+	control_ok = explorer.active
+	_check(control_ok, "The cold open hands control to the explorer")
 
 
 func _aim_at(point: Vector3) -> void:

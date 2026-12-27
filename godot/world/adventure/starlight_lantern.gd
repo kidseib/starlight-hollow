@@ -452,13 +452,66 @@ func _apply_lit() -> void:
 	upper_beam.material_override = beam_warm if lit else beam_dark
 	light.light_energy = 2.4 if lit else 0.18
 	motes.visible = lit
-	if lit:
-		_free_carried()
 	if is_instance_valid(plinth_socket):
 		plinth_socket.material_override = socket_lit_mat if lit else socket_dark_mat
 	if is_instance_valid(plinth_ring):
 		plinth_ring.visible = lit
 
+
+
+## 637: first-draw the lit payoff view in Words while the travel veil is still up.
+## The payoff frame used to draw the lit lantern, its pylon batches and the two
+## next-want lanterns for the first time (22 new materials, 51 new meshes,
+## 26.7 ms on a quiet host): the child never faces the sky in Words before the
+## reveal turn. One covered SubViewport render from the payoff spot, with the lit
+## look applied for that frame only, moves that work behind the veil.
+func warm_payoff_view() -> void:
+	if lit or not is_inside_tree() or not is_instance_valid(island):
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	if OS.get_environment("STARLIGHT_QA_NO_SKY_WARM") == "1":
+		print("SKY_WARM skipped")
+		return
+	var started := Time.get_ticks_msec()
+	var view := SubViewport.new()
+	view.name = "PayoffSkyWarm"
+	view.size = Vector2i(320, 180)
+	view.own_world_3d = false
+	view.world_3d = get_world_3d()
+	view.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+	var camera := Camera3D.new()
+	camera.fov = 70.0
+	camera.near = 0.05
+	camera.far = 400.0
+	view.add_child(camera)
+	add_child(view)
+	camera.current = true
+	var eye_x := DEST.x - 0.1
+	var eye_z := DEST.y + 1.6
+	var eye_y := island._ground_at(eye_x, eye_z) + 1.45
+	if is_instance_valid(game.world):
+		eye_y = game.world.height_at(eye_x, eye_z) + 1.45
+	camera.global_position = Vector3(eye_x, eye_y, eye_z)
+	camera.look_at(SKY, Vector3.UP)
+	# The lit look for this one covered frame only; restored below. The carried
+	# wick is not freed here (`_apply_lit` no longer frees it).
+	var was_lit := lit
+	lit = true
+	_apply_lit()
+	var ring := payoff_ring
+	if is_instance_valid(ring):
+		ring.visible = true
+		ring.scale = Vector3.ONE
+	view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	lit = was_lit
+	_apply_lit()
+	if is_instance_valid(ring):
+		ring.scale = Vector3(0.001, 0.001, 0.001)
+	print("SKY_WARM ms=%d" % (Time.get_ticks_msec() - started))
+	view.queue_free()
 
 
 ## Builds the awake halo and its spill for a sleeping lantern ahead of time, kept

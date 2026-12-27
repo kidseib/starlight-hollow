@@ -2500,6 +2500,12 @@ func _load_island(id: String, previous := "", leave: Array = []) -> void:
 	else:
 		_build_island(id)
 	_enter_island(id, previous)
+	# 637: the payoff reveal turn in Words first-draws the lit sky lantern, its
+	# pylon and the two next-want lanterns. Draw that view once from the payoff
+	# spot while the travel veil still covers the screen (deferred, like
+	# `_warm_words_far_view`), so the payoff frame only swaps state.
+	if id == "words" and is_instance_valid(star_lantern) and not star_lantern.lit:
+		star_lantern.warm_payoff_view.call_deferred()
 
 
 func _build_island(id: String) -> void:
