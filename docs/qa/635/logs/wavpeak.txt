@@ -1,0 +1,9 @@
+634-after-hit.wav rate=48000 secs=0.290 peak_dbfs=-18.36 rms_dbfs=-32.42
+634-after-milestone.wav rate=48000 secs=0.520 peak_dbfs=-17.84 rms_dbfs=-28.84
+634-after-pickup.wav rate=48000 secs=0.350 peak_dbfs=-16.36 rms_dbfs=-27.43
+634-after-station-answer.wav rate=48000 secs=0.160 peak_dbfs=-25.00 rms_dbfs=-34.25
+634-after-station-solve.wav rate=48000 secs=0.780 peak_dbfs=-25.00 rms_dbfs=-35.99
+634-before-hit.wav rate=48000 secs=0.290 peak_dbfs=-3.80 rms_dbfs=-14.50
+634-before-pickup.wav rate=48000 secs=0.350 peak_dbfs=-13.58 rms_dbfs=-24.68
+634-before-station-answer.wav rate=48000 secs=0.160 peak_dbfs=-5.58 rms_dbfs=-18.31
+634-before-station-solve.wav rate=48000 secs=0.780 peak_dbfs=-11.39 rms_dbfs=-23.88

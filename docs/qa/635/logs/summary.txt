@@ -1,0 +1,19 @@
+HEAD=2eb7c4b start=17:35:17
+hit_miss mode=headless exit=0 secs=6  PASS=0 FAIL=0 ERR=1
+windperch mode=headless exit=0 secs=13 QA qa_611_windperch: 40 check(s), 0 failure(s) PASS=40 FAIL=0 ERR=0
+hub_guard mode=headless exit=0 secs=5 Hub clarity guard: 39 check(s), 0 failure(s) PASS=0 FAIL=0 ERR=0
+island_hours mode=headless exit=0 secs=24 Island hours smoke: 0 failure(s) PASS=290 FAIL=0 ERR=3
+qa_553 mode=headless exit=0 secs=9 QA qa_553_d29_star_seed: 19 check(s), 0 failure(s) PASS=19 FAIL=0 ERR=0
+meadow_route mode=headless exit=0 secs=50 QA qa_meadow_route: 39 check(s), 0 failure(s) PASS=39 FAIL=0 ERR=1
+feel mode=window exit=0 secs=46 QA qa_feel: 13 check(s), 0 failure(s) PASS=13 FAIL=0 ERR=0
+aim mode=window exit=0 secs=49 QA qa_579_aim_quest_objects: 21 check(s), 0 failure(s) PASS=21 FAIL=0 ERR=0
+vines mode=window exit=0 secs=22 QA qa_579_vines_pointer: 12 check(s), 0 failure(s) PASS=12 FAIL=0 ERR=0
+closing mode=window exit=0 secs=29 QA qa_599_closing_card: 23 check(s), 0 failure(s) PASS=23 FAIL=0 ERR=0
+menus mode=window exit=0 secs=46 QA qa_599_desktop_menus: 23 check(s), 0 failure(s) PASS=23 FAIL=0 ERR=0
+cam_occluders mode=window exit=0 secs=108 QA qa_541_cam_occluders: 11 check(s), 0 failure(s) PASS=11 FAIL=0 ERR=0
+qa_372 mode=window exit=0 secs=26 QA qa_372_market_check: 94 check(s), 0 failure(s) PASS=94 FAIL=0 ERR=0
+qa_623d_pickups mode=window exit=0 secs=22 QA qa_623d_pickups: 1 check(s), 0 failure(s) PASS=1 FAIL=0 ERR=0
+boot_d3d12 mode=window exit=0 secs=18 d3d12=1 err=0 leak=0 OPENING_LAMP=OPENING_LAMP build id=meadow made=true adapter=D3D12 12_0 - Forward+
+juice635 mode=window exit=0 secs=51 QA qa_634_juice: 8 check(s), 0 failure(s) DOUBLE=J634_DOUBLE taken=2 sound_plays=2 flash_visible=2 flights=2 burst_emitting=true
+reach mode=headless exit=0 secs=218 QA qa_327_reach: 128 check(s), 0 failure(s) PASS=128 FAIL=0 ERR=0
+GUARDS635_DONE 17:47:43
