@@ -21,6 +21,26 @@ func _flat_speed() -> float:
 	return Vector2(game.explorer.velocity.x, game.explorer.velocity.z).length()
 
 
+## 629: a normal jump is a held press, the way a child plays it and the way
+## movement_feel_smoke._measure_jump does it: the button is held 32 frames and
+## let go after the apex (533 ms), so the jump is the full 1.75 m arc and it
+## lands hard. A bare `pending_jump = true` is a one-frame tap; before 629's
+## jump-cut fix that was the 2.5-3.1 m floaty jump (HEAD read apex=3.08,
+## air=1.48 s), after it a one-frame tap is a small hop whose soft landing
+## dips 0.025 m, under the unchanged 0.03 m camera-dip bar. The stimulus is the
+## normal jump; no check or bar changed.
+func _normal_jump(landed: Array) -> void:
+	Input.action_press("jump")
+	explorer.pending_jump = true
+	for i in 240:
+		await physics_frame
+		if i == 32:
+			Input.action_release("jump")
+		if landed[0]:
+			break
+	Input.action_release("jump")
+
+
 func _counter(name: String) -> int:
 	var value = game.explorer.get(name)
 	return value if typeof(value) == TYPE_INT else -1
@@ -101,11 +121,7 @@ func _scenario() -> void:
 	var prims_rest := int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
 	var landed_at := [0]
 	ex.landed.connect(func() -> void: landed_at[0] = Time.get_ticks_msec(), CONNECT_ONE_SHOT)
-	ex.pending_jump = true
-	for i in 240:
-		await physics_frame
-		if landed_at[0] != 0:
-			break
+	await _normal_jump(landed_at)
 	var cam_min: float = ex.camera.global_position.y
 	var min_scale := 1.0
 	var min_dip := 0.0
@@ -218,11 +234,7 @@ func _scenario() -> void:
 	# A still of the land puff, taken outside every timed loop.
 	var landed2 := [false]
 	ex.landed.connect(func() -> void: landed2[0] = true, CONNECT_ONE_SHOT)
-	ex.pending_jump = true
-	for i in 240:
-		await physics_frame
-		if landed2[0]:
-			break
+	await _normal_jump(landed2)
 	await _frames(4)
 	await _capture("05-land-puff")
 
@@ -267,12 +279,8 @@ func _scenario() -> void:
 	await _frames(10)
 	var landed3 := [0]
 	ex.landed.connect(func() -> void: landed3[0] = Time.get_ticks_msec(), CONNECT_ONE_SHOT)
-	ex.pending_jump = true
+	await _normal_jump(landed3)
 	var fp_dip := 0.0
-	for i in 240:
-		await physics_frame
-		if landed3[0] != 0:
-			break
 	for i in 8:
 		fp_dip = minf(fp_dip, ex.landing_dip)
 		if i == 2:

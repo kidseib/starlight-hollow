@@ -1,0 +1,149 @@
+# Piece 629 movement probe: each number before and after, one log.
+# Probe: godot/tools/qa/qa_629_movement.gd (real Meadow, real Explorer, 60 Hz physics, headless)
+#   "$GODOT" --headless --audio-driver Dummy --path godot --script res://tools/qa/qa_629_movement.gd
+# BEFORE = HEAD af24687 (GROUND_ACCEL 58, GROUND_FRICTION 62, old jump-cut branch)
+# AFTER  = 629 tree (GROUND_ACCEL 78, GROUND_FRICTION 62, jump-cut branch fixed)
+
+## BEFORE (HEAD af24687)
+M629 INFO physics_hz=60 third_person=true walk_speed=6.80 accel=58.0 friction=62.0 gravity=16.50 jump_speed=7.40 jump_cut=0.55 apex_gravity=0.58 apex_window=1.25 coyote=0.200 buffer=0.200 air_accel=34.0
+M629 START top_speed_ms=6.80 t50_ms=67 t90_ms=117 t99_ms=117 dist50_m=0.161 dist90_m=0.451 dist99_m=0.451 drift_m=0.0000
+M629 STOP to5pct_ms=117 to_zero_ms=117 slide_m=0.318
+M629 BACK t90_ms=117
+M629 RUN steady_speed_ms=6.80
+M629 JUMP hold_ms=17 air_ms=1467 rise_ms=800 hang_ms=317 fall_ms=667 peak_m=2.980 launch_ms=7.40
+M629 JUMP hold_ms=50 air_ms=1417 rise_ms=767 hang_ms=300 fall_ms=650 peak_m=2.794 launch_ms=7.40
+M629 JUMP hold_ms=100 air_ms=1350 rise_ms=733 hang_ms=317 fall_ms=617 peak_m=2.541 launch_ms=7.40
+M629 JUMP hold_ms=150 air_ms=1283 rise_ms=683 hang_ms=300 fall_ms=600 peak_m=2.323 launch_ms=7.40
+M629 JUMP hold_ms=200 air_ms=1233 rise_ms=650 hang_ms=317 fall_ms=583 peak_m=2.139 launch_ms=7.40
+M629 JUMP hold_ms=250 air_ms=1167 rise_ms=600 hang_ms=300 fall_ms=567 peak_m=1.988 launch_ms=7.40
+M629 JUMP hold_ms=300 air_ms=1117 rise_ms=567 hang_ms=317 fall_ms=550 peak_m=1.871 launch_ms=7.40
+M629 JUMP hold_ms=400 air_ms=1033 rise_ms=500 hang_ms=317 fall_ms=533 peak_m=1.750 launch_ms=7.40
+M629 JUMP hold_ms=500 air_ms=1017 rise_ms=483 hang_ms=283 fall_ms=533 peak_m=1.747 launch_ms=7.40
+M629 JUMP hold_ms=700 air_ms=1100 rise_ms=483 hang_ms=333 fall_ms=617 peak_m=1.747 launch_ms=7.40
+M629 JUMP hold_ms=-1 air_ms=1917 rise_ms=483 hang_ms=333 fall_ms=1433 peak_m=1.747 launch_ms=7.40
+M629 EDGE air_ms=0 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=17 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=34 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=51 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=68 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=85 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=102 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=119 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=136 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=153 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=170 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.232
+M629 EDGE air_ms=187 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.232
+M629 EDGE air_ms=204 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=221 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=238 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=255 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=272 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=289 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 COYOTE max_air_frames=11 window_ms=200
+M629 BUFFER drop_height_m=1.200 fall_frames=26 fall_ms=433
+M629 BUFFER press_before_ms=17 jumped_on_land=true
+M629 BUFFER press_before_ms=33 jumped_on_land=true
+M629 BUFFER press_before_ms=50 jumped_on_land=true
+M629 BUFFER press_before_ms=67 jumped_on_land=true
+M629 BUFFER press_before_ms=83 jumped_on_land=true
+M629 BUFFER press_before_ms=100 jumped_on_land=true
+M629 BUFFER press_before_ms=117 jumped_on_land=true
+M629 BUFFER press_before_ms=133 jumped_on_land=true
+M629 BUFFER press_before_ms=150 jumped_on_land=true
+M629 BUFFER press_before_ms=167 jumped_on_land=false
+M629 BUFFER press_before_ms=183 jumped_on_land=false
+M629 BUFFER press_before_ms=200 jumped_on_land=false
+M629 BUFFER press_before_ms=217 jumped_on_land=false
+M629 BUFFER press_before_ms=233 jumped_on_land=false
+M629 BUFFER press_before_ms=250 jumped_on_land=false
+M629 BUFFER press_before_ms=267 jumped_on_land=false
+M629 BUFFER press_before_ms=283 jumped_on_land=false
+M629 BUFFER press_before_ms=300 jumped_on_land=false
+M629 BUFFER press_before_ms=317 jumped_on_land=false
+M629 BUFFER press_before_ms=333 jumped_on_land=false
+M629 BUFFER max_early_ms=150
+M629 CAM third straight rate_rad_s=0.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=2.43 max_deg=2.43 cam_orbit_lag_mean_deg=0.00 max_deg=0.00 child_off_centre_mean_deg=9.56 max_deg=9.56
+M629 CAM third sensitivity=2.000
+M629 CAM third turn rate_rad_s=2.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=2.43 max_deg=2.43 cam_orbit_lag_mean_deg=0.00 max_deg=0.00 child_off_centre_mean_deg=9.56 max_deg=9.56
+M629 CAM third flick turned_deg=34.38
+M629 CAM third flick rate_rad_s=0.00 vel_vs_heading_mean_deg=0.79 max_deg=24.97 cam_axis_vs_heading_mean_deg=2.43 max_deg=2.43 cam_orbit_lag_mean_deg=0.00 max_deg=0.00 child_off_centre_mean_deg=9.56 max_deg=9.56
+M629 CAM third flick settle_vel_ms=67 settle_orbit_ms=67
+M629 CAM first straight rate_rad_s=0.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=0.00 max_deg=0.00 cam_orbit_lag_mean_deg=12.00 max_deg=12.00 child_off_centre_mean_deg=0.00 max_deg=0.00
+M629 CAM first sensitivity=2.000
+M629 CAM first turn rate_rad_s=2.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=0.00 max_deg=0.00 cam_orbit_lag_mean_deg=108.30 max_deg=179.94 child_off_centre_mean_deg=0.00 max_deg=0.00
+M629 CAM first flick turned_deg=34.38
+M629 CAM first flick rate_rad_s=0.00 vel_vs_heading_mean_deg=0.79 max_deg=24.97 cam_axis_vs_heading_mean_deg=0.00 max_deg=0.00 cam_orbit_lag_mean_deg=46.37 max_deg=46.37 child_off_centre_mean_deg=0.00 max_deg=0.00
+M629 CAM first flick settle_vel_ms=67 settle_orbit_ms=-17
+M629 DONE
+
+## AFTER (629)
+M629 INFO physics_hz=60 third_person=true walk_speed=6.80 accel=78.0 friction=62.0 gravity=16.50 jump_speed=7.40 jump_cut=0.55 apex_gravity=0.58 apex_window=1.25 coyote=0.200 buffer=0.200 air_accel=34.0
+M629 START top_speed_ms=6.80 t50_ms=50 t90_ms=83 t99_ms=100 dist50_m=0.130 dist90_m=0.325 dist99_m=0.438 drift_m=0.0000
+M629 STOP to5pct_ms=117 to_zero_ms=117 slide_m=0.318
+M629 BACK t90_ms=83
+M629 RUN steady_speed_ms=6.80
+M629 JUMP hold_ms=17 air_ms=683 rise_ms=267 hang_ms=233 fall_ms=417 peak_m=1.045 launch_ms=7.40
+M629 JUMP hold_ms=50 air_ms=717 rise_ms=283 hang_ms=233 fall_ms=433 peak_m=1.147 launch_ms=7.40
+M629 JUMP hold_ms=100 air_ms=767 rise_ms=317 hang_ms=233 fall_ms=450 peak_m=1.290 launch_ms=7.40
+M629 JUMP hold_ms=150 air_ms=783 rise_ms=333 hang_ms=233 fall_ms=450 peak_m=1.402 launch_ms=7.40
+M629 JUMP hold_ms=200 air_ms=833 rise_ms=350 hang_ms=233 fall_ms=483 peak_m=1.507 launch_ms=7.40
+M629 JUMP hold_ms=250 air_ms=867 rise_ms=367 hang_ms=233 fall_ms=500 peak_m=1.583 launch_ms=7.40
+M629 JUMP hold_ms=300 air_ms=900 rise_ms=400 hang_ms=233 fall_ms=500 peak_m=1.651 launch_ms=7.40
+M629 JUMP hold_ms=400 air_ms=950 rise_ms=450 hang_ms=250 fall_ms=500 peak_m=1.728 launch_ms=7.40
+M629 JUMP hold_ms=500 air_ms=1017 rise_ms=483 hang_ms=283 fall_ms=533 peak_m=1.747 launch_ms=7.40
+M629 JUMP hold_ms=700 air_ms=1100 rise_ms=483 hang_ms=333 fall_ms=617 peak_m=1.747 launch_ms=7.40
+M629 JUMP hold_ms=-1 air_ms=1917 rise_ms=483 hang_ms=333 fall_ms=1433 peak_m=1.747 launch_ms=7.40
+M629 EDGE air_ms=0 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=17 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=34 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=51 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=68 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=85 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=102 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=119 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=136 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=153 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.227
+M629 EDGE air_ms=170 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.232
+M629 EDGE air_ms=187 jumped=true vy=7.40 edge_speed_ms=6.80 edge_gap_m=0.232
+M629 EDGE air_ms=204 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=221 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=238 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=255 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=272 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 EDGE air_ms=289 jumped=false vy=0.00 edge_speed_ms=6.80 edge_gap_m=0.245
+M629 COYOTE max_air_frames=11 window_ms=200
+M629 BUFFER drop_height_m=1.200 fall_frames=26 fall_ms=433
+M629 BUFFER press_before_ms=17 jumped_on_land=true
+M629 BUFFER press_before_ms=33 jumped_on_land=true
+M629 BUFFER press_before_ms=50 jumped_on_land=true
+M629 BUFFER press_before_ms=67 jumped_on_land=true
+M629 BUFFER press_before_ms=83 jumped_on_land=true
+M629 BUFFER press_before_ms=100 jumped_on_land=true
+M629 BUFFER press_before_ms=117 jumped_on_land=true
+M629 BUFFER press_before_ms=133 jumped_on_land=true
+M629 BUFFER press_before_ms=150 jumped_on_land=true
+M629 BUFFER press_before_ms=167 jumped_on_land=false
+M629 BUFFER press_before_ms=183 jumped_on_land=false
+M629 BUFFER press_before_ms=200 jumped_on_land=false
+M629 BUFFER press_before_ms=217 jumped_on_land=false
+M629 BUFFER press_before_ms=233 jumped_on_land=false
+M629 BUFFER press_before_ms=250 jumped_on_land=false
+M629 BUFFER press_before_ms=267 jumped_on_land=false
+M629 BUFFER press_before_ms=283 jumped_on_land=false
+M629 BUFFER press_before_ms=300 jumped_on_land=false
+M629 BUFFER press_before_ms=317 jumped_on_land=false
+M629 BUFFER press_before_ms=333 jumped_on_land=false
+M629 BUFFER max_early_ms=150
+M629 CAM third straight rate_rad_s=0.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=2.43 max_deg=2.43 cam_orbit_lag_mean_deg=0.00 max_deg=0.00 child_off_centre_mean_deg=9.56 max_deg=9.56
+M629 CAM third sensitivity=2.000
+M629 CAM third turn rate_rad_s=2.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=2.43 max_deg=2.43 cam_orbit_lag_mean_deg=0.00 max_deg=0.00 child_off_centre_mean_deg=9.56 max_deg=9.56
+M629 CAM third flick turned_deg=34.38
+M629 CAM third flick rate_rad_s=0.00 vel_vs_heading_mean_deg=0.51 max_deg=21.34 cam_axis_vs_heading_mean_deg=2.43 max_deg=2.43 cam_orbit_lag_mean_deg=0.00 max_deg=0.00 child_off_centre_mean_deg=9.56 max_deg=9.56
+M629 CAM third flick settle_vel_ms=50 settle_orbit_ms=50
+M629 CAM first straight rate_rad_s=0.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=0.00 max_deg=0.00 cam_orbit_lag_mean_deg=12.00 max_deg=12.00 child_off_centre_mean_deg=0.00 max_deg=0.00
+M629 CAM first sensitivity=2.000
+M629 CAM first turn rate_rad_s=2.00 vel_vs_heading_mean_deg=0.00 max_deg=0.00 cam_axis_vs_heading_mean_deg=0.00 max_deg=0.00 cam_orbit_lag_mean_deg=108.30 max_deg=179.94 child_off_centre_mean_deg=0.00 max_deg=0.00
+M629 CAM first flick turned_deg=34.38
+M629 CAM first flick rate_rad_s=0.00 vel_vs_heading_mean_deg=0.51 max_deg=21.34 cam_axis_vs_heading_mean_deg=0.00 max_deg=0.00 cam_orbit_lag_mean_deg=46.37 max_deg=46.37 child_off_centre_mean_deg=0.00 max_deg=0.00
+M629 CAM first flick settle_vel_ms=50 settle_orbit_ms=-17
+M629 DONE

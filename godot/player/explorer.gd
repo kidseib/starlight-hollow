@@ -296,11 +296,13 @@ var beat_look_ends := 0
 var camera_push := Vector3.ZERO
 var _camera_probe: SphereShape3D
 ## Movement targets, kept here so the feel harness and the game cannot drift.
-## 6.8 m/s is a run a child can steer, not a walk; 58 m/s^2 reaches it in 0.12 s.
-## 331 tried 62/66 here: it shifted the Falls ledge approach enough that the
-## third-person camera clipped the wall in the headless suite, so acceleration
-## and friction stay as they were; only the coyote and jump buffer widen for
-## small hands and the landing squash dips a little deeper.
+## 6.8 m/s is a run a child can steer, not a walk. 629: 58 m/s^2 took 0.117 s
+## and 0.451 m to reach 90% of it; 78 takes 0.083 s and 0.325 m (qa_629_movement).
+## GROUND_FRICTION stays 62: trials of 72/80/88/95 (with accel 78) moved the
+## Falls ledge approach enough that qa_third_person's camera-at-ledge check read
+## 32 hits at 72, 80 and 95 (88 passed that run only), the same failure that
+## reverted 331's 62/66 trial. Top speed, stop, jump, gravity, glide and air
+## steering are unchanged.
 const WALK_SPEED := 6.8
 ## 340: crouch. Slightly slower walk (0.70x), a visibly lower body (0.62x tall,
 ## 1.10x wide) blended over 0.12 s, and a 0.45 m lower first-person eye. No new
@@ -313,7 +315,7 @@ const CROUCH_EYE_DROP := 0.45
 ## 435: the grab clip is 0.267 s; the hang lasts it whole so the pull-up never
 ## blends in from a half-raised arm.
 const GRAB_MIN_HANG := 0.28
-const GROUND_ACCEL := 58.0
+const GROUND_ACCEL := 78.0
 const AIR_ACCEL := 34.0
 const GROUND_FRICTION := 62.0
 const GRAVITY := 16.5
@@ -959,8 +961,8 @@ func _physics_process(delta: float) -> void:
 			if shelf.can_grab(global_position):
 				_begin_grab(shelf)
 				return
-	# The ground keeps its 58 m/s^2 and the plain air its 34; a glide steers a
-	# little sharper than a walk so the sail can be curved where it is going.
+	# The ground keeps its 78 m/s^2 (629) and the plain air its 34; a glide steers
+	# a little sharper than a walk so the sail can be curved where it is going.
 	var accel := GROUND_ACCEL if grounded else (GLIDE_STEER if gliding else AIR_ACCEL)
 	if direction.length_squared() > 0.001:
 		var target_speed := WALK_SPEED * (1.12 if gliding else 1.0)
@@ -1004,7 +1006,13 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, to_axis.x * 1.2, AIR_ACCEL * 0.5 * delta)
 			velocity.z = move_toward(velocity.z, to_axis.z * 1.2, AIR_ACCEL * 0.5 * delta)
 		elif velocity.y > 0.0 and not holding_jump and not spring_air:
-			velocity.y = move_toward(velocity.y, 0.0, GRAVITY * JUMP_CUT * delta)
+			# 629: letting go of jump while rising cuts the rise (11.18's
+			# JUMP_CUT). It used GRAVITY * JUMP_CUT, which softened gravity to
+			# 0.55x while released, so a short tap floated higher and longer than
+			# a full hold (2.98 m and 1.47 s at 17 ms against 1.75 m and 1.03 s).
+			# The cut is the sharper gravity: 1 / JUMP_CUT = 1.82x.
+			var cut_apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
+			velocity.y -= GRAVITY * cut_apex / JUMP_CUT * delta
 		elif velocity.y <= 0.0 and holding_jump and not spring_air and not glide_blocked and glide_time >= GLIDE_MIN_AIR:
 			gliding = true
 			velocity.y = move_toward(velocity.y, GLIDE_FALL, GLIDE_GRAVITY * delta)
