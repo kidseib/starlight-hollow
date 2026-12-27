@@ -289,18 +289,9 @@ func _settle(space: PhysicsDirectSpaceState3D, rid: RID, feet: Vector3, yaw: flo
 	var head := feet + Vector3(0.0, HEAD_H, 0.0)
 	var offset: Vector3 = Basis(Vector3.RIGHT, clampf(pitch, -ORBIT_LIMIT, ORBIT_LIMIT)) * CAM_OFFSET
 	var desired: Vector3 = head + Basis(Vector3.UP, yaw) * offset
-	var cq := PhysicsShapeQueryParameters3D.new()
-	cq.shape = sphere
-	cq.collision_mask = 1 | 128
-	cq.exclude = [rid]
-	cq.transform = Transform3D(Basis(), head)
-	# 627 fix: the explorer tests the start sphere first (a concave cast that
-	# starts in contact reports no hit); if it overlaps, the arm is 0.
-	var safe := 0.0
-	if space.intersect_shape(cq, 1).is_empty():
-		cq.motion = desired - head
-		var cast: PackedFloat32Array = space.cast_motion(cq)
-		safe = clampf(cast[0], 0.0, 1.0) if cast.size() > 0 else 1.0
+	# The camera rule lives in explorer.gd; the probe calls the same function the
+	# game calls, so the two cannot drift apart.
+	var safe: float = Explorer.chase_camera_safe_fraction(space, head, desired, sphere, [rid])
 	var target := head + (desired - head) * safe
 	var gq := PhysicsRayQueryParameters3D.create(target + Vector3(0, 2.0, 0), target + Vector3(0, -12.0, 0), 1, [rid])
 	var gh: Dictionary = space.intersect_ray(gq)

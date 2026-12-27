@@ -80,3 +80,72 @@ No option was implemented here. Per "push when green", the merge commit is local
 - `qa_372_market_check` result is from a windowed D3D12 run; its headless 5 failures are a dummy-renderer artifact and were not chased further.
 - 627's probe changes (`qa_372` spire re-pin, `qa_327` HUD prompt wait) were merged as branch content and not independently re-reviewed.
 - Merge commit was not pushed; the branch commits remain local.
+
+## 6. Follow-up: head-overlap rule rewritten, probe calls the game function
+
+Fix commit: the commit on top of `1502d0b` that carries this section (`git log -1`). No check, bar, tolerance or gameplay check was edited; the rule lives in one function and `qa_627_camera_clear` calls it.
+
+### 6.1 What changed in `explorer.gd`
+
+`Explorer.chase_camera_safe_fraction(space, head, desired, sphere, exclude)` is one static function, called by `_update_chase_camera` and by `qa_627_camera_clear.gd::_settle`. It returns the safe fraction along head -> desired for the 0.22 m sphere on layers 1 | 128:
+
+1. Sphere cast from head to wanted spot as before. If the cast is clear and the wanted spot has room for the sphere, use the full boom (1.0).
+2. If the cast is blocked, return the cast fraction (shorten to just before the hit, same 0.22 m clearance as before).
+3. If the head sphere overlaps: a sphere cast from a start in contact with concave geometry reports no hit. If the wanted spot has room and the ray from the wanted spot back to the head is clear, the arm behind the head is clear, so use the full boom (1.0).
+4. Otherwise walk back from the wanted spot toward the head for the furthest spot where the sphere fits and the line back to the head is clear (48 steps), then extend toward the wanted boom with the same cast. Only when no clear spot exists (camera lands at fraction 0) does the camera collapse to the head and hide the body.
+
+Why the head-only overlap is no longer enough to collapse: a thin post beside the child's head overlaps the 0.22 m sphere, but the arm behind the head is clear. The old rule returned 0 for that tick, collapsed the camera to the head, and the boom then needed ~1.6 s at `CAM_EXTEND_RATE` 3.5 to return — `qa_feel` read 1617/1621 ms. No collider was added to the zone lanterns. The three 627 cases stay fixed: when the wanted spot is inside geometry or the line back to the head crosses the geometry that the head overlaps, no clear spot exists (or the fallback shortens) and the result is still 0.00 for cove-arch and 0.08 for bridge-gate.
+
+### 6.2 Probe change
+
+`godot/tools/qa/qa_627_camera_clear.gd::_settle` no longer keeps its own copy of the rule; it calls `Explorer.chase_camera_safe_fraction(space, head, desired, sphere, [rid])`. All 4 checks and their bars are unchanged.
+
+### 6.3 Stills (retaken, viewed at full size and at 2x crops)
+
+`qa_627_stills.gd --after` was rerun at 1024x576 D3D12 (log `godot/build/qa/627-merge/qa_627_stills_new.log`); the four `docs/qa/627/camera/*-after.png` were replaced with the new shots (`-before.png` unchanged).
+
+| still | STILL627 after | seen at full size and 2x crops |
+|---|---|---|
+| `627-bridge-gate-after.png` | feet (-19.38561, -1.913877, 4.331795), cam (-19.37812, -0.408211, 4.273256), arm 0.08, body=false | pond and lily pads, timber post at the left edge; no post or beam interior faces |
+| `627-market-lane-after.png` | feet (3.789189, -0.548797, -1.4), cam (4.274195, 3.333179, -0.785782), arm 2.55, body=true | exterior of the spire timber/roof, child on the path; no interior faces |
+| `627-cove-arch-after.png` | feet (-29.4, -0.902547, -0.15), cam (-29.4, 0.547453, -0.15), arm 0.00, body=false | open meadow, Grove board and next arch; no interior faces |
+| `627-cove-arch-stop-after.png` | feet (-29.62, -1.26416, -0.5), cam (-32.42038, 1.941092, -3.325239), arm 4.35, body=true | arch exterior (brick leg, stone base, swirl), child on the ground in front; no interior faces |
+
+Hashes (sha256): bridge-gate `bc036ef6963def4a94f9fbffc04dda78ada78572dccae3b64edb6fcee4c1fd3e`, market-lane `dd70fb03e920a1c40076cb50801dfb13fe635eea2336e6406cff3d80f6daf6cb`, cove-arch `9382db5598e3b75e2943099702b7b6ca99fee5b76b3e17bdd9eb796b033bd2b1`, cove-arch-stop `7f866bcd01f4ff23ab60e2ed1ef39c93aed252332634bbd412d670cbc4dde897`. The market-lane arm differs from the 627-branch still (3.91 -> 2.55) because the merged tree carries 625's spire art/occluder; at that pose the head sphere is free (`head_hits=0`) and a raw cast gives 0.5859, so the old and new rules return the same fraction on this tree (`godot/build/qa/627-merge/tmp_pose.log`). At the other three poses `head_hits` is 0/1/0 and raw cast 0.0186/0.1270/1.0000; the new function returns 0.0186/0.0000/1.0000, the same as the old rule would on this tree.
+
+### 6.4 Smoke on merged tree after the rewrite
+
+Logs: `godot/build/qa/627-merge/` and `godot/build/qa/627-merge/new/`.
+
+| probe | mode | checks / failures | exit | notes |
+|---|---|---|---|---|
+| `qa_feel` | windowed D3D12 | 13 / 0 | 0 | `FEEL turn settle_ms=55 err=0.00`; land 181 ms; 39 s |
+| `qa_627_camera_clear` | headless | 4 / 0 | 0 | 98 s; `behind=0 cam_inside=0 eye_inside=0` all three; `head_contact_poses=0 head_contact_max_arm=0.00` all three (gate 291 spots/32592 poses, market 447/50064, arch 457/51184) |
+| `qa_627_stills` | windowed D3D12 | 1 / 0 | 0 | 32 s; four stills as above |
+| `qa_327_reach` | headless | 128 / 0 | 0 | 221 s |
+| `qa_third_person` | headless | 53 / 0 | 0 | 28 s |
+| `qa_541_cam_occluders` | headless | 11 / 1 | 1 | cove only, see 6.5 |
+| `qa_541_cam_occluders` | windowed D3D12 | 11 / 0 | 0 | see 6.5 |
+| `qa_629_movement` | headless | `M629 DONE` | 0 | probe passes |
+| `qa_372_market_check` | windowed D3D12 | 94 / 0 | 0 | 19 s |
+| plain D3D12 boot (`--quit-after 360`) | windowed D3D12 | — | 0 | D3D12 AMD Radeon Graphics, `OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)` |
+
+### 6.5 `qa_541` cove: the two modes disagree
+
+Same merged tree, same probe, nothing changed between modes:
+
+- **headless**: 11 checks / 1 failure, exit 1. `cove: the chase camera enters no solid scenery mesh`: `G541 cove spots=3289 poses=78936 scenery_meshes=136 tris=100884 inside_poses=2 inside_spots=2 meshes=2 head_inside=0 head_touch=18`, mesh `@Node3D@9267/cove-more/@StaticBody3D@9523/@Node3D@9524/@MeshInstance3D@9525`. Reproduced three times this turn (73-97 s each).
+- **windowed D3D12**: 11 checks / 0 failures, exit 0. `G541 cove spots=3305 poses=79320 scenery_meshes=93 tris=65088 inside_poses=0 inside_spots=0 meshes=0 head_inside=0 head_touch=17`. Reproduced twice (80-82 s each).
+
+The probe's cove scenery pool itself differs by mode (136 meshes / 100884 tris headless vs 93 / 65088 windowed), so the two modes do not test the same mesh set; falls passed in both modes here. I do not call cove fixed or broken: `af24687` and the earlier 629/630 baselines were headless runs, and this is the first windowed run of `qa_541` on the merged tree. Open question: which pool is right, and should the probe read the same pool in both modes.
+
+Machine state: another chat's Godot process was running on a different copy (`C:/Users/error/freebuff/projects/StarlightHollow-626/godot`, `qa_541_cam_occluders.gd`) during the headless runs and the first windowed pair; the machine was not idle. The windowed `qa_541` run immediately after that process ended (process list empty before the run) still read 11/0. The headless run with the other Godot present and the two later headless reruns all read 11/1 with the same pool counts; the pool difference tracks the mode, not the other process. No other job of this chat was running during `qa_541`.
+
+### 6.6 Not proven (follow-up)
+
+- No hand play; no ROG Ally run; full suite not run.
+- `qa_541` cove: headless fails, windowed passes; not settled until both modes agree.
+- `qa_627_stills` covered only the four scripted poses; no new camera clip was watched in live play.
+- The fallback scan is 48 steps along the arm; a clear gap smaller than one step could be missed (then the camera collapses to the head).
+- `qa_627_camera_clear` ran headless only; its old check counts/poses changed slightly from the 627 branch record because main-line colliders/art remove some walkable spots.
+- Another chat's Godot runs overlapped the machine during part of this work; no shared files or the other copy were touched.

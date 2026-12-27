@@ -1892,6 +1892,85 @@ func toggle_view() -> void:
 	view_changed.emit(third_person)
 
 
+## 627: the chase camera's arm rule, in one place for the game and the probe.
+## Returns the safe fraction along head -> desired for the 0.22 m sphere on
+## layers 1 | 128. A full boom (1.0) needs a clear cast and room at the wanted
+## spot. A blocked cast shortens to just before the hit with the same sphere
+## clearance. A sphere overlap at the head alone does not collapse the camera:
+## if the wanted spot has room and the line back to the head is clear, the arm
+## behind the head is clear too. Only when no clear spot exists between the
+## head and the wanted boom (the head sphere is inside or against the geometry
+## that crosses the arm) does the fraction fall to 0, which puts the camera at
+## the head and hides the body.
+static func chase_camera_safe_fraction(space: PhysicsDirectSpaceState3D, head: Vector3, desired: Vector3, sphere: SphereShape3D, exclude: Array) -> float:
+	if space == null or sphere == null:
+		return 1.0
+	var motion := desired - head
+	if motion.length_squared() < 1.0e-8:
+		return 0.0
+	var mask := 1 | CAMERA_OCCLUDER_LAYER
+	var at_head := PhysicsShapeQueryParameters3D.new()
+	at_head.shape = sphere
+	at_head.collision_mask = mask
+	at_head.exclude = exclude
+	at_head.transform = Transform3D(Basis(), head)
+	var at_desired := PhysicsShapeQueryParameters3D.new()
+	at_desired.shape = sphere
+	at_desired.collision_mask = mask
+	at_desired.exclude = exclude
+	at_desired.transform = Transform3D(Basis(), desired)
+	var desired_free := space.intersect_shape(at_desired, 1).is_empty()
+	if space.intersect_shape(at_head, 1).is_empty():
+		at_head.motion = motion
+		var cast := space.cast_motion(at_head)
+		var safe := clampf(cast[0], 0.0, 1.0) if cast.size() > 0 else 1.0
+		if safe < 0.999:
+			return safe
+		if desired_free:
+			return 1.0
+	else:
+		# A concave cast that starts in contact reports no hit. A head sphere
+		# that only brushes a thin post beside the child is fine when the
+		# wanted spot has room and the line back to the head is clear; if that
+		# line is crossed, the head is inside or behind the geometry.
+		if desired_free:
+			var sight := PhysicsRayQueryParameters3D.create(desired, head, mask, exclude)
+			if space.intersect_ray(sight).is_empty():
+				return 1.0
+	# Fallback: walk back from the wanted spot toward the head to the furthest
+	# spot where the sphere fits and the line back to the head is clear, then
+	# extend that spot toward the wanted boom with the same sphere clearance.
+	var steps := 48
+	var clear_f := 0.0
+	for i in range(steps, 0, -1):
+		var f := float(i) / float(steps)
+		var at := head + motion * f
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = sphere
+		q.collision_mask = mask
+		q.exclude = exclude
+		q.transform = Transform3D(Basis(), at)
+		if not space.intersect_shape(q, 1).is_empty():
+			continue
+		var sight2 := PhysicsRayQueryParameters3D.create(at, head, mask, exclude)
+		if not space.intersect_ray(sight2).is_empty():
+			continue
+		clear_f = f
+		break
+	if clear_f > 0.0 and clear_f < 1.0:
+		var at2 := head + motion * clear_f
+		var q2 := PhysicsShapeQueryParameters3D.new()
+		q2.shape = sphere
+		q2.collision_mask = mask
+		q2.exclude = exclude
+		q2.transform = Transform3D(Basis(), at2)
+		q2.motion = motion * (1.0 - clear_f)
+		var cast2 := space.cast_motion(q2)
+		if cast2.size() > 0:
+			clear_f = clear_f + (1.0 - clear_f) * clampf(cast2[0], 0.0, 1.0)
+	return clampf(clear_f, 0.0, 1.0)
+
+
 ## 4 m behind, 1.8 m up, 0.85 m to the side, looking at the head. A sphere cast
 ## from the head to the wanted spot pulls the camera in before it enters a tree,
 ## a wall or the rim; if the cast is fully blocked the camera sits at the head
@@ -1905,24 +1984,7 @@ func _update_chase_camera(delta: float) -> void:
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
 	var cast_safe := 1.0
 	if is_inside_tree() and get_world_3d() != null:
-		var space := get_world_3d().direct_space_state
-		var query := PhysicsShapeQueryParameters3D.new()
-		query.shape = _cam_sphere
-		query.collision_mask = 1 | CAMERA_OCCLUDER_LAYER
-		query.exclude = [get_rid()]
-		query.transform = Transform3D(Basis(), head)
-		# 627: a concave cast that starts in contact reports no hit, so a head
-		# inside or against an object without a play collider (the bridge gate
-		# posts, the market spire, the arch legs) let the arm run straight through
-		# it. Test the start sphere first: if it already overlaps, the camera
-		# sits in the head (fully blocked below) for this tick.
-		if not space.intersect_shape(query, 1).is_empty():
-			cast_safe = 0.0
-		else:
-			query.motion = desired - head
-			var cast := space.cast_motion(query)
-			if cast.size() > 0:
-				cast_safe = clampf(cast[0], 0.0, 1.0)
+		cast_safe = chase_camera_safe_fraction(get_world_3d().direct_space_state, head, desired, _cam_sphere, [get_rid()])
 	# 489: pull in at once, ease back out. A wall that suddenly crosses the arm
 	# still shortens it on the same tick, so the camera never enters geometry;
 	# when the post clears, the arm grows back smoothly instead of snapping.
