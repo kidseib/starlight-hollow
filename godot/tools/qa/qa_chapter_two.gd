@@ -322,6 +322,9 @@ func _scenario() -> void:
 	_check(total >= 3, "The chapter 2 route contains real interactions (%d)" % total)
 	print("CHAPTER2_CLOCK control_to_gate_end=%.1f s ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [gate_done_seconds, ask_queued_seconds, ask_seconds, hint_seconds, payoff_seconds])
 	print("CHAPTER2_RETURNING (chapter 1 already done, from that moment): ask_queued=%.1f s ask_shown=%.1f s hint=%.1f s payoff=%.1f s" % [ask_queued_seconds - gate_done_seconds, ask_seconds - gate_done_seconds, hint_seconds - gate_done_seconds, payoff_seconds - gate_done_seconds])
+	# 637: stamp the probe's own end, like qa_first_fifteen and qa_opening_loop;
+	# it never called this, so the base guard always added a false red.
+	_complete()
 
 
 ## Second boot on the save the first run left behind (STARLIGHT_QA_RESUME=1).

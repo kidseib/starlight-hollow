@@ -58,6 +58,9 @@ var spoke_no_wick := false
 var spoke_grove_arrival := false
 var spoke_words_arrival := false
 var payoff_started := false
+## 637: frames left until the deferred payoff save flush; -1 when none is owed.
+var payoff_save_due := -1
+var payoff_save_marked_usec := 0
 
 var warm_body: StandardMaterial3D
 var dark_body: StandardMaterial3D
@@ -599,6 +602,17 @@ func next_want_points() -> Array[Vector3]:
 func _process(delta: float) -> void:
 	if not is_instance_valid(sky):
 		return
+	# 637: flush the payoff checkpoint two frames after the reward frame, so the
+	# save write (2.2-2.5 ms) is not on the frame the light lands. The story flag
+	# is already in memory; a quit before the flush writes it in _exit_tree.
+	if payoff_save_due >= 0:
+		payoff_save_due -= 1
+		if payoff_save_due <= 0:
+			payoff_save_due = -1
+			var flush_started := Time.get_ticks_usec()
+			progress.write()
+			var flush_ms := float(Time.get_ticks_usec() - flush_started) / 1000.0
+			print("PAYOFF_SAVE after_payoff_ms=%.1f write_ms=%.2f" % [float(flush_started - payoff_save_marked_usec) / 1000.0, flush_ms])
 	pulse += delta
 	# The waiting lantern breathes a little. This is the only motion the child
 	# needs to read "waiting" instead of "scenery"; it stops when the lantern is
@@ -713,7 +727,9 @@ func _light_lantern() -> void:
 	carrying = false
 	_free_carried()
 	progress.story["star-lantern-lit"] = true
-	progress.write()
+	# 637: mark the save dirty here and flush on a later frame (see _process).
+	payoff_save_marked_usec = Time.get_ticks_usec()
+	payoff_save_due = 2
 	var perf_write := Time.get_ticks_usec()
 	_apply_lit()
 	var perf_lit := Time.get_ticks_usec()
@@ -764,6 +780,13 @@ func _light_lantern() -> void:
 		float(perf_audio - perf_lit) / 1000.0, float(perf_line - perf_audio) / 1000.0,
 		float(perf_guide - perf_line) / 1000.0, float(perf_done - perf_guide) / 1000.0,
 	])
+
+
+## 637: a quit (or tree exit) before the deferred flush still keeps the lantern.
+func _exit_tree() -> void:
+	if payoff_save_due >= 0 and is_instance_valid(progress):
+		payoff_save_due = -1
+		progress.write()
 
 
 func destination_world_position() -> Vector3:

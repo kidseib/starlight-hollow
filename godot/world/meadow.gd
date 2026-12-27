@@ -1375,7 +1375,10 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 			_note_speech_drop(incoming, "owed_prompt")
 			return
 		if not _is_story_clip(incoming):
-			if _parked_story_waits():
+			# 637: an owed action prompt is never dropped for a parked story line;
+			# it takes the channel and the story plays after it (queued_recording
+			# is kept below for it).
+			if not _is_owed_prompt_clip(incoming) and _parked_story_waits():
 				_note_speech_drop(incoming, _parked_story_waits_reason())
 				return
 			if (_opening_speech_protected() or not _opening_arc()) \
@@ -1384,7 +1387,9 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 				return
 	# A find cuts in, but it must not swallow a story line that was holding for
 	# its turn: a forced line leaves `queued_recording` for its finish handler.
-	if not force:
+	# 637: an owed action prompt leaves it too, so the parked story is not lost.
+	var incoming_clip_id := clip.resource_path.get_file().get_basename() if clip != null else ""
+	if not force and not _is_owed_prompt_clip(incoming_clip_id):
 		queued_recording = []
 	if clip == null:
 		# Commentary must never cut a spoken objective: if the narrator is
@@ -1431,11 +1436,22 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 576 (B3): a voice clip on the channel is never ended by an older chirp's
 	# hold timer.
 	_chirp_seq += 1
+	var cost_len_start := Time.get_ticks_usec()
+	var clip_length := clip.get_length()
+	var cost_voice_start := Time.get_ticks_usec()
 	if not skip_voice:
 		voice.stream = clip
 		voice.play()
+	var cost_hud_start := Time.get_ticks_usec()
 	NarrationLog.add("playing", clip.resource_path.get_file(), island.id if is_instance_valid(island) else "boot", "voice", caption.left(56))
-	hud.say(caption.left(8) if short_caption else caption, clip.get_length())
+	hud.say(caption.left(8) if short_caption else caption, clip_length)
+	var cost_done := Time.get_ticks_usec()
+	if clip.resource_path.get_file().get_basename() == "opening-lantern-lit":
+		print("SPEAK_COST len=%.2f voice=%.2f hud=%.2f ms" % [
+			float(cost_voice_start - cost_len_start) / 1000.0,
+			float(cost_hud_start - cost_voice_start) / 1000.0,
+			float(cost_done - cost_hud_start) / 1000.0,
+		])
 	QaFirstFive.mark("speak.voice", mark_started)
 
 
@@ -1488,7 +1504,7 @@ func _record(line: Array) -> void:
 	# non-story line must not cut the clip or clear the parked story line. It is
 	# dropped with its own reason; a newer story line still parks above (the
 	# story-vs-story single-slot rule).
-	if not _is_story_clip(parsed.clip) and _parked_story_waits():
+	if not _is_story_clip(parsed.clip) and not _is_owed_prompt_clip(parsed.clip) and _parked_story_waits():
 		_note_speech_drop(parsed.clip, _parked_story_waits_reason())
 		return
 	# 404: a non-story line never cuts a playing story line anywhere in play and
@@ -2553,6 +2569,13 @@ func _build_island(id: String) -> void:
 	# it is the same prewarm 11.22 did at boot, now done per landing.
 	if id == "words" and is_instance_valid(sound) and sound.has_method("prewarm_themes"):
 		sound.prewarm_themes(["wishing-lights"])
+	if id == "words" and is_instance_valid(star_lantern) and not star_lantern.lit and is_instance_valid(catalog):
+		# 637: the payoff voice lines decode their length on first use (Ogg page
+		# scan, 1.4-4.2 ms on the reward frame). Do that here, behind the veil.
+		for clip_id: String in ["opening-lantern-lit", "opening-lantern-next"]:
+			var stream := catalog.clip(clip_id)
+			if stream is AudioStreamOggVorbis:
+				(stream as AudioStreamOggVorbis).get_length()
 	if is_instance_valid(island.hour):
 		island.hour.turned.connect(func() -> void: sound.effect("coin"))
 	if is_instance_valid(island.quest):

@@ -199,6 +199,10 @@ func _scenario() -> void:
 	# The product default. Keep the hand-off still honest if an earlier QA run
 	# happened to leave captions disabled in the shared settings file.
 	game.hud.captions_enabled = true
+	# 637: this probe drives the keyboard and mouse path (KEY_E hold, mouse
+	# look). A host that reports a touchscreen boots the explorer in touch mode,
+	# where a key hold does not zap; pin the desktop mode like qa_340 does.
+	explorer.touch_mode = false
 	# A child may solve an optional lesson before the lantern. That must not
 	# switch the opening's quiet rule off halfway through the first ten minutes.
 	var solved_backup: Dictionary = game.progress.solved.duplicate()
@@ -496,6 +500,21 @@ func _scenario() -> void:
 			chapter2.hint_visible = hint_caption == hint_want and hint_caption != ask_want
 			_check(chapter2.hint, "Standing at the lantern escalates to a hint without a second action")
 			_check(chapter2.hint_visible, "The hint escalates rather than repeating the ask (caption='%s' expect='%s')" % [hint_caption, hint_want])
+			# 637: the same helper words the hint for all three inputs, and the
+			# caption on screen is the helper's output for the live device (hud.say).
+			var pad_before: bool = game.hud.pad_active
+			var touch_before: bool = explorer.touch_mode
+			game.hud.pad_active = true
+			explorer.touch_mode = false
+			var pad_hint: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			game.hud.pad_active = false
+			explorer.touch_mode = true
+			var touch_hint: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			explorer.touch_mode = false
+			var key_hint: String = str(game.hud._device_words(str(lantern.HINT_LINE[1])))
+			game.hud.pad_active = pad_before
+			explorer.touch_mode = touch_before
+			_check(pad_hint.contains("hold X") and touch_hint.contains("hold ✦") and key_hint.contains("hold E") and not pad_hint.contains("hold E") and not touch_hint.contains("hold E") and hint_caption == key_hint, "The hint wording follows the device (pad='%s' touch='%s' keyboard='%s' on screen='%s')" % [pad_hint, touch_hint, key_hint, hint_caption])
 			await _capture("11.26-return-hint")
 			var payoff_point: Vector3 = lantern.global_position + Vector3(0.58, 1.78, 0)
 			# 637: the verb is a hold on the paper, not a single zap. A tap does

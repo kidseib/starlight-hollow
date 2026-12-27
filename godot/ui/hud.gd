@@ -619,6 +619,10 @@ func say(line: String, duration: float) -> void:
 	# 261: caption work (text set, card fit, first glyph draws) gets a mark so a
 	# stall frame at a new line can be named instead of assumed.
 	var mark_started := Time.get_ticks_usec()
+	# 637: every caption goes through the device-word helper, like prompts and
+	# hints. Keyboard text is unchanged; a pad reads X where a line says
+	# "hold E" and a touch screen reads ✦.
+	line = _device_words(line)
 	# 261 measurement only, default off: an A/B on whether a stall rides on the
 	# caption. The line is still spoken; only the words on screen are skipped.
 	if OS.get_environment("STARLIGHT_QA_NO_CAPTION") == "1":
@@ -1234,9 +1238,9 @@ func third_reticle_state() -> String:
 
 func _device_words(value: String) -> String:
 	if pad_active:
-		return value.replace("Q  ", "B  ").replace("Q:", "B:").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A")
+		return value.replace("Q  ", "B  ").replace("Q:", "B:").replace("✦  ", "X  ").replace("✧  ", "D↑  ").replace("↑  ", "A  ").replace("↻  ", "B  ").replace("Click", "X").replace("Shift  ", "D↓  ").replace("WASD", "Left stick").replace("Mouse", "Right stick").replace("Space", "A").replace("hold E", "hold X")
 	if is_instance_valid(explorer) and explorer.touch_mode:
-		return value.replace("Q  ", "↻  ").replace("Q:", "↻:").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦")
+		return value.replace("Q  ", "↻  ").replace("Q:", "↻:").replace("Shift  ", "▼  ").replace("WASD", "Left pad").replace("Mouse", "Drag").replace("Space", "↑").replace("Click", "✦").replace("hold E", "hold ✦")
 	return value
 
 
