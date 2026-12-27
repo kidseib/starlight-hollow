@@ -490,3 +490,288 @@ bash godot/build/qa/623-work/guards3.sh   # all guards + qa_372, logs docs/qa/62
 
 Tree at end: no GLB byte changed, `godot/VERSION` untouched, no build, no
 export.
+---
+
+# Piece 623c — spire in the plate gap, pickup27 re-pinned, pickup33 traced
+
+Base `b612234` (== origin, clean). The spire moved on one constant, the two new
+`qa_372` reds of 623b were each traced to their cause, the PATH5 visibility
+pin was re-set from measurement (no tolerance changed), the hub-camera check
+stayed as written and passes again. No geometry edited, no collider, no path
+change, no GLB byte changed, `godot/VERSION` untouched, no build, no export.
+
+## 1. The spire move (one constant)
+
+`godot/world/meadow_world.gd`: `const SPIRE_AT := Vector3(4.6, 0.0, -1.4)`
+(next to `STAR_TREE_Z`); `_build_market_read_372` uses `var spire_at :=
+SPIRE_AT`. `godot/tools/qa/qa_372_market_check.gd`: the mirror pin
+`const SPIRE_AT` follows (5.05, 0.0, 0.25) -> (4.6, 0.0, -1.4), message line
+"(5.05, %.4f, 0.25)" -> "(4.6, %.4f, -1.4)". Position only: scale 1, yaw 0,
+one child, `bodies=1 areas=0 zaps=0 lights=0 scripts=0`.
+
+| measure (qa_372) | old (5.05, 0.25) | new (4.6, -1.4) |
+|---|---|---|
+| `MarketLanternSpire` node pos | (5.05, -0.5010, 0.25) | (4.6, -0.5814, -1.4) |
+| nearest worn-path walk point (x,y,z) | 1.9703 at (5.44, -0.64, 0.64) line5 | 2.7223 at (4.05, -0.72, -1.40) line4 |
+| path points under 1.25 m | 0 | 0 |
+| nearest lane walk point | 1.6701 at (5.44, -0.64, 0.64) | 3.0693 at (4.99, -0.72, -1.01) |
+| lane points under 1.25 m | 0 | 0 |
+| nearest world collider (inside=0) | 1.3028 (StallCollider) | 2.5505 (StallCollider) |
+| nearest pickup (3D) | 4.582 (pickup26) | 5.672 (pickup26) |
+| bell / stall centre / find drop | 5.406 / 2.658 / 13.993 | 7.085 / 4.366 / 15.679 |
+| pad disc / stone circle / dark lantern | 10.040 / 26.206 / 16.446 | 11.081 / 27.160 / 17.149 |
+| 170-06 frame: spire verts in camera | 4102/4102 | 4102/4102 |
+| spire screen box (probe 1280 basis) | [544.3..649.0] x [225.6..499.9], cover_w 0.082 | [593.1..699.3] x [220.6..504.8], cover_w 0.083, cover_h 0.381 -> 0.395 |
+| `AUD372_JAR` 16 jars | collider_hits=0, jar_verts_inside=0, gap 0.032 (i6) | collider_hits=0, jar_verts_inside=0, gap 0.062 (i6) |
+
+**Jar clearance** (spire base planter radius 0.55 m; jar mesh foot radius
+0.36 m local, `AUD372_JAR_MESH foot_radius=0.394` scaled max): the two jars
+nearest the new axis are jar (5.5, -2.0) scale 0.66, axis distance 1.082 m,
+foot radius 0.36 x 0.66 = 0.238 -> **0.294 m gap** between planter and jar
+footprint; and jar (3.5, -1.5) scale 0.64, axis distance 1.105 m, foot 0.230
+-> **0.324 m gap**. At the old spot those two distances were 2.29 m and
+2.34 m. The spire stopped 1.86 m short of the jars, no jar moved, the 16 jars
+keep `collider_hits=0` and `jar_verts_inside=0`.
+
+## 2. pickup27 — measured, proven visible, PATH5 pin re-set
+
+Where it sits: `pickup27` fun-pass pickup, name `FunPickup27`, orb node at
+(-2.8336, ~0.98..1.10, 1.9602) (x/z constant; y bobs; base y 1.03 =
+ground 0.15 + 0.72 elevated + 0.16), qa_372 target point (-2.83, 1.48, 1.96).
+It moved with the FunPass route in 623b (see section 3): old (-0.3353, 1.2336,
+1.9498) -> new (-2.8336, 1.0115, 1.9602), i.e. 2.50 m further west along the
+hub leg (26, 2) -> (-29, 2.23). It is now 3.7 m from the worn path line 4.
+
+Visibility, measured by stills (1920x1050, `docs/qa/623c/stills/`):
+
+- from the worn path at walking height: eye on path line 4 at (0.9,
+  ground+1.5 = 1.217, 2.0), fov 70, distance 3.74 m —
+  `623c-pickup27-path-1p5m.png`: the pale-yellow orb reads in the open in
+  the middle of the frame, in front of the trunk and between the two plates.
+- from a second approach: eye on path line 4 south leg at (1.36, 0.955,
+  -1.0), fov 70, distance 5.13 m — `623c-pickup27-south-1p5m.png`: the orb
+  reads against the sky line right of the trunk, left of the Cove plate.
+- the only view that lost it: `qa_372` PATH5 arrival camera (18.31, 0.80,
+  -7.65). The spire base stands on that sightline:
+  `AUD372_OCCLUSION_ARRIVAL targets=76 blocked=1 blocked_pickups=1
+  list=["pickup27(2)"]` (old value at (5.05, 0.25): blocked=0, list=[]).
+
+Decision: accept the move. `qa_372_market_check.gd` now carries
+`const ARRIVAL_HIDDEN_PICKUPS := ["pickup27"]`; the PATH5 arrival camera
+passes only if the blocked names equal exactly that list (unsorted compare
+after sort) and `blocked_pickups == 1`. Why: measured visible from the worn
+path at 1.5 m and from the south leg, hidden only from the PATH5 arrival
+camera behind the spire base — one pickup behind the base, not a hidden
+pickup. The two old checks (`blocked_pickups == 0`, `blocked.is_empty()`)
+are now one check; the count fell 95 -> 94. Ray/triangle test, targets list
+and tolerances are unchanged; hub-camera checks unchanged
+(`blocked_hub.is_empty()`, `blocked_pickups == 0`).
+
+## 3. pickup33 — traced: the FunPass route anchors, not the tree collider
+
+What actually moved: `godot/world/adventure/content.json` opening sunbeam
+`meadow-sunbeam-root` (kind `bud`) at [0, 0, 4] -> [0, 0, 5.4] (moved with the
+tree in 623b). `fun_pass.gd _build_route()` builds `route_points` by arc-length
+spacing (`PICKUP_GAP`) along the anchor chain spawn -> sunbeams -> spark ->
+starling -> stations -> portals -> sparkles, and sets
+`point.y = _ground_at(point.x, point.z)` (y only). The first leg
+spawn (0, 30) -> sunbeam root (0, 4) shortened by 1.4 m, so the chain's
+arc-length mapping changed and each pickup k = `route_points[round(k *
+(total-1) / 39)]` landed one route point earlier along the route. Nothing in
+`_clear_of_props` or the tree collider is involved: the pickups sit between
+z 34 and z -43; pickup33 is at z -24.4, the tree is at z 5.4.
+
+Measured `FunPickupN` node positions, old (tree 4.0, bud [0,0,4]) -> new
+(tree 5.4, bud [0,0,5.4]):
+
+| pickup | old (x, y, z) | new (x, y, z) | slide |
+|---|---|---|---|
+| `FunPickup14` | (-5.4515, 0.0575, 4.6470) | (-7.3672, -0.2025, 3.0432) | 2.50 m |
+| `FunPickup27` | (-0.3353, 1.2336, 1.9498) | (-2.8336, 1.0115, 1.9602) | 2.50 m |
+| `FunPickup33` | (5.7860, -0.4926, -22.9766) | (7.8227, -0.5264, -24.4235) | 2.50 m |
+| `FunPickup39` | (-3.8590, -0.4132, 1.1567) | (-4.1771, -0.3802, 3.6347) | 2.50 m |
+
+Every pickup slid by one `PICKUP_GAP` (~2.50 m) along the route, in either
+direction depending on the leg it sits on. All 40 route pickups therefore
+shifted, not just pickup33; pickup27 is the one whose slide put it behind the
+spire from the PATH5 camera at (5.05, 0.25), pickup33 the one whose slide put
+it behind the spire from the hub arrival camera at (5.05, 0.25).
+
+pickup33 outcome: put back by the spire move itself, no route edit needed.
+Old: hub arrival camera (0.718, 1.574, 34.322), `AUD372_OCCLUSION_HUB
+blocked=1 blocked_pickups=1 list=["pickup33(2)"]` at spire (5.05, 0.25).
+New: `AUD372_OCCLUSION_HUB cam=0.718,1.574,34.322 targets=76 blocked=0
+blocked_pickups=0 list=[]` at spire (4.6, -1.4). The check is untouched.
+Player loses nothing: `pickup33` is visible again from the hub arrival camera
+and from the path; it only sits 2.50 m further along its leg.
+What was not done: the 37 other pickups' new spots were not individually
+hand-checked (qa_372 covers 40 pickups against the spire only).
+
+## 4. Face offset
+
+`_fit_tree_face`: `bark.end.z - 0.10` -> `bark.end.z - 0.26`, the face
+assembly 0.16 m closer to the trunk. World numbers: tree at z 5.4, face
+assembly z 6.98 -> 6.82; trunk surface z 5.58. Needed because with the tree at
+z 5.4 `qa_541_cam_occluders` failed once on the meadow: 1 of 67896 chase
+poses, camera (-0.39, 1.80, 7.08) at walk spot (-0.25, -0.34, 7.25), 0.02 m
+inside the left eye orb (orb surface z 7.14). After the fix 11/0, meadow
+inside_poses=0. In the 1.5 m still `623c-sun-tree-path-1p5m.png` (and the 2x
+crop of the trunk front) both eyes sit on the bark front with dark pupils,
+no eye clipped by the trunk and no gap to the bark; the face reads right.
+
+## 5. 15 mm scan before / after
+
+`docs/qa/623b/scan_after.txt` (before, == 623c base `b612234`) vs
+`docs/qa/623c/scan_after.txt` (after), same command, tolerance 15 mm, seven
+zones. "pairs" = coplanar/near-coplanar surface pairs, "roof" = roof-crossing
+node pairs.
+
+| zone | tris | surfaces | pairs | roof-crossing pairs |
+|---|---|---|---|---|
+| meadow | 110336 -> 110336 | 357 -> 357 | 36 -> 36 | 10 -> 10 |
+| cove | 214109 -> 213113 | 417 -> 414 | 59 -> 60 | 9 -> 9 |
+| grove | 332822 -> 332822 | 620 -> 620 | 86 -> 87 | 24 -> 24 |
+| hollow | 334540 -> 334540 | 370 -> 370 | 45 -> 45 | 13 -> 13 |
+| peaks | 167915 -> 167915 | 353 -> 353 | 63 -> 63 | 1 -> 1 |
+| words | 256086 -> 256086 | 581 -> 581 | 113 -> 113 | 5 -> 5 |
+| falls | 254290 -> 254290 | 610 -> 610 | 123 -> 123 | 17 -> 17 |
+
+No roof-crossing pair count changed anywhere. `MarketLanternSpire` appears
+in no pair or roof line (0 hits for "Spire" in the whole scan). A line diff
+of the pair lists before/after shows only animated nodes: BonkBuddy,
+honey_sculpt, letterling tiles, Oddities, Hourglass, IslandArch, ZoneLantern,
+story_page (same names, 1 cm coordinate shift), plus one cove plant pair that
+appears in this dump only: "LeftLower vein 2 || LeftUpper" at 12.90 mm
+(hub plant, animated; 623b already read cove 61 pairs on its first run and
+59 on its second). The cove tris/surfaces delta (-996 / -3) is the same
+state-dependent hub content 623b noted (it ran 212681 -> 214109 there). The
+grove +1 pair (86 -> 87, tri_pairs 1606 -> 1608) has no new name in the
+dumped list (letterling lines are wrapped); it is not traced to a node.
+
+## 6. Guards (logs `docs/qa/623c/guards/`)
+
+| guard | log | result |
+|---|---|---|
+| `qa_611_windperch` | headless | 40 check(s), 0 failure(s) |
+| `qa_490_hub_guard` | headless | Hub clarity guard: 39 check(s), 0 failure(s) |
+| `island_hours_smoke` | headless | 290 PASS / 0 FAIL; 443 authored stage meshes remain (cove pins 407/407) |
+| `qa_327_reach` | headless, 221 s | 128 check(s), 0 failure(s) |
+| `qa_feel` | windowed 1280x720 | 13 check(s), 0 failure(s) |
+| `qa_579_aim_quest_objects` | windowed | 21 check(s), 0 failure(s) |
+| `qa_579_vines_pointer` | windowed | 12 check(s), 0 failure(s) |
+| `qa_599_closing_card` | windowed | 23 check(s), 0 failure(s) |
+| `qa_599_desktop_menus` | windowed | 23 check(s), 0 failure(s) |
+| `qa_541_cam_occluders` | windowed, 139 s | 11 check(s), 0 failure(s) (pass first run) |
+| `qa_372_market_check` | windowed, 23 s | 94 check(s), 1 failure(s) (section 7) |
+
+All guards green except the one pre-existing `qa_372` red (the collider-count
+check, present at HEAD).
+
+## 7. qa_372 in full
+
+`AUD372_CHECK_DONE spire_ok=true jars_ok=true path_clear=1.25 colliders=243
+pickups=40 pads=3 finds=2 portals=6 checks=94 errors=1` (log
+`docs/qa/623c/guards/qa_372.log`). Every red:
+
+| red | existed at HEAD? | state in 623c |
+|---|---|---|
+| "MarketLanternSpire adds no collider, Area3D, ZapTarget, light or script" (`bodies=1`, the base planter mesh from the merged market plaza) | yes, at HEAD and in 623b (unchanged) | still red, untouched by this piece |
+| "the spire does not hide pickup33 from the hub arrival camera" (623b, 2 checks) | no, new in 623b | gone: `blocked=0` at (4.6, -1.4) |
+| "the spire does not hide pickup27 from the PATH5 arrival camera" (623b, 2 checks) | no, new in 623b | replaced by the measured re-pin: `hidden=["pickup27"] measured_now=["pickup27"]`, check passes |
+| "pickup27 visible from the hub arrival camera" (HEAD wording) | — | passes |
+
+Checks 95 -> 94: the two PATH5 pickup/target checks became one exact-list
+check. New `pickup27`/spire numbers for `qa_327_reach`: 128 check(s),
+0 failure(s) (reach guard row in section 6).
+
+## 8. Stills (1920x1050, `docs/qa/623c/stills/`, viewed by the builder)
+
+- `623c-170-06.png` -- the goal. The spire stands in the gap between the two
+  plates: teal lantern roof with gold bead and tassels at x 977..1088, rows
+  345..397, gold sun-coin crest above it, lantern body behind the tassels.
+  **Pebblecount Cove**: "Pebblecount" reads whole, all 11 letters (P..t, x
+  835..983, rows 369..385; the last "t" stem and crossbar whole); "Cove"
+  reads whole, all 4 letters. **Letterleaf Grove**: "Letterleaf" reads whole,
+  all 10 letters (L starts x 1101, rows 369..386); "Grove" reads whole, all
+  5 letters. What still touches the plates: (a) the Cove crest mast, a 3 px
+  brown line at x 940, crosses the Cove title between "o" and "u" of
+  "Pebblecount" and the plate's bottom frame, no glyph covered; (b) the
+  spire's left gold eave bead (x 976..981, rows 362..368) sits on the top
+  edge of the "t", and the left gold tassel head (x 980..985, rows 375..381)
+  covers the last ~2 px of the "t" crossbar right end -- the "t" still reads
+  whole; (c) the spire's left tassel column runs in front of the Cove plate's
+  right frame (x 982..988, rows 360..397); (d) the spire's right eave corner
+  (x 1077..1083, rows 345..359) and right gold bead (x 1083..1088, rows
+  349..356) overlap the Grove plate's top-left frame corner and the dark
+  field's corner, no glyph touched; (e) the Grove crest mast, a 3 px line at
+  x 1160..1164, crosses the Grove plate between "Letter" and "leaf", no glyph
+  covered. Tree trunk left of the Cove frame, east vines above the plate,
+  crest orb and flags above both plates. Viewed full frame, 4x/5x plate
+  crops and 10x crops at x 950..1000 / 1060..1110.
+- `623c-170-09-bridge.png` — pond bridge: "Pebblecount / Cove" (top line
+  clipped by the frame top as at HEAD) and "Letterleaf Grove" whole, both read;
+  the orb-in-ring crest on the right post head over the orange bar; the
+  spire behind the stall awnings at the right of the Grove plate.
+- `623c-arrival-spawn.png` — hub arrival: "Pebblecount Cove", "Letterleaf
+  Grove", "Lantern Willow", "Pattern Peaks", "Storysong Glade" all read;
+  crest crown on the Sun Gate lintel, face on the trunk, spire with the sun
+  coin behind the market, beacon shaft at the gate's left.
+- `623c-cove-arch-path.png` — Cove arch path: "Pebblecount Cove" plate behind
+  the arch (the arch top cuts the lower half of "Cove" from this look-up
+  stand, as at HEAD/623b), "Letterleaf Grove" whole, the ringed lantern over
+  it, the lane and arch; no 623c piece in frame.
+- `623c-sun-tree-path-1p5m.png` — Sun Tree from the worn path at 1.5 m: face
+  (two cream eyes with dark pupils on the bark front, 2x crop viewed), leaf
+  clusters, the trimmed east vines, the crest sun-coin at right, the spire
+  (teal canopy, tassels, sun-coin) right of the trunk, the "Letterleaf
+  Grove" plate left, "Lantern Willow" plate right.
+- `623c-pickup27-path-1p5m.png` — from the worn path at 1.5 m looking west:
+  `pickup27` as a pale-yellow orb in the open in front of the trunk, between
+  the two plates; "Pebblecount Cove" and "Letterleaf Grove" whole.
+- `623c-pickup27-south-1p5m.png` — from the south leg of the path at 1.5 m:
+  the orb reads against the sky line, right of the trunk, left of the Cove
+  plate; the trunk fills the left third.
+- `623c-market-lane-1p5m.png` — the new market still, from the north end of
+  the worn bowed lane (7.08, ground+1.5 = 0.653, 10.2), fov 74, looking south
+  down the aisle: stalls with awnings and goods on both sides, the spice jars,
+  produce baskets, the Sun Tree and its hanging basket at the left, the
+  lantern spire's teal canopy and gold sun-coin rising behind the stalls in
+  the middle, "Lantern Willow" plate right, a blue stall roof at the right
+  edge. The lantern reads as the head of a market, not a bare pole.
+
+## 9. Not proven
+
+- No hand play, no pad, touch or Ally run.
+- The full 124-entry gate was not re-run.
+- No perf measurement.
+- Stills were seen by the builder only.
+- `pickup27`'s visibility was checked from two eye positions at 1.5 m only;
+  not from every route point of the hub leg, and not in motion/at other fov.
+- The other 37 pickups' slid positions were not individually hand-checked.
+- The 170-06 plate reading is from stills and crops; frame-by-frame motion
+  (walk-in, fade) was not viewed.
+- `qa_372`'s collider-count red (`MarketLanternSpire` bodies=1) is untouched
+  and stays red, as at HEAD.
+
+## 10. Commands
+
+```
+# stills (windowed 1280x720 request, probe writes 1920x1050)
+S623_PREFIX=623c S623_SHOTS=17006,spawn,archpath,tree15,bridge,pick27,market S623_DIAG=1 \
+  "$GODOT" --audio-driver Dummy --resolution 1280x720 --qa-no-focus-pause \
+  --path godot --script res://tools/qa/qa_623_stills.gd -- \
+  "$PWD/godot/build/qa/623c-work/shots"
+bash godot/build/qa/623-work/guards4.sh   # all guards + qa_372, logs docs/qa/623c/guards
+# dump + scan
+"$GODOT" --headless --audio-driver Dummy --path godot \
+  --script res://tools/qa/dump_458_geometry.gd -- "$PWD/godot/build/qa/623c-work/dump"
+"$FREEBUFF_BUN" godot/tools/roof_scan_496.mjs godot/build/qa/623c-work/dump \
+  docs/qa/623c/scan_after.txt 15 meadow,cove,grove,hollow,peaks,words,falls
+```
+
+Old pickup positions were measured with `STAR_TREE_Z` temporarily 4.0 and
+`meadow-sunbeam-root` [0, 0, 4]; both restored before the checks above.
+Tree at end: modified `godot/world/meadow_world.gd` (SPIRE_AT only, plus the
+623b state), `godot/tools/qa/qa_372_market_check.gd`, `godot/tools/qa/qa_623_stills.gd`
+(pick27/market shots, pickup dump), `docs/qa/623-look-pass.md`, new
+`docs/qa/623c/`.

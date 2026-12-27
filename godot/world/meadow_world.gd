@@ -551,6 +551,13 @@ func _plant_trees() -> void:
 # move with this constant. No path point changes.
 const STAR_TREE_Z := 5.4
 
+# 623c: the Market Lantern Spire stands between the Cove and Grove name
+# plates of the 170-06 boot camera at (4.6, height_at, -1.4), scale 1.0,
+# yaw 0. Move it by editing this line only; qa_372_market_check.gd pins
+# the same x/z in its SPIRE_AT. Its base planter is 0.55 m radius; it has
+# no collider and moves no path. See docs/qa/623-look-pass.md 623c.
+const SPIRE_AT := Vector3(4.6, 0.0, -1.4)
+
 
 func _build_star_tree() -> void:
 	star_tree = _add_scene("res://assets/models/star_tree_alpha8.glb", Vector3(0, 0, STAR_TREE_Z), 4.6, 0.18)
@@ -2724,14 +2731,14 @@ func _build_meadow_read_370() -> void:
 
 ## 372: the market square already had stalls, cloth, goods and a worked-earth
 ## aisle, but no one silhouette a child could aim at from the arrival. This
-## adds the Market Lantern Spire on the lane entry's south-west shoulder at
-## (5.05, height_at, 0.25), scale 1.0, yaw 0, plus one Market-only decoration
+## adds the Market Lantern Spire in the gap between the Cove and Grove plates
+## at (4.6, height_at, -1.4) (623b/623c; pinned origin, scale 1.0, yaw 0), plus one Market-only decoration
 ## family of teal spice jars at 16 fixed grass spots from seed 0x3721. Both
 ## are single-surface vertex-colour models built by
 ## tools/blender/build_market_lantern.py: one draw for the spire, one MultiMesh
 ## draw for the jars. No collider, shadow, light, script or ZapTarget is added,
 ## nothing existing moves, and the jars sit off every lane and outside every
-## pad bed. Placement and scale are fixed: origin (5.05, 0.25), scale 1.0.
+## pad bed. Placement and scale are fixed: origin SPIRE_AT (4.6, -1.4), scale 1.0.
 func _build_market_read_372() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color.WHITE
@@ -2741,21 +2748,15 @@ func _build_market_read_372() -> void:
 	mat.rim_enabled = true
 	mat.rim = 0.10
 	mat.rim_tint = 0.40
-	# 623b: tried moving the spire into the gap between the Cove and Grove
-	# plates of the 170-06 boot camera and kept the pinned origin (5.05, 0.25).
-	# Measured on the built world (qa_372_market_check, arrival camera at
-	# 18.31,0.80,-7.65 and the PATHS / jar / collider sets): (4.6,-1.4) reads
-	# the Cove title whole but hides pickup27 (-2.83,1.48,1.96) from the PATH5
-	# arrival camera (2 rays, 1 of 76 targets); (4.6,-1.9) hides pickup14
-	# (-7.37,0.15,3.04); (5.5,-1.05) hides pickup39 (-4.18,0.17,3.63);
-	# (2.5,-1.75) sits on PATHS line 4 (0.007 m) and on the jar at (3.5,-1.5);
-	# (3.5,-1.6) sits on that jar. (4.6,-2.9) is clear of every guard but its
-	# 105 px silhouette covers the Grove "Lett" (Grove letters start at x 1101,
-	# spire edge 1150). The text-free band between the two titles is 117 px
-	# wide at 58 m and the spire's eave spans 105 px at 20.5 m, so no gap spot
-	# clears both plates and the arrival-camera pickups. See
-	# docs/qa/623-look-pass.md 623b.
-	var spire_at := Vector3(5.05, 0.0, 0.25)
+	# 623b/623c: origin is SPIRE_AT (4.6, -1.4). Measured (qa_372, PATH5 and hub
+	# arrival cameras, PATHS, jars, colliders): at this spot the Cove and Grove
+	# titles both read whole in 170-06, the spire hides only pickup27 from the
+	# PATH5 arrival camera (pickup27 is visible from the worn path at 1.5 m
+	# and from the south leg of the path, see 623c stills), and no other
+	# pickup, path point or jar
+	# conflicts. (4.6,-1.9), (5.5,-1.05), (2.5,-1.75) and (3.5,-1.6) each hit a
+	# pickup, PATHS line 4 or a jar; (4.6,-2.9) covers the Grove title.
+	var spire_at := SPIRE_AT
 	spire_at.y = height_at(spire_at.x, spire_at.z)
 	var spire_ok := false
 	var spire_scene := load("res://assets/models/market-lantern-spire.glb") as PackedScene

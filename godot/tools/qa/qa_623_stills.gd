@@ -57,6 +57,10 @@ func _scenario() -> void:
 		await _shot_arch(tree, prefix + suffix, Vector2(-23.5, 2.0), Vector3(-29.0, 1.25, 2.23), 70.0, "cove-arch-walk")
 	if want.has("tree15"):
 		await _shot_tree15(tree, prefix + suffix)
+	if want.has("pick27"):
+		await _shot_pick27(tree, prefix + suffix)
+	if want.has("market"):
+		await _shot_market(tree, prefix + suffix)
 	if want.has("bridge"):
 		await _shot_bridge(tree, prefix + suffix)
 	if want.has("crown"):
@@ -271,6 +275,7 @@ func _shot_17006(name: String) -> void:
 	if OS.get_environment("S623_DIAG") == "1":
 		_world_list()
 		_diag("17006")
+		_dump_pickups()
 	_proj(explorer.camera)
 	_apply_hide()
 	await _capture(name + "-170-06")
@@ -339,6 +344,58 @@ func _shot_tree15(tree: Node, name: String) -> void:
 	var eye := Vector3(at.x, float(game.world.height_at(at.x, at.y)) + 1.5, at.y)
 	var target := Vector3(0.0, float(game.world.height_at(0.0, 5.4)) + 3.1, 5.4)
 	await _shot(tree, eye, target, "%s-sun-tree-path-1p5m" % name, 70.0)
+
+
+func _pickup_at(n: int) -> Vector3:
+	var fp: Node = null
+	if game.island != null:
+		fp = game.island.get("fun_pass") as Node
+	if fp == null:
+		fp = game.world.find_child("FunPass", true, false)
+	if fp == null:
+		return Vector3.ZERO
+	for ch in fp.get_children():
+		if String(ch.name) == "FunPickup%d" % n and ch is Node3D:
+			return (ch as Node3D).global_position
+	return Vector3.ZERO
+
+
+func _dump_pickups() -> void:
+	# 623c: measured FunPass pickup positions (pickup27 + pickup33 trace).
+	for n in [14, 27, 33, 39]:
+		var p := _pickup_at(n)
+		print("V623_PICK %d at=(%.4f,%.4f,%.4f)" % [n, p.x, p.y, p.z])
+
+
+func _shot_pick27(tree: Node, name: String) -> void:
+	# 623c: pickup27 (the pickup the spire hides from the PATH5 arrival camera)
+	# seen at player eye height (1.5 m) from the worn path at (0.9, 2.0)
+	# (PATHS[4] (0,5)->(1.5,0)) and again from the market lane at (5.5, 3.2)
+	# (PATHS[4] (1.5,0)->(0.5,-7)).
+	root.size = Vector2i(W, H)
+	await _frames(4)
+	var p := _pickup_at(27)
+	for stand in [["path", Vector2(0.9, 2.0)], ["south", Vector2(1.36, -1.0)]]:
+		var at: Vector2 = stand[1]
+		var eye := Vector3(at.x, float(game.world.height_at(at.x, at.y)) + 1.5, at.y)
+		print("V623_PICKUP27 at=(%.4f,%.4f,%.4f) stand=%s eye=(%.3f,%.3f,%.3f) dist=%.2f" % [
+			p.x, p.y, p.z, String(stand[0]), eye.x, eye.y, eye.z, eye.distance_to(p)])
+		await _shot(tree, eye, p, "%s-pickup27-%s-1p5m" % [name, String(stand[0])], 70.0)
+
+
+func _shot_market(tree: Node, name: String) -> void:
+	# 623c: the market lane and the Market Lantern Spire at player eye height
+	# (1.5 m) from the north end of the worn bowed lane (x~7.05, z 10.2), looking
+	# south down the aisle at the spire, fov 74.
+	root.size = Vector2i(W, H)
+	await _frames(4)
+	var spire: Node3D = game.world.find_child("MarketLanternSpire", false, false) as Node3D
+	var at := Vector2(7.08, 10.2)
+	var eye := Vector3(at.x, float(game.world.height_at(at.x, at.y)) + 1.5, at.y)
+	var sp := spire.global_position if spire != null else Vector3(4.6, 0.0, -1.4)
+	var target := Vector3(sp.x, sp.y + 2.6, sp.z)
+	print("V623_MARKET spire=(%.4f,%.4f,%.4f) eye=(%.3f,%.3f,%.3f) dist=%.2f" % [sp.x, sp.y, sp.z, eye.x, eye.y, eye.z, eye.distance_to(target)])
+	await _shot(tree, eye, target, "%s-market-lane-1p5m" % name, 74.0)
 
 
 func _shot_crown(tree: Node, name: String) -> void:
