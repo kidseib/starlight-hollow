@@ -235,3 +235,171 @@ its six stills).
   decor mesh), which is safe but shows the interior faces from inside.
 - A by-hand play test of the three places (look around under the bridge gate,
   inside the spire footprint, at the arch leg base) and a run on the Ally.
+
+## 9. 627b — play colliders for the spire, the arch legs and the gate posts
+
+Answer to §8: yes. One commit on `627-camera-clear` off `4ea962a`, not pushed,
+not merged; `godot/VERSION` untouched. No path, route, portal, pickup or art
+data changed; no check or tolerance edited.
+
+### 9.1 What each thing got
+
+Each footprint got one new `StaticBody3D` child: layer 1 (the layer the child
+already walks against), mask 0, one `CylinderShape3D`, one `CollisionShape3D`,
+no script. Measured in the built hub by `godot/tools/qa/qa_627b_gaps.gd`
+(`G627B_COLLIDER` lines):
+
+| thing | node (parent) | shape | world centre | bottom..top | visible base it matches |
+|---|---|---|---|---|---|
+| market lantern spire | `SpireFoot` (`MarketLanternSpire`) | cylinder r 0.480, h 0.460 | (4.600, −0.351, −1.400) | −0.581..−0.121 (ground to +0.46) | octagon planter drum: bottom ring (24 verts) r 0.550 at 0.14 below ground, top ring r 0.500 at 0.46 above; flat faces 0.508 at the bottom ring to 0.462 at the top, 0.497 at the ground |
+| Cove arch leg bases (2) | `ArchLegFootL`, `ArchLegFootR` (each arch node; 6 arches in the hub, 12 bodies) | cylinder r 0.540, h 0.600 | (−28.847, −1.223, 4.224) and (−29.153, −1.223, 0.236), arch origin at (−29, −1.42285, 2.23) | −1.523..−0.923 (0.22 below the ground at the legs to 0.38 above) | 10-gon leg base drum at arch-local x = ±2.00, z = 0: corners r 0.668, flat faces 0.540, from 0.02 below to 0.28 above the arch origin; the narrower 10-gon ring above it (corners 0.532) to 0.48 and the leaning shaft above stay inside the cylinder's footprint |
+| far bridge gate posts (2) | `GatePostFootL`, `GatePostFootR` (`PondBridgeRead`) | cylinder r 0.400, h 0.400 | (−19.507, −1.622, 3.611), (−15.368, −1.192, 0.299) | foot to foot + 0.40 | the stone base column r 0.40, h 0.40 (`Scenery.column(body, 0.40, 0.40, …)`); the post above it is r 0.22, h 4.35 |
+| near-bank threshold posts (2) | `ThresholdPostFootL`, `ThresholdPostFootR` (`BridgeThreshold347`) | cylinder r 0.180, h 0.420 | (−10.570, −1.194, 14.459), (−6.743, −0.999, 11.397) | foot to foot + 0.42 | the stone foot r 0.18, h 0.42; the timber post above it is r 0.105, h 3.30 |
+
+The brief said "three gate posts". The bridge set piece has four posts a child
+can walk into: two far gate posts and two near-bank threshold posts; all four
+got a collider. In the hub the probe counts 17 new bodies: 1 spire + 12 arch
+legs (6 arches × 2) + 2 gate + 2 threshold.
+
+Against the meshes (child capsule r 0.330, h 1.500, diameter 0.660, read from
+the Explorer's `CapsuleShape3D`):
+
+- Spire: 0 spire vertices inside the cylinder in its own height span; the
+  child stops 0.810 m from the spire axis; the nearest visible spire vertex
+  above the collider is 0.215 m from the axis → clearance 0.595 m.
+- Cove arch legs: in the leg zone of the arch mesh the visible hull flats are
+  0.572 m (L) and 0.553 m (R) from the leg axis, corners 0.887 / 0.929 m; the
+  collider (0.540 m) stays inside that footprint.
+- Gate and threshold posts: the collider radius and height are the base column
+  / stone foot the code already builds; the post above each base is narrower.
+
+### 9.2 Measured gaps (metres)
+
+Worn path in the hub (`MeadowRouteLure` → `WornPath`, the Grove route):
+1 lure, 18 discs, width 1.368..1.869 m (half 0.684..0.935 m). The measure
+against the route is the `MeadowWorld.PATHS` centreline (line the probe names);
+the gap beyond the path edge uses the worn path's widest half (0.935 m).
+
+| collider | surface to nearest PATHS centreline | gap beyond the worn-path edge | free width between the two colliders (axes) | child stop, axis to child centre |
+|---|---|---|---|---|
+| spire `SpireFoot` | 2.787 (line4[1], centreline 3.267) | 1.852 | — (one collider) | 0.810 |
+| Cove arch leg L / R | 1.460 each (line7[5], centreline 2.000) | 0.526 each | **2.920** (axes 4.000) | 0.870 |
+| far gate post L (−19.51, 3.61) | 1.805 (line3[3], centreline 2.205) | 0.871 | **4.502** (axes 5.302) | 0.730 |
+| far gate post R (−15.37, 0.30) | 2.664 (line3[3], centreline 3.064) | 1.730 | (same pair) | 0.730 |
+| threshold post L (−10.57, 14.46) | 2.270 (line3[1], centreline 2.450) | 1.335 | **4.541** (axes 4.901) | 0.510 |
+| threshold post R (−6.74, 11.40) | 2.272 (line3[1], centreline 2.452) | 1.337 | (same pair) | 0.510 |
+
+Other lines: the spire is 3.137 m from the built lane centreline surface
+(lane 3.617 m, `lane[0-1]`); the gate midpoint is 0.430 m from its path line,
+the threshold midpoint 0.001 m; the bridge from the threshold midpoint to the
+gate midpoint is 14.054 m. The child diameter is 0.660 m, so the arch pass
+leaves 1.130 m either side, the gate 1.921 m either side, the threshold
+1.940 m either side.
+
+Real input walks (hold W, steer with `_aim_at`, one sample per physics frame;
+`qa_627b_gaps.gd`, 20 checks, 0 failures):
+
+| walk | start → end | samples | nearest new collider surface |
+|---|---|---|---|
+| up the bowed lane (qa_372's `WALK_WP`) | (6.97, −0.56, 1.37) → (7.10, −0.84, 10.56), reached the canopy end | 93 | 3.160 (spire); lane worst 0.633 m |
+| near bank → far gate along the bridge line | (−7.05, −1.06, 14.94) → (−16.79, −1.63, 2.77): through the threshold (13.016 m past its plane), over the deck, stops 1.038 m short of the gate midpoint against the pre-existing `PondRim20` (`CylinderShape3D` at (−17.65, −1.27, 2.25)) | 900 | 2.245 |
+| far gate → near bank, back the other way | 1.2 m past the gate (−18.17, −1.47, 1.03) → through the gate posts, over the deck, through the threshold to the near midpoint (−8.88, −1.39, 12.62), reached | 145 | 1.558 |
+| along the arch path, through the Cove arch opening | (−25.53, −1.42, 1.97) → (−29.80, −1.30, 2.29): 0.806 m beyond the arch plane, closest approach to the arch mid axis 0.001 m | 41 | 1.454 |
+
+No new collider blocks the worn path or traps the child: every gap is
+positive (smallest: 0.526 m beyond the worn-path edge at the arch legs) and
+every walk stays at least 1.454 m from the new collider surfaces. The portal
+did not fire on the arch walk (island stayed meadow); travel itself is not
+judged here.
+
+### 9.3 Probe after 627b
+
+`qa_627_camera_clear.gd`, same probe, pools and grid, headless (`QA
+qa_627_camera_clear: 4 check(s), 0 failure(s), 109 s`):
+
+| place | spots | poses | arm pulled in (blocked) | inside | behind | head-contact poses, max arm | occluded pool meshes |
+|---|---|---|---|---|---|---|---|
+| bridge gate | 291 (was 304) | 32592 | 16372 (627: 17709) | 0 | **0** | **0** (was 448) | 9 of 9 |
+| market lane | 447 (was 458) | 50064 | 16742 (627: 17666) | 0 | **0** | **0** (was 560) | 1 of 1 |
+| Cove arch | 457 (was 489) | 51184 | 19340 (627: 22265) | 0 | **0** | **0** (was 1680) | 1 of 1 |
+
+```
+PASS: 627 bridge_gate: camera never inside or behind the object (behind=0, cam_inside=0, eye_inside=0, head_contact_collapsed=0, 32592 poses at 291 spots)
+PASS: 627 market_lane: camera never inside or behind the object (behind=0, cam_inside=0, eye_inside=0, head_contact_collapsed=0, 50064 poses at 447 spots)
+PASS: 627 cove_arch: camera never inside or behind the object (behind=0, cam_inside=0, eye_inside=0, head_contact_collapsed=0, 51184 poses at 457 spots)
+```
+
+The head-contact poses of §4 are gone because the spots that produced them
+are no longer walkable: the probe's 0.4 m grid lost 13 spots at the gate,
+11 at the market lane and 32 at the arch (the footprints of the new
+colliders). Every remaining pose has the boom stopped outside the object, 0
+behind, 0 inside, 0 eye_inside.
+
+### 9.4 Stills (viewed at full size 1024×576 and at 2× crops)
+
+`--after` re-run at the same three poses and feet (`qa_627_stills.gd`), files
+overwritten; one extra `--after`-only shot added for the arch leg base, since
+the 627 arch pose now overlaps the new collider.
+
+| still | feet / yaw / pitch | `STILL627` line | seen |
+|---|---|---|---|
+| `627-bridge-gate-after.png` | (−19.45, −1.90, 3.95) / 2.75 / −0.35 | feet (−19.386, −1.914, 4.332), arm 0.08, body hidden | the teleport point overlaps the left gate post's base collider; physics pushes the child out to 0.73 m from the post axis. The camera sits at the child's eye (the boom is blocked behind); the frame shows the pond and the lily pads, the timber post at the left edge — no bare post or beam interior |
+| `627-market-lane-after.png` | (4.20, −0.55, −1.40) / 0.0 / −0.90 | feet (3.789, −0.549, −1.400), arm 3.91, body shown | feet on the stop boundary, 0.810 m from the spire axis; third-person view from 3.91 m: the child on the grass at the planter edge and the spire standing solid above — the view down through the roof is gone |
+| `627-cove-arch-after.png` | (−29.40, −1.25, −0.15) / 0.0 / 0.0 | feet (−29.40, −0.9025, −0.15), arm 0.00, body hidden | the pose is 0.46 m from the leg axis, inside the 0.54 m collider; physics resolves the overlap upward, so the child stands on the collider top (0.02 m above it, ≈0.40 m above the ground at the legs), camera at the eye, facing −z: open meadow and the next arch (Letterleaf Grove board) 16 m ahead. No interior faces; the leg is behind the eye and not in this frame |
+| `627-cove-arch-stop-after.png` (new, `--after` only) | (−29.62, −1.25, −0.50) / −2.57 / 0.0 | feet (−29.62, −1.264, −0.50), arm 4.34, body shown | the child on the ground at the left leg base, 0.87 m from the leg axis; chase camera 4.34 m behind: the arch (brick leg, stone base, swirl) and the meadow render as solid exterior, the pond and market to the left — no interior faces |
+
+The 626-rule `-before` stills are unchanged.
+### 9.5 Smoke
+
+Logs under %TEMP%/627b/smoke/ and %TEMP%/627b/boot/, windowed scenarios via
+`godot/tools/qa/windows/qa.ps1 -Godot <console> -Out <dir> -Scenario <script>`.
+
+| check | result | reds |
+|---|---|---|
+| `qa_372_market_check` | `QA qa_372_market_check: 94 check(s), 1 failure(s), 16 s`, exit 1 | 1 red, **HEAD red, still red**: `MarketLanternSpire adds no collider, Area3D, ZapTarget, light or script` (see below) |
+| `qa_327_reach` | run 1: `QA qa_327_reach: 128 check(s), 2 failure(s), 283 s`, exit 1. Retry: aborted after 2 of 126 items (exit 1, 0 failure lines, log ends at item 2 — not a pass, not counted). Run 3 (clean): `QA qa_327_reach: 128 check(s), 0 failure(s), 238 s`, runner `ok`, exit 0. | run 1: one item plus its summary — `find-market-stall` (kind=find, type=hold): the prompt and the hud show `'✦  Hold to look'`, the walk is identical to the passing 626 run (`%TEMP%/626smoke/qa_327_reach.log`: same start (10, −1, 13), start_gap 4.00, walk_frames 19, prompt_frame 19, final_gap 1.88, taken after 51 frames = 0.87 s), but the 180-frame hold (3.00 s) never took (`taken=false, interact=0.00, pop_rise=0.000, hidden=false`). The new colliders did not move this item (same walk numbers). Not a `hud=''` failure: the hud text is present. No collider red. Run 3 (clean, nothing else running): `QA qa_327_reach: 128 check(s), 0 failure(s), 238 s`, runner `ok`, exit 0; `find-market-stall` taken after 48 frames (0.80 s) with the same walk numbers (walk_frames 19, prompt_frame 19, final_gap 1.88). The 626 pass took it after 51 frames. So run 1 is a hold-input flake on that item, not a collider effect. |
+| `qa_356_cove_check` | `QA qa_356_cove_check: 90 check(s), 1 failure(s), 28 s`, exit 1 | 1 red, **HEAD**: `CoveJetty adds no collision body` (same red as §6, docs/qa/589..620); no new red from the arch leg colliders |
+| `qa_541_cam_occluders` | `QA qa_541_cam_occluders: 11 check(s), 0 failure(s), 165 s`, exit 0 | none; every zone `inside_poses=0` (`G541 meadow inside_poses=0 inside_spots=0 head_inside=6 head_touch=2`, cove `head_inside=0 head_touch=17`, words `pockets=6` as printed) |
+| `qa_623d_pickups` | `QA qa_623d_pickups: 1 check(s), 0 failure(s), 16 s`, exit 0 | none |
+| plain D3D12 windowed boot, `--qa-build-170`, Dummy audio, fresh data root | exit 0, `BUILD170_EXPORT ok=true checks=38 failures=0`, adapter AMD Radeon Graphics | none |
+
+`qa_372` red, exactly: the check counts every `CollisionShape3D` under
+`MarketLanternSpire` and requires 0 (`bodies == 0 and areas == 0 and zaps == 0
+and lights == 0 and scripts == 0`). It printed `AUD372_NEW MarketLanternSpire
+bodies=2 …`. At HEAD the count was already 1 — the 541 `CameraOccluder`
+`StaticBody` on the spire's opaque mesh — so this red was never "the spire has
+no play collider"; the requested `SpireFoot` makes it 2. It stays red while
+the spire node carries any body: the check does not look at the layer, and the
+541 occluder must stay (it is what stops the boom on the spire when the child
+stands beside it, §3). Nothing in `qa_372` was edited. The other 93 checks
+pass, including `AUD372_SPIRE_COL inside=0 nearest=0.0050(SpireFoot:
+CylinderShape3D)` (no spire vertex inside any collider box; nearest 0.005 m,
+the new collider) and the lane walk (`solid_inside=0`, `spire_low_min=3.092`).
+
+### 9.6 Not proven
+
+- **No hand play, not on the ROG Ally.** Every number is from the gap probe,
+  the 627 probe and the smoke runs above.
+- The 627 probe is the analytic settled-pose model (§7), not the live camera on
+  every frame; the easing, body-hide hysteresis and look response are not
+  modelled.
+- The `_add_portal` change gives the same two leg colliders to every arch in
+  every zone (6 arches in the hub, 12 bodies; the arch GLB is the same). Only
+  the Cove arch pair in the hub was measured by the gap probe; the other five
+  hub arches and the island arches were not measured for gaps or walked.
+- The gaps are measured against the hub's `PATHS` centrelines and the hub's
+  worn path (the Grove route); the built bowed lane only gave the spire's
+  centreline distance. Other routes in the hub were not measured.
+- The near-bank → far-gate straight walk stops 1.038 m short of the gate
+  midpoint against the pre-existing `PondRim20` collider; the far → near walk
+  crosses the gate, the deck and the threshold. Whether a child walking from
+  the near bank is stopped by that pond rim was not changed or diagnosed here.
+- The portal did not fire on the arch walk; travel was not judged here.
+- `qa_372` red: the check itself was not changed, so the known red stays and
+  is reported as HEAD red in this piece's smoke table.
+- `qa_327_reach`: run 1 and the aborted retry are reported above, not cleaned up;
+  run 3 passed 128/0. The `hud=''` failures on a loaded machine (§6) were not
+  re-run or diagnosed here and no code was changed for them. Reading: a
+  timing race in the probe's HUD-text sample (loaded runs differ only in
+  `hud=''`, the clean run is 128/0 with the same gameplay fields), not a
+  gameplay bug. Unproven.

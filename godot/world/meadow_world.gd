@@ -558,6 +558,15 @@ const STAR_TREE_Z := 5.4
 # no collider and moves no path. See docs/qa/623-look-pass.md 623c.
 const SPIRE_AT := Vector3(4.6, 0.0, -1.4)
 
+# 627b: the market spire's planter drum is an octagon: bottom ring circumradius
+# 0.550 and flat-face (inscribed) radius 0.508 at 0.14 m below SPIRE_AT.y, top
+# ring 0.500 / 0.462 at 0.46 m above it (measured from the GLB). The play
+# collider is one cylinder radius 0.48 (inside the visible flats at the ground,
+# 0.497, and within 0.018 m of the visible flat at the drum top), height 0.46,
+# standing on the ground: the child stops at the planter.
+const SPIRE_FOOT_RADIUS_627B := 0.48
+const SPIRE_FOOT_HEIGHT_627B := 0.46
+
 
 func _build_star_tree() -> void:
 	star_tree = _add_scene("res://assets/models/star_tree_alpha8.glb", Vector3(0, 0, STAR_TREE_Z), 4.6, 0.18)
@@ -1636,6 +1645,10 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 		var base := Scenery.column(threshold, 0.18, 0.42, foot + Vector3.UP * 0.21, stone, 8)
 		base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		base.add_to_group("bridge_threshold")
+		# 627b: the stone foot the child can see (radius 0.18, height 0.42) is
+		# the play collider for this near-bank post; the timber post above it
+		# (radius 0.105) stays inside that footprint.
+		_add_foot_collider_627b(threshold, "ThresholdPostFoot" + ("L" if side < 0.0 else "R"), foot + Vector3(0.0, 0.21, 0.0), 0.18, 0.42)
 		var post := Scenery.column(threshold, 0.105, 3.30, foot + Vector3.UP * 1.65, wood, 7)
 		post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		post.add_to_group("bridge_threshold")
@@ -1683,6 +1696,10 @@ func _bridge_read(wood: Material, stone: Material, cream: Material, warm: Materi
 	for side in [-1.0, 1.0]:
 		var foot: Vector3 = arch + across * (2.65 * side)
 		foot.y = height_at(foot.x, foot.z)
+		# 627b: the stone base the child can see (radius 0.40, height 0.40) is
+		# the play collider for this far-gate post; the post above it (radius
+		# 0.22) stays inside that footprint. The 2.15 m walk corridor is clear.
+		_add_foot_collider_627b(body, "GatePostFoot" + ("L" if side < 0.0 else "R"), foot + Vector3(0.0, 0.20, 0.0), 0.40, 0.40)
 		# Pale stone, not timber: dark posts vanished into the dark hedge behind
 		# them, and a gate the far bank does not show is not a gate.
 		var post := Scenery.column(body, 0.22, post_height, foot + Vector3(0.0, post_height * 0.5, 0.0), stone, 9)
@@ -2739,6 +2756,25 @@ func _build_meadow_read_370() -> void:
 ## draw for the jars. No collider, shadow, light, script or ZapTarget is added,
 ## nothing existing moves, and the jars sit off every lane and outside every
 ## pad bed. Placement and scale are fixed: origin SPIRE_AT (4.6, -1.4), scale 1.0.
+## 627b: a play collider on the layer the child already walks against (layer 1,
+## mask 0). A round cylinder that stands on the base a child can see, so the
+## child stops at the decor instead of standing inside it. One shape, no script.
+func _add_foot_collider_627b(parent: Node3D, body_name: String, at: Vector3, radius: float, height: float) -> void:
+	var body := StaticBody3D.new()
+	body.name = body_name
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	cs.name = "Foot"
+	var shape := CylinderShape3D.new()
+	shape.radius = radius
+	shape.height = height
+	cs.shape = shape
+	body.add_child(cs)
+	body.position = at
+	parent.add_child(body)
+
+
 func _build_market_read_372() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color.WHITE
@@ -2778,6 +2814,8 @@ func _build_market_read_372() -> void:
 			sm.material_override = mat
 			sm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(spire)
+		# 627b: play collider for the planter drum the child can see (was: none).
+		_add_foot_collider_627b(spire, "SpireFoot", Vector3(0.0, SPIRE_FOOT_HEIGHT_627B * 0.5, 0.0), SPIRE_FOOT_RADIUS_627B, SPIRE_FOOT_HEIGHT_627B)
 		spire_ok = true
 	else:
 		push_error("Market read: missing market-lantern-spire.glb")

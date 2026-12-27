@@ -4244,6 +4244,21 @@ func _add_meadow_answer() -> void:
 	meadow_answer.setup(arrival + Vector3(-2.8, 0.0, -2.0), 0.0)
 
 
+# 627b: play collider for each arch leg base. Measured from island-arch.glb:
+# the leg axes sit at arch-local x = ±2.00, z = 0; the base drum is a 10-gon
+# with circumradius 0.668 and flat-face (inscribed) radius 0.540, from 0.02
+# below to 0.28 above the arch origin; a narrower ring (circumradius 0.532)
+# sits above it to 0.48 and the leg shaft above that leans to -z, reach 0.455.
+# One cylinder per leg: radius 0.54 (the visible flats), height 0.60, centre
+# at arch-local y 0.20 (spans -0.10..0.50): it stands from below the ground at
+# the legs to the top of the visible base. Layer 1 (the child's collision
+# layer), mask 0. No path, portal or art moves.
+const ARCH_LEG_X_627B := 2.0
+const ARCH_LEG_FOOT_RADIUS_627B := 0.54
+const ARCH_LEG_FOOT_HEIGHT_627B := 0.60
+const ARCH_LEG_FOOT_Y_627B := 0.20
+
+
 func _add_portal(spec: Dictionary) -> void:
 	var arch := Node3D.new()
 	add_child(arch)
@@ -4290,6 +4305,20 @@ func _add_portal(spec: Dictionary) -> void:
 			block.rotation.z = angle
 	for side in [-1.0, 1.0]:
 		Scenery.orb(arch, 0.19, Vector3(side * 2.05, 2.82, 0), glow)
+	for side in [-1.0, 1.0]:
+		var leg_body := StaticBody3D.new()
+		leg_body.name = "ArchLegFoot" + ("L" if side < 0.0 else "R")
+		leg_body.collision_layer = 1
+		leg_body.collision_mask = 0
+		var leg_cs := CollisionShape3D.new()
+		leg_cs.name = "Foot"
+		var leg_shape := CylinderShape3D.new()
+		leg_shape.radius = ARCH_LEG_FOOT_RADIUS_627B
+		leg_shape.height = ARCH_LEG_FOOT_HEIGHT_627B
+		leg_cs.shape = leg_shape
+		leg_body.add_child(leg_cs)
+		leg_body.position = Vector3(side * ARCH_LEG_X_627B, ARCH_LEG_FOOT_Y_627B, 0.0)
+		arch.add_child(leg_body)
 	var swirl := Scenery.ring(arch, 1.54, 0.075, Vector3(0, 1.91, 0), glow)
 	swirl.rotation.x = PI / 2
 	swirl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -27,7 +27,15 @@ func _scenario() -> void:
 	_ensure_playing()
 	await _frames(10)
 	var cam: Camera3D = explorer.camera
-	for p in POSES:
+	# 627b: one extra --after shot at the Cove arch leg base, with the child where
+	# the new leg-base collider stops it. The 627 pose (-29.40, -1.25, -0.15) is
+	# 0.46 m from the leg axis, inside the 0.54 m collider, so the physics lifts
+	# the teleported child onto the base top there. This shot has the feet on
+	# the stop boundary (0.87 m from the axis), on the ground, facing the leg.
+	var shots: Array = POSES.duplicate()
+	if not before:
+		shots.append(["cove-arch-stop", Vector3(-29.62, -1.25, -0.50), -2.57, 0.0])
+	for p in shots:
 		var tag := "before" if before else "after"
 		var feet: Vector3 = p[1]
 		var yaw: float = p[2]
