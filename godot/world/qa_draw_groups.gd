@@ -36,6 +36,10 @@ static func apply(root: Node, spec: String, hud: Node = null) -> int:
 			if (primitive and "primitives" in requested) or (not primitive and "props" in requested):
 				item.visible = false
 				hidden += 1
+	for node: Node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		if "props" in requested:
+			(node as MultiMeshInstance3D).visible = false
+			hidden += 1
 	for pair: Array in [["labels", "Label3D"], ["emitters", "CPUParticles3D"], ["sprites", "Sprite3D"]]:
 		if not requested.has(pair[0]):
 			continue
@@ -43,7 +47,7 @@ static func apply(root: Node, spec: String, hud: Node = null) -> int:
 			(node as Node3D).visible = false
 			hidden += 1
 	if "hud" in requested and hud != null:
-		(hud as CanvasLayer).visible = false
+		(hud as CanvasItem).visible = false
 		hidden += 1
 	return hidden
 
