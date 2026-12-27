@@ -1,0 +1,6 @@
+ERROR: FAIL: MarketLanternSpire adds no collider, Area3D, ZapTarget, light or script
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/qa/624c/probes/scripts/qa_base.gd:593)
+       [1] _scenario (C:/Users/error/freebuff/build/qa/624c/probes/scripts/qa_372_market_check.gd:616)
+       [2] _seconds (C:/Users/error/freebuff/build/qa/624c/probes/scripts/qa_base.gd:254)

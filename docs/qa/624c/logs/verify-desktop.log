@@ -1,0 +1,10 @@
+seal  C:\Users\error\Desktop\StarlightHollow-11.109-2026-12-26
+present  logs/headless.log         11,591 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           13,584 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       2,420 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,137 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+desktop_seal_exit=0
