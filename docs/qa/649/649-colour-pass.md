@@ -50,7 +50,7 @@ Fallback fill is unchanged (`#9fc4e8`, energy 0.09 on Forward+). Fog density sta
 
 | zone | grassA | grassB | grassC | edge | trunk | leaf | leafAlt | crystal | accent | skyTop | skyBottom | fog | ambient | sun |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| meadow | #82a96e→#e3c98e | #527d60→#c7a56b | #b8c78a→#f2e2b8 | #e6c789→#f6e8c6 | keep #9c7a52 | #59c76e→#3fbf9a | #86e08a→#8fe8c8 | keep #9ffff0 | keep #ffd166 | keep #5cc4ff | #e9fbff→#fff0d2 | #d6f4ff→#e8f6ff | #cbe9ff→#fff0d6 | #fff7dd→#fff3c8 |
+| meadow | #82a96e→#e3c98e | #527d60→#c7a56b | #b8c78a→#f2e2b8 | #e6c789→#f6e8c6 | #a9744f→#9c7a52 | #59c76e→#3fbf9a | #86e08a→#8fe8c8 | #ffe08a→#9ffff0 | keep #ffd166 | keep #5cc4ff | #e9fbff→#fff0d2 | #d6f4ff→#e8f6ff | #cbe9ff→#fff0d6 | #fff7dd→#fff3c8 |
 | grove | #6a986b→#2f7a4c | #4f7d59→#245f3d | #a7c98a→#7f9a4a | #d9c48d→#55703f | #8e5f3f→#5c4030 | #3fbf7a→#1f9a5c | #7bef9a→#9ab84a | #a8ffe0→#b8ffd0 | #7ef0c9→#ffcf6b | #54c8ff→#2c6e58 | #e8fff6→#b9d9a0 | #d2ffe9→#cfe8c8 | #c6ffe9→#2e5a44 | #f4ffe6→#ffd68a |
 | falls | #7fa86b→#3f9a5a | #5c8759→#2c7a48 | #c6b27e→#86c97a | #e4cf98→#e9eff0 | #7d6a58→#5a4a3c | #49c9ae→#26a87c | #8ef0d2→#6fdca6 | #9fe6ff→#7fe8ee | #8fd6ff→#49d0d8 | #3fb6ff→#3aa8d8 | #e4fbff→#eafcff | #cdf0ff→#f4fbff | #c9f0ff→#d4f4ff | #f0fdff→#f6fdff |
 | peaks | #7f9270→#b3bccb | #657a63→#8f9bb4 | #b3bfa0→#d8dfea | #e8cfa0→#e6ecf5 | #6f5f9c→#58607e | #8fd6ff→#6f8fb5 | #ffb3d9→#a7c6e0 | #ffd0f4→#d6ecff | #ffb3d9→#b9d4ff | #6a6eff→#4f63c8 | #ffd6ec→#e4ebff | #f2dbff→#dfe6ff | #e4d5ff→#aab6ff | #ffe9f6→#e6efff |
@@ -83,7 +83,7 @@ Both sets at a real 1200x690 window (D3D12, `--windowed --rendering-driver d3d12
 ## The 15 standard stills, re-shot at 1200x690 on the dev tree (`docs/qa/649/stills-15/`)
 
 - 9 windowed boot stills from the game's own `--qa-build-170` boot probe (D3D12, 1200x690, 38 checks / 0 failures, 41 s, `window=(1200, 690)`): `170-01 .. 170-09` (meadow pads sign, sun wheel air, falls wide, words dusk, words night, meadow arrival, market path, market close, bridge lantern lit).
-- 2 GL title stills from `--qa-start294 --qa-tag=gl` (opengl3 / gl_compatibility, 1200x690, exit 0, 48 s): `start-picture.png`, `control.png`.
+- 2 GL title stills from `--qa-start294 --qa-tag=gl` (opengl3 / gl_compatibility, 1200x690, exit 0, 71 s): `start-picture.png`, `control.png`.
 - 4 ending stills from `qa_644_ending_stills.gd` (D3D12, 1200x690, 12 checks / 0 failures, 56 s): `644-ending-card.png`, `644-ending-star.png`, `644-ending-moss.png`, `644-ending-title.png`.
 - All 15 are dev-tree captures, not from a packed EXE (no export this turn). They are the same 15 names and set as the 11.115 seal.
 
@@ -93,7 +93,7 @@ Both sets at a real 1200x690 window (D3D12, `--windowed --rendering-driver d3d12
 |---|---|---|---|
 | boots: game `--qa-build-170` | headless | exit 0, 37 / 0, 28 s | `BUILD170_EXPORT ok=true` |
 | boots: game `--qa-build-170` | windowed 1200x690 | exit 0, 38 / 0, 41 s | `window=(1200, 690)`, 9 stills |
-| boots: GL fallback title (`--qa-start294`) | windowed 1200x690 | exit 0, 48 s | `START294 summary tag=gl first_frame_ms=35590 … mean_dt_ms=42.59` |
+| boots: GL fallback title (`--qa-start294`) | windowed 1200x690 | exit 0, 71 s | `START294 summary tag=gl first_frame_ms=35590 … mean_dt_ms=42.59` |
 | `qa_492_hit_miss_guard` (`hit_miss`) | headless | 36 / 0, exit 0 | no SCRIPT ERROR |
 | `island_hours_smoke` | headless | 290 / 0 (290 PASS lines), exit 0 | no SCRIPT ERROR |
 | `qa_third_person` | headless | 54 / 0, exit 0 | |
@@ -120,3 +120,6 @@ Both sets at a real 1200x690 window (D3D12, `--windowed --rendering-driver d3d12
 - No human play, no pad/touch hardware, no handheld FPS.
 - Judge of the look: only these stills at 1200x690 from one camera per island. The other hours (after an hourglass turn) were not shot; the air applies at every hour on the hour's own values, but no still was taken to prove it looks right at, say, Grove at night or Peaks at mist.
 - Peaks crystals stay pink; the hub floor stays green; the Words "ink-dark accents" are the dark trunks and the existing ink signs, not a new prop tint.
+- HUD, reticle and caption readability over the four re-coloured islands (grove, falls, peaks, words) is not shown by any still: the island stills and the 170 stills hide the HUD by design. It was checked on the hub ending stills and in the HUD code only (the reticle draws its own dark ink backing; no HUD code or colour changed in `d0222ce`).
+- Only the final after log and stills are saved. The one refinement round between the first and the second after-shot is not evidenced by a saved log or still.
+- These record fixes (meadow `trunk`/`crystal`, 67 changed palette values, the 71 s GL run, the two limits above) were made after the 649 audit (`8bbac23`, `docs/qa/649-audit.md`). No value in the game changed.
