@@ -13,8 +13,8 @@ G="C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stab
 rm -rf "$S"
 mkdir -p "$S/out" "$S/data" "$OUTIMG" "$EV"
 cp "$STAMP/StarlightHollow.exe" "$S/pack.exe"
-cp "$CLONE/godot/tools/qa/qa_base.gd" "$S/qa_base.gd"
-sed 's|^extends "res://tools/qa/qa_base.gd"|extends "qa_base.gd"|' "$CLONE/godot/tools/qa/qa_644_ending_stills.gd" > "$S/qa_644_ending_stills.gd"
+cp "$MAIN/godot/tools/qa/qa_base.gd" "$S/qa_base.gd"
+sed 's|^extends "res://tools/qa/qa_base.gd"|extends "qa_base.gd"|' "$MAIN/godot/tools/qa/qa_644_ending_stills.gd" > "$S/qa_644_ending_stills.gd"
 t0=$(date +%s)
 ( cd "$S" && STARLIGHT_QA_GRABBER=0 "$G" --main-pack "$(cygpath -w "$S/pack.exe")" --audio-driver Dummy --qa-no-focus-pause \
     --data-root="$(cygpath -w "$S/data")" --windowed --rendering-driver d3d12 --resolution 1200x690 --position 0,0 \

@@ -9,12 +9,16 @@ EV="$MAIN/docs/qa/644/logs"
 GODOT="C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe"
 mkdir -p "$EV"
 if [ ! -d "$CLONE/.git" ]; then
-  git clone -q -b godot-development https://github.com/kidseib/starlight-hollow.git "$CLONE" > "$EV/clone.log" 2>&1
+  git clone -q -b godot-development --no-hardlinks "$MAIN" "$CLONE" > "$EV/clone.log" 2>&1
 fi
 cd "$CLONE" || exit 1
+# The 11.112 clone ran with core.autocrlf=false; a fresh clone inherits true
+# from the global config, checks the LF .import blobs out as CRLF, and the
+# editor --import rewrites them, so the tree reads dirty. Keep the clone LF.
+git config core.autocrlf false
 {
   echo "before: $(git rev-parse HEAD) branch=$(git branch --show-current)"
-  git -c core.autocrlf=false -c core.eol=lf fetch origin godot-development 2>&1 | tail -2
+  git fetch -q origin godot-development 2>&1 | tail -2
   git checkout -f -B godot-development FETCH_HEAD 2>&1 | tail -2
   echo "after: $(git rev-parse HEAD) branch=$(git branch --show-current)"
   git status --short | head -5
@@ -22,6 +26,7 @@ cd "$CLONE" || exit 1
 git rev-parse HEAD > "$EV/gate-head.txt"
 date -u '+%Y-%m-%d %H:%M:%S UTC' > "$EV/gate-start-utc.txt"
 "$GODOT" --headless --path "$CLONE/godot" --import > "$EV/gate-import.log" 2>&1
+git checkout -f -q -- .
 git ls-files --others --exclude-standard | grep "\.uid$" | xargs -r rm -f
 grep -q "\*\.uid" .git/info/exclude 2>/dev/null || echo "*.uid" >> .git/info/exclude
 git status --short | head -10 > "$EV/gate-status-before.txt"

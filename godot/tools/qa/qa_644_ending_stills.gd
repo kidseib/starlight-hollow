@@ -3,6 +3,10 @@
 # card and the restored title. Same path as qa_643_ending (real Meadow lantern,
 # five per-zone flags, real Hollow lantern), windowed D3D12 1200x690.
 #
+# The grabs here read the viewport directly: qa_base._capture() calls
+# _ensure_playing() (dismisses the restored title) and waits 0.5 s (pushes the
+# star shot past Moss's line), so the card and title stills need their own grab.
+#
 #   <engine> --main-pack <StarlightHollow.exe> --windowed --resolution 1200x690 \
 #     --script qa_644_ending_stills.gd -- <out-dir>
 extends "res://tools/qa/qa_base.gd"
@@ -39,25 +43,41 @@ func _scenario() -> void:
 	while Time.get_ticks_msec() < deadline:
 		if not star_shot and game.story_star_lit and is_instance_valid(game.island) and game.island.id == "meadow":
 			star_shot = true
-			await _seconds(0.45)
-			await _capture("644-ending-star")
+			await _seconds(0.15)
+			await _grab("644-ending-star")
 		if not moss_shot and game.hud.caption.text == MOSS_LINE:
 			moss_shot = true
-			await _seconds(0.4)
-			await _capture("644-ending-moss")
+			await _seconds(0.25)
+			await _grab("644-ending-moss")
 		if not card_shot and game.hud.ending_card_open():
 			card_shot = true
-			await _seconds(0.5)
-			await _capture("644-ending-card")
+			await _seconds(2.2)
+			var card: PanelContainer = game.hud.ending_card
+			print("END644_STILL card panel rect=%s visible=%s children=%d" % [str(card.get_global_rect()), str(card.visible), card.get_child_count()])
+			for n in card.find_children("*", "Control", true, false):
+				var c := n as Control
+				print("END644_STILL card child %s rect=%s visible=%s mod=%s" % [c.get_class(), str(c.get_global_rect()), str(c.is_visible_in_tree()), str(c.modulate)])
+			await _grab("644-ending-card")
 		if card_shot and game.hud.start_card.visible and not game.story_ending_active and not game.entered:
 			title_shot = true
-			await _seconds(0.6)
-			await _capture("644-ending-title")
+			await _seconds(0.8)
+			await _grab("644-ending-title")
 			break
 		await physics_frame
 	_check(star_shot and moss_shot and card_shot and title_shot, "all four ending stills were taken (star=%s moss=%s card=%s title=%s)" % [str(star_shot), str(moss_shot), str(card_shot), str(title_shot)])
 	_check(game.story_ending_plays == 1 and save.story_ending_done(), "the ending played once and the save records it (plays=%d)" % game.story_ending_plays)
 	_complete()
+
+
+func _grab(name: String) -> void:
+	var png := out_dir.path_join(name + ".png")
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	var result := root.get_texture().get_image().save_png(png)
+	if result != OK:
+		push_error("Still failed: " + png)
+		errors += 1
+	print("END644_STILL shot=%s bytes=%d window=%s" % [name, FileAccess.get_file_as_bytes(png).size() if FileAccess.file_exists(png) else -1, str(DisplayServer.window_get_size())])
 
 
 func _wait_quiet(max_seconds: float) -> void:

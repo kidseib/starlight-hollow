@@ -1,0 +1,31 @@
+ERROR: FAIL: No worksheet instruction is visible at Words arrival (caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' prompt='')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:640)
+       [1] _assert_opening_quiet (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_opening_loop.gd:654)
+       [2] _scenario (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_opening_loop.gd:384)
+       [3] _seconds (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:301)
+ERROR: FAIL: The lit payoff has no frame over budget (max 38.2 ms)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_opening_loop.gd:429)
+       [2] _seconds (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:301)
+ERROR: FAIL: At payoff +5 s Honey names the next want in words
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_opening_loop.gd:446)
+       [2] _seconds (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:301)
+ERROR: FAIL: The destination is projected on screen at the first third
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_opening_loop.gd:586)
+       [2] _capture (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:629)
+ERROR: FAIL: The destination is projected on screen at the second third
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_opening_loop.gd:587)
+       [2] _capture (C:/Users/error/freebuff/build/644-probes/probes/qa_opening_loop-windowed/qa_base.gd:629)

@@ -44,9 +44,8 @@ if [ -d "$DESK/StarlightHollow-11.112-2026-12-27" ]; then
 fi
 # ally zip (32 files at the zip root)
 rm -f "$ZIP"
-( cd "$DESK/$NAME" && zip -q -r -9 "$ZIP" * )
-python3 - "$ZIP" > "$EV/zip-console.log" 2>&1 <<'PY' || true
-PY
+# zip is not in Git Bash here; 7-Zip is (same deflate layout as 11.112: files at the zip root).
+( cd "$DESK/$NAME" && "/c/Program Files/7-Zip/7z.exe" a -tzip -mx=9 -bso0 -bsp0 "$(cygpath -w "$ZIP")" * )
 SIZE=$(stat -c %s "$ZIP")
 COUNT=$(unzip -l "$ZIP" | tail -1 | awk '{print $2}')
 SHA=$(sha256sum "$ZIP" | awk '{print $1}')

@@ -1,0 +1,19 @@
+qa_644_ending_stills exit=0 sec=59 pack_sha256=a55faef70820f4eb8aad2c3255835b73a4550a9609e14652fc984596fad04e30 :: QA qa_644_ending_stills: 5 check(s), 0 failure(s), 56 s
+PROBE_BIN mode=packed engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- v
+START_WINDOW skipped=qa window=1200x690 vsync=1
+END644_STILL window=(1200, 690) renderer=forward_plus data_root=user://qa-1798455707-60256
+END644_STILL shot=644-ending-star bytes=882412 window=(1200, 690)
+END644_STILL shot=644-ending-moss bytes=845453 window=(1200, 690)
+END644_STILL card panel rect=[P: (346.0, -904.5), S: (460.0, 2471.0)] visible=true children=1
+END644_STILL card child VBoxContainer rect=[P: (368.0, -891.5), S: (416.0, 2445.0)] visible=true mod=(1.0, 1.0, 1.0, 1.0)
+END644_STILL card child Label rect=[P: (368.0, -891.5), S: (416.0, 43.0)] visible=true mod=(1.0, 1.0, 1.0, 1.0)
+END644_STILL card child Label rect=[P: (368.0, -837.5), S: (416.0, 31.0)] visible=true mod=(1.0, 1.0, 1.0, 1.0)
+END644_STILL card child Label rect=[P: (368.0, -795.5), S: (416.0, 24.0)] visible=true mod=(1.0, 1.0, 1.0, 1.0)
+END644_STILL card child Button rect=[P: (368.0, -760.5), S: (416.0, 37.0)] visible=true mod=(1.0, 1.0, 1.0, 1.0)
+END644_STILL shot=644-ending-card bytes=506734 window=(1200, 690)
+END644_STILL shot=644-ending-title bytes=664570 window=(1200, 690)
+total 2840
+-rw-r--r-- 1 error 197609 506734 Dec 28 03:02 644-ending-card.png
+-rw-r--r-- 1 error 197609 845453 Dec 28 03:02 644-ending-moss.png
+-rw-r--r-- 1 error 197609 882412 Dec 28 03:02 644-ending-star.png
+-rw-r--r-- 1 error 197609 664570 Dec 28 03:02 644-ending-title.png

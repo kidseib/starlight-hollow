@@ -1,0 +1,7 @@
+gate head: 1328e3e99d5f3e59add9451ea18e6bdb3239e203
+clone head: 1328e3e99d5f3e59add9451ea18e6bdb3239e203 branch=godot-development
+status before stamp:
+08bee72 stamp godot-alpha.11.113 for the 11.113 export (build tree only, local, not pushed)
+1328e3e 644: warm the ending star under the dark cover and print the END643 marks off the action frames
+c1b67d8 643 audit: one full suite run on dc09a74 (125 entries, 5,158 pass lines) and the trigger-frame number
+status after stamp:
