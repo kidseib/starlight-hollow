@@ -1420,6 +1420,16 @@ func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_am
 	var spec: Dictionary = ZONE_LIGHT.get(id, {})
 	if spec.is_empty() or environment == null:
 		return
+	# 651: the story's ending is the payoff and keeps the 11.115 dusk light exactly.
+	# The save records the ending before its first shot, so story_ending_done() is
+	# true while the ending plays and after it. The hub then takes nothing from the
+	# zone air: no ambient multiplier or colour mix, no fog colour or density, no
+	# sky colour, no sun colour, angle or energy. The other four zones keep their
+	# air and the five palettes are unchanged.
+	if id == "meadow" and checkpoint != null and checkpoint.story_ending_done():
+		if is_instance_valid(zone_key):
+			zone_key.visible = false
+		return
 	var hours: Array = spec.get("hours", [])
 	if not hours.is_empty() and is_instance_valid(hour) and not hours.has(hour.hour_key):
 		if is_instance_valid(zone_key):
@@ -1431,14 +1441,9 @@ func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_am
 			zone_key.visible = false
 		return
 	environment.ambient_light_color = environment.ambient_light_color.lerp(hour_ambient, float(spec.ambient_warmth))
-	# 651: once the story's ending has played, the night pull-back (IslandHour
-	# apply_hour: ending boost) owns the ambient energy and colour; the zone's
-	# ambient multiplier and mix stay off it so the ending night reads as before.
-	var ending_night: bool = checkpoint != null and checkpoint.story_ending_done()
-	if not ending_night:
-		environment.ambient_light_energy *= float(spec.ambient_energy)
-		if spec.has("ambient_color"):
-			environment.ambient_light_color = environment.ambient_light_color.lerp(AdventureContent.color(int(spec.ambient_color)), float(spec.get("ambient_mix", 0.0)))
+	environment.ambient_light_energy *= float(spec.ambient_energy)
+	if spec.has("ambient_color"):
+		environment.ambient_light_color = environment.ambient_light_color.lerp(AdventureContent.color(int(spec.ambient_color)), float(spec.get("ambient_mix", 0.0)))
 	_apply_zone_air(environment, sun, spec)
 	if float(spec.key_energy) <= 0.0:
 		if is_instance_valid(zone_key):
