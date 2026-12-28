@@ -482,8 +482,9 @@ func _scenario() -> void:
 		await _walk_to(trail, 0.9, 6.0)
 	_check(game.progress.discoveries.has("meadow-sunbeam-trail"), "The route catches the floating sunbeam")
 
-	var bud := _ground_at(0.0, 4.0)
-	arrived = await _walk_to(bud + Vector3(0, 0, 5.0), 1.6, 40.0)
+	# 641: the golden bud sits above the Star Tree at (-8, -5); the walk ends 1 m south of the trunk.
+	var bud := _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z - 1.0)
+	arrived = await _walk_to(bud + Vector3(0, 0, 1.0), 1.6, 40.0)
 	var beam: Node3D = opening.beams.get("meadow-sunbeam-root")
 	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
 	await _turn_to(bud_point, 0.06)

@@ -116,7 +116,8 @@ func _run() -> void:
         _check(game.progress.stars.has(id), "The adventure earns the campaign star for " + id)
 
     _check(game.progress.stars.size() == 5, "Normal campaign reaches all five Starberries")
-    explorer.position = Vector3(0, 0, 9.5)
+    # 641: the Star Tree and its key moved to (-8, -5); stand 4.1 m south of the trunk.
+    explorer.position = Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z + 4.1)
     await _frames(6)
     _finish_finale()
     _check(game.progress.ended and game.ending_bloom.visible, "The adventure-earned Starberries wake the final Star Tree")
