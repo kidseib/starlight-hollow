@@ -128,6 +128,12 @@ Three runs, same commit, host otherwise idle:
   repeatable frame.
 - The closing-card creation frame is 22.2-23.7 ms (1 over bar in each run);
   the title frame is 17.5-21.5 ms; after the ending is 17.4-17.9 ms.
+- The trigger frame itself (the real Hollow lantern `_pay()` plus the probe's
+  two extra relit beats, `t=+4..5 ms`): **32.48 / 33.53 / 32.95 ms** in runs
+  1/2/3, i.e. 10-11 ms over the 22.2 ms bar, repeatable. It carries the
+  existing relight effect, the lantern's own save write and the new
+  `_begin_story_ending` save write, plus the probe's two extra `relight`
+  effect calls; the 33 ms is not split further.
 - One-off outlier run 1: 171.27 ms in the baseline before the last lantern;
   run 2: 46.51 ms in the lines phase (ending +14.59 s, 0.6 s after the
   `boat_two` mark); neither repeated in the other two runs.
@@ -190,4 +196,17 @@ Three runs, same commit, host otherwise idle:
 - The old save fixtures are probe-written JSON, not saves produced by an older
   installed build.
 - The full suite was run once at the end of this turn on the audit commit
-  (section added below after it finished).
+  (`dc09a74`) — section 9.
+
+## 9. Full suite on the audit commit
+
+`powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1
+-Out build/qa/643/audit-suite`, 09:08 UTC, started on the clean tree at
+`dc09a749ddfb7ce7fb4b925d2bad14f03b29b3c1`: **SUITE PASSED**, entries 125,
+pass-lines 5,158, fail-lines 0, exit 0 (`docs/qa/643/logs/suite-audit-summary.txt`,
+`suite-audit-console.log`, `suite-audit-ending643.log`). `qa_643_ending` in the
+suite: **69 checks, 0 failures, 73 s**; the new `qa_643_audit` is not a suite
+entry. Summary `tree=dirty` is the runner's own `--import` step rewriting six
+tracked `godot/assets/models/*.import` files (empty content diff, restored with
+`git checkout --` after the run). The declared sealed-EXE reds are not suite
+entries and were not run or touched. No perf ceiling or check was changed.
