@@ -180,4 +180,41 @@ cast; its part of the ending is the hum stopping. Added to `docs/VOICE.md`
 
 ## 6. Suites
 
-(filled in §7 below from the two full runs of the suite after the fix commit)
+The 124-entry full suite is `godot/tools/qa/run_suite.sh`, read by
+`godot/tools/qa/windows/qa.ps1`; with the new `ending643` entry it has **125
+entries**. (`scripts/probes.sh` is the sealed-EXE probe list and needs an
+exported EXE; there is no export this turn, so it was not run. The declared
+sealed-EXE reds `qa_356_cove_check` 90/1 and `qa_331_stills` 24/1 are not suite
+entries here; they were neither run nor touched.) Both runs are on the fix
+commit `e7f5f71dea8537e0122a85279bb58f2a8d1d598b`:
+
+| run | started (UTC) | entries | pass lines | fail lines | exit | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| A `build/qa/643/run-a` | 06:23 | 125 | 5,158 | 0 | 0 | **SUITE PASSED** (07:10 UTC) |
+| B `build/qa/643/run-b` | 07:10 | 24 at the 100-minute cap (all `ok`, 0 `FAIL`; still running) | | | | not finished at the cap |
+
+- Run A: 125/125 entries `ok`, 0 `FAIL`; `ending643` 69 checks, 0 failures
+  (73 s). Logs: `docs/qa/643/logs/suite-a-summary.txt`, `suite-a.out`,
+  `suite-a-ending643.log`.
+- `suite-summary.txt` records `commit=e7f5f71dea8537e0122a85279bb58f2a8d1d598b`
+  and `tree=dirty`. The tracked tree was clean at e7f5f71; `git status` lists
+  only the pre-existing untracked `godot/tools/qa/qa_*.gd.uid` files and six
+  tracked `godot/assets/models/*.import` files that qa.ps1's own `--import`
+  step rewrites (empty content diff; restored with `git checkout --`).
+- Declared reds named and untouched: `qa_356_cove_check` 90/1, `qa_331_stills`
+  24/1.
+
+## 7. Handoff at the 100-minute cap
+
+- Finished, committed and pushed on `godot-development`: the ending, the
+  guard for an armed key scene, the three baked lines, the probe, the docs.
+- Suite run A (125 entries) is complete and green at `e7f5f71`.
+- Suite run B was started at 07:10 UTC on the same clean commit and was left
+  running: at the cap (07:23 UTC) it had finished 24 of 125 entries, all `ok`,
+  0 `FAIL`. Its output is `godot/build/qa/643/run-b/` (per-entry logs,
+  `suite-summary.txt` when it ends) and `godot/build/qa/643/suite-b.out`.
+  Next turn: read `godot/build/qa/643/run-b/suite-summary.txt` when the run has
+  ended and record its entries / pass-lines / fail-lines / verdict here; if the
+  process was stopped with the Desktop, rerun
+  `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/643/run-b`.
+- Nothing else is open for this piece.
