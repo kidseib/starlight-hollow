@@ -1431,9 +1431,14 @@ func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_am
 			zone_key.visible = false
 		return
 	environment.ambient_light_color = environment.ambient_light_color.lerp(hour_ambient, float(spec.ambient_warmth))
-	environment.ambient_light_energy *= float(spec.ambient_energy)
-	if spec.has("ambient_color"):
-		environment.ambient_light_color = environment.ambient_light_color.lerp(AdventureContent.color(int(spec.ambient_color)), float(spec.get("ambient_mix", 0.0)))
+	# 651: once the story's ending has played, the night pull-back (IslandHour
+	# apply_hour: ending boost) owns the ambient energy and colour; the zone's
+	# ambient multiplier and mix stay off it so the ending night reads as before.
+	var ending_night: bool = checkpoint != null and checkpoint.story_ending_done()
+	if not ending_night:
+		environment.ambient_light_energy *= float(spec.ambient_energy)
+		if spec.has("ambient_color"):
+			environment.ambient_light_color = environment.ambient_light_color.lerp(AdventureContent.color(int(spec.ambient_color)), float(spec.get("ambient_mix", 0.0)))
 	_apply_zone_air(environment, sun, spec)
 	if float(spec.key_energy) <= 0.0:
 		if is_instance_valid(zone_key):
