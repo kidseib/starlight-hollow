@@ -1,0 +1,14 @@
+ERROR: FAIL: third person helps a near miss (0.14 m band)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:311)
+       [2] _assist_band (res://tools/qa/qa_third_person.gd:435)
+       [3] _frames (res://tools/qa/qa_base.gd:295)
+ERROR: FAIL: both views help to the same offset (0.14 vs 0.96 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://tools/qa/qa_third_person.gd:319)
+       [2] _assist_band (res://tools/qa/qa_third_person.gd:435)
+       [3] _frames (res://tools/qa/qa_base.gd:295)
