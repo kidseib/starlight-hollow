@@ -426,6 +426,7 @@ func _build_pickups() -> void:
 		point.x += 0.35 if pickups.size() % 2 == 0 else -0.35
 		point = _clear_of_props(point, i)
 		point = _clear_of_portals(point, elevated, i)
+		point = _clear_of_pickups(point, i, elevated)
 		point.y = _ground_at(point.x, point.z) + (0.72 if elevated else 0.0)
 		if crouches or crouch_only:
 			point.y -= 0.45
@@ -569,6 +570,53 @@ func _open_ground(island: Node3D, cx: float, cz: float) -> bool:
 ## A pickup placed inside a portal's reach is taken and then the arch fires
 ## before the pop can finish. Slide it away from the nearest portal until the
 ## whole pickup reach is outside the 2.35 m trigger sphere.
+## 641: the Star Tree's move to (-8, -5) brought two route legs within a metre
+## of each other south-east of the trunk, and two pickups landed 1.06 m apart
+## (#4 and #16). A child took the later one on the earlier leg, and the later
+## leg then had an empty stretch (first_sixty gap 6.9 s against the 5.0 s
+## bar). A walk-in pickup is taken anywhere inside a 1.45 m circle, so two
+## pickups closer than twice that are one pickup to the child. Every pickup
+## now keeps 3.0 m from all pickups placed before it; when its own route spot
+## is too close it steps along its route (either direction, smallest step
+## first) to the first open, portal-safe spot that keeps that distance. Same
+## count, same order, same route line.
+const PICKUP_SEPARATION := 3.0
+const PICKUP_SEPARATION_STEP := 0.5
+const PICKUP_SEPARATION_MAX := 8.0
+
+
+func _clear_of_pickups(point: Vector3, index: int, elevated: bool) -> Vector3:
+	if pickups.is_empty() or _pickup_gap(point) >= PICKUP_SEPARATION:
+		return point
+	var island := get_parent() as Node3D
+	if island == null or not island.is_inside_tree():
+		return point
+	var jitter := 0.35 if pickups.size() % 2 == 0 else -0.35
+	var steps := int(round(PICKUP_SEPARATION_MAX / PICKUP_SEPARATION_STEP))
+	for step in range(1, steps + 1):
+		for sign: float in [1.0, -1.0]:
+			var cand := _along_route(index, float(step) * PICKUP_SEPARATION_STEP * sign)
+			cand.x += jitter
+			cand = _clear_of_props(cand, index)
+			cand = _clear_of_portals(cand, elevated, index)
+			if _pickup_gap(cand) < PICKUP_SEPARATION:
+				continue
+			if not _open_ground(island, cand.x, cand.z):
+				continue
+			if not _portal_safe_at(island, cand.x, cand.z, elevated):
+				continue
+			return Vector3(cand.x, _ground_at(cand.x, cand.z), cand.z)
+	return point
+
+
+func _pickup_gap(point: Vector3) -> float:
+	var best := 1.0e9
+	for item: Dictionary in pickups:
+		var base: Vector3 = item.base
+		best = minf(best, Vector2(point.x - base.x, point.z - base.z).length())
+	return best
+
+
 func _clear_of_portals(point: Vector3, elevated: bool, index: int) -> Vector3:
 	var island := get_parent() as Node3D
 	if island == null or not island.is_inside_tree():
