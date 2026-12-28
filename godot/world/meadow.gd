@@ -1617,6 +1617,25 @@ func _finish_chirp(seq: int) -> void:
 	_finish_recording()
 
 
+## 647: take the speech channel now for a reward line that must be heard on the
+## frame its act lands (the star lantern's payoff). A line that is playing is
+## stopped and dropped, not kept for replay: Honey's near line ("Carry the star
+## wick to its heart") has done its job once the wick is home. Parked behind it,
+## the payoff line started up to 4.7 s late and the next-want line fell outside
+## the five-second hand-off (qa_opening_loop). The next want is still recorded
+## right after with SpeechPolicy.waiting, so the chapter close plays whole
+## before the next chapter opens.
+func _cut_line_for(line: Array) -> void:
+	if voice.playing:
+		suppress_finish = true
+		voice.stop()
+		suppress_finish = false
+	cut_line = []
+	cut_clip = ""
+	cut_resume = -1.0
+	_record(line)
+
+
 func _finish_recording() -> void:
 	if suppress_finish:
 		return
@@ -2685,6 +2704,12 @@ func _enter_island(id: String, previous: String) -> void:
 		position_on_arrival.y = world.height_at(position_on_arrival.x, position_on_arrival.z) + 0.12
 	explorer.position = position_on_arrival
 	explorer.rotation.y = yaw
+	# 647: the arrival look is level in both views. The chase camera reads
+	# `look_pitch`, not the camera node, so without this reset the pitch from the
+	# island just left carried through the arch: the arrival view kept looking at
+	# the sky and the sky lantern (the opening destination, 22 degrees up from the
+	# arrival spot) projected 1-3 px under the bottom edge (qa_opening_loop).
+	explorer.look_pitch = 0.0
 	explorer.camera.rotation.x = -0.02
 	explorer.velocity = Vector3.ZERO
 	spawn = explorer.global_transform

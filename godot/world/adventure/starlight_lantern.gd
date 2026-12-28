@@ -751,7 +751,10 @@ func _light_lantern() -> void:
 	# 637: split the `line` stretch so its cost is named instead of guessed:
 	# the two _record calls, the hand-off, the parse and the park print.
 	var perf_record_start := Time.get_ticks_usec()
-	game._record(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
+	# 647: the payoff line takes the channel at the wick's landing instead of
+	# parking behind Honey's near line, so the next-want line queued behind it
+	# lands inside the five-second hand-off.
+	game._cut_line_for(["opening-lantern-lit", "The Starlight Lantern is awake! Its light can reach all the way home."])
 	var perf_record_one := Time.get_ticks_usec()
 	game._record(SpeechPolicy.waiting(["opening-lantern-next", "I wonder who lit the other return lanterns. Let's go find them."]))
 	var perf_record_two := Time.get_ticks_usec()
