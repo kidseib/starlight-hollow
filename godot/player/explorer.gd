@@ -1209,48 +1209,68 @@ func _physics_process(delta: float) -> void:
 		_resolve_camera_collision(delta, eye_height)
 	else:
 		_update_chase_camera(delta)
+	var cam_col: Object = null
+	var cam_hit_front := false
+	var cam_hit_pos := Vector3.ZERO
 	if third_person:
 		# 647c: the third-person shot ray starts at the child's head, not at the
 		# chase camera. A ray from the camera picked up zap targets between the
 		# camera and the child (a FunPass orb behind her back) as the target, and
-		# it switched the near-miss help off for the target she aims at. The ray
-		# goes from her head to the point the reticle is on (the camera centre
-		# ray, same mask and reach as before), so the reticle still reports what
-		# the player sees; a centre-ray hit behind her head is no target at all.
+		# it switched the near-miss help off for the target she aims at.
+		# 647d: the shot's answer follows the reticle dot. The camera centre ray
+		# (same mask and reach as before) says what the reticle is on. When that is
+		# a surface in front of her head, the shot ray runs from her head to that
+		# hit point (0.15 m past it so the surface is crossed from this angle
+		# too) and may only report that same body: anything else in the way (a box
+		# beside or above the dot that the ray sweeps through) is not taken, the
+		# shot misses and reads as blocked. When the centre ray hits nothing or
+		# only a target behind her head, the shot ray is a 1 cm ray from her head
+		# and hits nothing. A surface under the dot that is not a zap target and
+		# is nearer than the look focus marks the shot blocked. A near miss is
+		# left to the near-miss help, the same cone along her look that first
+		# person uses.
 		var head_now := global_position + Vector3(0, 1.45, 0)
 		var cam_fwd := -camera.global_basis.z
 		var past_head := maxf((head_now - camera.global_position).dot(cam_fwd), 0.0) + AIM_PAST_HEAD
 		var reticle_end := camera.global_position + cam_fwd * (past_head + AIM_REACH)
-		var aim_at_point := head_now + cam_fwd * reticle_end.distance_to(head_now)
-		var aimed_at_hit := false
+		var shot_dir := _look_dir()
+		var shot_len := 0.01
 		var cam_hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(camera.global_position, reticle_end, aim.collision_mask, [get_rid()]))
 		if not cam_hit.is_empty():
 			var hit_pos: Vector3 = cam_hit.position
 			if (hit_pos - head_now).dot(_look_dir()) > 0.0:
-				aim_at_point = hit_pos
-				aimed_at_hit = true
-		var shot := aim_at_point - head_now
-		# A hit point sits on the surface: the ray runs 0.15 m past it so the
-		# same surface is crossed and reported from this angle too.
-		var shot_len := maxf(shot.length() + (0.15 if aimed_at_hit else 0.0), 0.01)
+				cam_hit_front = true
+				cam_hit_pos = hit_pos
+				cam_col = cam_hit.collider
+				shot_dir = hit_pos - head_now
+				shot_len = maxf(shot_dir.length() + 0.15, 0.01)
 		aim.global_position = head_now
-		aim.global_basis = Basis.looking_at(shot / shot_len, Vector3.UP)
+		aim.global_basis = Basis.looking_at(shot_dir.normalized(), Vector3.UP)
 		aim.target_position = Vector3(0, 0, -shot_len)
 	else:
 		aim.position = Vector3.ZERO
 		aim.rotation = Vector3.ZERO
 		aim.target_position = Vector3(0, 0, -AIM_REACH)
 	aim.force_raycast_update()
+	var head_blocked := false
+	if third_person and aim.is_colliding() and aim.get_collider() != cam_col:
+		# 647d: the ray from her head may only report the body the dot is on.
+		# Something else in its way (a box beside or above the dot that the ray
+		# sweeps through) is not taken: the shot misses and reads as blocked.
+		aim.global_basis = Basis.looking_at(_look_dir(), Vector3.UP)
+		aim.target_position = Vector3(0, 0, -0.01)
+		aim.force_raycast_update()
+		head_blocked = true
 	var target := aim.get_collider() as ZapTarget
 	aim_hit_valid = aim.is_colliding()
 	aim_point = aim.get_collision_point() if aim_hit_valid else aim.to_global(aim.target_position)
-	aim_blocked = false
-	if third_person and aim_hit_valid and target == null:
+	aim_blocked = head_blocked
+	if third_person and cam_hit_front and cam_col is not ZapTarget:
 		var look_now := _look_dir()
 		var head_at := global_position + Vector3(0, 1.45, 0)
 		var focus_along := (aim_focus_point - head_at).dot(look_now)
-		var hit_along := (aim_point - head_at).dot(look_now)
+		var hit_along := (cam_hit_pos - head_at).dot(look_now)
 		if hit_along < focus_along - 0.05:
 			aim_blocked = true
 	# 553: when the pill names the click ("Click  plant the Star Seed"), the aim

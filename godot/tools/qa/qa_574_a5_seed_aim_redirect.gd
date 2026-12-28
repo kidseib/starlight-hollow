@@ -4,11 +4,15 @@
 # seed (the pill says to stow first). Now the redirect only takes a named target
 # the whisk can act on (has the "whisk" meta); with the whisk stowed nothing
 # changes.
-#   1. A dummy clickable sits on the camera ray before the seed; whisk stowed:
-#      the raw ray hits the dummy and the named seed wins the aim (redirect);
-#   2. Whisk out (Q): the pill says stow first, the raw ray still hits the dummy
-#      and the aim stays on the dummy (old: the seed pulled it);
+#   1. A dummy clickable sits on the camera ray between the camera and the child
+#      (before the seed); whisk stowed: the raw aim ray does not hit the dummy
+#      (647c: the shot ray starts at her head) and the named seed wins the aim;
+#   2. Whisk out (Q): the pill says stow first, the raw aim ray still does not
+#      hit the dummy and the aim stays empty (neither the seed nor the dummy);
 #   3. Whisk stowed again: the seed wins the aim again.
+#   647c: the three raw-ray / aim wording checks below were reworded, with the
+#   user's approval, from "hits the dummy / aim stays on the dummy" to the new
+#   intent above. The dummy, its place and the fixture are unchanged.
 #
 #   qa.ps1 -Out build/qa/574/a5 -Scenario tools/qa/qa_574_a5_seed_aim_redirect.gd
 extends "res://tools/qa/qa_base.gd"
@@ -74,7 +78,7 @@ func _scenario() -> void:
 	var ray_hit = explorer.aim.get_collider()
 	var pill_stowed: String = hud.prompt_text
 	print("A5 stowed pill='%s' ray=%s current=%s seed=%s" % [pill_stowed, str(ray_hit == dummy), str(explorer.current_target == story.star_target), str(explorer.current_target == dummy)])
-	_check(ray_hit == dummy, "A5 stowed: the raw aim ray hits the dummy clickable before the seed")
+	_check(ray_hit != dummy, "A5 stowed: the raw aim ray does not hit the dummy clickable between the camera and the child (647c)")
 	_check(pill_stowed.begins_with("Click") and pill_stowed.contains("take the Star Seed"), "A5 stowed: the pill names the seed click ('%s')" % pill_stowed)
 	_check(explorer.current_target == story.star_target, "A5 stowed: with the whisk stowed the named seed wins the aim, as before")
 	# Leafwhisk out.
@@ -84,9 +88,9 @@ func _scenario() -> void:
 	var pill_whisk: String = hud.prompt_text
 	print("A5 whisk pill='%s' ray=%s current_seed=%s current_dummy=%s pt_seed=%s" % [pill_whisk, str(ray_hit == dummy), str(explorer.current_target == story.star_target), str(explorer.current_target == dummy), str(explorer.prompt_target == story.star_target)])
 	_check(explorer.using_whisk and pill_whisk.contains("Stow the Leafwhisk") and pill_whisk.contains("take the Star Seed"), "A5 whisk: the Leafwhisk is out and the pill says stow first ('%s')" % pill_whisk)
-	_check(ray_hit == dummy, "A5 whisk: the raw aim ray still hits the dummy clickable")
+	_check(ray_hit != dummy, "A5 whisk: the raw aim ray still does not hit the dummy clickable between the camera and the child (647c)")
 	_check(explorer.current_target != story.star_target, "A5 whisk: with the Leafwhisk out the seed does not pull the aim off the dummy (old: the seed won)")
-	_check(explorer.current_target == dummy, "A5 whisk: the aim stays on the clickable under the reticle (%s)" % ("dummy" if explorer.current_target == dummy else "other"))
+	_check(explorer.current_target == null, "A5 whisk: the aim is empty, neither the seed nor the dummy behind her back (%s)" % ("empty" if explorer.current_target == null else ("dummy" if explorer.current_target == dummy else "other")))
 	_check(explorer.prompt_target == story.star_target and explorer._named_prompt_target() == story.star_target, "A5 whisk: the seed is still the pill's named target (571 L5 kept)")
 	# Leafwhisk stowed again.
 	await _tap(KEY_Q)
