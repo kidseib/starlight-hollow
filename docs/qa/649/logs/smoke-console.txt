@@ -1,0 +1,11 @@
+headless qa_492_hit_miss_guard exit=0 sec=6 stderr_errors=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless island_hours_smoke exit=0 sec=30 stderr_errors=0 :: Island hours smoke: 0 failure(s)
+headless qa_third_person exit=0 sec=34 stderr_errors=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+boot-headless exit=0 sec=28 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:\Users\error\AppData\Local\Temp\649-run\boot-headless
+boot-window exit=0 sec=41 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-01-meadow-pads-sign.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-02-meadow-sun-wheel-air.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-03-falls-wide.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-04-words-dusk.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-05-words-night.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-06-meadow-arrival.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-07-market-path.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-08-market-close.png", "C:\\Users\\error\\freebuff\\projects\\StarlightHollow\\docs\\qa\\649\\stills-15/170-09-bridge-lantern-lit.png"] out=C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\649\stills-15
+boot-window window: window=(1200, 690) START_WINDOW skipped=runner sized it window=1200x690 project=(1280, 720)
+boot-gl exit=0 sec=71 :: START294 summary tag=gl first_frame_ms=58332 enter_ms=58437 control_ms=61816 veil_ms=3372 frames=786 mean_dt_ms=72.68 worst_dt_ms=45077.43 lum_frames=0 near_black=0 first_lum_ms=-1 first_lit_ms=-1 fir
+boot-gl stills: gl-dt.csv 
+ending-stills exit=0 sec=60 :: QA qa_644_ending_stills: 12 check(s), 0 failure(s), 56 s
+windowed qa_opening_loop exit=1 sec=130 START_WINDOW skipped=qa window=1200x690 vsync=1 :: QA qa_opening_loop: 37 check(s), 1 failure(s), 126 s
+windowed qa_third_person exit=0 sec=50 START_WINDOW skipped=qa window=1200x690 vsync=1 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s

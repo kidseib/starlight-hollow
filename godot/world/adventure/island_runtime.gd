@@ -146,18 +146,103 @@ const ZONE_LANTERNS := {
 ## multiplier on the hour's own value, `ambient_warmth` is how far the colour
 ## comes back from the cool fill, and the key never casts: the project keeps
 ## directional shadow maps off.
+##
+## 649 (the colour pass): the same block now carries each place's own air. Every
+## zone lerps the shared hour's fog colour, ambient colour, sky colours and sun
+## colour toward its own palette, and may scale the ambient, the sun and the fog
+## density (clamped to the look ceiling), so each island reads as its own place
+## the moment it loads. The hero, the Star Tree and the lanterns keep their own
+## materials and are not touched here. Numbers are in the 649 record.
+##   ambient_energy   multiplier on the hour's ambient energy (existing)
+##   ambient_warmth   lerp back from the cool fill toward the hour's ambient (existing)
+##   ambient_color, ambient_mix   lerp the ambient toward the zone colour
+##   fog_color, fog_mix           lerp the fog light colour toward the zone colour
+##   fog_density_mul              multiplier on the fog density, clamped to the ceiling
+##   sky_top, sky_horizon, sky_mix  lerp the sky colours toward the zone's
+##   sun_color, sun_mix           lerp the sun light colour toward the zone's
+##   sun_energy_mul               multiplier on the hour's sun energy
+##   sun_angle                    [pitch, yaw] the sun is moved to (and the fill follows)
+##   key_energy, key_color, key_pitch, key_swing  the optional zone key (off at 0)
 const ZONE_LIGHT := {
-	"words": {
-		"ambient_energy": 0.40,
-		"ambient_warmth": 0.85,
+	"meadow": {
+		"ambient_energy": 1.08,
+		"ambient_warmth": 0.0,
+		"ambient_color": 0xfff0d6,
+		"ambient_mix": 0.60,
+		"fog_color": 0xe8f6ff,
+		"fog_mix": 0.60,
+		"sky_top": 0x4aa6e0,
+		"sky_horizon": 0xffedc4,
+		"sky_mix": 0.70,
+		"sun_color": 0xffeeae,
+		"sun_mix": 0.70,
+		"sun_energy_mul": 1.12,
 		"key_energy": 0.0,
-		"key_color": 0xffb877,
-		"key_pitch": -24.0,
-		"key_swing": 55.0,
-		# Only the zone's own authored hour. A child can turn the hourglass, and
-		# dawn or noon should keep the shared light every other zone gets; this
-		# override exists to give dusk back the shadow side the fill took from it.
-		"hours": ["dusk"],
+	},
+	"grove": {
+		"ambient_energy": 0.62,
+		"ambient_warmth": 0.55,
+		"ambient_color": 0x2e5a44,
+		"ambient_mix": 0.60,
+		"fog_color": 0xcfe8c8,
+		"fog_mix": 0.60,
+		"fog_density_mul": 1.25,
+		"sky_top": 0x2c6e58,
+		"sky_horizon": 0xb9d9a0,
+		"sky_mix": 0.72,
+		"sun_color": 0xffd68a,
+		"sun_mix": 0.70,
+		"sun_energy_mul": 0.82,
+		"sun_angle": [-38.0, -22.0],
+		"key_energy": 0.0,
+	},
+	"falls": {
+		"ambient_energy": 1.15,
+		"ambient_warmth": 0.0,
+		"ambient_color": 0xd4f4ff,
+		"ambient_mix": 0.45,
+		"fog_color": 0xf4fbff,
+		"fog_mix": 0.80,
+		"sky_top": 0x2fa6d6,
+		"sky_horizon": 0xeafcff,
+		"sky_mix": 0.72,
+		"sun_color": 0xf6fdff,
+		"sun_mix": 0.60,
+		"sun_energy_mul": 1.12,
+		"sun_angle": [-34.0, -100.0],
+		"key_energy": 0.0,
+	},
+	"peaks": {
+		"ambient_energy": 1.15,
+		"ambient_warmth": 0.0,
+		"ambient_color": 0x9fabff,
+		"ambient_mix": 0.80,
+		"fog_color": 0xdfe6ff,
+		"fog_mix": 0.80,
+		"sky_top": 0x4f63c8,
+		"sky_horizon": 0xe4ebff,
+		"sky_mix": 0.78,
+		"sun_color": 0xe6efff,
+		"sun_mix": 0.80,
+		"sun_energy_mul": 0.86,
+		"sun_angle": [-42.0, -35.0],
+		"key_energy": 0.0,
+	},
+	"words": {
+		"ambient_energy": 1.60,
+		"ambient_warmth": 0.95,
+		"ambient_color": 0xffe2b0,
+		"ambient_mix": 0.55,
+		"fog_color": 0xffe9c4,
+		"fog_mix": 0.70,
+		"sky_top": 0xb07840,
+		"sky_horizon": 0xfff4dc,
+		"sky_mix": 0.80,
+		"sun_color": 0xffd489,
+		"sun_mix": 0.85,
+		"sun_energy_mul": 1.45,
+		"sun_angle": [-24.0, -28.0],
+		"key_energy": 0.0,
 	},
 }
 var zone_key: DirectionalLight3D = null
@@ -1347,6 +1432,9 @@ func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_am
 		return
 	environment.ambient_light_color = environment.ambient_light_color.lerp(hour_ambient, float(spec.ambient_warmth))
 	environment.ambient_light_energy *= float(spec.ambient_energy)
+	if spec.has("ambient_color"):
+		environment.ambient_light_color = environment.ambient_light_color.lerp(AdventureContent.color(int(spec.ambient_color)), float(spec.get("ambient_mix", 0.0)))
+	_apply_zone_air(environment, sun, spec)
 	if float(spec.key_energy) <= 0.0:
 		if is_instance_valid(zone_key):
 			zone_key.visible = false
@@ -1371,6 +1459,43 @@ func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_am
 	print("ZONE_LIGHT zone=%s ambient=%.3f warmth=%.2f key=%.2f pitch=%.0f yaw=%.0f" % [
 		id, environment.ambient_light_energy, float(spec.ambient_warmth), zone_key.light_energy,
 		zone_key.rotation_degrees.x, zone_key.rotation_degrees.y,
+	])
+
+
+## 649: the colour half of the zone's air. Fog colour, sky colours and the sun
+## colour are lerped toward the zone's own colours after the hour has set them,
+## so an hourglass turn still moves the light while the place keeps its hue. The
+## fog density never goes above the shared look ceiling.
+func _apply_zone_air(environment: Environment, sun: DirectionalLight3D, spec: Dictionary) -> void:
+	if spec.has("fog_color"):
+		environment.fog_light_color = environment.fog_light_color.lerp(AdventureContent.color(int(spec.fog_color)), float(spec.get("fog_mix", 0.0)))
+	if spec.has("fog_density_mul"):
+		environment.fog_density = minf(environment.fog_density * float(spec.fog_density_mul), RenderStyle.fog_ceiling_for())
+	var sky: ProceduralSkyMaterial = null
+	if environment.sky:
+		sky = environment.sky.sky_material as ProceduralSkyMaterial
+	if sky != null and spec.has("sky_top"):
+		var mix := float(spec.get("sky_mix", 0.0))
+		sky.sky_top_color = sky.sky_top_color.lerp(AdventureContent.color(int(spec.sky_top)), mix)
+		if spec.has("sky_horizon"):
+			sky.sky_horizon_color = sky.sky_horizon_color.lerp(AdventureContent.color(int(spec.sky_horizon)), mix)
+			sky.ground_horizon_color = sky.sky_horizon_color.darkened(0.07)
+	if sun != null:
+		if spec.has("sun_color"):
+			sun.light_color = sun.light_color.lerp(AdventureContent.color(int(spec.sun_color)), float(spec.get("sun_mix", 0.0)))
+		if spec.has("sun_energy_mul"):
+			sun.light_energy *= float(spec.sun_energy_mul)
+		if spec.has("sun_angle"):
+			var angle: Array = spec.sun_angle
+			sun.rotation_degrees = Vector3(float(angle[0]), float(angle[1]), 0.0)
+			RenderStyle.apply_fill(sun.get_parent().get_node_or_null("SkyFill") as DirectionalLight3D, sun)
+	print("ZONE_AIR zone=%s fog=%s fog_density=%.6f ambient=%s ambient_e=%.3f sky_top=%s sky_horizon=%s sun=%s sun_e=%.2f sun_rot=(%.0f, %.0f)" % [
+		id, environment.fog_light_color.to_html(false), environment.fog_density,
+		environment.ambient_light_color.to_html(false), environment.ambient_light_energy,
+		sky.sky_top_color.to_html(false) if sky != null else "-",
+		sky.sky_horizon_color.to_html(false) if sky != null else "-",
+		sun.light_color.to_html(false) if sun != null else "-", sun.light_energy if sun != null else 0.0,
+		sun.rotation_degrees.x if sun != null else 0.0, sun.rotation_degrees.y if sun != null else 0.0,
 	])
 
 

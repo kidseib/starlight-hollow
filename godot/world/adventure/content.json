@@ -355,19 +355,19 @@
       "radius": 60,
       "palette": {
         "skyTop": 6079743,
-        "skyBottom": 15334399,
-        "fog": 14087423,
-        "grassA": 8563054,
-        "grassB": 5406048,
-        "grassC": 12109706,
-        "edge": 15124361,
-        "trunk": 11105359,
-        "leaf": 5883758,
-        "leafAlt": 8839306,
-        "crystal": 16769162,
+        "skyBottom": 16773330,
+        "fog": 15267583,
+        "grassA": 14928270,
+        "grassB": 13084011,
+        "grassC": 15917752,
+        "edge": 16181446,
+        "trunk": 10254930,
+        "leaf": 4177818,
+        "leafAlt": 9431240,
+        "crystal": 10485744,
         "accent": 16765286,
-        "sun": 16775133,
-        "ambient": 13363711
+        "sun": 16774088,
+        "ambient": 16773334
       },
       "spawn": [
         0,
@@ -563,10 +563,10 @@
           "to": "words",
           "at": [
             26,
-            -0.853691406250,
+            -0.85369140625,
             2
           ],
-          "yaw": -1.6475682180646746,
+          "yaw": -1.6475682180646747,
           "title": "Storysong Glade",
           "color": 16761963,
           "needs": ""
@@ -579,8 +579,10 @@
             2.23
           ],
           "yaw": 1.647548,
-          
-          "sign_shift": [-4.6, 0],
+          "sign_shift": [
+            -4.6,
+            0
+          ],
           "title": "Pebblecount Cove",
           "color": 6283456,
           "needs": ""
@@ -710,9 +712,9 @@
             "kind": "bud",
             "rise": 16.2,
             "at": [
-              -8.0,
+              -8,
               0,
-              -5.0
+              -5
             ]
           }
         ],
@@ -945,20 +947,20 @@
       "hour_start": "green-noon",
       "radius": 58,
       "palette": {
-        "skyTop": 5556479,
-        "skyBottom": 15269878,
-        "fog": 13828073,
-        "grassA": 6985835,
-        "grassB": 5209433,
-        "grassC": 10996106,
-        "edge": 14271629,
-        "trunk": 9330495,
-        "leaf": 4177786,
-        "leafAlt": 8122266,
-        "crystal": 11075552,
-        "accent": 8319177,
-        "sun": 16056294,
-        "ambient": 13041641
+        "skyTop": 2911832,
+        "skyBottom": 12179872,
+        "fog": 13625544,
+        "grassA": 3111500,
+        "grassB": 2383677,
+        "grassC": 8362570,
+        "edge": 5599295,
+        "trunk": 6045744,
+        "leaf": 2071132,
+        "leafAlt": 10139722,
+        "crystal": 12124112,
+        "accent": 16764779,
+        "sun": 16766602,
+        "ambient": 3037764
       },
       "spawn": [
         0,
@@ -1707,30 +1709,30 @@
       "name": "Tallybrook Falls",
       "hour_start": "mist",
       "hour_at": [
-        7.0,
-        0.0,
-        27.0
+        7,
+        0,
+        27
       ],
       "radius": 58,
       "palette": {
-        "skyTop": 4175615,
-        "skyBottom": 15006719,
-        "fog": 13496575,
-        "grassA": 8366187,
-        "grassB": 6063961,
-        "grassC": 13021822,
-        "edge": 14995352,
+        "skyTop": 3844312,
+        "skyBottom": 15400191,
+        "fog": 16055295,
+        "grassA": 4168282,
+        "grassB": 2914888,
+        "grassC": 8833402,
+        "edge": 15331312,
         "scree": 0.44,
         "runoff": 0.34,
         "runoffX": 0.45,
         "runoffZ": 0.89,
-        "trunk": 8219224,
-        "leaf": 4835758,
-        "leafAlt": 9367762,
-        "crystal": 10479359,
-        "accent": 9426687,
-        "sun": 15793663,
-        "ambient": 13234431
+        "trunk": 5917244,
+        "leaf": 2533500,
+        "leafAlt": 7330982,
+        "crystal": 8382702,
+        "accent": 4837592,
+        "sun": 16186879,
+        "ambient": 13956351
       },
       "spawn": [
         0,
@@ -2912,20 +2914,20 @@
       "hour_start": "golden",
       "radius": 58,
       "palette": {
-        "skyTop": 6975231,
-        "skyBottom": 16766700,
-        "fog": 15916031,
-        "grassA": 8360560,
-        "grassB": 6650467,
-        "grassC": 11780000,
-        "edge": 15257504,
-        "trunk": 7298972,
-        "leaf": 9426687,
-        "leafAlt": 16757721,
-        "crystal": 16765172,
-        "accent": 16757721,
-        "sun": 16771574,
-        "ambient": 14996991
+        "skyTop": 5202888,
+        "skyBottom": 15002623,
+        "fog": 14673663,
+        "grassA": 11779275,
+        "grassB": 9411508,
+        "grassC": 14213098,
+        "edge": 15133941,
+        "trunk": 5791870,
+        "leaf": 7311285,
+        "leafAlt": 10995424,
+        "crystal": 14085375,
+        "accent": 12178687,
+        "sun": 15134719,
+        "ambient": 11187967
       },
       "spawn": [
         0,
@@ -3626,20 +3628,20 @@
       "hour_start": "dusk",
       "radius": 58,
       "palette": {
-        "skyTop": 16757881,
-        "skyBottom": 16774108,
-        "fog": 16771535,
-        "grassA": 10202730,
-        "grassB": 7703634,
-        "grassC": 13223820,
-        "edge": 15319178,
-        "trunk": 11105359,
-        "leaf": 16751222,
-        "leafAlt": 16761999,
+        "skyTop": 11565120,
+        "skyBottom": 16774364,
+        "fog": 16771524,
+        "grassA": 14270602,
+        "grassB": 12098146,
+        "grassC": 15720636,
+        "edge": 15918792,
+        "trunk": 4863528,
+        "leaf": 14262858,
+        "leafAlt": 15779960,
         "crystal": 16769162,
-        "accent": 16761963,
-        "sun": 16773583,
-        "ambient": 16770761
+        "accent": 16757575,
+        "sun": 16766089,
+        "ambient": 16769712
       },
       "spawn": [
         0,
@@ -7043,7 +7045,7 @@
         -1.663897835429004,
         31
       ],
-      "spawn_yaw": 0.0,
+      "spawn_yaw": 0,
       "center": [
         0,
         -0.3348650021801792,
