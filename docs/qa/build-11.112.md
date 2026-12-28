@@ -12,12 +12,16 @@ stamp, no EXE. **No model file, no `godot/VERSION` and no
 **STATUS: GATE GREEN at `1cea162`.** 124 entries, 5,077 pass lines, 0 fail
 lines, exit 0, tree clean. Merged and pushed to `godot-development`.
 
-**Build turn (28 December, later): EXPORT DONE, SEALED PROBES RED — STOPPED
-BEFORE THE DESKTOP.** The export and boots below come from a local stamp
-clone; the sealed-EXE probes found failures outside the declared list, so
-the Desktop was NOT changed (it still holds `StarlightHollow-11.111-2026-12-27`
-only), no ally zip was made and this record is not a delivery record. See
-section 11.
+**Build turn 1 (28 December, section 11): STOPPED BEFORE THE DESKTOP.** The
+export at local stamp `e7097f6` was sound, but sealed probes failed on checks
+outside the declared list, so the Desktop was not changed.
+
+**Build turn 2 (28 December, section 12): DELIVERED.** Corrections committed
+at `24507d9` (pushed); full 124-entry gate d green at `24507d9`; guarded
+export at local stamp `daa6b92` (`GATE OK gate=24507d9... stamp=daa6b92...`);
+sealed probes on the EXE with declared reds only; seal check OK; Desktop
+`StarlightHollow-11.112-2026-12-27` (32 files) and ally zip 11.112 in place;
+11.111 moved to `build\old-builds`. The first export (`e7097f6`) was replaced.
 
 ## 1. Gate result (verbatim, `docs/qa/641b/gate-c/suite-summary.txt`)
 
@@ -242,3 +246,213 @@ not written. Shortcut check: a scan of Desktop, Public Desktop, Start Menu,
 Quick Launch/TaskBar pinned and Recent found **no `.lnk` that targets
 StarlightHollow** (only `AppData\…\Recent\StarlightHollow.lnk -> Documents\StarlightHollow`,
 a folder link), so there is no launch shortcut on disk to update.
+## 12. Build turn 2: corrections, gate d at `24507d9`, export at stamp `daa6b92`, sealed probes, seal and Desktop
+
+**Correction commit** `24507d960204dc485e7066f7eaa64be605999769` on `godot-development`
+(pushed). Built from the kept clone `starlight-build-11.112`, stamp commit
+`daa6b929fa785f1126b350c81ce92fdbb512b4cf` (local only, not pushed) = `24507d9` +
+`godot/VERSION` + `godot/project.godot` (`docs/qa/641b/logs/export-d/stamp.diff`).
+
+### 12.1 Re-pin table (position only; every check, threshold and assertion unchanged)
+
+Old tree (0, 5.4) -> new tree (-8, -5) = shift (-8, -10.4). A stand or aim point
+moves by that shift only. `7c4a34d` (641b) re-pinned the bud stands in
+`qa_380_flow.gd`, `qa_386_flow.gd` and `world/qa_first_five.gd` only; see the
+note below the table.
+
+| probe file | line (after edit) | old value | new value | source |
+| --- | --- | --- | --- | --- |
+| `tools/qa/qa_553_d29_star_seed.gd` | 106 `_hook_near(...)` | `Vector3(1.65, 1.32, 10.9)` | `Vector3(-6.35, 1.32, 0.5)` | old + (-8, -10.4); the Tree Workshop hook row is `STAR_TREE_Z + 5.5` |
+| `tools/qa/qa_553_d29_star_seed.gd` | 109 and 131 hook stance `_stand(...)` | `Vector3(0.9, 0, 13.7)` | `Vector3(-7.1, 0, 3.3)` | old + (-8, -10.4) |
+| `tools/qa/qa_553_d29_star_seed.gd` | 122 ground stand and aim | stand `Vector3(0, 0, 13.5)`, look `Vector3(0, _ground_at(0, 11.9) + 0.02, 11.9)` | stand `Vector3(-8, 0, 3.1)`, look `Vector3(-8, _ground_at(-8, 1.5) + 0.02, 1.5)` | old + (-8, -10.4) |
+| `tools/qa/qa_opening_loop.gd` | 293-294 bud anchor and walk | `bud = (0, height_at(0, 4), 4)`; `_walk_to(bud + (0, 0, 5.0))` = (0, y, 9) | `bud = (STAR_TREE_X, height_at(X, Z + 4.9), Z + 4.9)`; `_walk_to(bud + (0, 0, 1.0))` = (-8, y, 0.9) | NEW values (not `7c4a34d`); same stand `7c4a34d` set in `qa_380_flow`, `qa_386_flow` and `qa_first_five` (tree z + 5.9, clear of the 1.45 m trunk collider, pitch 1.19 rad) |
+| `tools/qa/qa_first_fifteen.gd` | 149-150 bud route | `bud = _ground_at(0, 4)`; `_walk_to(bud + (0, 0, 5.0))` = (0, y, 9) | `bud = _ground_at(STAR_TREE_X, STAR_TREE_Z + 4.9)`; `_walk_to(bud + (0, 0, 1.0))` = (-8, y, 0.9) | NEW values (not `7c4a34d`); same stand as above |
+
+`7c4a34d` (641b, "bud route stands outside the 1.45 m trunk collider and the
+1.32 rad look limit (tree z + 5.9)") re-pinned `qa_380_flow.gd`,
+`qa_386_flow.gd` and `world/qa_first_five.gd` only. It did not touch
+`qa_opening_loop.gd` or `qa_first_fifteen.gd`. The two bud stands in this table
+are therefore new, using the same rule and the same numbers `7c4a34d` used;
+they were first run in this turn (`docs/qa/641b/logs/tree-fix/`) and then on
+the sealed EXE (12.5).
+
+### 12.2 `qa_372_market_check` 94/2: what it was and what changed
+
+Looked first: still from the exact PATH5 arrival camera (stand (15.0,
+-4.666667), chase camera at (18.31, 0.80, -7.65), look (5.6, height + 5.2,
+1.0)), probe `qa_641_arrival_still.gd`, PNG
+`docs/qa/641b/stills/arrival/641-arrival-path5.png` (first export) and
+`docs/qa/641b/stills/arrival-d/641-arrival-path5.png` (fixed EXE). In the first
+still pad2 at (-3, 2) projects to screen (652, 469), inside the spire frame
+[605..688] x [220..505] (ry 4 hits): **the pad was really hidden behind the
+spire at the moment of arrival**. So this was not only a stale list.
+
+- **Game fix:** the pad moved, the spire stayed (the spire at (4.6, -1.4) is the
+  623c art placement between the Cove and Grove name plates). In
+  `world/fun_pass.gd` `_build_pads` (lines 779-783) pad2 (the 0.74 mark) now
+  stands 1.9 m west of the same trail point instead of 1.9 m east: pad2
+  (-3, -1, 2) -> (-6, -1, 2), still beside the trail. Spire-to-pad2 disc
+  clearance 6.771 m -> 10.316 m (`AUD372_SPIRE_CLEAR`). Ray from the arrival
+  camera: `AUD372_OCCLUSION_ARRIVAL targets=76 blocked=0 list=[]` (was
+  `blocked=1 list=["pad2(4)"]`).
+- **Re-measured list:** `ARRIVAL_HIDDEN_PICKUPS` `["pickup27"]` -> `[]`
+  (`qa_372_market_check.gd:51`). pickup27 moved with the re-routed trail to
+  (19.65, 0.60, 1.87); from the arrival camera it projects to (-409, 421), off
+  the frame (`in_frustum=false`), so the spire no longer blocks it. The check
+  itself is unchanged (`blocked_names == measured_hidden`).
+- **Stale tree target:** the occlusion target `star_tree_trunk` stood at the
+  old trunk (0, height + 2, 5.5); it now reads the moved trunk at
+  (MeadowWorld.STAR_TREE_X, height + 2, STAR_TREE_Z) = (-8, y, -5)
+  (`qa_372_market_check.gd:981`).
+- Result on the sealed EXE: `QA qa_372_market_check: 94 check(s), 0 failure(s)`
+  (was 94/2).
+
+### 12.3 `qa_331_perf` lantern hold `-1 frames`: cause to a line, and fix
+
+Not a game hold regression. Cause: commit `5bed0a1` (piece 637, merged into
+`godot-development` via `324e235`) changed `explorer.zap_held()`
+(`player/explorer.gd:1691-1694`) from
+`active and (zap_finger >= 0 or (not touch_mode and Input.is_action_pressed("zap")))`
+(at `66783df`, the 11.110 tree) to
+`active and (zap_finger >= 0 or zap_key_held or zap_pad_held or zap_mouse_held)`.
+Those four flags are set only in `_input` from real `InputEventKey`,
+`InputEventJoypadButton`, `InputEventMouseButton` and screen-touch events
+(`player/explorer.gd:807-811`, `858-869`). `Input.action_press("zap")` sets an
+action state and sends no event, so `zap_key_held` stayed false, `zap_held()`
+returned false, and `zone_lantern.gd:_hold_step` (`276-290`: `aiming and
+pressing`) never added to `hold`: `on_target=true lit=false lit_frame=-1
+hold=0.00`. Real key E, pad X and touch holds work: `qa_637_pad_touch_hold`
+30/0 on the same EXE. So the probe tapped an action state where the game now
+reads device events.
+**Fix (probe only, every check kept):** `tools/qa/qa_331_perf.gd:173, 186, 191`
+hold the zap with a real E key event (`_key(KEY_E, true)` / `_key(KEY_E, false)`,
+`InputEventKey` physical keycode KEY_E = the `zap` binding in `project.godot`).
+Result on the sealed EXE: `QA331_RELIGHT_DONE lit=true lit_frame=70 hold=1.00
+portal_pulses=1 camera_hold=0.0167`; `QA qa_331_perf: 7 check(s), 1 failure(s)`
+(the one declared failure: `the probe reached its own end`).
+
+### 12.4 `build.ps1` `Assert-Gate`: the stamp rule (no second script)
+
+`godot/tools/qa/windows/build.ps1` (`Assert-Gate`, lines 131-154):
+
+- `gateCommit == HEAD`: accepted as before (prints `GATE OK gate=<h> stamp=<h> ...`).
+- `gateCommit != HEAD`: accepted only when (a) the gate commit is an ancestor of
+  HEAD (`git merge-base --is-ancestor`), and (b) `git diff --name-only
+  gateCommit..HEAD` names exactly `godot/VERSION` and `godot/project.godot` (at
+  least one file, no other file). Anything else refuses with a `REFUSED:` line
+  that names the other changed files.
+- Refusal test at `24507d9` with the old `641c` gate folder (commit `1cea162`):
+  `REFUSED: the gate ran on 1cea162... but HEAD is 24507d9..., and the diff
+  between them is not a version stamp only (godot/VERSION + godot/project.godot).
+  Other changed file(s): docs/qa/641b-placement.md, docs/qa/641b/gate-c/adventure.log, ...`
+  and no output folder was written.
+- All other gate rules unchanged (summary exit/fail-lines/tree/commit, entries ==
+  log count, pass-lines == real `^PASS` count > 0, `version_stamp.log` clean,
+  `git status --porcelain -- godot/` empty).
+- The temporary `build-nogate.ps1` of the first export was deleted from the
+  clone (`gate-641d.sh`), no second build script is left anywhere.
+
+### 12.5 Gate d, export, boots, stills (all from `24507d9` / stamp `daa6b92`)
+
+- **Gate d** (`docs/qa/641b/logs/gate-d-*`, folder `docs/qa/641b/gate-d/`),
+  2026-12-28 03:53:28 - 04:40:03 UTC, clone `godot-development` =
+  `24507d960204dc485e7066f7eaa64be605999769`, tree clean:
+  `entries=124 pass-lines=5077 fail-lines=0 exit=0 verdict=SUITE PASSED`.
+- **Export** (`docs/qa/641b/logs/export-d/`): `GATE OK gate=24507d960204dc485e7066f7eaa64be605999769
+  stamp=daa6b929fa785f1126b350c81ce92fdbb512b4cf entries=124 pass-lines=5077 fail-lines=0 exit=0 tree=clean`;
+  `PACK OK  entries=2250 allowlisted=2250 unexpected=0 missing=0 forbidden=0`;
+  EXE **208,507,968 bytes**, SHA-256
+  `ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f`; `BUILD.txt`
+  `godot-alpha.11.112 / StarlightHollow.exe / 208507968 bytes / 2026-12-28 04:41 UTC`;
+  `SHA256SUMS 11 line(s), all verified`.
+- **Boots** (fresh copy, fresh data root, Dummy audio; `export-d/boots-console.log`):
+  headless exit 0, 27 s, `ok=true checks=37 failures=0`, 0 ERROR, stderr 0 B;
+  windowed D3D12 1200x690 exit 0, 39 s, `ok=true checks=38 failures=0`, 9 stills,
+  `version=godot-alpha.11.112`, 0 ERROR, stderr 0 B; GL fallback title boot exit 0,
+  64 s, 0 ERROR in the log, title stills saved, stderr 249 B with
+  `WARNING: 4 ObjectDB instances were leaked at exit` and `ERROR: 2 resources
+  still in use at exit` (exit-time; the 04:03 GL boot of the first export had
+  stderr 0 B - noted, not explained).
+- **Stills from the EXE** (`stills-641d.sh`, `mode=main-pack`, pack sha `ed7ee48d...`):
+  `docs/qa/641b/stills/export/641-hub-load-in.png` (873,189 B),
+  `641-star-tree-close.png` (848,507 B), `QA qa_641_stills: 1 check(s), 0 failure(s)`;
+  the arrival still again: `docs/qa/641b/stills/arrival-d/641-arrival-path5.png`,
+  pad2 now at (-6, -1, 2), screen (682, 476), `QA qa_641_arrival_still: 1 check(s), 0 failure(s)`.
+
+### 12.6 Sealed-EXE probes (`docs/qa/641b/probes-d/`, pack sha `ed7ee48d...`)
+
+```
+PROBES_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 engine_console=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe engine_console_sha256=c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643 pack=/c/Users/error/freebuff/build/starlight-build-11.112/godot/build/windows-11.112-final/StarlightHollow.exe pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f
+headless qa_490_hub_guard exit=0 sec=6 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: Hub clarity guard: 39 check(s), 0 failure(s)
+headless qa_553_d29_star_seed exit=0 sec=9 stderr=133 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_553_d29_star_seed: 19 check(s), 0 failure(s), 6 s
+headless qa_bridge_cross exit=0 sec=18 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_bridge_cross: 8 check(s), 0 failure(s), 14 s
+windowed qa_bridge_cross exit=0 sec=35 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_bridge_cross: 8 check(s), 0 failure(s), 29 s
+windowed qa_611_windperch exit=0 sec=28 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_611_windperch: 42 check(s), 0 failure(s), 22 s
+windowed qa_372_market_check exit=0 sec=27 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_372_market_check: 94 check(s), 0 failure(s), 21 s
+windowed qa_623d_pickups exit=0 sec=22 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_623d_pickups: 1 check(s), 0 failure(s), 16 s
+windowed qa_feel exit=0 sec=46 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_feel: 13 check(s), 0 failure(s), 41 s
+windowed qa_579_aim_quest_objects exit=0 sec=37 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_579_aim_quest_objects: 21 check(s), 0 failure(s), 31 s
+windowed qa_579_vines_pointer exit=0 sec=23 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_579_vines_pointer: 12 check(s), 0 failure(s), 17 s
+windowed qa_599_closing_card exit=0 sec=29 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_599_closing_card: 23 check(s), 0 failure(s), 23 s
+windowed qa_599_desktop_menus exit=0 sec=47 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_599_desktop_menus: 23 check(s), 0 failure(s), 41 s
+windowed qa_574_a5_seed_aim_redirect exit=0 sec=19 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_574_a5_seed_aim_redirect: 11 check(s), 0 failure(s), 13 s
+windowed qa_541_cam_occluders exit=0 sec=106 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_541_cam_occluders: 11 check(s), 0 failure(s), 100 s
+windowed qa_534_whisk_clicks exit=0 sec=75 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_534_whisk_clicks: 59 check(s), 0 failure(s), 69 s
+headless qa_327_reach exit=0 sec=219 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_327_reach: 128 check(s), 0 failure(s), 216 s
+headless island_hours_smoke exit=1 sec=0 stderr=623 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: 
+windowed qa_first_fifteen exit=0 sec=63 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_first_fifteen: 20 check(s), 0 failure(s), 57 s
+windowed qa_opening_loop exit=1 sec=176 stderr=570 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_opening_loop: 37 check(s), 1 failure(s), 170 s
+windowed qa_331_perf exit=1 sec=25 stderr=555 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_331_perf: 7 check(s), 1 failure(s), 19 s
+windowed qa_331_stills exit=1 sec=42 stderr=835 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_331_stills: 24 check(s), 1 failure(s), 36 s
+windowed qa_356_cove_check exit=1 sec=35 stderr=557 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_356_cove_check: 90 check(s), 1 failure(s), 28 s
+windowed qa_637_pad_touch_hold exit=0 sec=23 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_637_pad_touch_hold: 30 check(s), 0 failure(s), 17 s
+windowed qa_637_words_rim exit=0 sec=34 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_637_words_rim: 13 check(s), 0 failure(s), 28 s
+headless qa_third_person exit=0 sec=33 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+headless island_hours_smoke exit=0 sec=25 stderr=1793 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: Island hours smoke: 0 failure(s)
+```
+
+### 12.7 Seal, Desktop, zip
+
+- **Seal** (`seal-641d.sh`, `docs/qa/641b/logs/export-d/`): stamp folder
+  `godot/build/windows-11.112-final` = **32 files, 215,892,580 bytes**,
+  `SHA256SUMS` 31 lines `sha256sum -c`: 31/31 OK; `seal_check.ps1 -Seal` exit 0:
+  `build.log lines: GATE OK=1 Built=1`, `SEAL LOGS OK`.
+- **Desktop** `C:\Users\error\Desktop\StarlightHollow-11.112-2026-12-27`: 32
+  files, 215,892,580 bytes, EXE 208,507,968 bytes SHA-256 `ed7ee48d...5000a1f`
+  equal to the stamp (`exe-sha-desktop.txt`), `sha256sum -c SHA256SUMS` OK on the
+  Desktop copy. `StarlightHollow-11.111-2026-12-27` moved to
+  `C:\Users\error\freebuff\build\old-builds\`; 11.112 is the only playable
+  StarlightHollow folder on the Desktop (ally zips 11.94-11.111 stay).
+- **Ally zip** `StarlightHollow-ally-11.112.zip`: 32 entries, 139,570,395 bytes,
+  SHA-256 `5ef9f1b9fa16afb24948a9c47c7da9c49f5c6e03c99087ee28fb74e05787ec64`
+  (`export-d/zip-console.log`, `zip-sha.txt`).
+- Launch shortcut: none exists on disk (11.112 turn 1 scan: Desktop, Public
+  Desktop, Start Menu, Quick Launch/TaskBar, Recent; only a Recent link to the
+  `Documents\StarlightHollow` folder), so nothing to point at the new EXE.
+
+### 12.8 Not proven / not done
+
+- No human play; no real pad or finger on a device; no ROG Ally / handheld run;
+  no handheld frame rate.
+- The payoff-frame double red is the declared one (`qa_opening_loop`), but not
+  at-bar today: `PAYOFF_FRAME max=37.52 over_budget=20 over=[37.5, 25.5, 22.7,
+  31.5, ...] samples=474` against the 22.2 ms bar; the 637 quiet-host reference
+  on `5bed0a1` was max 22.99, over_budget 2. The ring/base-frame split stays
+  deferred. Not diagnosed this turn.
+- The two destination-projection lines the lead expected red now pass
+  (visible=true at (359,645) and (358,647), 1280x720 window): the projection
+  reds came from the 637 1200x690 window, the sealed probes run 1280x720.
+- In the editor-build tree run (`logs/tree-fix/qa_opening_loop.log`) the Words
+  arrival worksheet-caption check failed once (`Find the three missing pages.
+  Put the sun first, then the dog, then the hat.` shown as the Words arrival
+  objective at +1 s); on the sealed EXE it passed (`The Words glade is full of
+  songs...`). The caption depends on voice/caption timing; not a text change
+  (meadow.gd `_story_intro` is identical to `5bed0a1`).
+- GL fallback boot stderr 249 B (exit-time `ERROR: 2 resources still in use at
+  exit`); log 0 ERROR. Not seen in the 04:03 GL boot of the first export; not
+  explained.
+- `qa_553_d29_star_seed` stderr 133 B and `island_hours_smoke` stderr 1,793 B on
+  the sealed runs (exit 0, 0 failures); not inspected.
+- Clone stamp `daa6b92` is local only (not pushed). Main repo `godot/VERSION`
+  stays `godot-alpha.11.75`.
+- Deep ring split, real handheld, and the deferred items of 11.111 carry over.

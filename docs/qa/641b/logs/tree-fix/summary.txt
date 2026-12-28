@@ -1,0 +1,6 @@
+headless qa_553_d29_star_seed exit=0 sec=11 :: QA qa_553_d29_star_seed: 19 check(s), 0 failure(s), 6 s
+window qa_331_perf exit=1 sec=24 :: QA qa_331_perf: 7 check(s), 1 failure(s), 19 s
+window qa_372_market_check exit=0 sec=29 :: QA qa_372_market_check: 94 check(s), 0 failure(s), 22 s
+window qa_opening_loop exit=1 sec=181 :: QA qa_opening_loop: 37 check(s), 2 failure(s), 174 s
+window qa_first_fifteen exit=0 sec=65 :: QA qa_first_fifteen: 20 check(s), 0 failure(s), 58 s
+DONE

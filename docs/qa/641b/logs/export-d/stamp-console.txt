@@ -1,0 +1,7 @@
+gate-d head: 24507d960204dc485e7066f7eaa64be605999769
+clone head : 24507d960204dc485e7066f7eaa64be605999769 branch=godot-development
+status before stamp:
+daa6b92 stamp godot-alpha.11.112 for the 11.112 export (build tree only, local, not pushed)
+24507d9 641b corrections: old-tree probe stands re-pinned, pad2 moved clear of the spire, real-key lantern hold, build.ps1 stamp rule
+abbb52c 641b export at stamp e7097f6 (source 7db0b5b): PACK 2250/0/0/0, EXE 2a0735c1, boots 37/0 and 38/0, EXE stills; sealed probes stopped the turn (qa_553_d29 19/8, qa_372 94/2, qa_opening_loop, qa_331_perf); Desktop not changed
+status after stamp:

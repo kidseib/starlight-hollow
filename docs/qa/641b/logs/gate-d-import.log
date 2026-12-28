@@ -1,0 +1,105 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Unable to open Android 'build-tools' directory.
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (7 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | FunPass[39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (22 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | 11.20-opening-grove-arrival.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | 11.20-opening-spawn.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | 11.20-opening-wick.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | 11.20-opening-words-arrival.png[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | 11.21-opening-handoff.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | 11.21-opening-payoff.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | 11.26-return-ask.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | 11.26-return-hint.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | 11.26-return-payoff.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | first-fifteen-first-beam.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | first-fifteen-gate.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | first-fifteen-spark.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | first-fifteen-spawn.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | 170-01-meadow-pads-sign.png[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | 170-02-meadow-sun-wheel-air.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | 170-03-falls-wide.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | 170-04-words-dusk.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | 170-05-words-night.png[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | 170-06-meadow-arrival.png[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | 170-07-market-path.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | 170-08-market-close.png[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | 170-09-bridge-lantern-lit.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (22 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  26% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  34% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  69% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  73% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | 170-09-bridge-lantern-lit.png[39m[0m
+[   4% ] [90m[1mreimport[22m | 170-08-market-close.png[39m[0m
+[   8% ] [90m[1mreimport[22m | 170-07-market-path.png[39m[0m
+[  13% ] [90m[1mreimport[22m | 170-06-meadow-arrival.png[39m[0m
+[  17% ] [90m[1mreimport[22m | 170-05-words-night.png[39m[0m
+[  21% ] [90m[1mreimport[22m | 170-04-words-dusk.png[39m[0m
+[  26% ] [90m[1mreimport[22m | 170-03-falls-wide.png[39m[0m
+[  30% ] [90m[1mreimport[22m | 170-02-meadow-sun-wheel-air.png[39m[0m
+[  34% ] [90m[1mreimport[22m | 170-01-meadow-pads-sign.png[39m[0m
+[  39% ] [90m[1mreimport[22m | first-fifteen-spawn.png[39m[0m
+[  43% ] [90m[1mreimport[22m | first-fifteen-spark.png[39m[0m
+[  47% ] [90m[1mreimport[22m | first-fifteen-gate.png[39m[0m
+[  52% ] [90m[1mreimport[22m | first-fifteen-first-beam.png[39m[0m
+[  56% ] [90m[1mreimport[22m | 11.26-return-payoff.png[39m[0m
+[  60% ] [90m[1mreimport[22m | 11.26-return-hint.png[39m[0m
+[  65% ] [90m[1mreimport[22m | 11.26-return-ask.png[39m[0m
+[  69% ] [90m[1mreimport[22m | 11.21-opening-payoff.png[39m[0m
+[  73% ] [90m[1mreimport[22m | 11.21-opening-handoff.png[39m[0m
+[  78% ] [90m[1mreimport[22m | 11.20-opening-words-arrival.png[39m[0m
+[  82% ] [90m[1mreimport[22m | 11.20-opening-wick.png[39m[0m
+[  86% ] [90m[1mreimport[22m | 11.20-opening-spawn.png[39m[0m
+[  91% ] [90m[1mreimport[22m | 11.20-opening-grove-arrival.png[39m[0m
+[  95% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (22 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

@@ -1,0 +1,11 @@
+qa_641_stills exit=0 sec=18 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f :: QA qa_641_stills: 1 check(s), 0 failure(s), 15 s
+qa_641_arrival_still exit=0 sec=17 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f :: QA qa_641_arrival_still: 1 check(s), 0 failure(s), 13 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_stills.log:STILL641 load_in eye=(1.0, 3.0, 34.0) spawn=(0.0, -1.0, 30.0) yaw=0.0 tree=(-8.0, -1.0, -5.0)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_stills.log:STILL641 close stand=(0.0, 0.0, 5.0) cam=(3.0, 2.0, 8.0) look=(-8.0, 3.0, -5.0) base_y=-1.07 tree=(-8.0, -
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_stills.log:STILL641 close tree_box min=(-15.76, -1.08, -12.73) max=(-0.34, 16.25, 2.40) dist=13.04 m
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_stills.log:STILL641 close frame(720): top_px=8 base_px=453 left_px=454 right_px=785
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_arrival_still.log:ARR641 cam=(18.30951, 0.799203, -7.654263) child=(15.0, -0.940422, -4.666667) look=(6.0, 5.0, 1.0) 
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_arrival_still.log:ARR641 pad0 pos=(5.0, -1.0, 15.0) screen=(338,478) in_frustum=true in_view=true
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_arrival_still.log:ARR641 pad1 pos=(-29.0, -1.0, -13.0) screen=(989,468) in_frustum=true in_view=true
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_arrival_still.log:ARR641 pad2 pos=(-6.0, -1.0, 2.0) screen=(682,476) in_frustum=true in_view=true
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/641b/logs/export-d/qa_641_arrival_still.log:ARR641 pickup27 pos=(19.64653, 0.601461, 1.866207) screen=(-409,421) in_frustum=false
