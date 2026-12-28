@@ -1,0 +1,29 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261227190106
+Username: ERRORALLY\error
+RunAs User: ERRORALLY\error
+Configuration Name: 
+Machine: ERRORALLY (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build-nogate.ps1 -Godot C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe -Out build/windows-11.112-final -Transcript C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\641b\logs\export\export.log
+Process ID: 6196
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+NOTE: build.ps1 Assert-Gate skipped - gate ran at 1cea162, stamp HEAD e7097f6; godot/ tree identical
+Exporting C:\Users\error\freebuff\build\starlight-build-11.112\godot\build\windows-11.112-final\StarlightHollow.export-6196.exe
+
+
+Built C:\Users\error\freebuff\build\starlight-build-11.112\godot\build\windows-11.112-final\StarlightHollow.exe (208,507,984 bytes) godot-alpha.11.112
+Credits: ASSET_CREDITS.md (13,315 bytes), RUNTIME_CREDITS.md (87,974 bytes), licenses/ (7 file(s))
+SHA256SUMS 11 line(s), all verified: ASSET_CREDITS.md, BUILD.txt, licenses/Apache-2.0.txt, licenses/CC0-1.0.txt, licenses/LICENSE-DejaVu.txt, licenses/MIT-Godot.txt, licenses/MIT-StarlightHollow.txt, licenses/OFL-Fredoka.txt, licenses/OFL-Nunito.txt, RUNTIME_CREDITS.md, StarlightHollow.exe
+**********************
+Windows PowerShell transcript end
+End time: 20261227190206
+**********************

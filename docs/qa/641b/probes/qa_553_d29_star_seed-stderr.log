@@ -1,0 +1,48 @@
+ERROR: FAIL: D29: the pill shows at 2.8 m from the seed ('')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:107)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: with the workshop hook under the ray the plant target resolves (current=@StaticBody3D@1263, hit=@StaticBody3D@1263/tree_workshop.gd (layer 2))
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:109)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: the pill still shows with the reticle on the ground in front ('')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:118)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: with scenery stopping the ray the plant target still resolves (current=null, hit=GroundCollision/meadow_world.gd (layer 1), blocked=true)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:120)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: one ordinary press plants the Star Seed (story['star-planted'])
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:129)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: the press earns the grove star (stars['grove'])
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:130)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: the plant completes story-grove-complete and unlocks the Falls
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:131)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)
+ERROR: FAIL: D29: the seed reward leaves the world after the plant
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_553_d29_star_seed.gd:133)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_553_d29_star_seed-headless/qa_base.gd:295)

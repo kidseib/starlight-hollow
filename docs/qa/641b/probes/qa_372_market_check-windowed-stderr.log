@@ -1,0 +1,12 @@
+ERROR: FAIL: the spire does not hide or block pad2 from the PATH5 arrival camera (hits=4)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_372_market_check-windowed/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_372_market_check-windowed/qa_372_market_check.gd:997)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_372_market_check-windowed/qa_base.gd:295)
+ERROR: FAIL: the PATH5 arrival camera loses only the measured pickups behind the spire (measured ["pickup27"], got ["pad2"])
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_372_market_check-windowed/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_372_market_check-windowed/qa_372_market_check.gd:1003)
+       [2] _frames (C:/Users/error/freebuff/build/641b-export-scratch/probes/probes/qa_372_market_check-windowed/qa_base.gd:295)

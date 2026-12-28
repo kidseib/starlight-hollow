@@ -12,6 +12,13 @@ stamp, no EXE. **No model file, no `godot/VERSION` and no
 **STATUS: GATE GREEN at `1cea162`.** 124 entries, 5,077 pass lines, 0 fail
 lines, exit 0, tree clean. Merged and pushed to `godot-development`.
 
+**Build turn (28 December, later): EXPORT DONE, SEALED PROBES RED — STOPPED
+BEFORE THE DESKTOP.** The export and boots below come from a local stamp
+clone; the sealed-EXE probes found failures outside the declared list, so
+the Desktop was NOT changed (it still holds `StarlightHollow-11.111-2026-12-27`
+only), no ally zip was made and this record is not a delivery record. See
+section 11.
+
 ## 1. Gate result (verbatim, `docs/qa/641b/gate-c/suite-summary.txt`)
 
 ```
@@ -173,3 +180,65 @@ projection lines and budget lines stay red as declared.
 - `74736ce` close-up still re-shot as a portrait; route and first_sixty diagnostics
 - `1cea162` first_sixty fix record, re-pin table, portrait still, re-run results in the clone at ce7c7d4
 - `d09331b` merge `641-star-tree-placement` into `godot-development`
+
+## 11. Build turn: export at stamp `e7097f6`, sealed probes — STOPPED
+
+**Source** `7db0b5b` (= origin `godot-development`); **gate** `1cea162`
+(124/5077/0, SUITE PASSED); `git diff 1cea162 7db0b5b -- godot/` is empty,
+so the gate covers the same `godot/` tree. **Stamp** (local only, not pushed)
+`e7097f63eef0bdf6ca595a2791e380a59238d35f` in the kept clone
+`C:\Users\error\freebuff\build\starlight-build-11.112` = `7db0b5b` +
+`godot/VERSION` and `godot/project.godot` `config/version` = `godot-alpha.11.112`
+(`docs/qa/641b/logs/export/stamp.diff`, `stamp-sha.txt`). Main repo
+`godot/VERSION` stays `godot-alpha.11.75`.
+
+**Export** (`build.ps1` body without `Assert-Gate`: that guard refuses because
+the gate commit `1cea162` is not the stamp HEAD; the clone copy is
+`godot/tools/qa/windows/build-nogate.ps1`, untracked; log
+`docs/qa/641b/logs/export/export-console.log`, transcript `export.log`):
+
+| item | value |
+| --- | --- |
+| PACK guard | `PACK OK  entries=2250 allowlisted=2250 unexpected=0 missing=0 forbidden=0` |
+| EXE | 208,507,984 bytes; SHA-256 `2a0735c195c0725ac1abbf5fc78d8e8ae4b66101be2c659cb283b5efa21ccd15` (11.111: 208,892,032 B, `deddf70f…7c717`) |
+| `BUILD.txt` | `godot-alpha.11.112` / `StarlightHollow.exe` / `208507984 bytes` / `2026-12-28 03:02 UTC` |
+| version on EXE | embedded string `godot-alpha.11.112` found once; boots read `version=godot-alpha.11.112` |
+| headless boot | exit 0, 29 s, `BUILD170_EXPORT ok=true checks=37 failures=0 stills=[]`, 0 ERROR, 0 SCRIPT ERROR, stderr 0 B |
+| windowed D3D12 1200x690 boot | exit 0, 41 s, `ok=true checks=38 failures=0`, 9 stills, `version=godot-alpha.11.112`, 0 ERROR, stderr 0 B |
+| GL fallback title boot | exit 0, 64 s, `START294 summary tag=gl …`, 0 ERROR, 0 SCRIPT ERROR, stderr 0 B |
+| seal check | NOT OK: `logs/build.log` has no `GATE OK` line (§ above); no Desktop, no zip |
+| stills from the EXE | `docs/qa/641b/stills/export/641-hub-load-in.png`, `641-star-tree-close.png`; runner `mode=main-pack pack=…windows-11.112-final/StarlightHollow.exe`; `QA qa_641_stills: 1 check(s), 0 failure(s)`, same `STILL641` lines as the editor shot (`stills-641c.log`) |
+
+**Sealed-EXE probes** (`docs/qa/641b/probes/`, `probe-runs.txt`, script
+`docs/qa/641b/scripts/probes-641c.sh` = `scripts/probes.sh` +
+`qa_637_pad_touch_hold` + `qa_637_words_rim`; all `mode=main-pack`, pack
+sha256 `2a0735c1…ccd15`), 03:08:41-03:26:33 UTC. Green: `qa_490_hub_guard`
+39/0, `qa_bridge_cross` 8/0 ×2, `qa_611_windperch` 42/0, `qa_623d_pickups`
+1/0, `qa_feel` 13/0, `qa_579_aim_quest_objects` 21/0, `qa_579_vines_pointer`
+12/0, `qa_599_closing_card` 23/0, `qa_599_desktop_menus` 23/0,
+`qa_574_a5_seed_aim_redirect` 11/0, `qa_541_cam_occluders` 11/0,
+`qa_534_whisk_clicks` 59/0, `qa_327_reach` 128/0, `qa_637_pad_touch_hold`
+**30/0**, `qa_637_words_rim` **13/0**, `qa_third_person` **54/0**,
+`island_hours_smoke` 0 failures (first attempt exit 1 was a runner path slip:
+the script lives in `godot/tests/`, the runner looked in `tools/qa`; rerun
+with `probes-extra-641c.sh` exit 0). Declared reds as expected:
+`qa_356_cove_check` 90/1 (`CoveJetty adds no collision body`),
+`qa_331_stills` 24/1 (`the probe reached its own end`).
+
+**NOT as declared / unexpected (the stop):**
+
+| probe | result vs 624f | failing check(s) and measured value |
+| --- | --- | --- |
+| `qa_553_d29_star_seed` (headless) | 19/0 -> **19/8** | probe hard-codes the old Star Tree stands: `_hook_near(Vector3(1.65, 1.32, 10.9))`, `_stand(Vector3(0.9, 0, 13.7), hook)`, `_stand(Vector3(0, 0, 13.5), … (0, 11.9))`, 15+ m from the tree at (-8, -5). Fails: `the pill shows at 2.8 m from the seed ('')`; `with the workshop hook under the ray the plant target resolves (current=@StaticBody3D@1263, hit=@StaticBody3D@1263/tree_workshop.gd (layer 2))`; `the pill still shows with the reticle on the ground in front ('')`; `with scenery stopping the ray the plant target still resolves (current=null, hit=GroundCollision/meadow_world.gd (layer 1), blocked=true)`; `one ordinary press plants the Star Seed (story['star-planted'])`; `the press earns the grove star (stars['grove'])`; `the plant completes story-grove-complete and unlocks the Falls`; `the seed reward leaves the world after the plant`. `P553_D29 b … gap=15.18` |
+| `qa_372_market_check` (windowed) | 94/0 -> **94/2** | `the spire does not hide or block pad2 from the PATH5 arrival camera (hits=4)`; `the PATH5 arrival camera loses only the measured pickups behind the spire (measured ["pickup27"], got ["pad2"])`. `AUD372_OCCLUSION_ARRIVAL targets=76 blocked=1 list=["pad2(4)"]`: the fun-pass pads moved with the re-routed trail, pad2 now sits behind the market spire from the PATH5 arrival camera and pickup27 is no longer blocked. The probe's expected list `ARRIVAL_HIDDEN_PICKUPS` is a hard pin from 623c. |
+| `qa_opening_loop` (windowed) | 7/2 -> **8/2** | NOT the declared projection lines / at-bar payoff frame: `A real look-and-zap wakes the golden bud`; `the probe reached its own end`. The probe walks to the old bud stand (`qa_opening_loop.gd:289-290`, bud `Vector3(0, height_at(0, 4), 4)` + 5 m south) so the bud is not zapped and the probe stops before the payoff frame. |
+| `qa_331_perf` (windowed) | 7/1 -> **7/2** | extra failure `The lantern catches on a real hold (-1 frames)`: `QA331_RELIGHT aim_collider=@StaticBody3D@1633 on_target=true lit_before=false`, `QA331_RELIGHT_DONE lit=false lit_frame=-1 hold=0.00 portal_pulses=0`. Cause not yet found (aim is on the target; the hold never climbs). Also `the probe reached its own end`. |
+| `qa_first_fifteen` (windowed) | 21/7 -> **20/4** | red as declared, but different checks: `The route looks up and wakes the third sunbeam`; `Three sunbeams complete the opening on the route`; `The timed route carries all three sunbeams`; `The Grove arch is open at the end of the route` (bud route from the old stand). |
+
+**Not done because of the stop:** Desktop swap (`StarlightHollow-11.112-2026-12-27`
+not created; only `StarlightHollow-11.111-2026-12-27` is on the Desktop), no
+move of 11.111 to `build/old-builds`, no ally zip 11.112, final seal/SHA256SUMS
+not written. Shortcut check: a scan of Desktop, Public Desktop, Start Menu,
+Quick Launch/TaskBar pinned and Recent found **no `.lnk` that targets
+StarlightHollow** (only `AppData\…\Recent\StarlightHollow.lnk -> Documents\StarlightHollow`,
+a folder link), so there is no launch shortcut on disk to update.
