@@ -1,0 +1,7 @@
+gate head: 12d9872eaf905cb574b5d0368147938e5f4bc5bf
+clone head: 12d9872eaf905cb574b5d0368147938e5f4bc5bf branch=godot-development
+status before stamp:
+df5967a stamp godot-alpha.11.115 for the 11.115 export (build tree only, local, not pushed)
+12d9872 647f: sleepy ending check aims the way a player aims (island_hours 290/0)
+529a3df 647e: full suite on 27e68a3 - 125 entries, 5157 pass lines, 1 fail line, exit 1, island_hours red
+status after stamp:

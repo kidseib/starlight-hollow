@@ -1,0 +1,3 @@
+C:\Users\error\Desktop\StarlightHollow-ally-11.115.zip entries=39 bytes=140995852
+sha256=d877bde8fc38d9a787a3eb45d730afebab1ea7a03821c00ad71b0fb496c98ab7
+(final zip, made from the Desktop folder after BUILD-NOTES.md was filled in; seal-run zip: entries=39 bytes=140992870 sha256=e367382b8bb34bcbe530b0d39788d507b7e3beb41b4f71947344136ed556f390)

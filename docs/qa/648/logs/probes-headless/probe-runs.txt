@@ -1,0 +1,4 @@
+PROBES_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe pack=/c/Users/error/freebuff/build/starlight-build-11.115/godot/build/windows-11.115-final/StarlightHollow.exe pack_sha256=9b1c38c73c07d6ffdf7ec8d18d224c12ca166d95ac86f4899d4485a3b486fbf4
+headless qa_492_hit_miss_guard exit=0 sec=6 stderr=250 pack_sha256=9b1c38c73c07d6ffdf7ec8d18d224c12ca166d95ac86f4899d4485a3b486fbf4 pass_lines=0 fail_lines=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless island_hours_smoke exit=0 sec=30 stderr=1513 pack_sha256=9b1c38c73c07d6ffdf7ec8d18d224c12ca166d95ac86f4899d4485a3b486fbf4 pass_lines=290 fail_lines=0 :: Island hours smoke: 0 failure(s)
+headless qa_third_person exit=0 sec=33 stderr=0 pack_sha256=9b1c38c73c07d6ffdf7ec8d18d224c12ca166d95ac86f4899d4485a3b486fbf4 pass_lines=54 fail_lines=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
