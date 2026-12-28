@@ -1,0 +1,1029 @@
+PROBE_BIN_RUNNER mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 engine_console=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe engine_console_sha256=c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643 pack=/c/Users/error/freebuff/build/starlight-build-11.114/godot/build/windows-11.114-final/StarlightHollow.exe pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=C:\Users\error\freebuff\build\starlight-build-11.114\godot\build\windows-11.114-final\StarlightHollow.exe pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf version=godot-alpha.11.114 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=7
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=19
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=470
+CACHE221 miss zone=meadow mem_mb=176.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+CONTROL_WAIT: active=false cinematic=true playing=true
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=8
+PERF warm unhidden=47 of 1410 radius=8
+PERF warm unhide=10
+PERF warm turn_pose yaw=-0.61 ms=40.8 draws=68 prims=554750 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=27.6 draws=148 prims=566785 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=72
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=400
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=9.8
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=146
+PERF warm previews=100
+PERF warmup total=758
+PERF control total=2516 veil=758 started=12370
+PASS: A cold boot hands real control to the explorer without a forced-active fallback
+PASS: Solving a lesson does not end the opening's quiet rule
+PASS: A saved star wick reloads as carried and still unlit
+PASS: No worksheet instruction is visible at spawn (caption='The way north is shut. The first lantern is past the market.' prompt='')
+DESTINATION_SPAWN: visible=true screen=(336,76) rect=true frustum=true behind=false occluded=false
+FUN_MARK route_t=-1.0 zone=meadow#295312561929 n=0 seen=0 total=0
+TURN_INJECTION current=0.000 want=0.485 mouse=2
+LOOK_GAIN per_px=0.005184 source=measured window_scale=1.0417 sensitivity=2.00
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=secret-meadow-teacup playing=story-open-four why=non_story_cuts_story
+TURN_INJECTION current=0.485 want=1.145 mouse=2
+TURN_INJECTION current=1.145 want=1.422 mouse=2
+LEAFWHISK at=(-5.0, -1.0, 16.0) tangles=3 nearest=5.65 plan=5.23 range=5.80
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=story-open-five
+LEAFWHISK after rescue=true tangles=0
+PASS: The Leafwhisk is put away when the rescue ends
+PITCH_INJECTION current=0.000 want=-0.247 mouse=2
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.1 status=0.3
+SPEECH388 park clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f
+PERF opening_found total=0.8 tree=0.1 nav=0.0 line=0.2 status=0.5
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-one-21bd69ea
+PITCH_INJECTION current=-0.247 want=1.133 mouse=2
+SPEECH388 drop clip=opening-two-8bf026f4 playing=opening-one-21bd69ea why=story_waits
+PERF opening_found total=2.4 tree=0.1 nav=0.0 line=1.6 status=0.7
+SPEECH388 drop clip=opening-three-addf58c5 playing=opening-one-21bd69ea why=story_waits
+PERF opening_complete total=2.9 tree=0.0 cheer=0.5 line=1.1 visibility=1.3 bloom=0.0
+SPEECH388 park clip=opening-three-addf58c5 playing=opening-one-21bd69ea
+SPEECH388 park clip=opening-grove-c5a4a514 playing=opening-one-21bd69ea
+PASS: Three sunbeams open the first gate on the measure
+FUN_MARK route_t=15.9 zone=meadow#295312561929 n=5 seen=0 total=0
+ROUTE_WANT awake from=(-31.0, 10.0, -17.0) to=(-35.0, 3.0, -19.0)
+ROUTE_RUN complete runs=1 at=(-25.0, -1.0, -13.0)
+TRAVEL_VEIL up zone=grove
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=302.6
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=5
+GROUP265 build=friends zone=grove ms=12
+GROUP265 build=curios zone=grove ms=59
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=413
+StaticGeometryBatch: @Node3D@3472 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3569 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3574 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3579 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3584 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3659 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3660 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3670 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3735 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3738 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3750 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3776 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3777 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3822 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=338.2
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+VEIL226 done zone=grove batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+TRAVEL_VEIL down zone=grove frames=7
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+DESTINATION_ONE-THIRD_GROVE: visible=false screen=(333,663) rect=false frustum=false behind=false occluded=false
+FUN_MARK route_t=27.2 zone=grove#771164740187 n=0 seen=0 total=5
+SPEECH388 park clip=story-grove-arrive playing=opening-lantern-grove
+ROUTE_WANT landed at=(-35.0, 3.0, -19.0)
+GROVE_ANSWER reached at=(-1.0, 0.0, 27.0)
+SPEECH388 drop clip=opening-lantern-wick-near playing=story-grove-arrive why=non_story_cuts_story
+SPEECH388 park clip=opening-lantern-wick-take playing=story-grove-arrive
+PASS: A carried wick stays visible when the island refreshes
+FUN_MARK route_t=33.0 zone=grove#771164740187 n=2 seen=0 total=5
+ROUTE_RUN reset
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,story
+CACHE227 field zone=meadow key=collected before={} after={"grove:20":true,"meadow:9":true}
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true}
+CACHE227 field zone=meadow key=story before={} after={"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=363.6
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=477
+CACHE221 miss zone=meadow mem_mb=371.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FUN_MARK route_t=39.6 zone=meadow#1460121122194 n=0 seen=0 total=7
+TRAVEL_VEIL down zone=meadow frames=7
+FUN_MARK route_t=55.8 zone=meadow#1460121122194 n=2 seen=0 total=7
+ROUTE_RUN reset
+TRAVEL_VEIL up zone=words
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=366.0
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=6
+GROUP265 build=curios zone=words ms=34
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=396
+CACHE221 miss zone=words mem_mb=397.2
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+VEIL226 done zone=words batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@4972 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@4972 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1583 from=(16.0,-30.3)
+SKY_WARM ms=368
+TRAVEL_VEIL down zone=words frames=7
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+DESTINATION_TWO-THIRDS_WORDS: visible=false screen=(333,665) rect=false frustum=false behind=false occluded=false
+FUN_MARK route_t=68.0 zone=words#1881682228640 n=0 seen=0 total=9
+PAYOFF_COST write=0.01 lit=0.05 audio=0.67 line=0.12 guide=0.01 ms
+PERF payoff total=5.2 write=0.0 lit=0.1 audio=0.7 line=0.1 guide=0.0 ring=4.4 rec1=0.09 rec2=0.02 handoff=0.00 parse=0.01 park_total=0.01 celebrate=0.35 effect=0.03 set_zone=0.03 cheer=0.26
+SPEECH388 park clip=opening-lantern-lit playing=opening-lantern-near
+FRAME_SLOW ms=38.80 process=29.48 draws=124 setup_cpu=0.43 game_clock=69.52 samples=439 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_NEW_MATERIALS count=19 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2107 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2108 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2203 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2126 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2140 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2141 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2142 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/LanternColumn346/StaticBatch0 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/LanternColumn346/StaticBatch1 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/LanternColumn346/StaticBatch2 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2167 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2171 mat=
+FRAME_NEW_MESHES count=41 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2107, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2108, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2109, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2110, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2111, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2112, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2113, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2114, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2115, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2203, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2116/@MeshInstance3D@2117, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2116/@MeshInstance3D@2118
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+PAYOFF_SAVE after_payoff_ms=46.9 write_ms=2.41
+FRAME_SLOW ms=24.04 process=29.48 draws=129 setup_cpu=0.49 game_clock=69.57 samples=441 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_NEW_MATERIALS count=4 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5787 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5788 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5790 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@Node3D@5809/@MeshInstance3D@5810 mat=
+FRAME_NEW_MESHES count=7 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5787, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5788, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5790, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5796, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@Node3D@5809/@MeshInstance3D@5810, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@Node3D@5809/@MeshInstance3D@5811, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@Node3D@5809/@MeshInstance3D@5812
+FRAME_SLOW ms=25.50 process=29.48 draws=163 setup_cpu=0.39 game_clock=69.61 samples=443 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_NEW_MATERIALS count=14 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2152 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Thorax mat=Honeycomb gold, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf fold 0 mat=Wildberry cloth, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf fold 1 mat=Wildberry selvedge, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Satchel mat=Warm russet leather, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Satchel flap mat=Russet edge, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Satchel clasp mat=Sun clasp, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5783 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5786 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5794 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5799 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@Node3D@5806/LeftUpper mat=Pearl wing
+FRAME_NEW_MESHES count=46 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2152, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Thorax, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Face, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf fold 0, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf fold 1, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf fold 2, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf knot, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf loose fold, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Scarf hem, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Satchel, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Satchel flap, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/honey_sculpt/Satchel clasp
+FRAME_SLOW ms=30.80 process=29.48 draws=166 setup_cpu=0.44 game_clock=69.66 samples=445 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5782/@MeshInstance3D@5805
+FRAME_SLOW ms=30.26 process=29.48 draws=166 setup_cpu=0.48 game_clock=69.70 samples=447 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=29.79 process=29.48 draws=165 setup_cpu=0.49 game_clock=69.75 samples=449 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=32.17 process=29.48 draws=154 setup_cpu=0.38 game_clock=69.82 samples=452 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.05 process=29.48 draws=129 setup_cpu=0.38 game_clock=69.86 samples=454 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=29.14 process=29.48 draws=127 setup_cpu=0.38 game_clock=69.91 samples=456 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=22.57 process=29.48 draws=128 setup_cpu=0.67 game_clock=69.93 samples=457 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=24.52 process=29.48 draws=128 setup_cpu=0.37 game_clock=69.97 samples=459 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.67 process=29.48 draws=128 setup_cpu=0.39 game_clock=70.02 samples=461 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.68 process=29.48 draws=129 setup_cpu=0.39 game_clock=70.08 samples=464 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+LANTERN_AT_DEST: zone=words carrying=false lit=true payoff=true player=(-33.88617, -0.312415, -25.3796) dest=(-38.0, 34.0, -38.0) active=true
+OPENING_LOOP_SIM seconds=65.3 wall=78.2 gap=12.9
+FUN_MARK route_t=78.2 zone=words#1881682228640 n=1 seen=0 total=9
+PITCH_INJECTION current=1.132 want=1.187 mouse=2
+FRAME_SLOW ms=33.30 process=29.48 draws=128 setup_cpu=0.36 game_clock=70.15 samples=467 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=27.65 process=29.48 draws=128 setup_cpu=0.47 game_clock=70.19 samples=469 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.65 process=29.48 draws=128 setup_cpu=0.38 game_clock=70.27 samples=473 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=32.13 process=29.48 draws=128 setup_cpu=0.37 game_clock=70.32 samples=475 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=29.73 process=29.48 draws=128 setup_cpu=0.60 game_clock=70.36 samples=477 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+PAYOFF_FRAME max=38.80 over_budget=18 over=[38.8, 24.0, 25.5, 30.8, 30.3, 29.8, 32.2, 30.1, 29.1, 22.6, 24.5, 30.7, 30.7, 33.3, 27.6, 30.6, 32.1, 29.7] samples=479
+FRAME_SLOW ms=37.60 process=29.48 draws=126 setup_cpu=0.36 game_clock=70.42 samples=480 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=22.75 process=29.19 draws=126 setup_cpu=0.37 game_clock=70.47 samples=482 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=29.56 process=29.19 draws=126 setup_cpu=0.44 game_clock=70.51 samples=484 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.81 process=29.19 draws=126 setup_cpu=0.29 game_clock=70.56 samples=486 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.06 process=29.19 draws=125 setup_cpu=0.48 game_clock=70.60 samples=488 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=31.59 process=29.19 draws=125 setup_cpu=0.52 game_clock=70.65 samples=490 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=31.11 process=29.19 draws=125 setup_cpu=0.50 game_clock=70.70 samples=492 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.59 process=29.19 draws=125 setup_cpu=0.39 game_clock=70.74 samples=494 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.69 process=29.19 draws=125 setup_cpu=0.41 game_clock=70.82 samples=497 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=27.48 process=29.19 draws=125 setup_cpu=0.42 game_clock=70.86 samples=499 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=29.45 process=29.19 draws=125 setup_cpu=0.41 game_clock=70.91 samples=501 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=28.03 process=29.19 draws=124 setup_cpu=0.44 game_clock=70.96 samples=503 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=491.22 process=29.19 draws=124 setup_cpu=0.36 game_clock=71.10 samples=504 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=23.75 process=483.90 draws=124 setup_cpu=0.41 game_clock=71.15 samples=506 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.30 process=483.90 draws=124 setup_cpu=0.37 game_clock=71.20 samples=508 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=31.31 process=483.90 draws=124 setup_cpu=0.35 game_clock=71.25 samples=510 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.56 process=483.90 draws=124 setup_cpu=0.37 game_clock=71.27 samples=511 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.72 process=483.90 draws=124 setup_cpu=0.39 game_clock=71.34 samples=514 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=32.87 process=483.90 draws=124 setup_cpu=0.37 game_clock=71.41 samples=517 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=28.95 process=483.90 draws=124 setup_cpu=0.44 game_clock=71.45 samples=519 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=25.51 process=483.90 draws=124 setup_cpu=0.52 game_clock=71.50 samples=521 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.82 process=483.90 draws=124 setup_cpu=0.42 game_clock=71.54 samples=523 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=31.71 process=483.90 draws=124 setup_cpu=0.35 game_clock=71.59 samples=525 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.77 process=483.90 draws=124 setup_cpu=0.39 game_clock=71.63 samples=527 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.58 process=483.90 draws=124 setup_cpu=0.37 game_clock=71.68 samples=529 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.89 process=483.90 draws=124 setup_cpu=0.36 game_clock=71.71 samples=530 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=32.41 process=483.90 draws=124 setup_cpu=0.37 game_clock=71.75 samples=532 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.07 process=483.90 draws=124 setup_cpu=0.50 game_clock=71.80 samples=534 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=30.12 process=483.90 draws=124 setup_cpu=0.59 game_clock=71.87 samples=537 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=31.85 process=483.90 draws=124 setup_cpu=0.49 game_clock=71.92 samples=539 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=31.31 process=483.90 draws=124 setup_cpu=0.49 game_clock=71.97 samples=541 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=29.93 process=483.90 draws=124 setup_cpu=0.45 game_clock=72.02 samples=543 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+FRAME_SLOW ms=32.28 process=483.90 draws=124 setup_cpu=0.35 game_clock=72.08 samples=546 zone=words lit=true payoff=true caption='There it is, under the dark lantern. Carry the star wick to its heart.'
+SPEAK_COST len=0.00 voice=0.83 hud=0.25 ms
+FRAME_SLOW ms=29.38 process=483.90 draws=124 setup_cpu=0.37 game_clock=72.12 samples=548 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.20 process=29.31 draws=124 setup_cpu=0.34 game_clock=72.17 samples=550 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.55 process=29.31 draws=124 setup_cpu=0.42 game_clock=72.21 samples=552 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.06 process=29.31 draws=124 setup_cpu=0.34 game_clock=72.26 samples=554 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.49 process=29.31 draws=124 setup_cpu=0.35 game_clock=72.28 samples=555 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.13 process=29.31 draws=124 setup_cpu=0.35 game_clock=72.35 samples=558 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.31 process=29.31 draws=124 setup_cpu=0.53 game_clock=72.40 samples=560 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.65 process=29.31 draws=124 setup_cpu=0.36 game_clock=72.46 samples=563 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.78 process=29.31 draws=124 setup_cpu=0.36 game_clock=72.51 samples=565 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.61 process=29.31 draws=124 setup_cpu=0.49 game_clock=72.55 samples=567 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.90 process=29.31 draws=124 setup_cpu=0.34 game_clock=72.60 samples=569 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.58 process=29.31 draws=124 setup_cpu=0.44 game_clock=72.65 samples=571 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.87 process=29.31 draws=124 setup_cpu=0.41 game_clock=72.69 samples=573 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.87 process=29.31 draws=124 setup_cpu=0.57 game_clock=72.74 samples=575 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.82 process=29.31 draws=124 setup_cpu=0.51 game_clock=72.79 samples=577 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.85 process=29.31 draws=124 setup_cpu=0.37 game_clock=72.83 samples=579 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.05 process=29.31 draws=124 setup_cpu=0.36 game_clock=72.88 samples=581 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.44 process=29.31 draws=124 setup_cpu=0.36 game_clock=72.93 samples=583 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=26.99 process=29.31 draws=124 setup_cpu=0.59 game_clock=73.01 samples=587 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.18 process=29.31 draws=124 setup_cpu=0.36 game_clock=73.06 samples=589 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.12 process=29.31 draws=124 setup_cpu=0.45 game_clock=73.10 samples=591 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.61 process=29.05 draws=124 setup_cpu=0.37 game_clock=73.15 samples=593 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.23 process=29.05 draws=124 setup_cpu=0.36 game_clock=73.22 samples=596 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.45 process=29.05 draws=124 setup_cpu=0.34 game_clock=73.28 samples=599 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.03 process=29.05 draws=124 setup_cpu=0.35 game_clock=73.34 samples=602 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.43 process=29.05 draws=124 setup_cpu=0.36 game_clock=73.38 samples=604 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.98 process=29.05 draws=124 setup_cpu=0.42 game_clock=73.43 samples=606 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.82 process=29.05 draws=124 setup_cpu=0.50 game_clock=73.47 samples=608 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.37 process=29.05 draws=124 setup_cpu=0.35 game_clock=73.52 samples=610 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.47 process=29.05 draws=124 setup_cpu=0.35 game_clock=73.57 samples=612 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.66 process=29.05 draws=124 setup_cpu=0.36 game_clock=73.61 samples=614 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.66 process=29.05 draws=124 setup_cpu=0.36 game_clock=73.66 samples=616 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.04 process=29.05 draws=124 setup_cpu=0.40 game_clock=73.71 samples=618 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.49 process=29.05 draws=124 setup_cpu=0.46 game_clock=73.75 samples=620 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+ROUTE_RUN reset
+FRAME_SLOW ms=29.61 process=29.05 draws=124 setup_cpu=0.47 game_clock=73.80 samples=622 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.14 process=29.05 draws=124 setup_cpu=0.34 game_clock=73.85 samples=624 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.14 process=29.05 draws=124 setup_cpu=0.38 game_clock=73.89 samples=626 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.38 process=29.05 draws=124 setup_cpu=0.39 game_clock=73.94 samples=628 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=33.09 process=29.05 draws=124 setup_cpu=0.34 game_clock=73.99 samples=630 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.13 process=29.05 draws=124 setup_cpu=0.43 game_clock=74.03 samples=632 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.06 process=29.05 draws=124 setup_cpu=0.36 game_clock=74.08 samples=634 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.90 process=29.05 draws=124 setup_cpu=0.35 game_clock=74.13 samples=636 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.50 process=29.21 draws=124 setup_cpu=0.34 game_clock=74.17 samples=638 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.95 process=29.21 draws=124 setup_cpu=0.34 game_clock=74.24 samples=641 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=24.88 process=29.21 draws=124 setup_cpu=0.40 game_clock=74.29 samples=643 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.21 process=29.21 draws=124 setup_cpu=0.38 game_clock=74.34 samples=645 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.78 process=29.21 draws=124 setup_cpu=0.40 game_clock=74.38 samples=647 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.58 process=29.21 draws=124 setup_cpu=0.38 game_clock=74.43 samples=649 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.01 process=29.21 draws=124 setup_cpu=0.35 game_clock=74.50 samples=652 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.65 process=29.21 draws=124 setup_cpu=0.40 game_clock=74.54 samples=654 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.92 process=29.21 draws=124 setup_cpu=0.36 game_clock=74.59 samples=656 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.28 process=29.21 draws=125 setup_cpu=0.48 game_clock=74.63 samples=658 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=27.13 process=29.21 draws=125 setup_cpu=0.49 game_clock=74.67 samples=660 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.20 process=29.21 draws=125 setup_cpu=0.35 game_clock=74.72 samples=662 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=26.13 process=29.21 draws=125 setup_cpu=0.36 game_clock=74.77 samples=664 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.47 process=29.21 draws=125 setup_cpu=0.36 game_clock=74.81 samples=666 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.38 process=29.21 draws=125 setup_cpu=0.34 game_clock=74.86 samples=668 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.21 process=29.21 draws=125 setup_cpu=0.43 game_clock=74.91 samples=670 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.86 process=29.21 draws=125 setup_cpu=0.35 game_clock=74.97 samples=673 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.31 process=29.21 draws=125 setup_cpu=0.59 game_clock=75.02 samples=675 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.49 process=29.21 draws=125 setup_cpu=0.35 game_clock=75.08 samples=678 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.46 process=29.21 draws=125 setup_cpu=0.38 game_clock=75.13 samples=680 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.78 process=29.24 draws=125 setup_cpu=0.43 game_clock=75.17 samples=682 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.57 process=29.24 draws=125 setup_cpu=0.38 game_clock=75.22 samples=684 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.66 process=29.24 draws=124 setup_cpu=0.42 game_clock=75.27 samples=686 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.24 process=29.24 draws=124 setup_cpu=0.36 game_clock=75.31 samples=688 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.47 process=29.24 draws=124 setup_cpu=0.48 game_clock=75.36 samples=690 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.14 process=29.24 draws=124 setup_cpu=0.37 game_clock=75.42 samples=693 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.44 process=29.24 draws=124 setup_cpu=0.34 game_clock=75.47 samples=695 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.44 process=29.24 draws=124 setup_cpu=0.35 game_clock=75.51 samples=697 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.86 process=29.24 draws=124 setup_cpu=0.34 game_clock=75.56 samples=699 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.80 process=29.24 draws=124 setup_cpu=0.35 game_clock=75.61 samples=701 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.53 process=29.24 draws=124 setup_cpu=0.39 game_clock=75.66 samples=703 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.19 process=29.24 draws=124 setup_cpu=0.34 game_clock=75.70 samples=705 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.36 process=29.24 draws=124 setup_cpu=0.35 game_clock=75.77 samples=708 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.76 process=29.24 draws=124 setup_cpu=0.36 game_clock=75.82 samples=710 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.50 process=29.24 draws=124 setup_cpu=0.35 game_clock=75.87 samples=712 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.65 process=29.24 draws=124 setup_cpu=0.35 game_clock=75.91 samples=714 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.23 process=29.24 draws=124 setup_cpu=0.28 game_clock=75.96 samples=716 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=27.61 process=29.24 draws=124 setup_cpu=0.52 game_clock=76.02 samples=719 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.28 process=29.24 draws=124 setup_cpu=0.59 game_clock=76.09 samples=722 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+HANDOFF caption='The Starlight Lantern is awake! Its light can reach all the way home.' voice=opening-lantern-lit.ogg playing=true queue=1
+PASS: At payoff +5 s the next-want caption is on screen
+PASS: At payoff +5 s both next-want points are on the player camera (2/2)
+FRAME_SLOW ms=24.33 process=29.24 draws=124 setup_cpu=0.39 game_clock=76.13 samples=724 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=24.62 process=29.29 draws=124 setup_cpu=0.49 game_clock=76.17 samples=726 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.31 process=29.29 draws=124 setup_cpu=0.61 game_clock=76.25 samples=730 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.37 process=29.29 draws=124 setup_cpu=0.35 game_clock=76.27 samples=731 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=32.05 process=29.29 draws=124 setup_cpu=0.35 game_clock=76.32 samples=733 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=31.09 process=29.29 draws=124 setup_cpu=0.53 game_clock=76.38 samples=736 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=28.88 process=29.29 draws=124 setup_cpu=0.64 game_clock=76.46 samples=740 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.93 process=29.29 draws=124 setup_cpu=0.36 game_clock=76.53 samples=743 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=29.57 process=29.29 draws=124 setup_cpu=0.36 game_clock=76.59 samples=746 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=30.65 process=29.29 draws=124 setup_cpu=0.37 game_clock=76.65 samples=749 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+PASS: The disk checkpoint, not only memory, contains the lit lantern
+PASS: The disk checkpoint keeps the collected star wick
+FRAME_SLOW ms=499.01 process=29.29 draws=124 setup_cpu=0.35 game_clock=76.80 samples=750 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=3 /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1146 mat=, /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1147 mat=, /root/SunbeamMeadow/@Node3D@4643/words-animals/@MeshInstance3D@4891 mat=
+FRAME_NEW_MESHES count=3 /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1146, /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1147, /root/SunbeamMeadow/@Node3D@4643/words-animals/@MeshInstance3D@4891
+FRAME_SLOW ms=30.67 process=489.03 draws=116 setup_cpu=0.37 game_clock=76.85 samples=752 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.15 process=489.03 draws=117 setup_cpu=0.38 game_clock=76.90 samples=754 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.30 process=489.03 draws=114 setup_cpu=0.40 game_clock=76.97 samples=758 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=2 /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1149 mat=, /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1150 mat=
+FRAME_NEW_MESHES count=2 /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1149, /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1150
+FRAME_SLOW ms=27.18 process=489.03 draws=113 setup_cpu=0.57 game_clock=77.02 samples=760 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.98 process=489.03 draws=111 setup_cpu=0.37 game_clock=77.06 samples=762 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1144 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/MeadowRouteLure/@MeshInstance3D@1144
+FRAME_SLOW ms=26.71 process=489.03 draws=110 setup_cpu=0.39 game_clock=77.11 samples=764 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.70 process=489.03 draws=109 setup_cpu=0.40 game_clock=77.15 samples=766 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.43 process=489.03 draws=110 setup_cpu=0.41 game_clock=77.20 samples=768 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.02 process=489.03 draws=110 setup_cpu=0.38 game_clock=77.25 samples=770 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.90 process=489.03 draws=111 setup_cpu=0.37 game_clock=77.29 samples=772 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.36 process=489.03 draws=111 setup_cpu=0.38 game_clock=77.32 samples=773 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.74 process=489.03 draws=108 setup_cpu=0.39 game_clock=77.37 samples=775 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.09 process=489.03 draws=104 setup_cpu=0.43 game_clock=77.45 samples=778 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.43 process=489.03 draws=103 setup_cpu=0.42 game_clock=77.49 samples=780 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=25.47 process=489.03 draws=103 setup_cpu=0.40 game_clock=77.54 samples=782 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.08 process=489.03 draws=103 setup_cpu=0.39 game_clock=77.62 samples=792 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.07 process=489.03 draws=104 setup_cpu=0.48 game_clock=77.67 samples=794 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.35 process=489.03 draws=102 setup_cpu=0.72 game_clock=77.73 samples=797 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.59 process=29.18 draws=102 setup_cpu=0.69 game_clock=77.79 samples=800 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.72 process=29.18 draws=101 setup_cpu=0.39 game_clock=77.84 samples=802 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.85 process=29.18 draws=101 setup_cpu=0.47 game_clock=77.91 samples=805 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.63 process=29.18 draws=101 setup_cpu=0.40 game_clock=77.95 samples=807 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=26.70 process=29.18 draws=101 setup_cpu=0.42 game_clock=78.03 samples=814 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=27.83 process=29.18 draws=101 setup_cpu=0.41 game_clock=78.07 samples=817 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=25.78 process=8.51 draws=101 setup_cpu=0.41 game_clock=81.95 samples=1280 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=2 /root/SunbeamMeadow/@Node3D@974/@MeshInstance3D@1030 mat=, /root/SunbeamMeadow/@Node3D@974/@MeshInstance3D@1030/StarHalo mat=
+FRAME_NEW_MESHES count=2 /root/SunbeamMeadow/@Node3D@974/@MeshInstance3D@1030, /root/SunbeamMeadow/@Node3D@974/@MeshInstance3D@1030/StarHalo
+FRAME_SLOW ms=26.46 process=8.51 draws=101 setup_cpu=0.39 game_clock=82.00 samples=1282 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.93 process=8.51 draws=102 setup_cpu=0.47 game_clock=82.04 samples=1284 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.14 process=8.51 draws=107 setup_cpu=0.39 game_clock=82.09 samples=1286 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5387 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5387
+FRAME_SLOW ms=25.28 process=8.51 draws=107 setup_cpu=0.40 game_clock=82.14 samples=1288 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/words-sound/@MeshInstance3D@4670 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/words-sound/@MeshInstance3D@4670
+FRAME_SLOW ms=29.65 process=8.51 draws=108 setup_cpu=0.39 game_clock=82.19 samples=1290 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5386
+FRAME_SLOW ms=31.47 process=8.51 draws=109 setup_cpu=0.48 game_clock=82.23 samples=1292 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5385
+FRAME_SLOW ms=29.98 process=8.51 draws=110 setup_cpu=0.43 game_clock=82.28 samples=1294 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5382 mat=
+FRAME_NEW_MESHES count=2 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5382, /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5383
+FRAME_SLOW ms=28.46 process=8.51 draws=111 setup_cpu=0.40 game_clock=82.33 samples=1296 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/WordsDress/WordsTrailLantern0/@MeshInstance3D@5384
+FRAME_SLOW ms=25.49 process=8.51 draws=111 setup_cpu=0.38 game_clock=82.38 samples=1298 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.10 process=8.51 draws=111 setup_cpu=0.40 game_clock=82.42 samples=1300 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.08 process=8.51 draws=111 setup_cpu=0.41 game_clock=82.47 samples=1302 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.02 process=8.51 draws=110 setup_cpu=0.42 game_clock=82.52 samples=1304 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.27 process=8.51 draws=110 setup_cpu=0.41 game_clock=82.57 samples=1306 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.57 process=8.51 draws=111 setup_cpu=0.40 game_clock=82.62 samples=1308 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.08 process=8.51 draws=111 setup_cpu=0.53 game_clock=82.66 samples=1310 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.62 process=8.51 draws=112 setup_cpu=0.40 game_clock=82.73 samples=1313 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.62 process=8.51 draws=112 setup_cpu=0.40 game_clock=82.75 samples=1314 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5407/StorysongStage/Stage_Story_gold mat=Story gold
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5407/StorysongStage/Stage_Story_gold
+FRAME_SLOW ms=31.47 process=28.67 draws=111 setup_cpu=0.40 game_clock=82.80 samples=1316 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.65 process=28.67 draws=109 setup_cpu=0.42 game_clock=82.87 samples=1319 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.24 process=28.67 draws=108 setup_cpu=0.40 game_clock=82.93 samples=1322 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.69 process=28.67 draws=108 setup_cpu=0.40 game_clock=82.99 samples=1325 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.30 process=28.67 draws=108 setup_cpu=0.37 game_clock=83.03 samples=1327 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.25 process=28.67 draws=110 setup_cpu=0.37 game_clock=83.07 samples=1329 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.35 process=28.67 draws=109 setup_cpu=0.39 game_clock=83.12 samples=1331 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=27.43 process=28.67 draws=114 setup_cpu=0.38 game_clock=83.17 samples=1333 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.56 process=28.67 draws=116 setup_cpu=0.39 game_clock=83.21 samples=1335 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.05 process=28.67 draws=112 setup_cpu=0.55 game_clock=83.26 samples=1337 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=2 /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup1/@MeshInstance3D@5556 mat=, /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup1/@MeshInstance3D@5557 mat=
+FRAME_NEW_MESHES count=2 /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup1/@MeshInstance3D@5556, /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup1/@MeshInstance3D@5557
+FRAME_SLOW ms=26.63 process=28.67 draws=112 setup_cpu=0.40 game_clock=83.31 samples=1339 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.31 process=28.67 draws=112 setup_cpu=0.43 game_clock=83.35 samples=1341 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.70 process=28.67 draws=111 setup_cpu=0.41 game_clock=83.40 samples=1343 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=25.89 process=28.67 draws=109 setup_cpu=0.39 game_clock=83.42 samples=1344 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=35.41 process=28.67 draws=108 setup_cpu=0.48 game_clock=83.53 samples=1349 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=22.74 process=28.67 draws=109 setup_cpu=0.40 game_clock=83.58 samples=1351 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=26.36 process=28.67 draws=110 setup_cpu=0.39 game_clock=83.63 samples=1353 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=26.80 process=28.67 draws=110 setup_cpu=0.44 game_clock=83.67 samples=1355 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.45 process=28.67 draws=110 setup_cpu=0.52 game_clock=83.72 samples=1357 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.77 process=28.67 draws=110 setup_cpu=0.39 game_clock=83.77 samples=1359 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.64 process=28.24 draws=111 setup_cpu=0.41 game_clock=83.81 samples=1361 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.73 process=28.24 draws=111 setup_cpu=0.40 game_clock=83.86 samples=1363 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=33.13 process=28.24 draws=107 setup_cpu=0.68 game_clock=83.92 samples=1366 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.75 process=28.24 draws=107 setup_cpu=0.61 game_clock=83.99 samples=1369 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.18 process=28.24 draws=110 setup_cpu=0.52 game_clock=84.05 samples=1372 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.46 process=28.24 draws=110 setup_cpu=0.40 game_clock=84.09 samples=1374 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.18 process=28.24 draws=111 setup_cpu=0.59 game_clock=84.14 samples=1376 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.99 process=28.24 draws=109 setup_cpu=0.41 game_clock=84.18 samples=1378 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.45 process=28.24 draws=113 setup_cpu=0.39 game_clock=84.25 samples=1381 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.65 process=28.24 draws=113 setup_cpu=0.39 game_clock=84.29 samples=1383 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.08 process=28.24 draws=113 setup_cpu=0.69 game_clock=84.36 samples=1386 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=27.36 process=28.24 draws=116 setup_cpu=0.37 game_clock=84.40 samples=1388 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.45 process=28.24 draws=116 setup_cpu=0.41 game_clock=84.44 samples=1390 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-sun/PageWisp/@MeshInstance3D@5844 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-sun/PageWisp/@MeshInstance3D@5844
+FRAME_SLOW ms=30.72 process=28.24 draws=117 setup_cpu=0.37 game_clock=84.49 samples=1392 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.20 process=28.24 draws=117 setup_cpu=0.35 game_clock=84.54 samples=1394 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-hat/PageWisp/@MeshInstance3D@5860 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-hat/PageWisp/@MeshInstance3D@5860
+FRAME_SLOW ms=31.88 process=28.24 draws=116 setup_cpu=0.38 game_clock=84.58 samples=1396 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-sun/PageWisp/@MeshInstance3D@5843 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-sun/PageWisp/@MeshInstance3D@5843
+FRAME_SLOW ms=26.18 process=28.24 draws=118 setup_cpu=0.62 game_clock=84.63 samples=1398 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.80 process=28.24 draws=118 setup_cpu=0.42 game_clock=84.68 samples=1400 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-sun/PageWisp/@MeshInstance3D@5842 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5818/words-page-sun/PageWisp/@MeshInstance3D@5842
+FRAME_SLOW ms=23.08 process=28.24 draws=119 setup_cpu=0.47 game_clock=84.70 samples=1401 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=25.09 process=28.24 draws=120 setup_cpu=0.41 game_clock=84.75 samples=1403 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.30 process=28.73 draws=119 setup_cpu=0.40 game_clock=84.80 samples=1405 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.00 process=28.73 draws=121 setup_cpu=0.42 game_clock=84.84 samples=1407 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=33.19 process=28.73 draws=122 setup_cpu=0.41 game_clock=84.89 samples=1409 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.31 process=28.73 draws=120 setup_cpu=0.39 game_clock=84.94 samples=1411 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.19 process=28.73 draws=112 setup_cpu=0.38 game_clock=84.98 samples=1413 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=26.19 process=28.73 draws=113 setup_cpu=0.39 game_clock=85.03 samples=1415 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.84 process=28.73 draws=115 setup_cpu=0.59 game_clock=85.08 samples=1417 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.51 process=28.73 draws=127 setup_cpu=0.60 game_clock=85.12 samples=1419 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2199 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2199
+FRAME_SLOW ms=31.09 process=28.73 draws=126 setup_cpu=0.52 game_clock=85.17 samples=1421 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2192 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2192
+FRAME_SLOW ms=28.59 process=28.73 draws=126 setup_cpu=0.41 game_clock=85.22 samples=1423 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.26 process=28.73 draws=127 setup_cpu=0.41 game_clock=85.26 samples=1425 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.73 process=28.73 draws=122 setup_cpu=0.37 game_clock=85.33 samples=1428 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.47 process=28.73 draws=120 setup_cpu=0.41 game_clock=85.37 samples=1430 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.27 process=28.73 draws=116 setup_cpu=0.40 game_clock=85.44 samples=1433 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.07 process=28.73 draws=115 setup_cpu=0.44 game_clock=85.48 samples=1435 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.74 process=28.73 draws=115 setup_cpu=0.45 game_clock=85.52 samples=1437 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.34 process=28.73 draws=115 setup_cpu=0.41 game_clock=85.57 samples=1439 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.98 process=28.73 draws=115 setup_cpu=0.37 game_clock=85.61 samples=1441 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.77 process=28.73 draws=116 setup_cpu=0.36 game_clock=85.68 samples=1444 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.02 process=28.73 draws=115 setup_cpu=0.39 game_clock=85.75 samples=1447 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.55 process=29.23 draws=115 setup_cpu=0.39 game_clock=85.79 samples=1449 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.97 process=29.23 draws=113 setup_cpu=0.36 game_clock=85.83 samples=1451 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=25.01 process=29.23 draws=112 setup_cpu=0.45 game_clock=85.88 samples=1453 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.79 process=29.23 draws=111 setup_cpu=0.40 game_clock=85.91 samples=1454 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.61 process=29.23 draws=106 setup_cpu=0.38 game_clock=85.96 samples=1456 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.50 process=29.23 draws=106 setup_cpu=0.43 game_clock=86.00 samples=1458 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.34 process=29.23 draws=107 setup_cpu=0.46 game_clock=86.05 samples=1460 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.86 process=29.23 draws=107 setup_cpu=0.39 game_clock=86.10 samples=1462 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.13 process=29.23 draws=106 setup_cpu=0.40 game_clock=86.15 samples=1464 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.71 process=29.23 draws=105 setup_cpu=0.39 game_clock=86.20 samples=1466 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.48 process=29.23 draws=105 setup_cpu=0.38 game_clock=86.24 samples=1468 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.88 process=29.23 draws=105 setup_cpu=0.39 game_clock=86.29 samples=1470 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.73 process=29.23 draws=105 setup_cpu=0.40 game_clock=86.34 samples=1472 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.16 process=29.23 draws=105 setup_cpu=0.37 game_clock=86.39 samples=1474 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.52 process=29.23 draws=106 setup_cpu=0.39 game_clock=86.45 samples=1477 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=3 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/TitleFrame mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5355 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/TitlePlate mat=
+FRAME_NEW_MESHES count=3 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/TitleFrame, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5355, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/TitlePlate
+FRAME_SLOW ms=29.75 process=29.23 draws=106 setup_cpu=0.46 game_clock=86.50 samples=1479 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.67 process=29.23 draws=105 setup_cpu=0.49 game_clock=86.54 samples=1481 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.72 process=29.23 draws=104 setup_cpu=0.38 game_clock=86.60 samples=1484 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.47 process=29.23 draws=104 setup_cpu=0.35 game_clock=86.64 samples=1486 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=31.14 process=29.23 draws=104 setup_cpu=0.37 game_clock=86.69 samples=1488 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=25.82 process=29.23 draws=104 setup_cpu=0.50 game_clock=86.74 samples=1490 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.03 process=29.23 draws=104 setup_cpu=0.39 game_clock=86.78 samples=1492 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.53 process=29.65 draws=161 setup_cpu=0.57 game_clock=86.83 samples=1494 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=10 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5350 mat=, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5353 mat=, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5356 mat=, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5358 mat=, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5359 mat=, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5360 mat=, /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup21/@MeshInstance3D@5636 mat=, /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup21/@MeshInstance3D@5637 mat=, /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup22/@MeshInstance3D@5640 mat=, /root/SunbeamMeadow/@Node3D@4643/FunPass/FunPickup22/@MeshInstance3D@5641 mat=
+FRAME_NEW_MESHES count=17 /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5350, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5351, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5352, /root/SunbeamMeadow/@Node3D@4643/@Node3D@5349/@MeshInstance3D@5353, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5356, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5358, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5359, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5360, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5361, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5362, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5363, /root/SunbeamMeadow/@Node3D@4643/ZoneLantern/@MeshInstance3D@5364
+FRAME_SLOW ms=29.25 process=29.65 draws=159 setup_cpu=0.49 game_clock=86.88 samples=1496 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.89 process=29.65 draws=159 setup_cpu=0.43 game_clock=86.92 samples=1498 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.69 process=29.65 draws=106 setup_cpu=0.51 game_clock=86.97 samples=1500 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.29 process=29.65 draws=107 setup_cpu=0.38 game_clock=87.02 samples=1502 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=27.35 process=29.65 draws=108 setup_cpu=0.37 game_clock=87.06 samples=1504 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.27 process=29.65 draws=107 setup_cpu=0.36 game_clock=87.11 samples=1506 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.27 process=29.65 draws=107 setup_cpu=0.38 game_clock=87.16 samples=1508 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.58 process=29.65 draws=105 setup_cpu=0.41 game_clock=87.23 samples=1511 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=32.34 process=29.65 draws=105 setup_cpu=0.44 game_clock=87.27 samples=1513 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=27.32 process=29.65 draws=104 setup_cpu=0.44 game_clock=87.32 samples=1515 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.78 process=29.65 draws=104 setup_cpu=0.37 game_clock=87.34 samples=1516 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=30.06 process=29.65 draws=107 setup_cpu=0.37 game_clock=87.40 samples=1519 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=29.89 process=29.65 draws=107 setup_cpu=0.38 game_clock=87.45 samples=1521 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_SLOW ms=28.86 process=29.65 draws=105 setup_cpu=0.38 game_clock=87.49 samples=1523 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,story
+CACHE227 field zone=meadow key=collected before={"grove:20":true,"meadow:9":true} after={"grove:20":true,"meadow:10":true,"meadow:16":true,"meadow:6":true,"meadow:9":true,"words:17":true,"words:8":true}
+CACHE227 field zone=meadow key=discoveries before={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true} after={"meadow-crate-bell":true,"meadow-starling":true,"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true}
+CACHE227 field zone=meadow key=story before={"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true} after={"mossy-home":true,"opening-lantern-ask":true,"star-lantern-lit":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true,"story-words-arrive":true}
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=432.7
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=431
+CACHE221 miss zone=meadow mem_mb=439.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FRAME_SLOW ms=959.08 process=29.20 draws=101 setup_cpu=0.31 game_clock=88.22 samples=1613 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=348 /root/SunbeamMeadow/Explorer/PlayerBody/PlayerRig/Skeleton3D/PlayerBody mat=Explorer atlas, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@9 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@10 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@11 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@15 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@18 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@24 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@33 mat=, /root/SunbeamMeadow/MossySpot/ContactShadow mat=, /root/SunbeamMeadow/@Node3D@78/Ground mat=, /root/SunbeamMeadow/@Node3D@78/@MeshInstance3D@80 mat=, /root/SunbeamMeadow/@Node3D@78/Root Scene/RootNode/Lilypad mat=Green
+FRAME_NEW_MESHES count=766 /root/SunbeamMeadow/Explorer/PlayerBody/PlayerRig/Skeleton3D/PlayerBody, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@9, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@10, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@11, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@12, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@13, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@14, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@15, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@18, /root/SunbeamMeadow/ShapeStation/@Node3D@19/@MeshInstance3D@20, /root/SunbeamMeadow/ShapeStation/@Node3D@19/@MeshInstance3D@21, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@22
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+FRAME_SLOW ms=213.91 process=29.20 draws=807 setup_cpu=0.06 game_clock=88.37 samples=1614 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=3 /root/SunbeamMeadow/@Node3D@6135/@Node3D@6230/TitleFrame mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6230/@MeshInstance3D@6236 mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6230/TitlePlate mat=
+FRAME_NEW_MESHES count=3 /root/SunbeamMeadow/@Node3D@6135/@Node3D@6230/TitleFrame, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6230/@MeshInstance3D@6236, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6230/TitlePlate
+FRAME_SLOW ms=176.95 process=995.88 draws=99 setup_cpu=0.77 game_clock=88.48 samples=1615 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=181.20 process=995.88 draws=104 setup_cpu=0.60 game_clock=88.62 samples=1616 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=176.68 process=995.88 draws=104 setup_cpu=0.79 game_clock=88.75 samples=1617 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=22.96 process=169.54 draws=104 setup_cpu=0.64 game_clock=88.89 samples=1618 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+TRAVEL_VEIL down zone=meadow frames=7
+FRAME_SLOW ms=24.30 process=169.54 draws=116 setup_cpu=0.55 game_clock=88.94 samples=1620 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=25.64 process=169.54 draws=105 setup_cpu=0.59 game_clock=88.99 samples=1622 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.78 process=169.54 draws=105 setup_cpu=0.54 game_clock=89.02 samples=1623 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=32.29 process=169.54 draws=105 setup_cpu=0.60 game_clock=89.07 samples=1625 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=32.22 process=169.54 draws=106 setup_cpu=0.50 game_clock=89.12 samples=1627 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=170.60 process=169.54 draws=107 setup_cpu=0.52 game_clock=89.28 samples=1629 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=30.05 process=169.54 draws=122 setup_cpu=0.62 game_clock=89.39 samples=1634 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.94 process=169.54 draws=123 setup_cpu=0.53 game_clock=89.45 samples=1637 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=28.26 process=169.54 draws=125 setup_cpu=0.73 game_clock=89.49 samples=1639 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=32.44 process=169.54 draws=127 setup_cpu=0.57 game_clock=89.54 samples=1641 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.66 process=169.54 draws=130 setup_cpu=1.05 game_clock=89.60 samples=1644 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.56 process=169.54 draws=127 setup_cpu=0.55 game_clock=89.65 samples=1646 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.19 process=169.54 draws=131 setup_cpu=0.53 game_clock=89.73 samples=1650 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.79 process=162.07 draws=134 setup_cpu=0.55 game_clock=89.78 samples=1652 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=32.77 process=162.07 draws=136 setup_cpu=0.54 game_clock=89.82 samples=1654 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=33.09 process=162.07 draws=140 setup_cpu=0.61 game_clock=89.87 samples=1656 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=32.66 process=162.07 draws=142 setup_cpu=0.60 game_clock=89.92 samples=1658 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=29.30 process=162.07 draws=146 setup_cpu=0.61 game_clock=89.97 samples=1660 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=28.91 process=162.07 draws=151 setup_cpu=0.56 game_clock=90.01 samples=1662 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=27.67 process=162.07 draws=145 setup_cpu=0.73 game_clock=90.06 samples=1664 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=28.46 process=162.07 draws=148 setup_cpu=0.52 game_clock=90.11 samples=1666 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=32.51 process=162.07 draws=266 setup_cpu=0.53 game_clock=90.16 samples=1668 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=6 /root/SunbeamMeadow/@Node3D@78/MarketFoundDrop/Body/Find/@MeshInstance3D@2229 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/@MeshInstance3D@6161 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/@MeshInstance3D@6711 mat=, /root/SunbeamMeadow/@Node3D@6135/IslandHour/@MeshInstance3D@6318 mat=, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup14/@MeshInstance3D@6402 mat=, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup14/@MeshInstance3D@6403 mat=
+FRAME_NEW_MESHES count=12 /root/SunbeamMeadow/@Node3D@78/MarketFoundDrop/Body/Find/@MeshInstance3D@2229, /root/SunbeamMeadow/@Node3D@1236/@Node3D@1267/@MeshInstance3D@1268, /root/SunbeamMeadow/@Node3D@1236/@Node3D@1267/@MeshInstance3D@1269, /root/SunbeamMeadow/@Node3D@1236/@Node3D@1267/@MeshInstance3D@1272, /root/SunbeamMeadow/@Node3D@6135/meadow-color/@MeshInstance3D@6161, /root/SunbeamMeadow/@Node3D@6135/meadow-color/@MeshInstance3D@6711, /root/SunbeamMeadow/@Node3D@6135/IslandHour/Hourglass/@MeshInstance3D@6295, /root/SunbeamMeadow/@Node3D@6135/IslandHour/Hourglass/@MeshInstance3D@6296, /root/SunbeamMeadow/@Node3D@6135/IslandHour/Hourglass/@MeshInstance3D@6309, /root/SunbeamMeadow/@Node3D@6135/IslandHour/@MeshInstance3D@6318, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup14/@MeshInstance3D@6402, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup14/@MeshInstance3D@6403
+FRAME_SLOW ms=31.67 process=162.07 draws=436 setup_cpu=0.49 game_clock=90.21 samples=1670 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=14 /root/SunbeamMeadow/@Node3D@78/@Node3D@814/RootNode/WoodLog_Moss mat=Wood, /root/SunbeamMeadow/@Node3D@78/@Node3D@819/RootNode/Bush_1 mat=Green, /root/SunbeamMeadow/@Node3D@78/@Node3D@842/StaticBatch4 mat=, /root/SunbeamMeadow/@Node3D@78/@Node3D@842/StaticBatch5 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/ContactShadow mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch0 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch1 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch2 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch3 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch4 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch5 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch6 mat=
+FRAME_NEW_MESHES count=44 /root/SunbeamMeadow/@Node3D@78/@Node3D@159/RootNode/CommonTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@216/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@219/RootNode/CommonTree_2, /root/SunbeamMeadow/@Node3D@78/@Node3D@261/RootNode/Willow_2, /root/SunbeamMeadow/@Node3D@78/@Node3D@279/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@282/RootNode/Willow_3, /root/SunbeamMeadow/@Node3D@78/@Node3D@814/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@815/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@816/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@817/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@818/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@819/RootNode/Bush_1
+FRAME_SLOW ms=26.75 process=162.07 draws=441 setup_cpu=0.57 game_clock=90.25 samples=1672 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=28.04 process=162.07 draws=439 setup_cpu=0.52 game_clock=90.30 samples=1674 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=28.38 process=162.07 draws=436 setup_cpu=0.54 game_clock=90.35 samples=1676 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=24.07 process=162.07 draws=142 setup_cpu=0.58 game_clock=90.40 samples=1678 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.48 process=162.07 draws=140 setup_cpu=0.54 game_clock=90.46 samples=1681 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=31.18 process=162.07 draws=139 setup_cpu=0.58 game_clock=90.50 samples=1683 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=26.24 process=162.07 draws=139 setup_cpu=0.89 game_clock=90.55 samples=1685 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=26.15 process=162.07 draws=138 setup_cpu=0.54 game_clock=90.57 samples=1686 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=26.36 process=162.07 draws=138 setup_cpu=0.59 game_clock=90.66 samples=1690 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=31.98 process=162.07 draws=144 setup_cpu=0.58 game_clock=90.70 samples=1692 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=32.84 process=28.40 draws=139 setup_cpu=0.56 game_clock=90.77 samples=1695 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+ROUTE_RUN reset
+FRAME_SLOW ms=25.72 process=28.40 draws=135 setup_cpu=0.63 game_clock=90.81 samples=1697 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=28.68 process=28.40 draws=120 setup_cpu=0.56 game_clock=90.88 samples=1700 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=27.52 process=28.40 draws=107 setup_cpu=0.77 game_clock=90.94 samples=1703 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=34.15 process=28.40 draws=101 setup_cpu=0.60 game_clock=90.98 samples=1705 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=26.43 process=28.40 draws=103 setup_cpu=0.61 game_clock=91.03 samples=1707 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=29.31 process=28.40 draws=101 setup_cpu=0.57 game_clock=91.11 samples=1711 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=26.20 process=28.40 draws=100 setup_cpu=0.61 game_clock=91.18 samples=1714 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=26.62 process=28.40 draws=100 setup_cpu=0.74 game_clock=91.20 samples=1715 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=31.64 process=28.40 draws=101 setup_cpu=0.53 game_clock=91.28 samples=1719 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=28.03 process=28.40 draws=99 setup_cpu=0.54 game_clock=91.33 samples=1721 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=22.58 process=28.40 draws=97 setup_cpu=0.65 game_clock=91.37 samples=1723 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=31.08 process=28.40 draws=97 setup_cpu=0.57 game_clock=91.40 samples=1724 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=29.91 process=28.40 draws=96 setup_cpu=0.56 game_clock=91.46 samples=1727 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=31.12 process=28.40 draws=96 setup_cpu=0.89 game_clock=91.67 samples=1746 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=35.62 process=28.40 draws=95 setup_cpu=0.63 game_clock=91.71 samples=1748 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=33.84 process=27.81 draws=95 setup_cpu=0.56 game_clock=91.76 samples=1750 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=29.77 process=27.81 draws=96 setup_cpu=1.28 game_clock=91.79 samples=1751 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=32.67 process=27.81 draws=110 setup_cpu=0.60 game_clock=91.84 samples=1753 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=29.78 process=27.81 draws=114 setup_cpu=0.59 game_clock=91.89 samples=1755 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=23.79 process=27.81 draws=116 setup_cpu=0.60 game_clock=91.94 samples=1757 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=30.22 process=27.81 draws=116 setup_cpu=0.57 game_clock=91.99 samples=1759 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=28.38 process=27.81 draws=113 setup_cpu=0.56 game_clock=92.04 samples=1761 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=32.00 process=27.81 draws=104 setup_cpu=1.02 game_clock=92.08 samples=1763 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_SLOW ms=26.08 process=26.93 draws=100 setup_cpu=0.50 game_clock=93.19 samples=1893 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.86 process=26.93 draws=102 setup_cpu=0.55 game_clock=93.24 samples=1895 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.40 process=26.93 draws=114 setup_cpu=0.51 game_clock=93.30 samples=1898 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.23 process=26.93 draws=138 setup_cpu=0.55 game_clock=93.37 samples=1901 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+PASS: The measure walks to the little lantern
+PASS: Approaching the little lantern triggers the second ask
+PASS: The second ask is visible in words on screen (caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.' expect='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.')
+FRAME_SLOW ms=26.75 process=26.93 draws=115 setup_cpu=0.55 game_clock=93.41 samples=1903 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.11 process=26.93 draws=103 setup_cpu=0.85 game_clock=93.49 samples=1907 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.14 process=26.93 draws=103 setup_cpu=0.53 game_clock=93.56 samples=1910 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.62 process=26.93 draws=103 setup_cpu=0.55 game_clock=93.60 samples=1912 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.50 process=26.93 draws=103 setup_cpu=0.46 game_clock=93.65 samples=1914 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.04 process=26.93 draws=103 setup_cpu=0.60 game_clock=93.70 samples=1916 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.50 process=28.67 draws=102 setup_cpu=0.42 game_clock=93.74 samples=1918 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.12 process=28.67 draws=102 setup_cpu=0.51 game_clock=93.81 samples=1921 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.18 process=28.67 draws=102 setup_cpu=0.49 game_clock=93.87 samples=1924 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=520.80 process=28.67 draws=102 setup_cpu=0.48 game_clock=94.03 samples=1927 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=23.27 process=28.67 draws=102 setup_cpu=0.46 game_clock=94.09 samples=1929 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.99 process=28.67 draws=102 setup_cpu=0.79 game_clock=94.15 samples=1932 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.12 process=28.67 draws=102 setup_cpu=0.59 game_clock=94.19 samples=1934 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.86 process=28.67 draws=101 setup_cpu=0.46 game_clock=94.24 samples=1936 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=28.36 process=28.67 draws=101 setup_cpu=0.53 game_clock=94.31 samples=1939 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.42 process=28.67 draws=101 setup_cpu=0.55 game_clock=94.35 samples=1941 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.33 process=510.19 draws=101 setup_cpu=0.60 game_clock=94.39 samples=1943 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=33.12 process=510.19 draws=101 setup_cpu=0.47 game_clock=94.44 samples=1945 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.33 process=510.19 draws=101 setup_cpu=0.92 game_clock=94.48 samples=1947 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.00 process=510.19 draws=101 setup_cpu=0.54 game_clock=94.52 samples=1948 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.02 process=510.19 draws=101 setup_cpu=0.49 game_clock=94.56 samples=1950 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.71 process=510.19 draws=101 setup_cpu=0.59 game_clock=94.61 samples=1952 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=33.26 process=510.19 draws=101 setup_cpu=0.85 game_clock=94.66 samples=1954 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.22 process=510.19 draws=102 setup_cpu=0.57 game_clock=94.70 samples=1956 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.41 process=510.19 draws=102 setup_cpu=0.46 game_clock=94.75 samples=1958 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=33.19 process=510.19 draws=102 setup_cpu=0.49 game_clock=94.82 samples=1961 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.61 process=510.19 draws=102 setup_cpu=0.54 game_clock=94.87 samples=1963 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.86 process=510.19 draws=102 setup_cpu=0.72 game_clock=94.92 samples=1965 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.33 process=510.19 draws=102 setup_cpu=0.45 game_clock=94.96 samples=1967 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.16 process=510.19 draws=102 setup_cpu=0.79 game_clock=95.03 samples=1970 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.19 process=510.19 draws=102 setup_cpu=0.63 game_clock=95.07 samples=1972 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.14 process=510.19 draws=102 setup_cpu=0.49 game_clock=95.13 samples=1975 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.63 process=510.19 draws=103 setup_cpu=0.59 game_clock=95.18 samples=1977 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.53 process=510.19 draws=103 setup_cpu=0.41 game_clock=95.24 samples=1980 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.77 process=510.19 draws=103 setup_cpu=0.42 game_clock=95.29 samples=1982 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.62 process=510.19 draws=103 setup_cpu=0.46 game_clock=95.33 samples=1984 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.84 process=28.89 draws=103 setup_cpu=0.49 game_clock=95.37 samples=1986 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.73 process=28.89 draws=103 setup_cpu=0.60 game_clock=95.42 samples=1988 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.49 process=28.89 draws=103 setup_cpu=0.57 game_clock=95.47 samples=1990 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.42 process=28.89 draws=103 setup_cpu=0.47 game_clock=95.50 samples=1991 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.86 process=28.89 draws=103 setup_cpu=0.47 game_clock=95.54 samples=1993 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.69 process=28.89 draws=102 setup_cpu=0.47 game_clock=95.57 samples=1994 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.33 process=28.89 draws=102 setup_cpu=0.78 game_clock=95.65 samples=1997 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.48 process=28.89 draws=102 setup_cpu=0.54 game_clock=95.70 samples=1999 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.89 process=28.89 draws=102 setup_cpu=0.44 game_clock=95.72 samples=2000 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.02 process=28.89 draws=102 setup_cpu=0.56 game_clock=95.77 samples=2002 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.75 process=28.89 draws=102 setup_cpu=0.44 game_clock=95.82 samples=2004 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.68 process=28.89 draws=102 setup_cpu=0.46 game_clock=95.87 samples=2006 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.28 process=28.89 draws=102 setup_cpu=0.46 game_clock=95.92 samples=2008 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.32 process=28.89 draws=101 setup_cpu=0.54 game_clock=95.97 samples=2010 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.99 process=28.89 draws=101 setup_cpu=0.46 game_clock=96.01 samples=2012 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.72 process=28.89 draws=101 setup_cpu=0.46 game_clock=96.05 samples=2014 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.93 process=28.89 draws=101 setup_cpu=0.77 game_clock=96.12 samples=2017 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.81 process=28.89 draws=101 setup_cpu=0.49 game_clock=96.16 samples=2019 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.83 process=28.89 draws=101 setup_cpu=0.59 game_clock=96.23 samples=2022 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.85 process=28.89 draws=101 setup_cpu=0.53 game_clock=96.27 samples=2024 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=28.28 process=28.89 draws=101 setup_cpu=0.57 game_clock=96.31 samples=2026 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.68 process=29.15 draws=101 setup_cpu=0.46 game_clock=96.36 samples=2028 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=28.92 process=29.15 draws=101 setup_cpu=0.72 game_clock=96.42 samples=2031 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.65 process=29.15 draws=101 setup_cpu=0.52 game_clock=96.47 samples=2033 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.58 process=29.15 draws=101 setup_cpu=0.45 game_clock=96.53 samples=2036 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.17 process=29.15 draws=101 setup_cpu=0.48 game_clock=96.58 samples=2038 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.91 process=29.15 draws=101 setup_cpu=0.47 game_clock=96.62 samples=2040 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.95 process=29.15 draws=101 setup_cpu=0.42 game_clock=96.67 samples=2042 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.91 process=29.15 draws=101 setup_cpu=0.45 game_clock=96.73 samples=2045 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.58 process=29.15 draws=101 setup_cpu=0.44 game_clock=96.78 samples=2047 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=33.15 process=29.15 draws=101 setup_cpu=0.45 game_clock=96.82 samples=2049 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.53 process=29.15 draws=101 setup_cpu=0.42 game_clock=96.87 samples=2051 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.40 process=29.15 draws=101 setup_cpu=0.96 game_clock=96.92 samples=2053 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.54 process=29.15 draws=101 setup_cpu=0.76 game_clock=96.96 samples=2055 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.73 process=29.15 draws=101 setup_cpu=0.49 game_clock=97.01 samples=2057 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.00 process=29.15 draws=101 setup_cpu=0.43 game_clock=97.06 samples=2059 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.06 process=29.15 draws=101 setup_cpu=0.48 game_clock=97.11 samples=2061 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.26 process=29.15 draws=101 setup_cpu=0.58 game_clock=97.18 samples=2064 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.43 process=29.15 draws=101 setup_cpu=0.50 game_clock=97.24 samples=2067 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.17 process=29.15 draws=101 setup_cpu=0.41 game_clock=97.30 samples=2070 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.61 process=28.98 draws=101 setup_cpu=0.74 game_clock=97.37 samples=2073 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.95 process=28.98 draws=101 setup_cpu=0.48 game_clock=97.41 samples=2075 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.54 process=28.98 draws=101 setup_cpu=0.59 game_clock=97.45 samples=2077 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.41 process=28.98 draws=101 setup_cpu=0.45 game_clock=97.50 samples=2079 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.91 process=28.98 draws=101 setup_cpu=0.43 game_clock=97.56 samples=2082 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.86 process=28.98 draws=101 setup_cpu=0.42 game_clock=97.61 samples=2084 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.98 process=28.98 draws=102 setup_cpu=0.39 game_clock=97.67 samples=2087 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.22 process=28.98 draws=102 setup_cpu=0.69 game_clock=97.74 samples=2090 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.53 process=28.98 draws=102 setup_cpu=0.50 game_clock=97.78 samples=2092 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.85 process=28.98 draws=102 setup_cpu=0.49 game_clock=97.82 samples=2094 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.88 process=28.98 draws=102 setup_cpu=0.42 game_clock=97.87 samples=2096 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=33.27 process=28.98 draws=102 setup_cpu=0.76 game_clock=97.92 samples=2098 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.65 process=28.98 draws=103 setup_cpu=0.45 game_clock=97.96 samples=2100 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.34 process=28.98 draws=103 setup_cpu=0.44 game_clock=97.99 samples=2101 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.03 process=28.98 draws=103 setup_cpu=0.47 game_clock=98.04 samples=2103 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.38 process=28.98 draws=102 setup_cpu=0.43 game_clock=98.11 samples=2106 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.78 process=28.98 draws=102 setup_cpu=0.64 game_clock=98.15 samples=2108 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=30.80 process=28.98 draws=102 setup_cpu=0.56 game_clock=98.22 samples=2111 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.88 process=28.98 draws=102 setup_cpu=0.46 game_clock=98.27 samples=2113 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=28.54 process=28.98 draws=102 setup_cpu=0.58 game_clock=98.32 samples=2115 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.94 process=29.63 draws=101 setup_cpu=0.73 game_clock=98.38 samples=2118 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=29.07 process=29.63 draws=102 setup_cpu=0.43 game_clock=98.43 samples=2120 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=32.19 process=29.63 draws=101 setup_cpu=0.46 game_clock=98.45 samples=2121 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=31.45 process=29.63 draws=101 setup_cpu=0.68 game_clock=98.52 samples=2124 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=34.95 process=29.63 draws=101 setup_cpu=0.47 game_clock=98.57 samples=2126 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=25.55 process=29.63 draws=101 setup_cpu=0.64 game_clock=98.61 samples=2128 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.66 process=29.63 draws=101 setup_cpu=0.38 game_clock=98.66 samples=2130 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.98 process=29.63 draws=101 setup_cpu=0.75 game_clock=98.73 samples=2133 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.81 process=29.63 draws=101 setup_cpu=0.55 game_clock=98.77 samples=2135 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.62 process=29.63 draws=101 setup_cpu=0.52 game_clock=98.82 samples=2137 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.44 process=29.63 draws=101 setup_cpu=0.45 game_clock=98.86 samples=2139 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.43 process=29.63 draws=101 setup_cpu=0.56 game_clock=98.91 samples=2141 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.98 process=29.63 draws=101 setup_cpu=0.55 game_clock=98.95 samples=2143 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.15 process=29.63 draws=101 setup_cpu=0.43 game_clock=99.02 samples=2146 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.67 process=29.63 draws=101 setup_cpu=0.53 game_clock=99.07 samples=2148 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.97 process=29.63 draws=101 setup_cpu=0.46 game_clock=99.11 samples=2150 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.06 process=29.63 draws=101 setup_cpu=0.46 game_clock=99.16 samples=2152 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.36 process=29.63 draws=101 setup_cpu=0.55 game_clock=99.20 samples=2154 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.73 process=29.63 draws=101 setup_cpu=0.66 game_clock=99.25 samples=2156 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.64 process=29.63 draws=102 setup_cpu=0.46 game_clock=99.32 samples=2159 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.59 process=29.00 draws=102 setup_cpu=0.61 game_clock=99.36 samples=2161 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.97 process=29.00 draws=102 setup_cpu=0.46 game_clock=99.41 samples=2163 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.06 process=29.00 draws=102 setup_cpu=0.48 game_clock=99.45 samples=2165 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.48 process=29.00 draws=102 setup_cpu=0.62 game_clock=99.50 samples=2167 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.60 process=29.00 draws=102 setup_cpu=0.43 game_clock=99.57 samples=2170 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.40 process=29.00 draws=102 setup_cpu=0.45 game_clock=99.63 samples=2173 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.89 process=29.00 draws=102 setup_cpu=0.56 game_clock=99.67 samples=2175 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.08 process=29.00 draws=102 setup_cpu=0.52 game_clock=99.72 samples=2177 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.32 process=29.00 draws=102 setup_cpu=0.57 game_clock=99.76 samples=2179 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.84 process=29.00 draws=102 setup_cpu=0.43 game_clock=99.81 samples=2181 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.57 process=29.00 draws=102 setup_cpu=0.47 game_clock=99.85 samples=2183 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.29 process=29.00 draws=102 setup_cpu=0.44 game_clock=99.90 samples=2185 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.33 process=29.00 draws=102 setup_cpu=0.50 game_clock=99.94 samples=2187 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.69 process=29.00 draws=102 setup_cpu=0.69 game_clock=99.98 samples=2188 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.16 process=29.00 draws=102 setup_cpu=0.50 game_clock=100.02 samples=2190 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.33 process=29.00 draws=102 setup_cpu=0.52 game_clock=100.07 samples=2192 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.49 process=29.00 draws=102 setup_cpu=0.45 game_clock=100.10 samples=2193 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.93 process=29.00 draws=103 setup_cpu=0.43 game_clock=100.15 samples=2195 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.45 process=29.00 draws=103 setup_cpu=0.43 game_clock=100.19 samples=2197 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=33.37 process=29.00 draws=103 setup_cpu=0.45 game_clock=100.24 samples=2199 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.68 process=29.00 draws=102 setup_cpu=0.55 game_clock=100.29 samples=2201 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.14 process=29.00 draws=102 setup_cpu=0.48 game_clock=100.34 samples=2203 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.56 process=29.16 draws=102 setup_cpu=0.44 game_clock=100.39 samples=2205 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.50 process=29.16 draws=102 setup_cpu=0.46 game_clock=100.44 samples=2207 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.12 process=29.16 draws=102 setup_cpu=0.47 game_clock=100.51 samples=2210 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.13 process=29.16 draws=102 setup_cpu=0.72 game_clock=100.57 samples=2213 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.40 process=29.16 draws=102 setup_cpu=0.43 game_clock=100.63 samples=2216 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.48 process=29.16 draws=102 setup_cpu=0.43 game_clock=100.70 samples=2219 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.97 process=29.16 draws=102 setup_cpu=0.45 game_clock=100.76 samples=2222 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.67 process=29.16 draws=101 setup_cpu=0.44 game_clock=100.82 samples=2225 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.69 process=29.16 draws=101 setup_cpu=0.46 game_clock=100.86 samples=2227 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=33.10 process=29.16 draws=101 setup_cpu=0.43 game_clock=100.90 samples=2229 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.75 process=29.16 draws=101 setup_cpu=0.75 game_clock=100.97 samples=2232 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.27 process=29.16 draws=101 setup_cpu=0.51 game_clock=101.01 samples=2234 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.65 process=29.16 draws=101 setup_cpu=0.50 game_clock=101.06 samples=2236 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.16 process=29.16 draws=101 setup_cpu=0.45 game_clock=101.10 samples=2238 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.57 process=29.16 draws=101 setup_cpu=0.48 game_clock=101.15 samples=2240 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.24 process=29.16 draws=101 setup_cpu=0.42 game_clock=101.22 samples=2243 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=33.07 process=29.16 draws=101 setup_cpu=0.41 game_clock=101.29 samples=2246 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.20 process=29.16 draws=101 setup_cpu=0.52 game_clock=101.33 samples=2248 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.42 process=28.93 draws=101 setup_cpu=0.73 game_clock=101.40 samples=2251 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.03 process=28.93 draws=101 setup_cpu=0.51 game_clock=101.44 samples=2253 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.68 process=28.93 draws=101 setup_cpu=0.45 game_clock=101.49 samples=2255 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.77 process=28.93 draws=101 setup_cpu=0.43 game_clock=101.51 samples=2256 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.05 process=28.93 draws=101 setup_cpu=0.44 game_clock=101.58 samples=2259 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.41 process=28.93 draws=101 setup_cpu=0.44 game_clock=101.60 samples=2260 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.16 process=28.93 draws=101 setup_cpu=0.48 game_clock=101.65 samples=2262 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.50 process=28.93 draws=101 setup_cpu=0.47 game_clock=101.68 samples=2263 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.71 process=28.93 draws=101 setup_cpu=0.50 game_clock=101.72 samples=2265 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.27 process=28.93 draws=101 setup_cpu=0.52 game_clock=101.77 samples=2267 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.04 process=28.93 draws=101 setup_cpu=0.72 game_clock=101.84 samples=2270 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.19 process=28.93 draws=101 setup_cpu=0.47 game_clock=101.89 samples=2272 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.05 process=28.93 draws=101 setup_cpu=0.46 game_clock=101.93 samples=2274 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.68 process=28.93 draws=101 setup_cpu=0.43 game_clock=101.98 samples=2276 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.49 process=28.93 draws=101 setup_cpu=0.43 game_clock=102.03 samples=2278 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.56 process=28.93 draws=101 setup_cpu=0.70 game_clock=102.07 samples=2280 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.11 process=28.93 draws=102 setup_cpu=0.52 game_clock=102.12 samples=2282 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.79 process=28.93 draws=102 setup_cpu=0.46 game_clock=102.19 samples=2285 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.19 process=28.93 draws=102 setup_cpu=0.42 game_clock=102.24 samples=2287 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.10 process=28.93 draws=102 setup_cpu=0.77 game_clock=102.32 samples=2291 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.78 process=28.88 draws=102 setup_cpu=0.46 game_clock=102.36 samples=2293 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.91 process=28.88 draws=102 setup_cpu=0.50 game_clock=102.41 samples=2295 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.09 process=28.88 draws=102 setup_cpu=0.48 game_clock=102.45 samples=2297 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.21 process=28.88 draws=102 setup_cpu=0.46 game_clock=102.49 samples=2299 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.36 process=28.88 draws=102 setup_cpu=0.44 game_clock=102.54 samples=2301 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.48 process=28.88 draws=102 setup_cpu=0.47 game_clock=102.58 samples=2303 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.35 process=28.88 draws=101 setup_cpu=0.69 game_clock=102.63 samples=2305 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.51 process=28.88 draws=102 setup_cpu=0.43 game_clock=102.68 samples=2307 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.87 process=28.88 draws=102 setup_cpu=0.45 game_clock=102.72 samples=2309 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.75 process=28.88 draws=102 setup_cpu=0.55 game_clock=102.77 samples=2311 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.80 process=28.88 draws=102 setup_cpu=0.46 game_clock=102.82 samples=2313 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.98 process=28.88 draws=102 setup_cpu=0.46 game_clock=102.86 samples=2315 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.30 process=28.88 draws=102 setup_cpu=0.41 game_clock=102.93 samples=2318 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.62 process=28.88 draws=102 setup_cpu=0.66 game_clock=103.00 samples=2321 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.65 process=28.88 draws=102 setup_cpu=0.56 game_clock=103.05 samples=2323 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.98 process=28.88 draws=101 setup_cpu=0.40 game_clock=103.09 samples=2325 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.18 process=28.88 draws=101 setup_cpu=0.40 game_clock=103.15 samples=2328 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.75 process=28.88 draws=101 setup_cpu=0.46 game_clock=103.20 samples=2330 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=27.72 process=28.88 draws=101 setup_cpu=0.42 game_clock=103.24 samples=2332 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.56 process=28.88 draws=101 setup_cpu=0.42 game_clock=103.31 samples=2335 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=28.53 process=28.58 draws=101 setup_cpu=0.43 game_clock=103.39 samples=2339 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.88 process=28.58 draws=101 setup_cpu=0.58 game_clock=103.45 samples=2342 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=30.02 process=28.58 draws=101 setup_cpu=0.64 game_clock=103.49 samples=2344 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.08 process=28.58 draws=101 setup_cpu=0.47 game_clock=103.56 samples=2347 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=32.61 process=28.58 draws=101 setup_cpu=0.73 game_clock=103.58 samples=2348 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.13 process=28.58 draws=101 setup_cpu=0.76 game_clock=103.65 samples=2351 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.66 process=28.58 draws=101 setup_cpu=0.46 game_clock=103.69 samples=2353 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=29.07 process=28.58 draws=101 setup_cpu=0.58 game_clock=103.76 samples=2356 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+FRAME_SLOW ms=31.88 process=28.58 draws=101 setup_cpu=0.51 game_clock=103.80 samples=2358 zone=meadow lit=true payoff=true caption='A little hourglass! Zap it and the whole island tries a different time of day.'
+PASS: Standing at the lantern escalates to a hint without a second action
+PASS: The hint escalates rather than repeating the ask (caption='Point at the little lantern and hold E. Keep your hand there until it catches.' expect='Point at the little lantern and hold E. Keep your hand there until it catches.')
+PASS: The hint wording follows the device (pad='Point at the little lantern and hold X. Keep your hand there until it catches.' touch='Point at the little lantern and hold ✦. Keep your hand there until it catches.' keyboard='Point at the little lantern and hold E. Keep your hand there until it catches.' on screen='Point at the little lantern and hold E. Keep your hand there until it catches.')
+FRAME_SLOW ms=32.76 process=28.58 draws=101 setup_cpu=0.76 game_clock=103.87 samples=2361 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=25.54 process=28.58 draws=101 setup_cpu=0.41 game_clock=103.91 samples=2363 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.53 process=28.58 draws=101 setup_cpu=0.69 game_clock=103.98 samples=2366 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=32.11 process=28.58 draws=101 setup_cpu=0.73 game_clock=104.04 samples=2369 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.16 process=28.58 draws=101 setup_cpu=0.52 game_clock=104.08 samples=2371 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.42 process=28.58 draws=101 setup_cpu=0.50 game_clock=104.13 samples=2373 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.90 process=28.58 draws=96 setup_cpu=0.47 game_clock=104.18 samples=2375 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.84 process=28.58 draws=96 setup_cpu=0.42 game_clock=104.21 samples=2376 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.39 process=28.58 draws=96 setup_cpu=0.49 game_clock=104.25 samples=2378 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=32.01 process=28.58 draws=97 setup_cpu=0.42 game_clock=104.30 samples=2380 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.52 process=28.58 draws=97 setup_cpu=0.47 game_clock=104.35 samples=2382 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=519.47 process=28.75 draws=97 setup_cpu=0.72 game_clock=104.52 samples=2385 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_NEW_MATERIALS count=7 /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6284 mat=, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6285 mat=, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6286 mat=, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6289 mat=, /root/SunbeamMeadow/@MeshInstance3D@6714 mat=, /root/SunbeamMeadow/@MeshInstance3D@6715 mat=, /root/SunbeamMeadow/@MeshInstance3D@6716 mat=
+FRAME_NEW_MESHES count=9 /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6284, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6285, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6286, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6287, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6288, /root/SunbeamMeadow/@Node3D@6135/ReturnLantern/@MeshInstance3D@6289, /root/SunbeamMeadow/@MeshInstance3D@6714, /root/SunbeamMeadow/@MeshInstance3D@6715, /root/SunbeamMeadow/@MeshInstance3D@6716
+FRAME_SLOW ms=234.56 process=28.75 draws=539 setup_cpu=1.12 game_clock=104.65 samples=2386 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=26.80 process=28.75 draws=551 setup_cpu=0.47 game_clock=104.70 samples=2388 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.17 process=28.75 draws=552 setup_cpu=0.68 game_clock=104.74 samples=2390 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.62 process=28.75 draws=552 setup_cpu=0.51 game_clock=104.78 samples=2392 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.32 process=28.75 draws=553 setup_cpu=0.55 game_clock=104.83 samples=2394 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.86 process=511.25 draws=555 setup_cpu=0.56 game_clock=104.92 samples=2398 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.13 process=511.25 draws=554 setup_cpu=0.51 game_clock=104.97 samples=2400 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.99 process=511.25 draws=555 setup_cpu=0.53 game_clock=105.01 samples=2402 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.20 process=511.25 draws=555 setup_cpu=0.49 game_clock=105.08 samples=2405 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+ROUTE_RUN reset
+FRAME_SLOW ms=31.70 process=511.25 draws=555 setup_cpu=0.56 game_clock=105.14 samples=2408 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=27.67 process=511.25 draws=556 setup_cpu=0.45 game_clock=105.18 samples=2410 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.43 process=511.25 draws=557 setup_cpu=0.56 game_clock=105.23 samples=2412 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.29 process=511.25 draws=557 setup_cpu=0.55 game_clock=105.29 samples=2415 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.69 process=511.25 draws=557 setup_cpu=0.53 game_clock=105.36 samples=2418 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.33 process=511.25 draws=557 setup_cpu=0.47 game_clock=105.40 samples=2420 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.39 process=511.25 draws=557 setup_cpu=0.54 game_clock=105.44 samples=2422 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.26 process=511.25 draws=557 setup_cpu=0.49 game_clock=105.49 samples=2424 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+SPEECH388 drop clip=meadow-return-lit playing=meadow-return-hint why=owed_prompt
+CHAPTER2_SAVE after_payoff_ms=47.9 write_ms=2.76
+FRAME_SLOW ms=36.15 process=511.25 draws=560 setup_cpu=0.53 game_clock=105.55 samples=2427 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_NEW_MATERIALS count=2 /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2193 mat=, /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2194 mat=
+FRAME_SLOW ms=25.20 process=511.25 draws=560 setup_cpu=0.50 game_clock=105.60 samples=2429 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.16 process=511.25 draws=560 setup_cpu=0.50 game_clock=105.64 samples=2431 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.98 process=511.25 draws=560 setup_cpu=0.53 game_clock=105.71 samples=2434 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.02 process=511.25 draws=560 setup_cpu=0.54 game_clock=105.76 samples=2436 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.43 process=511.25 draws=560 setup_cpu=0.49 game_clock=105.80 samples=2438 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.64 process=511.25 draws=560 setup_cpu=0.50 game_clock=105.87 samples=2441 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.57 process=29.33 draws=560 setup_cpu=0.56 game_clock=105.94 samples=2444 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.27 process=29.33 draws=560 setup_cpu=0.47 game_clock=105.98 samples=2446 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.37 process=29.33 draws=560 setup_cpu=0.49 game_clock=106.03 samples=2448 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=27.70 process=29.33 draws=560 setup_cpu=0.54 game_clock=106.09 samples=2451 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.59 process=29.33 draws=561 setup_cpu=0.53 game_clock=106.15 samples=2454 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=27.83 process=29.33 draws=561 setup_cpu=0.57 game_clock=106.20 samples=2456 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+SPEECH388 drop clip=honey-the-grass-is-soft-here-i-ve-been-fca25aa49b6c playing=meadow-return-hint why=owed_prompt
+FRAME_SLOW ms=30.68 process=29.33 draws=562 setup_cpu=0.50 game_clock=106.26 samples=2459 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@MeshInstance3D@6580 mat=
+FRAME_NEW_MESHES count=2 /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@MeshInstance3D@6580, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@MeshInstance3D@6588
+FRAME_SLOW ms=27.69 process=29.33 draws=563 setup_cpu=0.50 game_clock=106.31 samples=2461 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.66 process=29.33 draws=563 setup_cpu=0.57 game_clock=106.35 samples=2463 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=32.24 process=29.33 draws=563 setup_cpu=0.53 game_clock=106.42 samples=2466 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.37 process=29.33 draws=563 setup_cpu=0.45 game_clock=106.46 samples=2468 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.79 process=29.33 draws=563 setup_cpu=0.52 game_clock=106.50 samples=2470 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.96 process=29.33 draws=563 setup_cpu=0.62 game_clock=106.57 samples=2473 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.16 process=29.33 draws=563 setup_cpu=0.59 game_clock=106.64 samples=2476 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=32.31 process=29.33 draws=563 setup_cpu=0.54 game_clock=106.70 samples=2479 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.18 process=29.33 draws=563 setup_cpu=0.50 game_clock=106.75 samples=2481 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.46 process=29.33 draws=563 setup_cpu=0.54 game_clock=106.79 samples=2483 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.42 process=29.33 draws=563 setup_cpu=0.47 game_clock=106.84 samples=2485 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.59 process=29.67 draws=563 setup_cpu=0.51 game_clock=106.88 samples=2487 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.40 process=29.67 draws=563 setup_cpu=0.51 game_clock=106.93 samples=2489 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.31 process=29.67 draws=563 setup_cpu=0.50 game_clock=106.99 samples=2492 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.47 process=29.67 draws=563 setup_cpu=0.71 game_clock=107.04 samples=2494 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.89 process=29.67 draws=563 setup_cpu=0.51 game_clock=107.09 samples=2496 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.03 process=29.67 draws=563 setup_cpu=0.50 game_clock=107.13 samples=2498 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.95 process=29.67 draws=563 setup_cpu=0.47 game_clock=107.18 samples=2500 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.59 process=29.67 draws=563 setup_cpu=0.47 game_clock=107.23 samples=2502 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.93 process=29.67 draws=563 setup_cpu=0.46 game_clock=107.27 samples=2504 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.35 process=29.67 draws=563 setup_cpu=0.66 game_clock=107.32 samples=2506 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_NEW_MATERIALS count=4 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2107 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/NextReturnLanterns/@Node3D@2106/@MeshInstance3D@2108 mat=, /root/SunbeamMeadow/MeadowReturnLantern/@MeshInstance3D@2193 mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@Node3D@6600/@MeshInstance3D@6601 mat=
+FRAME_NEW_MESHES count=3 /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@Node3D@6600/@MeshInstance3D@6601, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@Node3D@6600/@MeshInstance3D@6602, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6573/@Node3D@6600/@MeshInstance3D@6603
+PASS: A real hold pays off the second ask
+PASS: The payoff lights the first sleeping return lantern in the sky
+PASS: The second payoff wakes exactly one of the sleeping return lanterns (awake 1 of 2)
+FRAME_SLOW ms=30.96 process=29.67 draws=622 setup_cpu=0.57 game_clock=107.39 samples=2509 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_NEW_MATERIALS count=10 /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6201 mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6204 mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@Node3D@6205/@MeshInstance3D@6206 mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/TitleFrame mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6214 mat=, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/TitlePlate mat=, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup21/@MeshInstance3D@6430 mat=, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup21/@MeshInstance3D@6431 mat=, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup38/@MeshInstance3D@6498 mat=, /root/SunbeamMeadow/@Node3D@6135/FunPass/FunPickup38/@MeshInstance3D@6499 mat=
+FRAME_NEW_MESHES count=23 /root/SunbeamMeadow/@Node3D@78/@Node3D@264/RootNode/CommonTree_1, /root/SunbeamMeadow/@Node3D@1236/@Node3D@1278/@MeshInstance3D@1279, /root/SunbeamMeadow/@Node3D@1236/@Node3D@1278/@MeshInstance3D@1280, /root/SunbeamMeadow/@Node3D@1236/@Node3D@1278/@MeshInstance3D@1281, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/island-arch/IslandArch, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6201, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6202, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6203, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@MeshInstance3D@6204, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@Node3D@6205/@MeshInstance3D@6206, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@Node3D@6205/@MeshInstance3D@6207, /root/SunbeamMeadow/@Node3D@6135/@Node3D@6200/@Node3D@6205/@MeshInstance3D@6208
+FRAME_SLOW ms=27.74 process=29.67 draws=620 setup_cpu=0.87 game_clock=107.44 samples=2511 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.26 process=29.67 draws=620 setup_cpu=0.75 game_clock=107.48 samples=2513 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.40 process=29.67 draws=620 setup_cpu=0.51 game_clock=107.53 samples=2515 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.86 process=29.67 draws=619 setup_cpu=0.61 game_clock=107.58 samples=2517 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.18 process=29.67 draws=620 setup_cpu=0.60 game_clock=107.64 samples=2520 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.86 process=29.67 draws=620 setup_cpu=0.66 game_clock=107.70 samples=2523 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=27.47 process=29.67 draws=620 setup_cpu=0.67 game_clock=107.75 samples=2525 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.88 process=29.67 draws=620 setup_cpu=0.50 game_clock=107.79 samples=2527 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.07 process=29.67 draws=621 setup_cpu=0.53 game_clock=107.86 samples=2530 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=27.77 process=29.29 draws=621 setup_cpu=0.52 game_clock=107.90 samples=2532 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=27.98 process=29.29 draws=621 setup_cpu=0.50 game_clock=107.95 samples=2534 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=30.15 process=29.29 draws=621 setup_cpu=0.46 game_clock=107.99 samples=2536 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.87 process=29.29 draws=621 setup_cpu=0.44 game_clock=108.04 samples=2538 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=28.99 process=29.29 draws=621 setup_cpu=0.49 game_clock=108.08 samples=2540 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.87 process=29.29 draws=621 setup_cpu=0.62 game_clock=108.13 samples=2542 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.22 process=29.29 draws=620 setup_cpu=0.02 game_clock=108.18 samples=2544 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=29.35 process=29.29 draws=620 setup_cpu=0.45 game_clock=108.22 samples=2546 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=31.33 process=29.29 draws=620 setup_cpu=0.52 game_clock=108.27 samples=2548 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+PASS: The second payoff is written to its own story flag
+PASS: The second payoff reaches the disk checkpoint
+PASS: A reload keeps the second payoff instead of losing it
+PASS: A lit chapter 2 lantern has no live zap target, so it cannot pay twice
+PASS: The cold-start route reaches the payoff inside twelve minutes (78.2 s)
+PASS: The destination is projected on screen at spawn
+PASS: The permanent payoff is saved on the star-lantern-lit flag
+PASS: The route contains real interactions (15)
+OPENING_LOOP: seconds=78.2 fun=10 story=5 interactions=15 per_minute=11.5 destination={"one-third Grove":false,"spawn":true,"two-thirds Words":false}
+CHAPTER2: seconds=116.9 ask=true ask_visible=true hint=true hint_visible=true payoff=true
+PASS: The route makes no teleport-sized movement (max step 0.11 m, 0 fall rescues)
+PASS: The route never forces the explorer active (inactive frames 0)
+OPENING_LOOP_ROUTE: spawn=0% grove=33% words=66% payoff=100% teleports=0 forced_control=0 max_step=0.11
+QA_TURN_INJECTIONS=38 PITCH_INJECTIONS=5 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=335.1
+QA qa_opening_loop: 37 check(s), 4 failure(s), 131 s

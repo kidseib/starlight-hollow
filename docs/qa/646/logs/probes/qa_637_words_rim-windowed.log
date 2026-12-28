@@ -1,0 +1,155 @@
+PROBE_BIN_RUNNER mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 engine_console=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe engine_console_sha256=c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643 pack=/c/Users/error/freebuff/build/starlight-build-11.114/godot/build/windows-11.114-final/StarlightHollow.exe pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=C:\Users\error\freebuff\build\starlight-build-11.114\godot\build\windows-11.114-final\StarlightHollow.exe pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf version=godot-alpha.11.114 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=8
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=20
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=477
+CACHE221 miss zone=meadow mem_mb=176.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=173
+PERF warm unhidden=47 of 1410 radius=8
+PERF warm unhide=8
+PERF warm turn_pose yaw=-0.61 ms=57.3 draws=141 prims=559330 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=12.6 draws=148 prims=566787 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=73
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=249.5
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=6
+GROUP265 build=curios zone=words ms=33
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=421
+CACHE221 miss zone=words mem_mb=281.7
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@2728 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@2728 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PERF warm labels_detail warmed=8 of 8 sizes={ 42: 8 }
+PERF warm labels=6284
+WORDS_FARWARM ms=2156 from=(16.0,-30.3)
+SKY_WARM ms=948
+PERF warm sprites_detail copies=0 of 75 tex_px=0 draws=968 ms=182.6
+PERF warm sprites=0
+PERF warm sprites=190
+PERF warm hud=560
+PASS: the child arrives in Words carrying the star wick
+TURN_INJECTION current=0.000 want=0.523 mouse=2
+PERF warm previews=88
+PERF warmup total=7383
+PERF control total=7581 veil=7383 started=12155
+LOOK_GAIN per_px=0.005184 source=measured window_scale=1.0417 sensitivity=2.00
+TURN_INJECTION current=0.523 want=0.422 mouse=2
+PAYOFF_COST write=0.00 lit=0.06 audio=0.50 line=0.12 guide=0.01 ms
+PERF payoff total=3.4 write=0.0 lit=0.1 audio=0.5 line=0.1 guide=0.0 ring=2.7 rec1=0.09 rec2=0.02 handoff=0.00 parse=0.01 park_total=0.00 celebrate=0.32 effect=0.03 set_zone=0.03 cheer=0.12
+SPEECH388 park clip=opening-lantern-lit playing=opening-lantern-near
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+PAYOFF_SAVE after_payoff_ms=46.0 write_ms=2.74
+WALK637 arrival=(0.0, 0.0, 32.0) dest=(-34.0, -27.0) target=(-34.0, 0.0, -27.0) seconds=10.1 end=(-33.0, 0.0, -26.0) final_gap=1.46 polyline_m=66.6 min_rim_gap=3.77 outside=0 of 596 lit=true plinth=(-34.0, -1.0, -27.0) sky=(-38.0, 34.0, -38.0) rim_walls=1
+PASS: the walker reaches the payoff point on foot from Words arrival (10.1 s)
+PASS: the sky lantern lights on the walk without a button (gap 1.46 m)
+PASS: the final gap to the lantern heart is inside the 5.0 m reach (1.46 m)
+PASS: the walker never leaves the rim (min rim gap 3.77 m over 596 samples)
+PASS: the Words plinth stands at the payoff point ((-34.0, -1.0, -27.0))
+PASS: the Words plinth is inside the playable rim
+PLINTH637 at=(-34.0, -1.0, -27.0) rim_gap=2.83 dest_rim_gap=2.83 d_old=11.70
+PASS: the plinth base (2.65 m) sits inside the rim (gap 2.83 m)
+TURN_INJECTION current=0.422 want=0.360 mouse=2
+SPEAK_COST len=0.00 voice=0.84 hud=0.22 ms
+PUSH637 held_toward=(-38,-38) for=2.5s end=(-35.0, -1.0, -31.0) plinth_y=-0.33 rim_gap=0.34 min_rim_gap=0.34 outside=0 min_y=-0.65 floor_frames=150/150 end_on_floor=true lit=true
+PASS: pushing at the rim from the payoff point cannot leave the play area (rim gap 0.34 m, never outside)
+PASS: the child stays at plateau height and on the floor while pushing at the rim (min y -0.65 vs plinth -0.33, floor 150/150)
+PASS: the Words rim wall is still in place
+PASS: the sky lantern stays where the eye expects it ((-38.0, 34.0, -38.0))
+QA_TURN_INJECTIONS=3 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=330.1
+QA qa_637_words_rim: 13 check(s), 0 failure(s), 27 s

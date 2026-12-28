@@ -1,0 +1,14 @@
+sha check exit=0 35 OK
+files=36 bytes=219099420 sums=35
+seal  C:\Users\error\freebuff\build\starlight-build-11.114\godot\build\windows-11.114-final
+present  logs/headless.log         11,615 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           14,082 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,588 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,119 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check exit=0
+desktop sha exit=0 35 OK
+desktop: StarlightHollow-11.114-2026-12-28 StarlightHollow-ally-11.100.zip StarlightHollow-ally-11.101.zip StarlightHollow-ally-11.102.zip StarlightHollow-ally-11.103.zip StarlightHollow-ally-11.104.zip StarlightHollow-ally-11.105.zip StarlightHollow-ally-11.106.zip StarlightHollow-ally-11.107.zip StarlightHollow-ally-11.108.zip StarlightHollow-ally-11.109.zip StarlightHollow-ally-11.110.zip StarlightHollow-ally-11.111.zip StarlightHollow-ally-11.112.zip StarlightHollow-ally-11.113.zip StarlightHollow-ally-11.114.zip StarlightHollow-ally-11.94.zip StarlightHollow-ally-11.95.zip StarlightHollow-ally-11.96.zip StarlightHollow-ally-11.97.zip StarlightHollow-ally-11.98.zip StarlightHollow-ally-11.99.zip 

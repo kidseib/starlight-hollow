@@ -1,0 +1,7 @@
+windowed qa_opening_loop 1280x720 exit=1 sec=129 stderr=1310 pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf start_window=START_WINDOW skipped=qa window=1280x720 vsync=1 :: QA qa_opening_loop: 37 check(s), 3 failure(s), 125 s
+DESTINATION_SPAWN: visible=true screen=(341,75) rect=true frustum=true behind=false occluded=false
+DESTINATION_ONE-THIRD_GROVE: visible=false screen=(338,649) rect=false frustum=false behind=false occluded=false
+DESTINATION_TWO-THIRDS_WORDS: visible=false screen=(338,651) rect=false frustum=false behind=false occluded=false
+PAYOFF_FRAME max=21.94 over_budget=0 over=[] samples=631
+PASS: The destination is projected on screen at spawn
+OPENING_LOOP: seconds=74.6 fun=10 story=5 interactions=15 per_minute=12.1 destination={"one-third Grove":false,"spawn":true,"two-thirds Words":false}

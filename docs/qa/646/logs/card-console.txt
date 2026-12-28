@@ -1,0 +1,23 @@
+card-1200x690 exit=0 sec=61 pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf stderr=0 :: QA qa_644_ending_stills: 12 check(s), 0 failure(s), 56 s
+END644_STILL window=(1200, 690) renderer=forward_plus data_root=user://qa-1798460509-29250
+END645_CARD card panel rect=[P: (346.0, 234.0), S: (460.0, 194.0)] visible=true inside=true viewport=[P: (0.0, 0.0), S: (1152.0, 662.0)]
+END645_CARD card label 'Every lantern is lit. The night is soft now.' rect=[P: (368.0, 301.0), S: (416.0, 31.0)] visible=true inside=true viewport=[P: (0.0, 0.0), S: (1152.0, 662.0)]
+END645_CARD card button 'Back to the title' rect=[P: (368.0, 378.0), S: (416.0, 37.0)] visible=true inside=true viewport=[P: (0.0, 0.0), S: (1152.0, 662.0)]
+card-1280x720 exit=0 sec=67 pack_sha256=8746a7ad1b8754eae8ec3b043dca4686f1440f54801605278c99ab8388bd39bf stderr=0 :: QA qa_644_ending_stills: 12 check(s), 0 failure(s), 61 s
+END644_STILL window=(1280, 720) renderer=forward_plus data_root=user://qa-1798460573-42330
+END645_CARD card panel rect=[P: (346.0, 227.0), S: (460.0, 194.0)] visible=true inside=true viewport=[P: (0.0, 0.0), S: (1152.0, 648.0)]
+END645_CARD card label 'Every lantern is lit. The night is soft now.' rect=[P: (368.0, 294.0), S: (416.0, 31.0)] visible=true inside=true viewport=[P: (0.0, 0.0), S: (1152.0, 648.0)]
+END645_CARD card button 'Back to the title' rect=[P: (368.0, 371.0), S: (416.0, 37.0)] visible=true inside=true viewport=[P: (0.0, 0.0), S: (1152.0, 648.0)]
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/646-build/stills/1200x690:
+total 3024
+-rw-r--r-- 1 error 197609 694534 Dec 28 04:22 644-ending-card.png
+-rw-r--r-- 1 error 197609 845834 Dec 28 04:22 644-ending-moss.png
+-rw-r--r-- 1 error 197609 883479 Dec 28 04:22 644-ending-star.png
+-rw-r--r-- 1 error 197609 664632 Dec 28 04:22 644-ending-title.png
+
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/646-build/stills/1280x720:
+total 3316
+-rw-r--r-- 1 error 197609 761587 Dec 28 04:23 644-ending-card.png
+-rw-r--r-- 1 error 197609 928338 Dec 28 04:23 644-ending-moss.png
+-rw-r--r-- 1 error 197609 972394 Dec 28 04:23 644-ending-star.png
+-rw-r--r-- 1 error 197609 727905 Dec 28 04:23 644-ending-title.png

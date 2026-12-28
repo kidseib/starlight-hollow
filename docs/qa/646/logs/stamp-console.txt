@@ -1,0 +1,7 @@
+gate head: 432ceb2cde703465a44257df30d48bdf3be3803e
+clone head: 432ceb2cde703465a44257df30d48bdf3be3803e branch=godot-development
+status before stamp:
+ac2177b stamp godot-alpha.11.114 for the 11.114 export (build tree only, local, not pushed)
+432ceb2 645: closing card re-fits to its words and is centred on screen
+85addcd 644: build 11.113 sealed and recorded; ending stills probe fixed; closing-card text found off-screen
+status after stamp:
