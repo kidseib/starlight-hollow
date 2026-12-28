@@ -1,3 +1,12 @@
+# 647f: the sleepy ending check at the Page Puff story stand now aims the way a
+# player aims: turn yaw and look_pitch until the chase camera centre ray (the
+# reticle) is on the card, then let the game's own target tick run. The old
+# check turned the private explorer.aim ray by hand (aim.look_at); since
+# 647c/647d that ray starts at the child's head with a 1 cm length when the
+# reticle is not on a zap target, so turning it by hand could not reach the
+# card. The assertion strength is unchanged: the reticle picks the card, the
+# shot ray from her head reaches it, the shot is not blocked and the card is on
+# screen from the ordinary approach.
 extends SceneTree
 
 const GAME := preload("res://world/meadow.tscn")
@@ -602,9 +611,42 @@ func _run() -> void:
 			explorer.reduced_motion = false
 			explorer.global_position = story.global_position + story.global_transform.basis.z * 2.4 + Vector3(0, 0.08, 0)
 			explorer.camera.make_current()
-			explorer.aim.look_at(mossy_target.global_position, Vector3.UP)
-			explorer.aim.force_raycast_update()
-			_check(explorer.aim.get_collider() == mossy_target, "The sleepy ending is visible from the ordinary approach")
+			# 647f: aim the way a player aims. Start with the look line on the card,
+			# then close the loop on the real chase camera: measure the angle from
+			# the settled camera forward to the card, add it to yaw and look_pitch,
+			# let the camera settle, repeat. The game's own target tick then runs
+			# and is what the check below reads.
+			var to_card: Vector3 = mossy_target.global_position - (explorer.global_position + Vector3(0, 1.45, 0))
+			explorer.rotation.y = atan2(-to_card.x, -to_card.z)
+			explorer.look_pitch = clampf(atan2(to_card.y, Vector2(to_card.x, to_card.z).length()), -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+			await _frames(2)
+			var dot_off := -1.0
+			var dot_steps := 0
+			for it in 44:
+				dot_steps = it
+				await _frames(24)
+				var cam: Camera3D = explorer.camera
+				var cf: Vector3 = -cam.global_basis.z
+				var to_p: Vector3 = (mossy_target.global_position - cam.global_position).normalized()
+				var dyaw: float = wrapf(atan2(-to_p.x, -to_p.z) - atan2(-cf.x, -cf.z), -PI, PI)
+				var dpitch: float = asin(clampf(to_p.y, -1.0, 1.0)) - asin(clampf(cf.y, -1.0, 1.0))
+				var along: float = (mossy_target.global_position - cam.global_position).dot(cf)
+				dot_off = ((mossy_target.global_position - cam.global_position) - cf * along).length()
+				if along > 0.0 and dot_off < 0.01:
+					break
+				explorer.rotation.y += dyaw
+				explorer.look_pitch = clampf(explorer.look_pitch + dpitch, -explorer.LOOK_PITCH_LIMIT, explorer.LOOK_PITCH_LIMIT)
+				explorer._chase_started = false
+			await _frames(4)
+			var cam_now: Camera3D = explorer.camera
+			var centre: Vector3 = cam_now.global_position + (-cam_now.global_basis.z) * (mossy_target.global_position - cam_now.global_position).dot(-cam_now.global_basis.z)
+			var centre_hit: Dictionary = explorer.get_world_3d().direct_space_state.intersect_ray(
+				PhysicsRayQueryParameters3D.create(cam_now.global_position, centre, 3, [explorer.get_rid()]))
+			var on_screen: bool = not cam_now.is_position_behind(mossy_target.global_position) and cam_now.is_position_in_frustum(mossy_target.global_position)
+			print("PAGE647F sleepy approach dot_off=%.3f steps=%d cam_hit=%s aim_hit=%s current=%s blocked=%s on_screen=%s" % [
+				dot_off, dot_steps, str(centre_hit.get("collider") == mossy_target), str(explorer.aim.get_collider() == mossy_target),
+				str(explorer.current_target == mossy_target), str(explorer.aim_blocked), str(on_screen)])
+			_check(explorer.aim.get_collider() == mossy_target and explorer.current_target == mossy_target and not explorer.aim_blocked and centre_hit.get("collider") == mossy_target and on_screen, "The sleepy ending is visible from the ordinary approach")
 			var stand_sweep := Transform3D(Basis(), story.global_position + Vector3(0, 0.5, 1.25))
 			_check(explorer.test_move(stand_sweep, Vector3(0, 0, -2.5)), "The story stand is solid furniture at the approach")
 			mossy_target.zap()
