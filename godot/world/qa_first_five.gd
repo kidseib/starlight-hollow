@@ -443,7 +443,7 @@ func _route_opening() -> void:
 	_check(game.progress.discoveries.has("meadow-sunbeam-trail"), "The route catches the floating sunbeam")
 
 	_stage("golden_bud")
-	var bud := _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z - 1.0)
+	var bud := _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.9)
 	if not await _walk_checked(bud + Vector3(0, 0, 1.0), 1.6, 40.0, "walk under the golden bud"):
 		return
 	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
@@ -614,7 +614,7 @@ func _route_save_reload() -> void:
 	# rather than turning a route convenience into a false failure.
 	second_bud_visited = await _walk_to(_ground_at(3.8, 7.8), 2.2, 45.0)
 	if not second_bud_visited:
-		second_bud_visited = await _walk_to(_ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z - 1.4) + Vector3(0, 0, 1.4), 2.2, 45.0)
+		second_bud_visited = await _walk_to(_ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.5) + Vector3(0, 0, 1.4), 2.2, 45.0)
 	var second_bud: Node3D = game.opening.beams.get("meadow-sunbeam-root")
 	if second_bud_visited and is_instance_valid(second_bud):
 		await _turn_to(second_bud.global_position, 0.08)
@@ -756,7 +756,7 @@ func _bud_look_probe() -> void:
 		print("BUD_LOOK: missing bud")
 		get_tree().quit(1)
 		return
-	explorer.global_position = _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z - 1.4) + Vector3(0, 0.05, 1.4)
+	explorer.global_position = _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.5) + Vector3(0, 0.05, 1.4)
 	await _turn_to(bud.global_position, 0.05)
 	await _pitch_to(bud.global_position)
 	await _frames(2)
@@ -808,7 +808,7 @@ func _bud_approach_probe() -> void:
 	sample_started_ms = Time.get_ticks_msec()
 	sampling = true
 	await _turn_to(bud.global_position, 0.08)
-	var arrived: bool = await _walk_to(_ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z - 1.0) + Vector3(0, 0, 1.0), 1.6, 40.0)
+	var arrived: bool = await _walk_to(_ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.9) + Vector3(0, 0, 1.0), 1.6, 40.0)
 	await _turn_to(bud.global_position, 0.05)
 	await _pitch_to(bud.global_position)
 	await _seconds(1.5)

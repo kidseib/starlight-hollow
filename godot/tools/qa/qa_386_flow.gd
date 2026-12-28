@@ -482,8 +482,10 @@ func _scenario() -> void:
 		await _walk_to(trail, 0.9, 6.0)
 	_check(game.progress.discoveries.has("meadow-sunbeam-trail"), "The route catches the floating sunbeam")
 
-	# 641: the golden bud sits above the Star Tree at (-8, -5); the walk ends 1 m south of the trunk.
-	var bud := _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z - 1.0)
+	# 641: the golden bud sits above the Star Tree at (-8, -5). The trunk collider
+	# is 1.45 m and the up-look limit 1.32 rad, so the route stands 5.9 m south
+	# of the trunk (as qa_third_person does): pitch 1.19 rad, clear of the collider.
+	var bud := _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.9)
 	arrived = await _walk_to(bud + Vector3(0, 0, 1.0), 1.6, 40.0)
 	var beam: Node3D = opening.beams.get("meadow-sunbeam-root")
 	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
