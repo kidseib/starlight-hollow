@@ -259,6 +259,24 @@ Honey in the opening) and the last was 23 words. Their clips stay in the pack
 until a later cleanup; `opening.intro` now names `story-first-wick`, and
 `opening.cinematic` names `story-open-one`/`-two`.
 
+## Lines added by the story's ending (piece 643)
+
+Baked with `scripts/bake-godot-voice.mjs` (Kokoro-82M, CPU, Vorbis 48 kHz mono,
+`--only=ending`), then levelled with `godot/tools/audio/normalise_voice.mjs` in
+two passes at a -2.6 dBFS ceiling (pass 1: +7.49 / +6.85 / +3.10 dB; pass 2:
++1.50 / +1.93 / +1.13 dB) and measured with `godot/tools/audio/measure_voice.mjs`.
+Raw bake was -23.49 / -22.85 / -19.10 LUFS. Measured after pass 2: **3 of 3 in
+band -17..-15 LUFS**, highest true peak **-2.24 dBTP**, all under -2.0. Voices
+are the existing cast: `am_fenrir` (Moss) and `bm_lewis` (the Paper Boat). Ids
+are in `preload.txt` and `extra_lines.json`; the ending in `meadow.gd` speaks
+these three through `_record` -> `_speak` -> `hud.say`.
+
+| id | voice | speed | clip bytes | duration | LUFS | true peak | text |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `moss-ending` | am_fenrir (Moss) | 1.0 | 26,239 | 2.545 s | -16.41 | -2.44 dBTP | I came. You kept a light on for me. |
+| `boat-ending-one` | bm_lewis (Paper Boat) | 1.0 | 31,497 | 3.452 s | -16.84 | -2.24 dBTP | I am free! The dark has let me go. |
+| `boat-ending-two` | bm_lewis (Paper Boat) | 1.0 | 32,282 | 3.612 s | -17.03 | -2.26 dBTP | I will sail home across the stars. Thank you! |
+
 ## The market bell (piece 193)
 
 The market's arrival sound is the first **baked effect** in the game; every other

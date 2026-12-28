@@ -49,6 +49,8 @@
 .godot/imported/bell_market.wav-5daa08168a321d8aa3bce22a2fdddb78.sample
 .godot/imported/blaster.glb-a9952abce693a692215dd00250fb78f4.scn
 .godot/imported/blaster_450_atlas.png-0c3dacd0b6959c5b10fe145886830691.ctex
+.godot/imported/boat-ending-one.ogg-80e992e8f07cf98fe4bd6b618b2be3a5.oggvorbisstr
+.godot/imported/boat-ending-two.ogg-41edf566e842f6b8bc1df2f167e856f5.oggvorbisstr
 .godot/imported/boat-leave-cove.ogg-16fdb46de702adb26552cc043cc1482e.oggvorbisstr
 .godot/imported/boat-leave-words.ogg-0c26b5955cc00a730f988cb7072f2c2d.oggvorbisstr
 .godot/imported/boat-light-cove.ogg-20f6f3b7458e9489518b6be036c6fa5c.oggvorbisstr
@@ -536,6 +538,7 @@
 .godot/imported/moon-line-b8ef8966.ogg-24a9ece8c9f4c0f1f0799ef731f0c221.oggvorbisstr
 .godot/imported/moon-line-ca4b0984.ogg-cad18cbe5579dac49d32ae9c3f57a258.oggvorbisstr
 .godot/imported/moon-line-f4a8eb0c.ogg-d2225bf662455b36c6d9a720895a5687.oggvorbisstr
+.godot/imported/moss-ending.ogg-48f2fc7b1de48d349aec90b77047d0a3.oggvorbisstr
 .godot/imported/moss-keeper.glb-2c186562540df93bb59683296b5e11c0.scn
 .godot/imported/moss-keeper_MossKeeper.png-b01a95c4be074f9c7e55d1b237d00d4c.ctex
 .godot/imported/moss-leave-grove.ogg-e3a2ce7dc0b6a0071a2fdcff6931f689.oggvorbisstr
@@ -1032,6 +1035,8 @@ assets/adventure_voice/arbor-line-d5884ba9.ogg.import
 assets/adventure_voice/basket-hint-804bc3d6.ogg.import
 assets/adventure_voice/basket-hint-cea686cd.ogg.import
 assets/adventure_voice/basket-hint-d39b8f2b.ogg.import
+assets/adventure_voice/boat-ending-one.ogg.import
+assets/adventure_voice/boat-ending-two.ogg.import
 assets/adventure_voice/boat-leave-cove.ogg.import
 assets/adventure_voice/boat-leave-words.ogg.import
 assets/adventure_voice/boat-light-cove.ogg.import
@@ -1433,6 +1438,7 @@ assets/adventure_voice/moon-line-b0e76652.ogg.import
 assets/adventure_voice/moon-line-b8ef8966.ogg.import
 assets/adventure_voice/moon-line-ca4b0984.ogg.import
 assets/adventure_voice/moon-line-f4a8eb0c.ogg.import
+assets/adventure_voice/moss-ending.ogg.import
 assets/adventure_voice/moss-leave-grove.ogg.import
 assets/adventure_voice/moss-leave-hollow.ogg.import
 assets/adventure_voice/moss-leave-meadow.ogg.import

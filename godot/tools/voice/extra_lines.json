@@ -936,5 +936,26 @@
     "speed": 1,
     "pool": "story",
     "text": "Go home the long way. The wind will walk with you."
+  },
+  {
+    "id": "moss-ending",
+    "voice": "am_fenrir",
+    "speed": 1,
+    "pool": "story",
+    "text": "I came. You kept a light on for me."
+  },
+  {
+    "id": "boat-ending-one",
+    "voice": "bm_lewis",
+    "speed": 1,
+    "pool": "story",
+    "text": "I am free! The dark has let me go."
+  },
+  {
+    "id": "boat-ending-two",
+    "voice": "bm_lewis",
+    "speed": 1,
+    "pool": "story",
+    "text": "I will sail home across the stars. Thank you!"
   }
 ]

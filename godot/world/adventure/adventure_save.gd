@@ -96,7 +96,7 @@ func _init(catalog: AdventureContent, path: String) -> void:
 		gate_ids[bell.id] = true
 	var quest_ids := {}
 	var quest_item_ids := {}
-	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true, "meadow-return-lit": true, "meadow-bridge-lit": true, "story-open-told": true, "meadow-bundle-open": true, "find-meadow-rock": true, "find-falls-wind": true, "find-peaks-cairn": true, "find-words-shade": true, "find-cove-pool": true, "find-market-stall": true}
+	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true, "meadow-return-lit": true, "meadow-bridge-lit": true, "story-open-told": true, "story-ending": true, "meadow-bundle-open": true, "find-meadow-rock": true, "find-falls-wind": true, "find-peaks-cairn": true, "find-words-shade": true, "find-cove-pool": true, "find-market-stall": true}
 	# The story loop's own flags, one pair per zone: its lantern lit, its owner's
 	# line on leaving already heard. Content owns the zone list, so the whitelist
 	# cannot fall behind the world.
@@ -249,6 +249,13 @@ func story_lantern_count() -> int:
 
 func zone_lantern_lit(zone_id: String) -> bool:
 	return bool(story.get("lantern-" + zone_id, false))
+
+
+## 643: the story's ending has played for this save. It is the one finish mark
+## the ending owns, kept in `story` beside the lantern flags so an older save
+## loads with it absent (not finished) and a fresh save can play it again.
+func story_ending_done() -> bool:
+	return bool(story.get("story-ending", false))
 
 
 func hour_for(zone_id: String) -> String:

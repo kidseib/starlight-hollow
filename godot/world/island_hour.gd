@@ -142,6 +142,13 @@ func apply_hour(key: String, announce := true) -> void:
 		lit = host.checkpoint.story_lantern_count()
 	var fog_far := maxf(0.55, 1.0 - 0.06 * float(lit))
 	var ambient_lift := 1.0 + 0.04 * float(lit)
+	# 643: once the story's ending has played, the night pulls back further than
+	# any relight. With all seven lanterns lit the relight alone gives 0.58 fog
+	# and 1.28 ambient; the ending gives 0.46 and 1.38 (-20.7% fog, +7.8% ambient).
+	var ending_boost: bool = host != null and host.get("checkpoint") != null and host.checkpoint.story_ending_done()
+	if ending_boost:
+		fog_far = maxf(0.42, fog_far - 0.12)
+		ambient_lift += 0.10
 	environment.ambient_light_color = RenderStyle.cool_ambient(ambient)
 	environment.ambient_light_energy = float(spec.get("ambient_energy", RenderStyle.AMBIENT_ENERGY)) * ambient_lift
 	environment.background_energy_multiplier = float(spec.get("background_energy", 0.82))
@@ -152,7 +159,7 @@ func apply_hour(key: String, announce := true) -> void:
 	environment.fog_enabled = fog_density > 0.0
 	environment.fog_light_color = RenderStyle.fog_colour_for(fog_color)
 	environment.fog_density = RenderStyle.fog_density_for(minf(fog_density, 0.0010) * fog_far)
-	print("STORY_NIGHT zone=%s hour=%s lit=%d fog=%.6f ambient=%.3f" % [zone_id, key, lit, environment.fog_density, environment.ambient_light_energy])
+	print("STORY_NIGHT zone=%s hour=%s lit=%d fog=%.6f ambient=%.3f%s" % [zone_id, key, lit, environment.fog_density, environment.ambient_light_energy, " ending=1" if ending_boost else ""])
 	environment.fog_sky_affect = float(spec.get("fog_sky_affect", 0.10))
 	environment.fog_aerial_perspective = float(spec.get("fog_aerial", 0.0))
 	if is_instance_valid(sun):

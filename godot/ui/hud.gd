@@ -4,6 +4,8 @@ const VideoQuality = preload("res://ui/video_quality.gd")
 
 signal entered
 signal legacy_imported(code: String)
+## 643: the story's closing card closed (button, cancel or its own timer).
+signal ending_card_closed
 
 var explorer: Explorer
 var title: Label
@@ -112,6 +114,10 @@ var parent_unlocked := false
 var celebration_book: PanelContainer
 var celebration_return: Button
 var celebration_totals: Label
+## 643: the story's closing card, shown once at the end of the ending.
+var ending_card: PanelContainer
+var ending_card_return: Button
+var ending_card_left := 0.0
 var codex: PanelContainer
 var codex_content: VBoxContainer
 var codex_page := 0
@@ -384,6 +390,10 @@ func _process(delta: float) -> void:
 			if float(done["age"]) >= float(done["dur"]):
 				star_flights.remove_at(i)
 				_land_star(done)
+	if ending_card_open():
+		ending_card_left = maxf(0.0, ending_card_left - delta)
+		if ending_card_left <= 0.0:
+			close_ending_card()
 	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled and not startup_cover()
 	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
@@ -447,6 +457,10 @@ func _input(event: InputEvent) -> void:
 	# keyboard at all. Catch cancel here, where it is always heard.
 	if celebration_book_open() and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
 		close_celebration_book()
+		get_viewport().set_input_as_handled()
+		return
+	if ending_card_open() and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept")):
+		close_ending_card()
 		get_viewport().set_input_as_handled()
 		return
 	# B is the pad's cancel. It closes the panel it is on, so a child never has
@@ -515,6 +529,8 @@ func _dismiss_panel(panel: PanelContainer) -> void:
 		_close_codex()
 	elif is_instance_valid(celebration_book) and panel == celebration_book:
 		close_celebration_book()
+	elif ending_card_open() and panel == ending_card:
+		close_ending_card()
 	else:
 		_close_modal(panel)
 	if not open_modals.is_empty() and is_instance_valid(open_modals.back()):
@@ -601,17 +617,19 @@ func modal_open() -> bool:
 		or (is_instance_valid(comfort) and comfort.visible) \
 		or (is_instance_valid(gate) and gate.visible) \
 		or (is_instance_valid(key_window) and key_window.visible) \
-		or (is_instance_valid(codex) and codex.visible) or celebration_book_open()
+		or (is_instance_valid(codex) and codex.visible) or celebration_book_open() \
+		or ending_card_open()
 
 
 func hide_menu() -> void:
 	start_card.hide()
 	intro_shade.hide()
 	parent_unlocked = false
-	for panel in [import_window, options, comfort, gate, codex, celebration_book, key_window]:
+	for panel in [import_window, options, comfort, gate, codex, celebration_book, ending_card, key_window]:
 		if is_instance_valid(panel):
 			panel.hide()
 	open_modals.clear()
+	ending_card_left = 0.0
 	_cancel_key_capture()
 
 
@@ -1950,6 +1968,51 @@ func close_celebration_book() -> void:
 		intro_shade.hide()
 		if open_modals.is_empty():
 			explorer.set_active(true)
+
+
+func ending_card_open() -> bool:
+	return is_instance_valid(ending_card) and ending_card.visible
+
+
+## 643: the story's closing card. One card, plain words, no control names in the
+## text; it closes on its button, on cancel, or by itself after `seconds` so the
+## title always comes back even if nobody presses anything.
+func show_ending_card(seconds: float) -> void:
+	if not is_instance_valid(ending_card):
+		ending_card = _modal()
+		var stack := VBoxContainer.new()
+		stack.custom_minimum_size.x = clampf(size.x - 78.0, 220.0, 416.0)
+		stack.add_theme_constant_override("separation", 11)
+		ending_card.add_child(stack)
+		var cover := _label("✦   Starlight Hollow   ✦", 31, Color("#ffdc95"))
+		cover.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stack.add_child(cover)
+		var greeting := _label("Every lantern is lit. The night is soft now.", 22, Color("#fff0d7"))
+		greeting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		greeting.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		stack.add_child(greeting)
+		var thanks := _label("You brought the light home. Come back any time.", 17, Color("#e2c3e6"))
+		thanks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		thanks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		stack.add_child(thanks)
+		ending_card_return = _button(stack, "Back to the title", close_ending_card)
+	_open_modal(ending_card)
+	intro_shade.show()
+	explorer.set_active(false)
+	ending_card_left = seconds
+	if is_instance_valid(ending_card_return):
+		ending_card_return.grab_focus()
+
+
+func close_ending_card() -> void:
+	if not ending_card_open():
+		return
+	ending_card.hide()
+	ending_card.z_index = 10
+	open_modals.erase(ending_card)
+	intro_shade.hide()
+	ending_card_left = 0.0
+	ending_card_closed.emit()
 
 
 func _modal() -> PanelContainer:

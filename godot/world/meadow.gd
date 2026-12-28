@@ -143,6 +143,18 @@ var ending_bloom: Node3D
 var ending_light: OmniLight3D
 var ending_stars: Array[MeshInstance3D] = []
 var ending_time := 0.0
+## 643: the story's ending. Triggered when the last zone lantern is lit (or on a
+## meadow frame with every lantern already lit, so an old save still gets it),
+## it sends the child to the Star Tree, lights the tree's star, stops the
+## Eater's hum, pulls the night back further than any relight, and ends on the
+## closing card and the title. `story_ending_plays` counts starts for the proof.
+const STORY_TREE_STAND := Vector3(MeadowWorld.STAR_TREE_X, 0.0, MeadowWorld.STAR_TREE_Z + 7.0)
+var story_ending_active := false
+var story_ending_plays := 0
+var story_ending_closed := false
+var story_ending_started_ms := 0
+var story_ending_last_ms := 0
+var story_star_lit := false
 var entered := false
 var warmup_done := false
 var warmup_running := false
@@ -267,6 +279,9 @@ func _ready() -> void:
 	add_child(sound)
 	sound.bus_volume = hud.effects_volume
 	hud.effects_changed = func(volume: float) -> void: sound.bus_volume = volume
+	hud.ending_card_closed.connect(func() -> void: story_ending_closed = true)
+	if progress.story_ending_done():
+		sound.stop_eater()
 	explorer.zap_fired.connect(func() -> void:
 		sound.effect("zap")
 		if is_instance_valid(explorer.current_target) or explorer.zap_grace_fired:
@@ -1313,6 +1328,9 @@ func _pause() -> void:
 	if hud.celebration_book_open():
 		hud.close_celebration_book()
 		return
+	if hud.ending_card_open():
+		hud.close_ending_card()
+		return
 	if hud.codex_open():
 		hud.toggle_codex()
 		return
@@ -2252,6 +2270,11 @@ func _physics_process(delta: float) -> void:
 				star_finale.approach(explorer.global_position, explorer.reduced_motion)
 			elif explorer.position.distance_to(Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)) < 8.0:
 				_wake_star_tree()
+		# 643: an old save (or an ending that was cut off) that already has every
+		# zone lantern lit still gets the ending the next time the meadow is under
+		# the child. The save flag stops a second start.
+		if not story_ending_active and not progress.story_ending_done() and _story_lanterns_all_lit():
+			_begin_story_ending("meadow")
 
 
 	_qa_phys_report(qa_phys_t0)
@@ -3372,7 +3395,7 @@ func _travel_behind_veil(id: String) -> void:
 	print("TRAVEL_VEIL down zone=%s frames=%d" % [id, frames])
 
 
-func _travel(id: String) -> void:
+func _travel(id: String, no_leave := false) -> void:
 	var previous := island.id
 	if is_instance_valid(explorer):
 		explorer.cancel_beat_look()
@@ -3381,7 +3404,7 @@ func _travel(id: String) -> void:
 	# 388: read it before the load and record it inside _load_island right after
 	# the old narration is cancelled, so the new zone's arrival line can wait
 	# behind it instead of cutting it in the same frame.
-	var leave := _leaving_line(previous)
+	var leave := [] if no_leave else _leaving_line(previous)
 	_load_island(id, previous, leave)
 	progress.zone = id
 	progress.write()
@@ -4800,6 +4823,15 @@ func _update_tree() -> void:
 		if is_instance_valid(tree_top_star):
 			tree_top_star.visible = true
 		tree_light.light_energy = 4.2
+	# 643: the story's ending lights the tree's star for good, brighter than the
+	# Seed's own restoration (4.2 -> 5.2), and a reloaded save keeps it lit.
+	if story_star_lit or progress.story_ending_done():
+		for branch in tree_branches:
+			branch.visible = true
+		if is_instance_valid(tree_top_star):
+			tree_top_star.visible = true
+		if island.id == "meadow":
+			tree_light.light_energy = 5.2
 
 
 func _begin_ending() -> void:
@@ -5031,6 +5063,167 @@ func _on_relit_beat(zone: String, lantern_at: Vector3, opened: Array, hold: bool
 		zone, str(opened), str(hold),
 		sound.last_effect if is_instance_valid(sound) else "-",
 		explorer.beat_look_time if is_instance_valid(explorer) else 0.0,
+	])
+	# 643: the last zone lantern is lit. The ending starts from the same per-zone
+	# flags the night and the hum already read; the save flag makes it once.
+	if _story_lanterns_all_lit() and not progress.story_ending_done():
+		_begin_story_ending("relit")
+
+
+## 643: every zone's story lantern is lit, counted from the existing
+## `lantern-<zone>` flags through `AdventureSave.story_lantern_count()`.
+func _story_lanterns_all_lit() -> bool:
+	return progress.story_lantern_count() >= IslandRuntime.ZONE_LANTERNS.size()
+
+
+func _begin_story_ending(source: String) -> void:
+	if story_ending_active or progress.story_ending_done():
+		return
+	story_ending_active = true
+	story_ending_plays += 1
+	story_ending_started_ms = Time.get_ticks_msec()
+	story_ending_last_ms = 0
+	# The finish mark is written before the first shot, so a reload during the
+	# ending never replays it, and a fresh save starts without it.
+	progress.story["story-ending"] = true
+	progress.write()
+	print("END643 start plays=%d source=%s lit=%d zone=%s" % [
+		story_ending_plays, source, progress.story_lantern_count(),
+		island.id if is_instance_valid(island) else "-",
+	])
+	_run_story_ending.call_deferred()
+
+
+func _story_ending_mark(name: String) -> void:
+	var now := Time.get_ticks_msec()
+	var shot := 0.0 if story_ending_last_ms == 0 else float(now - story_ending_last_ms) / 1000.0
+	story_ending_last_ms = now
+	print("END643 mark=%s at=%.2f shot=%.2f plays=%d zone=%s star=%s hum_stopped=%s card=%s active=%s" % [
+		name, float(now - story_ending_started_ms) / 1000.0, shot, story_ending_plays,
+		island.id if is_instance_valid(island) else "-", str(story_star_lit),
+		str(is_instance_valid(sound) and not sound.eater.playing),
+		str(hud.ending_card_open()),
+		str(is_instance_valid(explorer) and explorer.active),
+	])
+
+
+func _story_ending_wait(seconds: float) -> void:
+	var until := Time.get_ticks_msec() + int(round(seconds * 1000.0))
+	while Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+
+
+func _story_ending_wait_voice(max_seconds: float) -> void:
+	var until := Time.get_ticks_msec() + int(round(max_seconds * 1000.0))
+	while voice.playing and Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+
+
+## The child stands south of the Star Tree, facing it, on the real meadow
+## ground. `spawn` follows, so an out-of-bounds reset cannot undo this.
+func _place_at_story_tree() -> void:
+	if not is_instance_valid(explorer):
+		return
+	var at := STORY_TREE_STAND
+	if is_instance_valid(world):
+		at.y = world.height_at(at.x, at.z) + 0.12
+	explorer.position = at
+	explorer.rotation.y = 0.0
+	explorer.camera.rotation.x = -0.02
+	explorer.velocity = Vector3.ZERO
+	explorer.cancel_beat_look()
+	spawn = explorer.global_transform
+	pip.position = at + explorer.basis * Vector3(-1.2, 1.78, -3.2)
+	guide_time = 0.0
+
+
+## The tree's star lights, the night pulls further back than a relight (the
+## ending boost in IslandHour.apply_hour), and the Eater's hum stops for good.
+func _light_story_tree() -> void:
+	story_star_lit = true
+	_update_tree()
+	if is_instance_valid(island) and is_instance_valid(island.hour):
+		island.hour.apply_hour(island.hour.hour_key, false)
+	if is_instance_valid(sound):
+		sound.stop_eater()
+		sound.effect("restore")
+	var env: Environment = $Air.environment
+	print("END643 star fog=%.6f ambient=%.3f tree_light=%.2f star_visible=%s hum_playing=%s hum_db=%.1f ending=%s" % [
+		env.fog_density, env.ambient_light_energy,
+		tree_light.light_energy if is_instance_valid(tree_light) else 0.0,
+		str(is_instance_valid(tree_top_star) and tree_top_star.visible),
+		str(sound.eater.playing) if is_instance_valid(sound) else "-",
+		sound.eater.volume_db if is_instance_valid(sound) else 0.0,
+		str(progress.story_ending_done()),
+	])
+
+
+## 643: the ending's shots. Every shot is under 8 s and the whole run under
+## 60 s: home (the last lantern's line, then the travel veil), the star, Moss's
+## answer to the opening, the Paper Boat's two freed lines, the closing card,
+## and the title. No line opens a box that stops the child moving; the lines go
+## through `_record` -> `_speak` -> `hud.say`, the one caption and voice channel.
+func _run_story_ending() -> void:
+	if not is_instance_valid(explorer) or not is_instance_valid(hud):
+		story_ending_active = false
+		return
+	_story_ending_mark("start")
+	await _story_ending_wait_voice(4.5)
+	if not is_instance_valid(island):
+		story_ending_active = false
+		return
+	if island.id != "meadow":
+		_raise_travel_veil()
+		if travel_veil != null:
+			await get_tree().process_frame
+		_travel("meadow", true)
+		_place_at_story_tree()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_lower_travel_veil()
+	else:
+		_place_at_story_tree()
+	await _story_ending_wait(1.5)
+	_story_ending_mark("tree")
+	_light_story_tree()
+	_story_ending_mark("star")
+	await _story_ending_wait(0.8)
+	_record(["moss-ending", "I came. You kept a light on for me."])
+	_story_ending_mark("moss_line")
+	await _story_ending_wait_voice(7.5)
+	await _story_ending_wait(0.4)
+	_record(["boat-ending-one", "I am free! The dark has let me go."])
+	_story_ending_mark("boat_one")
+	await _story_ending_wait_voice(7.5)
+	await _story_ending_wait(0.4)
+	_record(["boat-ending-two", "I will sail home across the stars. Thank you!"])
+	_story_ending_mark("boat_two")
+	await _story_ending_wait_voice(7.5)
+	story_ending_closed = false
+	var card_until := Time.get_ticks_msec() + 9000
+	hud.show_ending_card(6.0)
+	_story_ending_mark("card")
+	while not story_ending_closed and Time.get_ticks_msec() < card_until:
+		await get_tree().process_frame
+	if hud.ending_card_open():
+		hud.close_ending_card()
+	_return_to_title_from_ending()
+	_story_ending_mark("title")
+
+
+func _return_to_title_from_ending() -> void:
+	story_ending_active = false
+	entered = false
+	opening_step = -1
+	hud.practice_step = -1
+	if is_instance_valid(sound):
+		sound.effect("win")
+	voice.stream_paused = false
+	explorer.set_active(false)
+	hud.show_menu(false)
+	print("END643 title_restored title=%s play=%s active=%s ended=%s" % [
+		str(hud.start_card.visible), hud.enter_button.text, str(explorer.active),
+		str(progress.story_ending_done()),
 	])
 
 

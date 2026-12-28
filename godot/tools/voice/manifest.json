@@ -2231,7 +2231,34 @@
       "pool": "story",
       "ms": 3250,
       "bytes": 26002
+    },
+    "moss-ending": {
+      "hash": "329838f9260a",
+      "voice": "am_fenrir",
+      "speed": 1,
+      "text": "I came. You kept a light on for me.",
+      "pool": "story",
+      "ms": 2525,
+      "bytes": 20972
+    },
+    "boat-ending-one": {
+      "hash": "77a878858eaa",
+      "voice": "bm_lewis",
+      "speed": 1,
+      "text": "I am free! The dark has let me go.",
+      "pool": "story",
+      "ms": 3425,
+      "bytes": 24896
+    },
+    "boat-ending-two": {
+      "hash": "30dbbcc68616",
+      "voice": "bm_lewis",
+      "speed": 1,
+      "text": "I will sail home across the stars. Thank you!",
+      "pool": "story",
+      "ms": 3600,
+      "bytes": 25687
     }
   },
-  "updated": "2026-12-19T08:08:57.503Z"
+  "updated": "2026-12-28T05:49:34.978Z"
 }

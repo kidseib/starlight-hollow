@@ -22,6 +22,10 @@ const EATER_LIT_DB := -80.0
 var music: AudioStreamPlayer
 var eater: AudioStreamPlayer
 var eater_dark := true
+## 643: the story's ending switches the Eater's hum off for good. Until then the
+## hum always runs, at its dark level or its lit floor; after `stop_eater()`
+## neither `set_eater` nor `tick` may start it again.
+var eater_stopped := false
 var wind_bed: AudioStreamPlayer
 ## The glide's own air. Its own player, so the opening's bed and the sail cannot
 ## start or stop each other.
@@ -171,10 +175,20 @@ func _eater_stream() -> AudioStreamWAV:
 ## The zone owns its lantern, not the mixer. The mixer only follows the flag.
 func set_eater(dark: bool) -> void:
 	eater_dark = dark
-	if closing:
+	if closing or eater_stopped:
 		return
 	if not eater.playing:
 		eater.play()
+
+
+## 643: the story's ending. The hum stops and stays stopped: the player is
+## stopped at its lit floor (-80 dB) and the tick no longer restarts it.
+func stop_eater() -> void:
+	eater_dark = false
+	eater_stopped = true
+	if is_instance_valid(eater):
+		eater.stop()
+		eater.volume_db = EATER_LIT_DB
 
 
 ## The opening's wind is the same noise the world uses, held under a loop so
@@ -363,7 +377,7 @@ func tick(delta: float, speech: bool, walking: bool, speed := 0.0) -> void:
 	steps.volume_db = move_toward(steps.volume_db, step_target, delta * 40.0)
 	trail_chimes.volume_db = move_toward(trail_chimes.volume_db, chime_target, delta * 40.0)
 	# The hum follows the lane, not a timer: dark is -26 dB, lit fades to -80.
-	if is_instance_valid(eater):
+	if is_instance_valid(eater) and not eater_stopped:
 		if not eater.playing:
 			eater.play()
 		eater.volume_db = move_toward(eater.volume_db, EATER_DARK_DB if eater_dark else EATER_LIT_DB, delta * 18.0)
