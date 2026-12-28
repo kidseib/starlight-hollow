@@ -124,7 +124,24 @@ func _scenario() -> void:
 		_check(node != null, node_name + " exists")
 		if node == null:
 			continue
-		_check(node.find_children("*", "CollisionObject3D", true, false).is_empty(), node_name + " adds no collision body")
+		if node_name == "CoveJetty":
+			# 652: the jetty is the one coast prop the child walks on. Its walk
+			# collider is exactly one StaticBody3D (layer 1) with one box shape
+			# for the deck; its only other body is the camera occluder (layer
+			# 128, camera only), which was already there. Nothing else.
+			var deck_ok := false
+			var other_ok := true
+			for body in node.find_children("*", "CollisionObject3D", true, false):
+				if body.name == "CoveJettyDeck" and body is StaticBody3D and body.collision_layer == 1:
+					var shapes := body.find_children("*", "CollisionShape3D", true, false)
+					deck_ok = shapes.size() == 1 and (shapes[0] as CollisionShape3D).shape is BoxShape3D
+				elif body.has_meta("camera_occluder") and body.collision_layer == 128:
+					pass
+				else:
+					other_ok = false
+			_check(deck_ok and other_ok, node_name + " carries one deck collider and no other collision body")
+		else:
+			_check(node.find_children("*", "CollisionObject3D", true, false).is_empty(), node_name + " adds no collision body")
 		_check(node.find_children("*", "ZapTarget", true, false).is_empty(), node_name + " adds no ZapTarget")
 		_check(node.find_children("*", "Light3D", true, false).is_empty(), node_name + " adds no light")
 		_check(node.find_children("*", "CPUParticles3D", true, false).is_empty() and node.find_children("*", "GPUParticles3D", true, false).is_empty(), node_name + " adds no particles")

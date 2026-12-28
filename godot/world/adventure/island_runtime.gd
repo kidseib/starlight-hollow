@@ -1279,6 +1279,11 @@ const RIM_HEADINGS := 96
 const RIM_DROP := 1.2
 var rim_outline := PackedVector2Array()
 var rim_walls := 0
+## 652: one hole in the rim ribbon, in island-local XZ: the Cove jetty deck's
+## own footprint (read from the deck body, not typed in). The sea guard at the
+## plateau rim already has a gap on the jetty line; the rim ribbon was the
+## second invisible wall across the deck and stopped the child 3.2 m in.
+var rim_opening := Rect2()
 
 
 func _build_rim_wall(walkable: Node3D) -> void:
@@ -1336,9 +1341,23 @@ func _build_rim_wall(walkable: Node3D) -> void:
 		verts.append(Vector3(p.x, lip_h[i] + RIM_ABOVE, p.y))
 	var count := rim_outline.size()
 	for i in count:
-		var a := i * 2
-		var b := ((i + 1) % count) * 2
-		indices.append_array([a, b, b + 1, a, b + 1, a + 1])
+		var p := rim_outline[i]
+		var q := rim_outline[(i + 1) % count]
+		var hp: float = lip_h[i]
+		var hq: float = lip_h[(i + 1) % count]
+		for span in _rim_clip(p, q):
+			var ta: float = span[0]
+			var tb: float = span[1]
+			var a := p.lerp(q, ta)
+			var b := p.lerp(q, tb)
+			var ha := lerpf(hp, hq, ta)
+			var hb := lerpf(hp, hq, tb)
+			var base := verts.size()
+			verts.append(Vector3(a.x, ha - RIM_DEPTH, a.y))
+			verts.append(Vector3(a.x, ha + RIM_ABOVE, a.y))
+			verts.append(Vector3(b.x, hb - RIM_DEPTH, b.y))
+			verts.append(Vector3(b.x, hb + RIM_ABOVE, b.y))
+			indices.append_array([base, base + 2, base + 3, base, base + 3, base + 1])
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
@@ -1365,6 +1384,42 @@ func _build_rim_wall(walkable: Node3D) -> void:
 					(collider.shape as ConcavePolygonShape3D).backface_collision = true
 			rim_walls = body.get_shape_owners().size()
 	print("RIM_WALL island=%s vertices=%d lip=%d points=%d walls=%d" % [id, points.size(), lip.size(), rim_outline.size(), rim_walls])
+
+
+## 652: the parts of the lip segment p->q that lie outside `rim_opening`.
+## No opening (or a segment that misses it) returns the whole segment.
+func _rim_clip(p: Vector2, q: Vector2) -> Array:
+	var r := rim_opening
+	if r.size.x <= 0.0 or r.size.y <= 0.0:
+		return [[0.0, 1.0]]
+	var d := q - p
+	var t0 := 0.0
+	var t1 := 1.0
+	for axis in 2:
+		var pv := p.x if axis == 0 else p.y
+		var dv := d.x if axis == 0 else d.y
+		var lo := r.position.x if axis == 0 else r.position.y
+		var hi := lo + (r.size.x if axis == 0 else r.size.y)
+		if absf(dv) < 1e-9:
+			if pv < lo or pv > hi:
+				return [[0.0, 1.0]]
+		else:
+			var ta := (lo - pv) / dv
+			var tb := (hi - pv) / dv
+			if ta > tb:
+				var tmp := ta
+				ta = tb
+				tb = tmp
+			t0 = maxf(t0, ta)
+			t1 = minf(t1, tb)
+	if t0 >= t1:
+		return [[0.0, 1.0]]
+	var out: Array = []
+	if t0 > 0.001:
+		out.append([0.0, t0])
+	if t1 < 0.999:
+		out.append([t1, 1.0])
+	return out
 
 
 static func _rim_cell(grid: Dictionary, p: Vector2) -> float:
@@ -4226,6 +4281,159 @@ func _cove_model(node_name: String, model_path: String, at: Vector3, yaw: float,
 	return node
 
 
+## 652: the Cove jetty is the one coast prop the child walks on. One StaticBody3D
+## under the jetty node carries the walking deck only (layer 1 like the sea guard
+## and the other solid props; the Explorer walks into it, the aim ray and camera
+## see it like any floor). The deck plane and its footprint are read from the
+## model's own mesh, never typed in: the horizontal upward faces are grouped by
+## height in 1 cm steps, and the level with the largest upward area is the deck
+## top. The box top sits on that plane and spans those faces' own extent, so the
+## child stands on the boards, not in the air and not inside them. The posts and
+## the small raised fixtures on the deck get no collider.
+const JETTY_DECK_THICKNESS := 0.30
+func _add_cove_jetty_deck(jetty: Node3D) -> void:
+	if jetty == null:
+		return
+	var mesh: ArrayMesh = null
+	for item in _mesh_nodes(jetty):
+		if item.mesh is ArrayMesh:
+			mesh = item.mesh as ArrayMesh
+			break
+	if mesh == null or mesh.get_surface_count() == 0:
+		return
+	var arrays := mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var levels := {}
+	var tri_total: int = indices.size() / 3 if indices.size() > 0 else verts.size() / 3
+	for t in tri_total:
+		var i0: int = indices[t * 3] if indices.size() > 0 else t * 3
+		var i1: int = indices[t * 3 + 1] if indices.size() > 0 else t * 3 + 1
+		var i2: int = indices[t * 3 + 2] if indices.size() > 0 else t * 3 + 2
+		var a := verts[i0]
+		var b := verts[i1]
+		var c := verts[i2]
+		var cross := (b - a).cross(c - a)
+		var twice_area := cross.length()
+		if twice_area < 1e-9:
+			continue
+		if cross.y / twice_area <= 0.9:
+			continue
+		var level := int(roundf(((a.y + b.y + c.y) / 3.0) * 100.0))
+		var entry: Dictionary = levels.get(level, {"area": 0.0, "x0": INF, "x1": -INF, "z0": INF, "z1": -INF})
+		entry.area = float(entry.area) + twice_area * 0.5
+		for p in [a, b, c]:
+			entry.x0 = minf(float(entry.x0), p.x)
+			entry.x1 = maxf(float(entry.x1), p.x)
+			entry.z0 = minf(float(entry.z0), p.z)
+			entry.z1 = maxf(float(entry.z1), p.z)
+		levels[level] = entry
+	if levels.is_empty():
+		return
+	var best_level := 0
+	var best_area := -1.0
+	for level in levels:
+		if float(levels[level].area) > best_area:
+			best_area = float(levels[level].area)
+			best_level = int(level)
+	var deck: Dictionary = levels[best_level]
+	var top_y := float(best_level) / 100.0
+	var x0 := float(deck.x0)
+	var x1 := float(deck.x1)
+	var z0 := float(deck.z0)
+	var z1 := float(deck.z1)
+	var body := StaticBody3D.new()
+	body.name = "CoveJettyDeck"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var box := CollisionShape3D.new()
+	box.name = "Deck"
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(x1 - x0, JETTY_DECK_THICKNESS, z1 - z0)
+	box.shape = shape
+	box.position = Vector3((x0 + x1) * 0.5, top_y - JETTY_DECK_THICKNESS * 0.5, (z0 + z1) * 0.5)
+	body.add_child(box)
+	jetty.add_child(body)
+	body.set_meta("deck_top_y", top_y)
+	print("COVE_JETTY_652 deck_top=%.3f local_x=[%.2f, %.2f] local_z=[%.2f, %.2f] area=%.2f bodies=1" % [top_y, x0, x1, z0, z1, best_area])
+
+
+## 652: the Cove rim ribbon (RimWall, built at boot for every rim-wall zone)
+## crossed the jetty deck and stopped the child 3.2 m in from the land end. The
+## sea guard at the plateau rim already has a free corridor on the jetty line
+## (piece 508: "a gap on the jetty line"); the ribbon is cut over that same
+## corridor: from the deck's own footprint (read from its box) out to the guard
+## box that borders the corridor on each side, grown by the child's radius.
+## Everywhere else the ribbon stays exactly as it was. With the corridor open
+## beside the deck the child can also step off into the water and climb back.
+func _open_cove_rim_over_jetty(jetty: Node3D) -> void:
+	if jetty == null or not has_node("RimWall"):
+		return
+	var deck := jetty.find_child("CoveJettyDeck", true, false) as StaticBody3D
+	var guard := find_child("CoveSeaEdgeGuard", true, false) as StaticBody3D
+	if deck == null or guard == null:
+		return
+	var box := deck.get_child(0) as CollisionShape3D
+	if box == null or not (box.shape is BoxShape3D):
+		return
+	var size: Vector3 = (box.shape as BoxShape3D).size
+	var gxf := box.global_transform
+	var dx0 := INF
+	var dx1 := -INF
+	var dz0 := INF
+	var dz1 := -INF
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			var p := to_local(gxf * Vector3(sx * size.x * 0.5, 0.0, sz * size.z * 0.5))
+			dx0 = minf(dx0, p.x)
+			dx1 = maxf(dx1, p.x)
+			dz0 = minf(dz0, p.z)
+			dz1 = maxf(dz1, p.z)
+	var child_r := 0.33
+	var shapes := guard.find_children("*", "CollisionShape3D", true, false)
+	var last_free_left := _cove_guard_free_x(shapes, dx0, -1.0, child_r)
+	var last_free_right := _cove_guard_free_x(shapes, dx1, 1.0, child_r)
+	var open_x0 := dx0 - 0.05 if last_free_left >= dx0 - 0.001 else last_free_left - child_r
+	var open_x1 := dx1 + 0.05 if last_free_right <= dx1 + 0.001 else last_free_right + child_r
+	rim_opening = Rect2(Vector2(open_x0, dz0), Vector2(open_x1 - open_x0, dz1 - dz0))
+	var old_rim := get_node("RimWall")
+	remove_child(old_rim)
+	old_rim.queue_free()
+	var walkable := find_child("Walkable", true, false) as Node3D
+	if walkable != null:
+		_build_rim_wall(walkable)
+	print("COVE_JETTY_652 deck_x=[%.2f, %.2f] rim_opening x=[%.2f, %.2f] z=[%.2f, %.2f] guard_free_centres=[%.2f, %.2f]" % [
+		dx0, dx1, rim_opening.position.x, rim_opening.end.x, rim_opening.position.y, rim_opening.end.y, last_free_left, last_free_right])
+
+
+## 652: the last x (going out from `from_x` in direction `dir`) where a child
+## standing anywhere along the rim band near the jetty line still clears every
+## sea-guard box, each grown by the child's radius.
+func _cove_guard_free_x(shapes: Array, from_x: float, dir: float, child_r: float) -> float:
+	var last := from_x
+	var step := 0.05
+	for i in 100:
+		var x := from_x + dir * step * float(i + 1)
+		var blocked := false
+		for zz in 27:
+			var z := -47.0 + 0.25 * float(zz)
+			for item in shapes:
+				var cs := item as CollisionShape3D
+				var shape := cs.shape as BoxShape3D
+				if shape == null:
+					continue
+				var local := cs.global_transform.affine_inverse() * Vector3(x, cs.global_position.y, z)
+				if absf(local.x) <= shape.size.x * 0.5 + child_r and absf(local.z) <= shape.size.z * 0.5 + child_r:
+					blocked = true
+					break
+			if blocked:
+				break
+		if blocked:
+			break
+		last = x
+	return last
+
+
 func _add_cove_read_356() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color.WHITE
@@ -4323,7 +4531,8 @@ func _add_cove_read_356() -> void:
 		for pl in net_places:
 			net_spots_built.append(pl[0])
 		net_node.set_meta("placements", net_spots_built)
-	_cove_model("CoveJetty", "res://assets/models/cove-jetty.glb", Vector3(4.0, 0.45, -50.0), PI * 0.5, 1.0, mat)
+	var jetty := _cove_model("CoveJetty", "res://assets/models/cove-jetty.glb", Vector3(4.0, 0.45, -50.0), PI * 0.5, 1.0, mat)
+	_add_cove_jetty_deck(jetty)
 	# 508: the cove sea is not walkable either (the same rule as the Meadow pond).
 	# The cliff below the strand line is gentler than the child's floor limit, so
 	# she could run down it into the sea. One invisible wall at the plateau rim,
@@ -4348,6 +4557,7 @@ func _add_cove_read_356() -> void:
 			sea_guard.add_child(guard_box)
 		guard_a += step
 	add_child(sea_guard)
+	_open_cove_rim_over_jetty(jetty)
 	print("COVE_READ_356 shelves=%d rocks=%d drift=%d weed=%d shell=%d nets=%d" % [
 		shelf_places.size(), rock_places.size(), drift_places.size(), weed_places.size(),
 		shell_places.size(), net_places.size()])

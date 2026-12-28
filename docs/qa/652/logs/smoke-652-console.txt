@@ -1,0 +1,17 @@
+== walk 1200x690 23:40:27
+walk-1200 exit=0
+== walk 1280x720 23:41:11
+walk-1280 exit=0
+== qa_356 1200x690 23:42:02
+qa_356 exit=0
+== windowed boot 23:42:38
+windowed-boot exit=0 lines=47
+== headless boot 23:43:09
+headless-boot exit=0 lines=45
+== hit_miss 23:43:21
+hit_miss exit=0
+== third_person 23:43:28
+third_person exit=0
+== island_hours 23:44:03
+island_hours exit=0
+== done 23:44:36

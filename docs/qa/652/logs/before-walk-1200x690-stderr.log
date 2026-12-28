@@ -1,0 +1,54 @@
+ERROR: FAIL: 652 land_end: feet -0.145 m above the deck top, on the deck
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _stance (res://build/qa/652-work/qa_652_jetty_walk.gd:116)
+       [2] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:206)
+       [3] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 mid: feet -0.933 m above the deck top, on the deck
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _stance (res://build/qa/652-work/qa_652_jetty_walk.gd:116)
+       [2] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:215)
+       [3] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 far_end: feet -0.968 m above the deck top, on the deck
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _stance (res://build/qa/652-work/qa_652_jetty_walk.gd:116)
+       [2] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:220)
+       [3] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 jump: the child leaves the deck (apex +0.178 m above it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:248)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 after_jump: feet -0.968 m above the deck top, on the deck
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _stance (res://build/qa/652-work/qa_652_jetty_walk.gd:116)
+       [2] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:249)
+       [3] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 step_off_launch: feet -1.007 m above the deck top, on the deck
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _stance (res://build/qa/652-work/qa_652_jetty_walk.gd:116)
+       [2] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:255)
+       [3] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 off the deck: the child is in the water (feet -1.18 m below the sea surface)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:262)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: 652 back_on_deck: feet -0.106 m above the deck top, on the deck
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _stance (res://build/qa/652-work/qa_652_jetty_walk.gd:116)
+       [2] _scenario (res://build/qa/652-work/qa_652_jetty_walk.gd:267)
+       [3] _seconds (res://tools/qa/qa_base.gd:301)
