@@ -1,6 +1,6 @@
 # Build notes - Starlight Hollow godot-alpha.11.116 (piece 651, export of the 651 gate)
 
-Stamped folder notes. Full record with the seal numbers and hashes: `docs/qa/651-build-11.116.md` in the main repo.
+Stamped folder notes. Full record with the seal numbers and hashes: `docs/qa/651-build-11.116.md` in the main repo (a copy is in `logs/build-11.116-record.md`).
 
 ## Source
 - Source commit: `8e1fe4d884456d1dc36e4bc3d9a099808b09b2cf` (branch `godot-development`, tree clean, pushed to origin): the VERSION bump `e0e6202` (`godot/VERSION` and `godot/project.godot` `config/version` = `godot-alpha.11.116`) plus the ending-skip fix `8e1fe4d` (`godot/world/adventure/island_runtime.gd`, `apply_zone_light()`).
@@ -11,6 +11,8 @@ Stamped folder notes. Full record with the seal numbers and hashes: `docs/qa/651
 Each of the five places now has its own air (fog, ambient, sky, sun colour/energy/angle, set per zone in `ZONE_LIGHT` and `_apply_zone_air()` in `island_runtime.gd`) and its own palette (`content.json`). It is applied once on island entry and on an hourglass turn, not per frame. No geometry, layout, collision, probe, shader, exposure, hero, Star Tree or lantern material change.
 
 **Ending rule (651, `8e1fe4d`):** the story ending keeps its 11.115 dusk values on purpose, so it does not take the hub's morning air. While the ending is playing or done, the hub takes nothing from the zone air: no ambient, fog, sky or sun change. The five island palettes and the other four islands' air are unchanged.
+
+**Shot rule carried from 11.115, unchanged on purpose:** the forgiving named-target rule. The fix to the shot does not make every near miss fail: a press at empty sky 12 degrees above a named seed still plants it, and a press 0.95 m beside the book post still opens the book.
 
 **What each island looks like now:**
 - **Cove / hub (`meadow`, dawn)**: a bright, warm morning. Clear blue sky with a warm cream horizon, pale golden sun on the stalls, the Star Tree and the bridge, teal-green round tree and palms, a blue-green pond with cream bridge rails, dark ink signs.
@@ -50,7 +52,7 @@ Each of the five places now has its own air (fog, ambient, sky, sun colour/energ
 
 ## Packed-EXE probes at 1200x690 (sealed EXE, real window 1200x690)
 - `qa_opening_loop` run 1: 37 checks / 1 failure, `PAYOFF_FRAME max=22.64 over_budget=1 over=[22.6] samples=631`.
-- `qa_opening_loop` run 2: 37 / 2, `max=34.74 over_budget=19` - a disturbed run: 19 frames 25-35 ms throughout the payoff window (host busy, Windows Defender active). Not representative.
+- `qa_opening_loop` run 2: 37 / 2, `PAYOFF_FRAME max=34.74 over_budget=19 over=[22.4, 25.0, 27.9, 32.2, 30.0, 28.9, 27.0, 31.9, 27.1, 31.7, 25.6, 29.4, 34.7, 27.5, 27.5, 31.8, 29.1, 30.1, 28.2] samples=479` - a disturbed run: 19 of 479 frames over (22.4 and 25.0 ms just over the ceiling, then 17 frames at 25.6-34.7 ms; host busy, Windows Defender active). Not representative.
 - `qa_opening_loop` run 3: 37 / 1, `max=23.43 over_budget=2 over=[23.4, 22.8] samples=631`.
 - **Like-for-like control, same host, same hour: the 11.115 EXE (Desktop copy, sha256 9b1c38c7…) read `max=23.78 over_budget=1 over=[23.8] samples=631`** - slower than both clean 11.116 runs. So on this host today 11.116 is not worse than 11.115; the 11.115 figure of 21.35 ms / 0 over came from a quieter host earlier.
 - `qa_third_person` windowed: 56 checks / 0 failures, `ASSIST band third=0.92 first=0.96`, `AIM283 gap=0.17258 rad`.
@@ -58,8 +60,8 @@ Each of the five places now has its own air (fog, ambient, sky, sun colour/energ
 - Headless on the EXE: `qa_492_hit_miss_guard` 36/0 (exit 0, 6 s); `island_hours_smoke` 290/0 (290 PASS lines, exit 0, 32 s); `qa_third_person` 54/0 (exit 0, 34 s).
 
 ## Payoff frame on the packed EXE
-- 1200x690: clean runs 22.64 ms (1 of 631 over the 22.2 ms ceiling, by 0.44 ms) and 23.43 ms (2 over); one disturbed run 34.74 ms (19 over). Same-host 11.115 control: 23.78 ms (1 over). **Not worse than 11.115.**
-- 1280x720: run 1 32.14 ms, 19 over (disturbed, same host busy period as the 1200 run 2); run 2 25.39 ms, 1 of 630 over by 3.19 ms (`over=[25.4]`). 11.115 read 24.17 ms, 1 of 631 over by 1.97 ms on the quieter host. No same-host 1280x720 control was run. Recorded as is; no ceiling was touched.
+- 1200x690: clean runs 22.64 ms (1 of 631 over the 22.2 ms ceiling, by 0.44 ms) and 23.43 ms (2 of 631 over, by 1.23 and 0.63 ms); one disturbed run 34.74 ms (19 of 479 over, 22.4-34.7 ms). Same-host 11.115 control: 23.78 ms (1 of 631 over). **Not worse than 11.115.**
+- 1280x720: run 1 32.14 ms, 19 of 476 over (23.6 ms once, then 18 frames at 26.8-32.1 ms; disturbed, same host busy period as the 1200 run 2); run 2 25.39 ms, 1 of 630 over by 3.19 ms (`over=[25.4]`). 11.115 read 24.17 ms, 1 of 631 over by 1.97 ms on the quieter host. No same-host 1280x720 control was run. Recorded as is; no ceiling was touched.
 
 ## Seal, hashes, Desktop, ally zip
 - `SHA256SUMS` covers every file in this folder (itself excluded); `sha256sum -c` exits 0 with every line OK in this folder and in the Desktop copy `C:/Users/error/Desktop/StarlightHollow-11.116-2026-12-28`; `seal_check.ps1 -Seal` exits 0.
