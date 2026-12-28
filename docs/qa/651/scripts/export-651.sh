@@ -1,13 +1,16 @@
 #!/bin/bash
 # 651 build: guarded export of the gated tree (clone build/starlight-build-11.116
-# at the VERSION bump commit e0e6202, godot-alpha.11.116, gate folder
-# build/qa/651-gate in the clone). No stamp commit is needed: the gate ran on
-# the bumped tree itself, so gate head == export head. build.ps1 Assert-Gate
-# must print GATE OK and the pack must print PACK OK.
+# at the gate head, godot-alpha.11.116, gate folder build/qa/651-gate in the
+# clone). No stamp commit: the gate ran on the bumped tree itself, so gate head
+# == export head. build.ps1 Assert-Gate must print GATE OK and PACK OK.
+# On success the export folder is MOVED out of the clone to the stamped path
+# C:/Users/error/freebuff/build/StarlightHollow-11.116-2026-12-28 (never
+# overwritten: refuses if that path already exists).
 set -u
 CLONE=/c/Users/error/freebuff/build/starlight-build-11.116
 MAIN=/c/Users/error/freebuff/projects/StarlightHollow
 EV="$MAIN/docs/qa/651/logs"
+STAMP=/c/Users/error/freebuff/build/StarlightHollow-11.116-2026-12-28
 GODOT="C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe"
 mkdir -p "$EV"
 cd "$CLONE" || exit 1
@@ -24,7 +27,7 @@ if [ "$GATE_HEAD" != "$NOW_HEAD" ]; then
   echo "REFUSED by runner: clone head is not the gate head" >> "$EV/export-console.txt"
   exit 2
 fi
-if [ -e godot/build/windows-11.116-final ]; then
+if [ -e godot/build/windows-11.116-final ] || [ -e "$STAMP" ]; then
   echo "REFUSED by runner: output folder already exists (never overwrite)" >> "$EV/export-console.txt"
   exit 2
 fi
@@ -34,7 +37,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/b
   -Transcript "$(cygpath -w "$EV/export.log")" > "$EV/export-console.log" 2>&1
 echo "$?" > "$EV/export-exit.txt"
 date -u '+%Y-%m-%d %H:%M:%S UTC' > "$EV/export-end.txt"
-sha256sum godot/build/windows-11.116-final/StarlightHollow.exe | awk '{print $1"  StarlightHollow.exe"}' > "$EV/exe-sha.txt"
-stat -c '%s bytes %n' godot/build/windows-11.116-final/StarlightHollow.exe >> "$EV/exe-sha.txt"
 grep -a "GATE OK\|PACK OK\|Built\|REFUSED" "$EV/export-console.log" | head -10
+if [ "$(cat "$EV/export-exit.txt")" = "0" ] && [ -d godot/build/windows-11.116-final ]; then
+  sha256sum godot/build/windows-11.116-final/StarlightHollow.exe | awk '{print $1"  StarlightHollow.exe"}' > "$EV/exe-sha.txt"
+  stat -c '%s bytes %n' godot/build/windows-11.116-final/StarlightHollow.exe >> "$EV/exe-sha.txt"
+  mv godot/build/windows-11.116-final "$STAMP" && echo "moved export to $STAMP" >> "$EV/export-console.txt"
+fi
 echo "export exit=$(cat "$EV/export-exit.txt")"

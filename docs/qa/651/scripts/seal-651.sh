@@ -1,11 +1,11 @@
 #!/bin/bash
-# 651: seal the 11.116 stamp folder, copy it to the Desktop, move 11.115 into
-# build/old-builds and write the ally zip. Never overwrites the stamped folder
-# in the clone; refuses if the Desktop copy already exists.
+# 651: seal the 11.116 stamp folder (build/StarlightHollow-11.116-2026-12-28),
+# copy it to the Desktop, move 11.115 into build/old-builds and write the ally
+# zip. Never overwrites the stamp; refuses if the Desktop copy already exists.
 set -u
 CLONE=/c/Users/error/freebuff/build/starlight-build-11.116
 CLONE_GODOT="$CLONE/godot"
-STAMP="$CLONE_GODOT/build/windows-11.116-final"
+STAMP=/c/Users/error/freebuff/build/StarlightHollow-11.116-2026-12-28
 EV=/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/651/logs
 MAIN=/c/Users/error/freebuff/projects/StarlightHollow
 S=/c/Users/error/freebuff/build/651-run
@@ -21,11 +21,14 @@ cp "$EV/gl-fallback.log" "$STAMP/logs/gl-fallback.log"
 cp "$EV/gate-summary.txt" "$STAMP/logs/suite-summary.txt"
 cp "$EV/ending-1200x690.log" "$STAMP/logs/ending-stills-1200x690.log"
 cp "$EV/packed-console.txt" "$STAMP/logs/packed-checks.txt"
+cp "$EV/extra-console.txt" "$STAMP/logs/payoff-extra-runs.txt"
 for f in "$EV"/probes-1200x690-qa_opening_loop-run1.log "$EV"/probes-1200x690-qa_opening_loop-run2.log \
          "$EV"/probes-1280x720-qa_opening_loop-run1.log "$EV"/probes-1200x690-qa_third_person-run1.log \
+         "$EV"/extra-116-1200-run3.log "$EV"/extra-115-1200-control.log "$EV"/extra-116-1280-run2.log \
          "$EV"/headless-qa_492_hit_miss_guard.log "$EV"/headless-island_hours_smoke.log "$EV"/headless-qa_third_person.log; do
   [ -f "$f" ] && cp "$f" "$STAMP/logs/"
 done
+cp "$S/gl-stills/start-picture.png" "$S/gl-stills/control.png" "$STAMP/stills/" 2>/dev/null
 cp "$CLONE_GODOT/releases/START-HERE.txt" "$CLONE_GODOT/releases/DEVELOPER-CONSOLE.md" "$CLONE_GODOT/releases/PORTABLE-SAVES.md" "$STAMP/"
 cp "$MAIN/docs/qa/651/BUILD-NOTES.md" "$STAMP/BUILD-NOTES.md"
 cp "$MAIN/docs/qa/651/CREDITS.md" "$STAMP/CREDITS.md"
@@ -62,9 +65,8 @@ SIZE=$(stat -c %s "$ZIP")
 COUNT=$(unzip -l "$ZIP" | tail -1 | awk '{print $2}')
 SHA=$(sha256sum "$ZIP" | awk '{print $1}')
 echo "ZIP $(cygpath -w "$ZIP") entries=$COUNT bytes=$SIZE" > "$EV/zip-console.log"
-unzip -l "$ZIP" | awk 'NR>3 && $4 != "" {print "  "$4}' | head -60 >> "$EV/zip-console.log"
 echo "sha256=$SHA" > "$EV/zip-sha.txt"
 echo "desktop: $(ls -d "$DESK"/StarlightHollow-* 2>/dev/null | xargs -n1 basename | tr '\n' ' ')" >> "$EV/seal-console.log"
 cat "$EV/seal-console.log"
-head -2 "$EV/zip-console.log"
+cat "$EV/zip-console.log"
 cat "$EV/zip-sha.txt"
