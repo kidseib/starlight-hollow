@@ -1,9 +1,13 @@
 # 641b — Star Tree placement: move off the hub axis to (-8, -5)
 
 28 December 2026 UTC. Branch `641-star-tree-placement` off `godot-development`
-(`ddcefa6`). `godot/VERSION` stays `godot-alpha.11.75`. No export. Not pushed,
-not merged: the full gate is not green. Evidence: `docs/qa/641b/` (logs,
-stills, `gate/` = the 125-file gate folder of the first run).
+(`ddcefa6`). `godot/VERSION` stays `godot-alpha.11.75`. No export.
+
+**Part A (sections 1-8)** is the first turn: move, first gate (RED), first
+fixes. **Part B (sections 9-13)** is the second turn: the `first_sixty` game
+fix, the portrait still, the probe re-pin table, the re-runs and the second
+gate. Evidence: `docs/qa/641b/` (logs, stills, `gate/` = the 125-file gate
+folder of the first run, `scripts/` are in `docs/qa/641/scripts/`).
 
 ## 1. Diagnosis (confirmed from source)
 
@@ -192,3 +196,129 @@ Checked after the fixes:
 - Not proven: no human play, no real controller or touch, no ROG Ally run,
   no handheld fps, deeper ring split deferred; no full green gate at any
   HEAD; close-up still not a proper portrait; `first_sixty` gap open.
+
+# Part B — 641c: `first_sixty` fix, portrait still, re-pin table, re-runs
+
+## 9. `first_sixty` gap fixed in the game (`ce7c7d4`, `godot/world/fun_pass.gd`)
+
+Measured cause (`qa_641_route.gd`, `qa_641_sixty_diag.gd`; logs
+`route-diag.log`, `route-diag2.log`, `sixty-diag.log`):
+
+- The bud anchor at (-8, -5) put the bud-leg pickups #3 (-5.62, -1.16) and
+  #4 (-7.16, 2.15) on the way of the later diagonal leg to the Grove portal.
+  Pickup #16 landed at (-8.01, 2.07), **1.06 m from #4**.
+- A walk-in pickup is taken anywhere inside 1.45 m, so pickups closer than
+  2.9 m are one pickup to the child: #16 was taken at t=5.75 s on the way to
+  #4, and on the later pass the route targets #15, #15, #17 (elevated) gave
+  nothing; the next gain was #18 at (-26.87, -13.34) 6.15 s later (the test
+  measured 6.9 s: `SLOW_GAP 6.9 s at route index 18 after (8.54, -1.02, 17.98)`,
+  the gain of #14). #15 (0.34, 9.45) was also taken early (t=3.58 s).
+- Fix: `_clear_of_pickups()` + `_pickup_gap()` in `fun_pass.gd`,
+  `PICKUP_SEPARATION := 3.0` (twice the 1.45 m take circle). Every pickup keeps
+  3.0 m from all pickups placed before it; when its own route spot is too
+  close it steps along its own route (0.5 m steps, either direction, up to
+  8 m) to the first spot that is open ground, clear of props (with approach),
+  portal-safe and >= 3.0 m from earlier pickups. Same 40 pickups, same order,
+  same route line; `tests/first_sixty_smoke.gd` and its 5.0 s bar are
+  unchanged (not in the diff).
+- Pickups that moved (before -> after, x, z): #9 (12.40, 4.63) -> (10.89,
+  10.97); #10 (2.40, 11.07) -> (5.83, 9.01); #12 (-6.19, 20.16) -> (-2.19,
+  20.05); #15 (0.34, 9.45) -> (-0.82, 8.50); **#16 (-8.01, 2.07) -> (-9.93,
+  0.47)**; #29 (-4.85, 1.97) -> (-3.85, 1.99); #32 (-19.70, -4.13) ->
+  (-20.49, -3.52); #37 (13.18, -32.20) -> (15.68, -32.08); #39 (-1.32, -18.66)
+  -> (-0.62, -21.06). The other 31 pickups are unchanged (`route-diag2.log`).
+- Measured (`first-sixty-641c.log` on the main tree, `rerun-first_sixty.log`
+  in the clone at `ce7c7d4`): `FIRST_SIXTY: seconds=60.00 frames=3600
+  reached=30/40 interactions=26 per_minute=26.0 max_gap=3.3`, 0 failures,
+  exit 0. Before the fix: max_gap 6.9 s, 1 failure. `reached=30/40` is
+  unchanged from the failed run (the bot then stands at the pond bridge for
+  the last 16 s; that is not a checked value).
+
+## 10. Stills after the re-shoot (`74736ce`, `docs/qa/641b/stills/`)
+
+Probe `qa_641_stills.gd`, windowed D3D12 1280x720, FOV 70, log
+`stills-641c.log`. The lookup bug: `game.island._ground_at` at the trunk is a
+ray that hits the trunk collider (y 8.0). The look height now comes from
+`MeadowWorld.height_at` (terrain).
+
+- `641-star-tree-close.png` (portrait): child at (0.0, 0.0, 5.0), **13.04 m
+  south-east of the trunk**; chase camera at **(3.0, 2.0, 8.0)**, eye height;
+  look at (-8.0, 3.0, -5.0). Shows: the whole Star Tree centred — the face
+  trunk rising from the hub floor, the round green canopy with the orange
+  stars, the top star at the top edge; the golden lamp ring, the child under
+  the trunk, the hub path and the signs Letterleaf Grove, Tallybrook Falls,
+  Pebblecount Cove behind. Screen check (720 px high): tree top (y 16.25,
+  star) at px 8, trunk foot (base -1.07) at px 453, canopy left/right at
+  px 454 / 785 of 1280. The HUD guide bubble covers y 450.. and the trunk
+  foot sits right at its top edge. Tree box: y -1.08..16.25 (17.3 m), x
+  -15.76..-0.34 (15.4 m). Scale not changed (node scale 4.6 as before): the
+  tree reads tall and broad, not thin; canopy clears the ground and the
+  grotto as recorded in section 2.
+- `641-hub-load-in.png`: re-shot in the same run, same reading as section 5
+  (hub clear through the Sun Gate to the Falls arch, tree left of the gate on
+  the ground).
+- 960 px copies: `docs/qa/641b/stills_small/641-star-tree-close.jpg`,
+  `641-hub-load-in.jpg`. Both PNGs were viewed (downscaled) by the agent.
+
+## 11. Probe re-pin table (old -> new; every changed line)
+
+Only stand positions and lookups of the tree position changed. No check,
+threshold, tolerance or expected value changed in any file
+(`git diff ddcefa6 ce7c7d4 -- godot/tests godot/tools/qa/qa_*.gd
+godot/world/qa_first_five.gd` reviewed line by line).
+
+| probe file | line | commit | old | new |
+| --- | --- | --- | --- | --- |
+| `tests/finale_smoke.gd` | 94, 97 `finale.approach(...)` | `0899696` | `approach(Vector3(0, 0, 8), false)` | `approach(near_key, false)`, `near_key := Vector3(STAR_TREE_X, 0, STAR_TREE_Z + 2.6)` = (-8, 0, -2.4) |
+| `tools/qa/qa_534_whisk_clicks.gd` | 397 `approach` | `0899696` | `approach(Vector3(0, 0, 8.0), false)` | `approach(Vector3(STAR_TREE_X, 0, STAR_TREE_Z + 2.6), false)` = (-8, 0, -2.4) |
+| `tools/qa/qa_third_person.gd` | 453 steep up-look stand | `0899696` | `_stand_at(0.0, 10.4)` | `_stand_at(STAR_TREE_X, STAR_TREE_Z + 5.9)` = (-8, 0.9) |
+| `tests/adventure_smoke.gd` | 65 `explorer.position` | `2927b0e` | `Vector3(0, 0, 9.5)` | `Vector3(STAR_TREE_X, 0, STAR_TREE_Z + 4.1)` = (-8, 0, -0.9) |
+| `tests/quest_campaign_smoke.gd` | 116 `explorer.position` | `2927b0e` | `Vector3(0, 0, 9.5)` | `Vector3(STAR_TREE_X, 0, STAR_TREE_Z + 4.1)` = (-8, 0, -0.9) |
+| `tools/qa/qa_380_flow.gd` | 345, 346 bud stand | `2927b0e` then `7c4a34d` | `bud := _ground_at(0.0, 4.0)`; `_walk_to(bud + Vector3(0, 0, 5.0), 1.6, 40.0)` | `bud := _ground_at(STAR_TREE_X, STAR_TREE_Z + 4.9)`; `_walk_to(bud + Vector3(0, 0, 1.0), 1.6, 40.0)` = (-8, y, 0.9); first re-pin was tree - 1.0 m z (`2927b0e`), moved to +5.9 m south in `7c4a34d` |
+| `tools/qa/qa_386_flow.gd` | 482, 483 bud stand | `2927b0e` then `7c4a34d` | same as qa_380_flow | same as qa_380_flow = (-8, y, 0.9) |
+| `world/qa_first_five.gd` | 443 bud walk | `3dac402`, `7c4a34d` | `_ground_at(0.0, 4.0)` + `(0, 0, 5.0)` | `_ground_at(STAR_TREE_X, STAR_TREE_Z + 4.9)` + `(0, 0, 1.0)` = (-8, y, 0.9) |
+| `world/qa_first_five.gd` | 614 second bud visited | `3dac402`, `7c4a34d` | `_walk_to(_ground_at(0.0, 4.0) + Vector3(0, 0, 5.4), 2.2, 45.0)` | `_walk_to(_ground_at(STAR_TREE_X, STAR_TREE_Z + 4.5) + Vector3(0, 0, 1.4), 2.2, 45.0)` = (-8, y, 0.9) |
+| `world/qa_first_five.gd` | 756 bud look probe stand | `3dac402`, `7c4a34d` | `explorer.global_position = _ground_at(0.0, 4.0) + Vector3(0, 0.05, 5.4)` | `= _ground_at(STAR_TREE_X, STAR_TREE_Z + 4.5) + Vector3(0, 0.05, 1.4)` = (-8, y, 0.9) |
+| `world/qa_first_five.gd` | 808 bud approach probe | `3dac402`, `7c4a34d` | `_walk_to(_ground_at(0.0, 4.0) + Vector3(0, 0, 5.0), 1.6, 40.0)` | `_walk_to(_ground_at(STAR_TREE_X, STAR_TREE_Z + 4.9) + Vector3(0, 0, 1.0), 1.6, 40.0)` = (-8, y, 0.9) |
+
+`tools/qa/qa_641_stills.gd` is a new probe (not a re-pin). `fake`/nudge
+constants in `fun_pass.gd` (`ROUTE_NUDGE` #28) are unchanged.
+
+## 12. Re-runs at `ce7c7d4` in the kept clone (`docs/qa/641b/logs/rerun-*`)
+
+Clone reset `2927b0e` -> `ce7c7d4` (`rerun-head.txt`), import done, same flags
+as the gate. Script `docs/qa/641/scripts/rerun-641c.sh`, exit codes in
+`rerun-exit.txt`:
+
+| entry | result | exit |
+| --- | --- | --- |
+| `third_person` | 54 checks, 0 failures, 31 s | 0 |
+| `finale` | 63 checks, 0 failures | 0 |
+| `whisk_clicks` | 59 checks, 0 failures, 39 s | 0 |
+| `flow_380` (window) | 13 checks, 0 failures, 47 s | 0 |
+| `flow_386` (window) | 26 checks, 0 failures, 109 s | 0 |
+| `adventure` | 0 failures | 0 |
+| `quest_campaign` | 0 failures | 0 |
+| `first_sixty` | `reached=30/40 interactions=26 per_minute=26.0 max_gap=3.3`, 0 failures | 0 |
+| `game_feel` | 0 failures | 0 |
+| `reachability` (`qa_327_reach`) | 128 checks, 0 failures, 219 s | 0 |
+| `close_clean` (`qa_234`) | 15 checks, 0 failures, 15 s | 0 |
+| `hint_prompt` (`qa_429`) | 19 checks, 0 failures, 5 s | 0 |
+| `look_cuts` (`qa_441`) | 37 checks, 0 failures, 14 s | 0 |
+| `mossy_puff` (`qa_453`) | 46 checks, 0 failures, 3 s | 0 |
+| `aim_491` (window) | 41 checks, 0 failures, 12 s | 0 |
+| `look_flicker` (window) | 15 checks, 0 failures, 55 s | 0 |
+| `audit579_aim` (window) | 21 checks, 0 failures, 21 s | 0 |
+
+The 10 entries from `game_feel` to `audit579_aim` were added because the
+3.0 m pickup separation changes where 9 of the 40 meadow pickups stand and
+those entries read the fun pass. `first_guide` (`qa_495`) was started in the
+wrong mode (headless; it is a windowed entry) and hung, so it was killed
+(exit 1, log `rerun-first_five_guide.log`); it is not a re-pinned probe and
+passed in the first gate.
+
+**`first_five` (`world/qa_first_five.gd`) was NOT run**: its only entry point
+is the packaged EXE flag `--qa-first-five` (`meadow.gd:476`) and this branch
+makes no export. Its 4 bud-stand lines use the same stand (-8, y, 0.9) that
+`flow_380`, `flow_386` and `third_person` pass on.
+

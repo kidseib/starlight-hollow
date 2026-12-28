@@ -1,0 +1,5 @@
+before: 2927b0ee4c1d72aead1203ebe916550babf30cfb branch=641-star-tree-placement
+From C:/Users/error/freebuff/projects/StarlightHollow/.
+   2927b0e..ce7c7d4  641-star-tree-placement -> origin/641-star-tree-placement
+Reset branch '641-star-tree-placement'
+after: ce7c7d469e3292c538b349607709a5c8cbdc54de branch=641-star-tree-placement
