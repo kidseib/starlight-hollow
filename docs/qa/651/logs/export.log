@@ -1,0 +1,26 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261228133056
+Username: ERRORALLY\error
+RunAs User: ERRORALLY\error
+Configuration Name: 
+Machine: ERRORALLY (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/build.ps1 -Godot C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe -Gate build/qa/651-gate -Out build/windows-11.116-final -Transcript C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\651\logs\export.log
+Process ID: 1344
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+gate  C:\Users\error\freebuff\build\starlight-build-11.116\godot\build\qa\651-gate\suite-summary.txt
+      commit=e0e62020f673f3d7ca7a629d5ce02b831229e5c4 exit=1 fail-lines=0 tree=clean
+      head=e0e62020f673f3d7ca7a629d5ce02b831229e5c4
+REFUSED: the gate exited 1, not 0. A red gate is never packed.
+**********************
+Windows PowerShell transcript end
+End time: 20261228133056
+**********************

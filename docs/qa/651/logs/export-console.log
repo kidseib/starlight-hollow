@@ -1,0 +1,4 @@
+gate  C:\Users\error\freebuff\build\starlight-build-11.116\godot\build\qa\651-gate\suite-summary.txt
+      commit=e0e62020f673f3d7ca7a629d5ce02b831229e5c4 exit=1 fail-lines=0 tree=clean
+      head=e0e62020f673f3d7ca7a629d5ce02b831229e5c4
+REFUSED: the gate exited 1, not 0. A red gate is never packed.
