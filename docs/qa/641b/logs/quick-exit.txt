@@ -1,0 +1,9 @@
+glide exit=0
+hub_clarity exit=0
+zone_flow exit=0
+words_rim exit=0
+stills exit=1
+boot exit=0
+ALLDONE
+stills exit=0
+stills exit=0

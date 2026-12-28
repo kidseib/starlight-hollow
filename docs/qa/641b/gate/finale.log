@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL the confession starts in range
+FAIL walking about does not restart it
+FAIL the key is offered once she has said it
+FAIL the offered key can be zapped
+FAIL the prompt names the action
+FAIL turning begins the flight
+FAIL the tree wakes exactly once: woke 0
+FAIL the finale is spent
+FAIL a second turn does nothing
+QA finale: 63 check(s), 9 failure(s)

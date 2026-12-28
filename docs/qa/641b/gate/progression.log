@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: A new adventure starts with the first island asleep
+PASS: Later islands stay asleep
+PASS: One meadow sign is not enough
+PASS: Both meadow signs wake Letterleaf Grove
+PASS: Letterleaf must be finished before Tallybrook
+PASS: A Grove Starberry wakes Tallybrook
+PASS: Lantern Hollow starts asleep before either invitation
+PASS: A first wish still opens Hollow before the campaign ending
+PASS: The codex names the next unearned island
+PASS: A legacy Starberry keeps its island reachable
+PASS: A saved unlocked island survives reload
+PASS: An old save with island progress keeps its island
+PASS: A hostile locked zone falls back to the meadow
+PASS: A restored campaign opens Hollow without a garden wish
+PASS: Story flags are sanitised to authored lines
+PASS: Return lights accept only real islands
+PASS: The festival waits for every return light
+PASS: Five return lights wake the festival
+PASS: Return lights cannot exist before the ending
+PASS: Unknown hour keys are discarded on load
+PASS: An old save defaults to the island's authored hour
+PASS: An unknown hour cannot be selected
+PASS: A known hour saves on its island
+Progression smoke: 0 failure(s)
