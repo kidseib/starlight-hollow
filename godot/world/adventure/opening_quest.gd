@@ -667,7 +667,7 @@ func current_position() -> Vector3:
 		if is_instance_valid(node):
 			return node.global_position
 		return _beam_point(spec)
-	return Vector3(0, 0, 5.4)
+	return Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)
 
 
 func _marker_lift() -> float:
@@ -812,7 +812,7 @@ func _spec(id: String) -> Dictionary:
 func _fly_starling() -> void:
 	if not is_instance_valid(starling):
 		return
-	var home := Vector3(0, 5.4, 4.2)
+	var home := Vector3(MeadowWorld.STAR_TREE_X, 5.4, MeadowWorld.STAR_TREE_Z - 1.2)
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(starling, "global_position", home, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

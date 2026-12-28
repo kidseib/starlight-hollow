@@ -844,7 +844,7 @@ func _warm_hidden_views() -> void:
 	# The spawn's own view and the Star Tree are the two the cinematic does not
 	# already draw from the same place. 176: with them plus the two nearest
 	# authored points, this stage is 2.1 s instead of 12.1 s.
-	var targets: Array[Vector3] = [explorer.global_position + Vector3(0, 1.4, 0), Vector3(0, 3.0, 3.0)]
+	var targets: Array[Vector3] = [explorer.global_position + Vector3(0, 1.4, 0), Vector3(MeadowWorld.STAR_TREE_X, 3.0, MeadowWorld.STAR_TREE_Z - 2.4)]
 	for index in near_count:
 		targets.append(all_points[index])
 	targets = targets.slice(0, WARM_RING_POSES)
@@ -1974,7 +1974,7 @@ func _opening_complete() -> void:
 	if not is_instance_valid(gate_bloom):
 		_build_gate_bloom()
 	gate_bloom.visible = true
-	gate_bloom.global_position = Vector3(0, 5.5, 4)
+	gate_bloom.global_position = Vector3(MeadowWorld.STAR_TREE_X, 5.5, MeadowWorld.STAR_TREE_Z - 1.4)
 	gate_bloom.restart()
 	gate_bloom.emitting = true
 	var perf_done := Time.get_ticks_usec()
@@ -2250,7 +2250,7 @@ func _physics_process(delta: float) -> void:
 				star_finale.honey = island.honey if is_instance_valid(island) else null
 				star_finale.player = explorer
 				star_finale.approach(explorer.global_position, explorer.reduced_motion)
-			elif explorer.position.distance_to(Vector3(0, 0, 5.4)) < 8.0:
+			elif explorer.position.distance_to(Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)) < 8.0:
 				_wake_star_tree()
 
 
@@ -2403,7 +2403,7 @@ func _fly_star_home() -> void:
 		star_target.collision_mask = 0
 	var flight := create_tween()
 	flight.set_parallel(true)
-	flight.tween_property(star_reward, "position", Vector3(0, 5.9, 5.4), 1.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	flight.tween_property(star_reward, "position", Vector3(MeadowWorld.STAR_TREE_X, 5.9, MeadowWorld.STAR_TREE_Z), 1.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	flight.tween_property(star_reward, "scale", Vector3.ONE * 0.35, 1.15)
 	flight.chain().tween_callback(func() -> void:
 		if is_instance_valid(star_reward):
@@ -3017,7 +3017,10 @@ func _update_star_reward() -> void:
 	# behind the hook board from the path and the board's hooks caught the zap.
 	# The seed moves with the tree: 9.6 + 1.4 = 11.0, 0.1 m in front of the
 	# board as before.
-	star_reward.position = Vector3(0, _ground_at(0, 11.0), 11.0)
+	# 641: the seed stays 5.6 m south of the tree axis, 0.1 m in front of the board.
+	var seed_x := MeadowWorld.STAR_TREE_X
+	var seed_z := MeadowWorld.STAR_TREE_Z + 5.6
+	star_reward.position = Vector3(seed_x, _ground_at(seed_x, seed_z), seed_z)
 	var gold := Scenery.material(Color("#ffd45e"), 1.9)
 	var star := PrismMesh.new()
 	star.size = Vector3(0.34, 0.5, 0.16)
@@ -3130,7 +3133,7 @@ func _add_restore_motes(calm: bool) -> void:
 	mote.material = Scenery.material(Color("#fff1bd"), 1.6)
 	motes.mesh = mote
 	add_child(motes)
-	motes.global_position = Vector3(0, 5.2, 5.4)
+	motes.global_position = Vector3(MeadowWorld.STAR_TREE_X, 5.2, MeadowWorld.STAR_TREE_Z)
 	motes.emitting = true
 	motes.finished.connect(motes.queue_free)
 
@@ -4013,10 +4016,10 @@ func _guide(speak := true, from_replay := false) -> void:
 			navigation = star_reward.global_position if is_instance_valid(star_reward) else Vector3(0, 0, 11.0)
 			line = catalog.finale.lines.seed_carried
 		elif not progress.opening_ready() and progress.stars.is_empty() and not progress.island_unlocked("grove"):
-			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(0, 0, 5.4)
+			navigation = opening.current_position() if is_instance_valid(opening) else Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)
 			line = opening.guide_line() if is_instance_valid(opening) else catalog.lines.explore
 		elif progress.stars.size() == catalog.star_order.size():
-			navigation = Vector3(0, 0, 5)
+			navigation = Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)
 			line = catalog.lines.wake
 		else:
 			navigation = _guide_to_arch(progress.next_island())
@@ -4237,7 +4240,7 @@ func _refresh_meadow_guide() -> void:
 	elif count == total:
 		objective = "Turn the key at the Star Tree"
 		step = "Starberries %d/%d" % [total, total]
-		target = Vector3(0, 6.2, 5.0)
+		target = Vector3(MeadowWorld.STAR_TREE_X, 6.2, MeadowWorld.STAR_TREE_Z - 0.4)
 		arrow = true
 	elif opening_phase or (progress.opening_ready() and first_guide_lands_time > 0.0):
 		objective = opening.guide_objective()
@@ -4433,7 +4436,7 @@ func _add_grove_trail(portal: Vector3) -> void:
 	var gold := Scenery.material(Color("#ffd98b"), 1.1)
 	for i in 13:
 		var t := float(i) / 12.0
-		var at := Vector3(0, _ground_at(0, 5.4) + 0.35, 5.4).lerp(portal + Vector3.UP * 0.45, t)
+		var at := Vector3(MeadowWorld.STAR_TREE_X, _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z) + 0.35, MeadowWorld.STAR_TREE_Z).lerp(portal + Vector3.UP * 0.45, t)
 		at.y = _ground_at(at.x, at.z) + 0.45
 		var mote := Scenery.orb(grove_trail, 0.20, at + Vector3.UP * 0.22, gold)
 		mote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -4465,7 +4468,7 @@ func _limb(parent: Node3D, from: Vector3, to: Vector3, radius: float, surface: M
 func _add_honey_nest() -> void:
 	honey_nest = Node3D.new()
 	honey_nest.name = "HoneyNest"
-	honey_nest.position = Vector3(2.8, 2.52, 7.0)
+	honey_nest.position = Vector3(MeadowWorld.STAR_TREE_X + 2.8, 2.52, MeadowWorld.STAR_TREE_Z + 1.6)
 	add_child(honey_nest)
 	var twig := Scenery.material(Color("#6b4933"), 0.0)
 	var bark := Scenery.material(Color("#76543a"), 0.0)
@@ -4646,7 +4649,7 @@ func _honey_nest_tick(_delta: float) -> void:
 func _add_tree_sockets() -> void:
 	sockets = Node3D.new()
 	add_child(sockets)
-	sockets.position = Vector3(0, _ground_at(0, 6.8) + 0.9, 6.8)
+	sockets.position = Vector3(MeadowWorld.STAR_TREE_X, _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 1.4) + 0.9, MeadowWorld.STAR_TREE_Z + 1.4)
 	var rose := Scenery.material(Color("#ff83aa"), 0.86)
 	for i in catalog.star_order.size():
 		var at := Vector3((i - 2) * 1.45, 1.85, 0)
@@ -4656,7 +4659,7 @@ func _add_tree_sockets() -> void:
 	tree_light = OmniLight3D.new()
 	add_child(tree_light)
 	meadow_extras.append(tree_light)
-	tree_light.position = Vector3(0, 5.8, 5.4)
+	tree_light.position = Vector3(MeadowWorld.STAR_TREE_X, 5.8, MeadowWorld.STAR_TREE_Z)
 	tree_light.light_color = Color("#ffd09c")
 	tree_light.light_energy = 3.0
 	tree_light.omni_range = 25.0
@@ -4664,7 +4667,7 @@ func _add_tree_sockets() -> void:
 
 func _add_tree_crown() -> void:
 	var crown := Node3D.new()
-	crown.position = Vector3(0, 4.7, 5.4)
+	crown.position = Vector3(MeadowWorld.STAR_TREE_X, 4.7, MeadowWorld.STAR_TREE_Z)
 	add_child(crown)
 	meadow_extras.append(crown)
 	var glow := Scenery.material(Color("#ffe6a6"), 1.4)
@@ -4843,7 +4846,7 @@ func _wake_star_tree() -> void:
 
 func _add_ending_bloom() -> void:
 	ending_bloom = Node3D.new()
-	ending_bloom.position = Vector3(0, 0, 5.4)
+	ending_bloom.position = Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)
 	add_child(ending_bloom)
 	meadow_extras.append(ending_bloom)
 	var beam := StandardMaterial3D.new()
@@ -5059,7 +5062,7 @@ func _add_moon_trail() -> void:
 func _add_festival_lights() -> void:
 	festival_lights = Node3D.new()
 	add_child(festival_lights)
-	festival_lights.position = Vector3(0, 5.8, 5.4)
+	festival_lights.position = Vector3(MeadowWorld.STAR_TREE_X, 5.8, MeadowWorld.STAR_TREE_Z)
 	var glow := Scenery.material(Color("#ffe6a6"), 1.6)
 	for i in 18:
 		var angle := TAU * i / 18.0

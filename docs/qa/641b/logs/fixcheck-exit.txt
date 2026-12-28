@@ -1,0 +1,9 @@
+third_person exit=0
+finale exit=0
+first_sixty exit=1
+whisk_clicks exit=0
+flow_380 exit=1
+flow_386 exit=1
+adventure exit=0
+quest_campaign exit=0
+FIXDONE

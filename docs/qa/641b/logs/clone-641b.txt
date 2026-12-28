@@ -1,0 +1,5 @@
+before: 2e585c8b0f9c05c2d62af01836f02ea4df3a0cf7 branch=godot-development
+ * [new branch]      641-star-tree-placement -> origin/641-star-tree-placement
+Expanding reachable commits in commit graph: 293Expanding reachable commits in commit graph: 416Expanding reachable commits in commit graph: 552Expanding reachable commits in commit graph: 677Expanding reachable commits in commit graph: 799Expanding reachable commits in commit graph: 913Expanding reachable commits in commit graph: 1014, done.
+Switched to a new branch '641-star-tree-placement'
+after: 3dac4021311ae745f3ab3c0ee3049b17ff6934be branch=641-star-tree-placement

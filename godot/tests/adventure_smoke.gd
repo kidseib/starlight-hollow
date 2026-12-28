@@ -65,7 +65,8 @@ func _run() -> void:
 		await _frames(6)
 		_check(game.island.id == "meadow", "Return arch leads home from " + id)
 	_check(total == 27, "All 27 island signs were exercised")
-	explorer.position = Vector3(0, 0, 9.5)
+	# 641: the Star Tree and its key moved to (-8, -5); stand 4.1 m south of the trunk.
+	explorer.position = Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z + 4.1)
 	await _frames(5)
 	# A real zap, not a method call: the key's aim, range and collision are part of
 	# the feature, and the campaign gate is where that has to be provable.

@@ -397,7 +397,7 @@ func _scenario() -> void:
 	if game.star_finale.stage == 1:
 		game.star_finale.honey = game.island.honey
 		game.star_finale.player = explorer
-		game.star_finale.approach(Vector3(0, 0, 8.0), false)
+		game.star_finale.approach(Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z + 2.6), false)
 		await _frames(10)
 		game.star_finale._offer_key()
 		await _seconds(1.1)

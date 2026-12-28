@@ -453,8 +453,12 @@ func _steep_up_look() -> void:
 	# old stand was 3.6 m from the bud and the bud centre sat at 1.335 rad,
 	# above the game's 1.32 rad look limit (look stopped at 1.320). The same
 	# 5.0 m south of the bud is now z 10.4; the distance (15.3 m), the angle
-	# (1.249 rad) and every check and threshold are unchanged.
-	await _stand_at(0.0, 10.4)
+	# (1.249 rad) and every check and threshold are unchanged. 641: the Star
+	# Tree and its bud moved to (-8, -5); the stand follows south of the bud.
+	# At 5.0 m south the chase camera settled inside the fun-pass pickup at
+	# (-7, -1, 3) (8 m south of the trunk on the re-routed trail), so the stand
+	# is 0.9 m further south: 5.9 m, pitch 1.192 rad, camera (-7.15, 2.10, 4.9).
+	await _stand_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 5.9)
 	var up_stand: Vector3 = ex.global_position
 	var reached_up: bool = await _look_to(bud_target.global_position)
 	await _frames(2)
