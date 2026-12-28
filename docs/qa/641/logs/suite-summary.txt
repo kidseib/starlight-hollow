@@ -1,0 +1,8 @@
+suite run 2026-12-27 23:59:32 UTC
+commit=2e585c8b0f9c05c2d62af01836f02ea4df3a0cf7
+tree=clean
+entries=124
+pass-lines=5075
+fail-lines=0
+exit=1
+verdict=SUITE FAILED: 3 script(s)

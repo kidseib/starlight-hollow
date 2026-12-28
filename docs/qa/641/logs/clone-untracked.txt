@@ -1,0 +1,12 @@
+godot/tools/qa/qa_617_stills.gd.uid
+godot/tools/qa/qa_623_stills.gd.uid
+godot/tools/qa/qa_623d_pickups.gd.uid
+godot/tools/qa/qa_629_movement.gd.uid
+godot/tools/qa/qa_634_audio.gd.uid
+godot/tools/qa/qa_634_juice.gd.uid
+godot/tools/qa/qa_636_first_fifteen.gd.uid
+godot/tools/qa/qa_636_words_walk.gd.uid
+godot/tools/qa/qa_637_pad_touch_hold.gd.uid
+godot/tools/qa/qa_637_scan.gd.uid
+godot/tools/qa/qa_637_still.gd.uid
+godot/tools/qa/qa_637_words_rim.gd.uid
