@@ -108,3 +108,13 @@ Not done. The two diag logs give first person 0.96 and third person 0.92 (ray cl
 ## 7. Suite result
 
 See `logs/gate-summary.txt`, `logs/gate-exit.txt`, `logs/gate-*.log`.
+
+Full suite (`scripts/gate-647b.sh`, main tree at `3c44f93` = game code of `a9e35ca`, started 14:43 UTC, ended 15:28:47 UTC):
+`entries=125`, `pass-lines=5156`, `fail-lines=0`, `exit=1`, `verdict=SUITE FAILED: 1 script(s)`.
+The one failed entry: `third_person` — 54 checks, 2 failures: `third person helps a near miss (0.04 m band)`,
+`both views help to the same offset (0.04 vs 0.96 m)`; `AIM283 ... view_pitch=1.1666`, `ASSIST band third=0.04 first=0.96`
+(`logs/gate-third_person.log`). No other entry changed against the 647 run (same counts: 125 / 5156 / 1 script).
+The suite's `--import` rewrote `.import` files; restored with `git checkout -- godot/assets/models/` after the run.
+
+`qa_opening_loop` at 1200x690 and 1280x720 was NOT re-run this turn (no game code changed since the 647 runs, but
+the re-run asked for was not done: the suite took 46 min of the 70 min cap).
