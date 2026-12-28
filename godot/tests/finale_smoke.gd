@@ -94,9 +94,12 @@ func _staging(content: AdventureContent) -> void:
 	_check("the key is still not zappable before the confession", finale.target.collision_layer == 0)
 	finale.approach(Vector3(0, 0, 40), false)
 	_check("the confession waits for the child to arrive", finale.stage == 1)
-	finale.approach(Vector3(0, 0, 8), false)
+	# 641: the key sits 2.95 m north of the Star Tree's new hub spot (-8, -5);
+	# the child arrives 2.6 m south of the tree axis, as before the move.
+	var near_key := Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z + 2.6)
+	finale.approach(near_key, false)
 	_check("the confession starts in range", finale.stage == 2)
-	finale.approach(Vector3(0, 0, 8), false)
+	finale.approach(near_key, false)
 	_check("walking about does not restart it", finale.stage == 2)
 	for i in 200:
 		finale.tick(0.1)
