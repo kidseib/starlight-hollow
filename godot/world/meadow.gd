@@ -155,6 +155,10 @@ var story_ending_closed := false
 var story_ending_started_ms := 0
 var story_ending_last_ms := 0
 var story_star_lit := false
+## 644: the rebuilt Meadow of a finished save already shows the ending's star,
+## tree light and night from its own load (under the travel veil), so the star
+## shot does not repeat that work on its frame.
+var story_star_warm := false
 var entered := false
 var warmup_done := false
 var warmup_running := false
@@ -4836,6 +4840,8 @@ func _update_tree() -> void:
 			tree_top_star.visible = true
 		if island.id == "meadow":
 			tree_light.light_energy = 5.2
+			if progress.story_ending_done():
+				story_star_warm = true
 
 
 func _begin_ending() -> void:
@@ -5098,17 +5104,22 @@ func _begin_story_ending(source: String) -> void:
 	_run_story_ending.call_deferred()
 
 
-func _story_ending_mark(name: String) -> void:
+func _story_ending_mark(name: String, extra := "") -> void:
 	var now := Time.get_ticks_msec()
 	var shot := 0.0 if story_ending_last_ms == 0 else float(now - story_ending_last_ms) / 1000.0
 	story_ending_last_ms = now
-	print("END643 mark=%s at=%.2f shot=%.2f plays=%d zone=%s star=%s hum_stopped=%s card=%s active=%s" % [
+	var line := "END643 mark=%s at=%.2f shot=%.2f plays=%d zone=%s star=%s hum_stopped=%s card=%s active=%s%s" % [
 		name, float(now - story_ending_started_ms) / 1000.0, shot, story_ending_plays,
 		island.id if is_instance_valid(island) else "-", str(story_star_lit),
 		str(is_instance_valid(sound) and not sound.eater.playing),
 		str(hud.ending_card_open()),
-		str(is_instance_valid(explorer) and explorer.active),
-	])
+		str(is_instance_valid(explorer) and explorer.active), extra,
+	]
+	# 644: the diagnostic line prints a few frames later. A stdout write on the
+	# star, a line-start or the card frame cost 3-4 ms in the QA capture and
+	# pushed those frames over the 22.2 ms bar; the mark's own time is taken here.
+	await get_tree().create_timer(0.1).timeout
+	print(line)
 
 
 func _story_ending_wait(seconds: float) -> void:
@@ -5143,23 +5154,29 @@ func _place_at_story_tree() -> void:
 
 ## The tree's star lights, the night pulls further back than a relight (the
 ## ending boost in IslandHour.apply_hour), and the Eater's hum stops for good.
-func _light_story_tree() -> void:
+func _light_story_tree() -> String:
 	story_star_lit = true
-	_update_tree()
-	if is_instance_valid(island) and is_instance_valid(island.hour):
-		island.hour.apply_hour(island.hour.hour_key, false)
+	# 644: a Meadow rebuilt during the ending's travel (the save already records
+	# the ending) carries the star, the 5.2 light and the ending night from its
+	# own build under the dark veil. Only a Meadow that was already on screen
+	# before the ending (owed ending, not yet recorded) applies them here.
+	if not story_star_warm:
+		_update_tree()
+		if is_instance_valid(island) and is_instance_valid(island.hour):
+			island.hour.apply_hour(island.hour.hour_key, false)
+	story_star_warm = true
 	if is_instance_valid(sound):
 		sound.stop_eater()
 		sound.effect("restore")
 	var env: Environment = $Air.environment
-	print("END643 star fog=%.6f ambient=%.3f tree_light=%.2f star_visible=%s hum_playing=%s hum_db=%.1f ending=%s" % [
-		env.fog_density, env.ambient_light_energy,
+	return " star_state light=%.2f fog=%.6f ambient=%.3f star_visible=%s hum_playing=%s hum_db=%.1f ending=%s" % [
 		tree_light.light_energy if is_instance_valid(tree_light) else 0.0,
+		env.fog_density, env.ambient_light_energy,
 		str(is_instance_valid(tree_top_star) and tree_top_star.visible),
 		str(sound.eater.playing) if is_instance_valid(sound) else "-",
 		sound.eater.volume_db if is_instance_valid(sound) else 0.0,
 		str(progress.story_ending_done()),
-	])
+	]
 
 
 ## 643: the ending's shots. Every shot is under 8 s and the whole run under
@@ -5187,10 +5204,10 @@ func _run_story_ending() -> void:
 		_lower_travel_veil()
 	else:
 		_place_at_story_tree()
-	await _story_ending_wait(1.5)
 	_story_ending_mark("tree")
-	_light_story_tree()
-	_story_ending_mark("star")
+	await _story_ending_wait(1.5)
+	var star_line := _light_story_tree()
+	_story_ending_mark("star", star_line)
 	await _story_ending_wait(0.8)
 	_record(["moss-ending", "I came. You kept a light on for me."])
 	_story_ending_mark("moss_line")
