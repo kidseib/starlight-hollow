@@ -188,33 +188,80 @@ sealed-EXE reds `qa_356_cove_check` 90/1 and `qa_331_stills` 24/1 are not suite
 entries here; they were neither run nor touched.) Both runs are on the fix
 commit `e7f5f71dea8537e0122a85279bb58f2a8d1d598b`:
 
-| run | started (UTC) | entries | pass lines | fail lines | exit | verdict |
-| --- | --- | --- | --- | --- | --- | --- |
-| A `build/qa/643/run-a` | 06:23 | 125 | 5,158 | 0 | 0 | **SUITE PASSED** (07:10 UTC) |
-| B `build/qa/643/run-b` | 07:10 | 24 at the 100-minute cap (all `ok`, 0 `FAIL`; still running) | | | | not finished at the cap |
+| run | started (UTC) | summary written (UTC) | summary `commit=` | summary `tree=` | entries | pass lines | fail lines | exit | verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A `build/qa/643/run-a` | 06:23 | 07:10:02 | `e7f5f71` | dirty | 125 | 5,158 | 0 | 0 | **SUITE PASSED** |
+| B `build/qa/643/run-b` | 07:10 | 07:58:54 | `327713c` | dirty | 125 | 5,158 | 0 | 0 | **SUITE PASSED** |
 
-- Run A: 125/125 entries `ok`, 0 `FAIL`; `ending643` 69 checks, 0 failures
-  (73 s). Logs: `docs/qa/643/logs/suite-a-summary.txt`, `suite-a.out`,
-  `suite-a-ending643.log`.
-- `suite-summary.txt` records `commit=e7f5f71dea8537e0122a85279bb58f2a8d1d598b`
-  and `tree=dirty`. The tracked tree was clean at e7f5f71; `git status` lists
-  only the pre-existing untracked `godot/tools/qa/qa_*.gd.uid` files and six
-  tracked `godot/assets/models/*.import` files that qa.ps1's own `--import`
-  step rewrites (empty content diff; restored with `git checkout --`).
+- Both runs: 125 of 125 entries `ok` (`pass-lines=5158`, `fail-lines=0` in
+  each `suite-summary.txt`); no entry failed and no entry was left unfinished.
+  `ending643` read 69 checks, 0 failures, 73 s in both runs. Counted from the
+  folders: 125 `*.log` each, 5,158 `^PASS` lines each, 0 `^FAIL` lines each.
+- `commit=` in each summary: A `e7f5f71dea8537e0122a85279bb58f2a8d1d598b`; B
+  `327713c26872e8ff93409b657e30fbc56d285ce1` (the docs commit that records run A,
+  on top of the same code). The runner reads `commit=` and `tree=` at the end of
+  the run, not at the start.
+- `tree=dirty` in both summaries: the tracked tree was clean at the start of
+  each run. At the end of run A, `git status` listed the pre-existing untracked
+  `godot/tools/qa/qa_*.gd.uid` files and six tracked
+  `godot/assets/models/*.import` files that qa.ps1's own `--import` step
+  rewrites (empty content diff; restored with `git checkout --`). Run B started
+  on a clean tree at 07:10 UTC; while it ran, two tracked files were edited for
+  this closeout (`docs/qa/build-11.112.md` and
+  `godot/tools/qa/windows/build.ps1`, whose Assert-Gate the suite never runs).
+  No game code, probe or suite entry changed during either run.
 - Declared reds named and untouched: `qa_356_cove_check` 90/1, `qa_331_stills`
-  24/1.
+  24/1 (sealed-EXE probes, not part of this suite).
+- Logs: `docs/qa/643/logs/suite-a-summary.txt`, `suite-a.out`,
+  `suite-a-ending643.log`, `suite-b-summary.txt`, `suite-b.out`,
+  `suite-b-ending643.log`.
 
-## 7. Handoff at the 100-minute cap
+## 7. Handoff at the 100-minute cap (closed)
 
-- Finished, committed and pushed on `godot-development`: the ending, the
-  guard for an armed key scene, the three baked lines, the probe, the docs.
-- Suite run A (125 entries) is complete and green at `e7f5f71`.
-- Suite run B was started at 07:10 UTC on the same clean commit and was left
-  running: at the cap (07:23 UTC) it had finished 24 of 125 entries, all `ok`,
-  0 `FAIL`. Its output is `godot/build/qa/643/run-b/` (per-entry logs,
-  `suite-summary.txt` when it ends) and `godot/build/qa/643/suite-b.out`.
-  Next turn: read `godot/build/qa/643/run-b/suite-summary.txt` when the run has
-  ended and record its entries / pass-lines / fail-lines / verdict here; if the
-  process was stopped with the Desktop, rerun
-  `powershell -NoProfile -ExecutionPolicy Bypass -File godot/tools/qa/windows/qa.ps1 -Out build/qa/643/run-b`.
-- Nothing else is open for this piece.
+At the 100-minute cap (07:23 UTC) run A was green and run B had finished 24 of
+125 entries, all `ok`, 0 `FAIL`. Run B was left running and ended at 07:58:54
+UTC: SUITE PASSED, 125 entries, 5,158 pass lines, 0 fail lines, exit 0 (§6).
+No entry was left unfinished and nothing is open for this piece.
+
+## 8. Closeout: the six 11.112 corrections, Assert-Gate log names
+
+Docs and the export gate only: no game code, no probe, `qa_643_ending.gd` not
+touched, no export, no VERSION bump.
+
+- `docs/qa/build-11.112.md`, the six corrections from the 642 audit (§6 of
+  `docs/qa/642-audit-11.112.md`): §12.3 `lit_frame=70` -> `lit_frame=53`;
+  §12.2 the arrival still cannot show pad2 in either version (screen point in
+  the narration panel, y 451..549), pad2 measured at (-6.40, -1.03, 1.97), the
+  east/west alternation is broken for pad2 only; §12.4 the refusal log
+  (`docs/qa/642/logs/refusal-test-old-gate-641c.txt`) and the residual limit
+  (file names only, not the content of `godot/project.godot`); §12.6 and §12.8
+  the sealed windowed probes ran 1920x1044, not 1280x720 (cause:
+  `--resolution 1280x720` equals the project start size, so `hud.gd:1364-1371`
+  maximizes; all 19 windowed `probes-d` logs read `START_WINDOW ...
+  got=1920x1044`); §12.8 the projection reds are not explained by the 637
+  1200x690 window alone (both lines pass at 1200x690 on 11.112); §12.8 one
+  failure, not a double red (37 checks, 36 PASS lines, 1 failure).
+- `godot/tools/qa/windows/build.ps1` (`Assert-Gate`): the gate folder's `*.log`
+  names must now be exactly the entries of `run_suite.sh` (125 names, read from
+  the script): none missing, none extra. This runs after the count check and
+  before the pass-lines check. The stamp-commit rule is unchanged (only
+  `godot/VERSION` and `godot/project.godot` may differ).
+- Proof (`docs/qa/643/logs/gate-proof.ps1`, `gate-proof.txt`): a throwaway git
+  repo in `%TEMP%` built from the repo's own `build.ps1`, `run_suite.sh`,
+  `VERSION` and a `project.godot`:
+  - good stamp commit (gate commit `2f8b7ad`, stamp `edd5ae8`, diff =
+    `godot/VERSION` + `godot/project.godot` only), gate folder with 125 logs
+    named after `run_suite.sh`, 250 pass lines, clean `version_stamp.log`:
+    `GATE OK gate=2f8b7ad426e016a39a51f678faef8660228eea43 stamp=edd5ae82d7374f5d1696e55096b916fb620acf7d entries=125 pass-lines=250 fail-lines=0 exit=0 tree=clean`.
+    The script then stopped at `Godot editor binary not found` (no Godot in the
+    throwaway repo): exit code 1, no `REFUSED` line.
+  - same folder with `ending643.log` renamed to `ending643_renamed.log` (same
+    count 125, same pass lines 250): `REFUSED: the gate folder's logs are not
+    the suite's entries: 1 of 125 entries of run_suite.sh have no log (missing:
+    ending643); 1 log(s) name no suite entry (not in run_suite.sh:
+    ending643_renamed). A gate folder is the runner's own full -Out folder.`,
+    exit code 2.
+  - Consequence: a `-Fast` gate run (3 slow logs absent) now refuses too; a
+    build gate must be the full suite.
+- Not proven: no real export ran with the new Assert-Gate (the proof covers the
+  gate function only, in a throwaway repo); no human play.

@@ -306,6 +306,15 @@ spire at the moment of arrival**. So this was not only a stale list.
   (`qa_372_market_check.gd:981`).
 - Result on the sealed EXE: `QA qa_372_market_check: 94 check(s), 0 failure(s)`
   (was 94/2).
+- **Correction (642 audit): the still does not show pad2 clearing.** Both stills
+  are 1280x720, and in both the pad2 head point lies inside the narration panel
+  band (panel y 451..549): old (652, 469), new (682, 476). The still cannot
+  show pad2 in either version; the clearance is proved by the ray (`blocked=1
+  list=["pad2(4)"]` -> `blocked=0 list=[]`), not by the still. On the sealed EXE
+  the built pad2 node stands at (-6.40, -1.03, 1.97) (the rounded (-6, -1, 2)
+  above; `docs/qa/642/logs/qa_642_pad2-scratch.log`). Cosmetic side effect:
+  pad0 is east, pad1 and pad2 are both west, so the east/west alternation is
+  broken for pad2 only.
 
 ### 12.3 `qa_331_perf` lantern hold `-1 frames`: cause to a line, and fix
 
@@ -327,9 +336,13 @@ reads device events.
 **Fix (probe only, every check kept):** `tools/qa/qa_331_perf.gd:173, 186, 191`
 hold the zap with a real E key event (`_key(KEY_E, true)` / `_key(KEY_E, false)`,
 `InputEventKey` physical keycode KEY_E = the `zap` binding in `project.godot`).
-Result on the sealed EXE: `QA331_RELIGHT_DONE lit=true lit_frame=70 hold=1.00
+Result on the sealed EXE: `QA331_RELIGHT_DONE lit=true lit_frame=53 hold=1.00
 portal_pulses=1 camera_hold=0.0167`; `QA qa_331_perf: 7 check(s), 1 failure(s)`
 (the one declared failure: `the probe reached its own end`).
+Correction (642 audit): the sealed log line 84
+(`docs/qa/641b/probes-d/qa_331_perf-windowed.log`) reads `lit_frame=53`, not 70;
+`lit_frame=70` belongs to the editor-build log
+`docs/qa/641b/logs/tree-fix/qa_331_perf.log:84`.
 
 ### 12.4 `build.ps1` `Assert-Gate`: the stamp rule (no second script)
 
@@ -345,10 +358,17 @@ portal_pulses=1 camera_hold=0.0167`; `QA qa_331_perf: 7 check(s), 1 failure(s)`
   `REFUSED: the gate ran on 1cea162... but HEAD is 24507d9..., and the diff
   between them is not a version stamp only (godot/VERSION + godot/project.godot).
   Other changed file(s): docs/qa/641b-placement.md, docs/qa/641b/gate-c/adventure.log, ...`
-  and no output folder was written.
+  and no output folder was written. The refusal output is kept in
+  `docs/qa/642/logs/refusal-test-old-gate-641c.txt` (exit 2, no output folder).
 - All other gate rules unchanged (summary exit/fail-lines/tree/commit, entries ==
-  log count, pass-lines == real `^PASS` count > 0, `version_stamp.log` clean,
-  `git status --porcelain -- godot/` empty).
+  log count, pass-lines == real `^PASS` count > 0,   `version_stamp.log` clean,
+  `git status --porcelain -- godot/` empty). (`643` later made Assert-Gate also
+  check the gate folder's log names against `run_suite.sh`, not only their
+  count; see `docs/qa/643-ending.md`.)
+- Residual limit (642 audit): the stamp rule checks file names only, not the
+  content of `godot/project.godot`; a stamp commit that carried other changes in
+  `godot/project.godot` would pass. In this build the stamp diff is one line in
+  `godot/VERSION` and one line in `godot/project.godot` (`config/version`).
 - The temporary `build-nogate.ps1` of the first export was deleted from the
   clone (`gate-641d.sh`), no second build script is left anywhere.
 
@@ -380,6 +400,14 @@ portal_pulses=1 camera_hold=0.0167`; `QA qa_331_perf: 7 check(s), 1 failure(s)`
   pad2 now at (-6, -1, 2), screen (682, 476), `QA qa_641_arrival_still: 1 check(s), 0 failure(s)`.
 
 ### 12.6 Sealed-EXE probes (`docs/qa/641b/probes-d/`, pack sha `ed7ee48d...`)
+
+Correction (642 audit): every windowed sealed probe in this list ran at
+**1920x1044**, not 1280x720. The runner passed `--resolution 1280x720`, which
+equals the project start size, so `hud.gd:1364-1371` (`_start_window`) treated
+the window as not runner-sized and maximized to the usable desktop. All 19
+windowed logs in `docs/qa/641b/probes-d/` read `START_WINDOW before=1280x720
+ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044)
+mode=0 vsync=1`. The probe results themselves are unchanged.
 
 ```
 PROBES_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 engine_console=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe engine_console_sha256=c8f0a6bc45a19b33541501e57f6f7cd972ab18453743266339d495cbbe846643 pack=/c/Users/error/freebuff/build/starlight-build-11.112/godot/build/windows-11.112-final/StarlightHollow.exe pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f
@@ -434,14 +462,23 @@ headless island_hours_smoke exit=0 sec=25 stderr=1793 pack_sha256=ed7ee48d619fc7
 
 - No human play; no real pad or finger on a device; no ROG Ally / handheld run;
   no handheld frame rate.
-- The payoff-frame double red is the declared one (`qa_opening_loop`), but not
-  at-bar today: `PAYOFF_FRAME max=37.52 over_budget=20 over=[37.5, 25.5, 22.7,
-  31.5, ...] samples=474` against the 22.2 ms bar; the 637 quiet-host reference
-  on `5bed0a1` was max 22.99, over_budget 2. The ring/base-frame split stays
-  deferred. Not diagnosed this turn.
+- The payoff failure is one failure, not a double red: the sealed
+  `qa_opening_loop` log (`docs/qa/641b/probes-d/qa_opening_loop-windowed.log`)
+  reads 37 checks, 36 PASS lines, 1 failure, and that failure is the payoff
+  check. It is the declared one, but not at-bar today: `PAYOFF_FRAME max=37.52
+  over_budget=20 over=[37.5, 25.5, 22.7, 31.5, ...] samples=474` against the
+  22.2 ms bar; the 637 quiet-host reference on `5bed0a1` was max 22.99,
+  over_budget 2. The ring/base-frame split stays deferred. Not diagnosed this
+  turn. (The 642 audit read the 37.52 ms as host load: on a quiet host the same
+  EXE read max 24.40 ms, 3 frames over, 631 samples, still failing by 1.1-2.2 ms;
+  see `docs/qa/642-audit-11.112.md` §5.)
 - The two destination-projection lines the lead expected red now pass
-  (visible=true at (359,645) and (358,647), 1280x720 window): the projection
-  reds came from the 637 1200x690 window, the sealed probes run 1280x720.
+  (visible=true at (359,645) and (358,647)). Those screen points were read in a
+  1920x1044 window, not 1280x720: the sealed windowed probes maximized to
+  1920x1044 (see §12.6). A 642 audit run at 1920x1044 read (359,646) and
+  (358,648). The projection reds are not explained by the 637 1200x690 window
+  alone: on 11.112 at 1200x690 both lines also pass (visible=true at (334, 658)
+  and (333, 660); `docs/qa/642/logs/qa_opening_loop-windowed-1200x690.log`).
 - In the editor-build tree run (`logs/tree-fix/qa_opening_loop.log`) the Words
   arrival worksheet-caption check failed once (`Find the three missing pages.
   Put the sun first, then the dog, then the hat.` shown as the Words arrival

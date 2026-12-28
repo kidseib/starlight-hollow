@@ -9,6 +9,10 @@
 # the files. `-Transcript` keeps the build console output (GATE OK, export,
 # credits, SHA256SUMS) for the seal's logs/build.log.
 #
+# 643: Assert-Gate also checks the log names, not only their count. The gate
+# folder's `*.log` names must be exactly the entries of run_suite.sh: a renamed
+# or foreign log refuses even when the count and the pass lines agree.
+#
 # Uses the Godot binary on PATH, $env:GODOT, or the repository-local portable
 # toolchain in .toolchain/. The export preset ("Windows Desktop") keeps the
 # resource pack embedded so the executable is self-contained, and writes mutable
@@ -96,6 +100,32 @@ function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
     $logCount = $gateLogs.Count
     if ([string]$field['entries'] -ne [string]$logCount) {
         Write-Output ("REFUSED: the gate summary says entries={0} but the folder holds {1} *.log file(s). A gate folder is the runner's own -Out folder; a summary with no logs behind it is not a gate." -f $field['entries'], $logCount)
+        exit 2
+    }
+    # 643: the count is not the claim. A folder holding any 125 *.log files with
+    # enough ^PASS lines passed before, even with logs renamed or never written
+    # by the suite. The runner writes one <entry>.log per entry in run_suite.sh,
+    # so the gate folder's log names must be exactly the suite's entry names:
+    # none missing (a full run, not a -Fast one) and none the suite does not name.
+    $suitePath = Join-Path $ProjectRoot "tools/qa/run_suite.sh"
+    $suiteNames = @()
+    if (Test-Path -LiteralPath $suitePath) {
+        foreach ($suiteLine in Get-Content -LiteralPath $suitePath) {
+            if ($suiteLine -match '^\s*"([^"|]+)\|([^|]*)\|([^"]+)"') { $suiteNames += $Matches[1] }
+        }
+    }
+    $suiteNames = @($suiteNames | Sort-Object -Unique)
+    if ($suiteNames.Count -eq 0) {
+        Write-Output ("REFUSED: cannot read the entry names from {0}; the gate cannot prove which logs it must hold." -f $suitePath)
+        exit 2
+    }
+    $logNames = @($gateLogs | ForEach-Object { $_.BaseName } | Sort-Object -Unique)
+    $missingLogs = @($suiteNames | Where-Object { $logNames -notcontains $_ })
+    $extraLogs = @($logNames | Where-Object { $suiteNames -notcontains $_ })
+    if ($missingLogs.Count -gt 0 -or $extraLogs.Count -gt 0) {
+        $missText = if ($missingLogs.Count -gt 0) { (($missingLogs | Select-Object -First 5) -join ', ') } else { 'none' }
+        $extraText = if ($extraLogs.Count -gt 0) { (($extraLogs | Select-Object -First 5) -join ', ') } else { 'none' }
+        Write-Output ("REFUSED: the gate folder's logs are not the suite's entries: {0} of {1} entries of run_suite.sh have no log (missing: {2}); {3} log(s) name no suite entry (not in run_suite.sh: {4}). A gate folder is the runner's own full -Out folder." -f $missingLogs.Count, $suiteNames.Count, $missText, $extraLogs.Count, $extraText)
         exit 2
     }
     $actualPass = 0

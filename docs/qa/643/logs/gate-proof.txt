@@ -1,0 +1,25 @@
+warning: in the working copy of 'godot/tools/qa/windows/build.ps1', LF will be replaced by CRLF the next time Git touches it
+TEMP_REPO=C:\Users\error\AppData\Local\Temp\643-gate-proof\repo
+GATE_COMMIT=2f8b7ad426e016a39a51f678faef8660228eea43
+SUITE_ENTRIES=125
+GOOD_GATE entries=125 pass-lines=250
+STAMP_COMMIT=edd5ae82d7374f5d1696e55096b916fb620acf7d
+STAMP_DIFF=godot/VERSION,godot/project.godot
+=== RUN good gate=C:\Users\error\AppData\Local\Temp\643-gate-proof\gates\gate-good ===
+gate  C:\Users\error\AppData\Local\Temp\643-gate-proof\gates\gate-good\suite-summary.txt
+      commit=2f8b7ad426e016a39a51f678faef8660228eea43 exit=0 fail-lines=0 tree=clean
+      head=edd5ae82d7374f5d1696e55096b916fb620acf7d
+GATE OK gate=2f8b7ad426e016a39a51f678faef8660228eea43 stamp=edd5ae82d7374f5d1696e55096b916fb620acf7d entries=125 pass-lines=250 fail-lines=0 exit=0 tree=clean
+Godot editor binary not found. Pass -Godot <path> or set GODOT.
+At C:\Users\error\AppData\Local\Temp\643-gate-proof\repo\godot\tools\qa\windows\build.ps1:206 char:9
++         throw "Godot editor binary not found. Pass -Godot <path> or s ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Godot editor bi...> or set GODOT.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Godot editor binary not found. Pass -Godot <path> or set GODOT.
+EXIT_CODE=1
+=== RUN renamed gate=C:\Users\error\AppData\Local\Temp\643-gate-proof\gates\gate-bad ===
+gate  C:\Users\error\AppData\Local\Temp\643-gate-proof\gates\gate-bad\suite-summary.txt
+      commit=2f8b7ad426e016a39a51f678faef8660228eea43 exit=0 fail-lines=0 tree=clean
+      head=edd5ae82d7374f5d1696e55096b916fb620acf7d
+REFUSED: the gate folder's logs are not the suite's entries: 1 of 125 entries of run_suite.sh have no log (missing: ending643); 1 log(s) name no suite entry (not in run_suite.sh: ending643_renamed). A gate folder is the runner's own full -Out folder.
+EXIT_CODE=2
