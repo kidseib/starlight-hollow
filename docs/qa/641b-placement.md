@@ -322,3 +322,27 @@ is the packaged EXE flag `--qa-first-five` (`meadow.gd:476`) and this branch
 makes no export. Its 4 bud-stand lines use the same stand (-8, y, 0.9) that
 `flow_380`, `flow_386` and `third_person` pass on.
 
+## 13. Second full 124-entry gate at `1cea162` — GREEN, merged
+
+Clone reset to `1cea162106208821687e522b9cc0847fab866405` (branch
+`641-star-tree-placement`, tree clean; `gate-c-clone.txt`, `gate-c-head.txt`),
+run 02:03:57-02:51:20 UTC (`gate-c-start-utc.txt`, `gate-c-end-utc.txt`,
+`gate-c-console.log`, `gate-c-exit.txt` = 0). Gate folder copied to
+`docs/qa/641b/gate-c/` (125 files). `suite-summary.txt` verbatim:
+
+```
+suite run 2026-12-28 02:51:20 UTC
+commit=1cea162106208821687e522b9cc0847fab866405
+tree=clean
+entries=124
+pass-lines=5077
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+124 `ok` lines; `ok   guard_fixture (expected loud crash: exit=1 failures=2)`.
+No other failure. Merged into `godot-development` with merge commit
+`d09331b` (parents `1cea162` and `ddcefa6`), pushed. Build record:
+`docs/qa/build-11.112.md`.
+
