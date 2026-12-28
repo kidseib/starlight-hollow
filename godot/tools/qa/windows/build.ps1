@@ -29,8 +29,9 @@ param(
 # The export now needs the gate run's own folder. It refuses — non-zero exit, one
 # clear REFUSED line, no output folder written — unless that folder's
 # `suite-summary.txt`, written by the runner itself, reads `exit=0`,
-# `fail-lines=0`, `tree=clean`, names THIS commit, and `godot/VERSION` has not
-# changed since that commit. Nothing else about the pipeline is touched.
+# `fail-lines=0`, `tree=clean`, and names the gate commit: HEAD itself, or the
+# 641b stamp commit on top of it whose only diff is godot/VERSION plus
+# godot/project.godot. Nothing else about the pipeline is touched.
 #
 # 315 added three checks the 314 audit asked for: `entries=` must equal the number
 # of `*.log` files in the folder, the folder must hold a `version_stamp.log` that
@@ -123,21 +124,33 @@ function Assert-Gate([string]$GatePath, [string]$ProjectRoot) {
         Write-Output ("REFUSED: godot/ has {0} uncommitted change(s) no gate saw ({1}). The tree the export would pack is not the tree the gate tested, so commit or revert them and gate that commit." -f $dirty.Count, $sample)
         exit 2
     }
-    # The version rule runs BEFORE the commit rule on purpose. A version bumped
-    # after the gate always moves HEAD, so if the commit rule ran first the
-    # version rule could never fire and its message would never be seen. In this
-    # order a version bumped after the gate refuses with this line, and every
-    # other difference refuses with the commit line below.
-    & git -C $repo diff --quiet "$gateCommit..$head" -- godot/VERSION
-    if ($LASTEXITCODE -ne 0) {
-        Write-Output ("REFUSED: godot/VERSION differs between the gate's commit {0} and HEAD {1}. A version bumped after the gate is a different build, so bump and gate again." -f $gateCommit, $head)
-        exit 2
-    }
+    # 641b: the stamp rule. A build stamps its version in a commit of its own
+    # after the gate: godot/VERSION and godot/project.godot (config/version).
+    # That stamp commit is accepted only when it sits on top of the gate commit
+    # (the gate commit is an ancestor of HEAD) and the whole diff from the gate
+    # commit to HEAD names exactly those two files. Every other difference still
+    # refuses, and a tree that does not match still refuses. The gate's
+    # version_stamp test ran on the pre-stamp version; the stamp changes only
+    # the two version strings, and the export and the boots read the version
+    # back from the EXE. GATE OK now prints gate=<hash> stamp=<hash>.
+    $stamp = $head
     if ($gateCommit -ne $head) {
-        Write-Output ("REFUSED: the gate ran on {0} but HEAD is {1}. Export from the commit the gate saw, or gate this one." -f $gateCommit, $head)
-        exit 2
+        & git -C $repo merge-base --is-ancestor $gateCommit $head
+        if ($LASTEXITCODE -ne 0) {
+            Write-Output ("REFUSED: the gate ran on {0} but HEAD is {1}, and {0} is not an ancestor of HEAD. Export from the commit the gate saw, or gate this one." -f $gateCommit, $head)
+            exit 2
+        }
+        $diffNames = @(& git -C $repo diff --name-only "$gateCommit..$head")
+        $stampFiles = @('godot/VERSION', 'godot/project.godot')
+        $extra = @($diffNames | Where-Object { $stampFiles -notcontains $_ })
+        if ($extra.Count -gt 0 -or $diffNames.Count -eq 0) {
+            $sample = ($extra | Select-Object -First 3) -join ', '
+            $other = if ($sample) { $sample } else { 'none (empty diff)' }
+            Write-Output ("REFUSED: the gate ran on {0} but HEAD is {1}, and the diff between them is not a version stamp only (godot/VERSION + godot/project.godot). Other changed file(s): {2}. Commit only the stamp on top of the gate commit, or gate this commit." -f $gateCommit, $head, $other)
+            exit 2
+        }
     }
-    Write-Output ("GATE OK  commit={0} entries={1} pass-lines={2} fail-lines=0 exit=0 tree=clean" -f $gateCommit, $field['entries'], $field['pass-lines'])
+    Write-Output ("GATE OK gate={0} stamp={1} entries={2} pass-lines={3} fail-lines=0 exit=0 tree=clean" -f $gateCommit, $stamp, $field['entries'], $field['pass-lines'])
 }
 
 $ErrorActionPreference = "Stop"

@@ -143,8 +143,11 @@ func _route_from_control() -> void:
 	_check(game.progress.discoveries.has("meadow-sunbeam-trail"), "The route catches the floating sunbeam")
 
 	# The golden bud, looking up.
-	var bud := _ground_at(0.0, 4.0)
-	_check(await _walk_to(bud + Vector3(0, 0, 5.0), 1.6, 40.0), "The route walks under the golden bud")
+	# 641b: the golden bud is above the Star Tree at (-8, -5); the stand is 5.9 m
+	# south of the trunk (qa_380_flow / qa_386_flow / qa_first_five).
+	# Old: bud anchor (0, 4), walk to (0, 9).
+	var bud := _ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.9)
+	_check(await _walk_to(bud + Vector3(0, 0, 1.0), 1.6, 40.0), "The route walks under the golden bud")
 	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")
 	var bud_point: Vector3 = beam.global_position if is_instance_valid(beam) else bud + Vector3.UP * 6.2
 	for attempt in 6:

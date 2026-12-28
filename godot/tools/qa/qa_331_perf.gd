@@ -165,7 +165,12 @@ func _scenario() -> void:
 		return
 	var relight: Array[float] = []
 	var relight_event: Array[int] = []
-	Input.action_press("zap")
+	# 641b: hold the zap through a real key press (E), not Input.action_press.
+	# Since 637 (5bed0a1) explorer.zap_held() reads the per-device flags the
+	# key, pad, mouse and touch events set (explorer.gd:807-811), so an action
+	# state with no event never holds; qa_637_pad_touch_hold proves the same
+	# hold with pad, touch and key at 30/0. Checks unchanged.
+	_key(KEY_E, true)
 	last = Time.get_ticks_usec()
 	start = last
 	var lit_frame := -1
@@ -178,12 +183,12 @@ func _scenario() -> void:
 		if lit_frame < 0 and lantern.is_lantern_lit():
 			lit_frame = relight.size() - 1
 			relight_event.append(lit_frame)
-			Input.action_release("zap")
+			_key(KEY_E, false)
 			sampling_after = Time.get_ticks_usec()
 		if lit_frame >= 0 and float(now - sampling_after) / 1000000.0 >= 1.2:
 			break
 	if lit_frame < 0:
-		Input.action_release("zap")
+		_key(KEY_E, false)
 	var portal_pulses := int(game.island.get("portal_pulses_done")) if game.island.get("portal_pulses_done") != null else -1
 	print("QA331_RELIGHT_DONE lit=%s lit_frame=%d hold=%.2f portal_pulses=%d camera_hold=%s" % [
 		str(lantern.is_lantern_lit()), lit_frame, float(lantern.get("hold")),

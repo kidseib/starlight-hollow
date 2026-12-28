@@ -771,7 +771,15 @@ func _build_pads() -> void:
 		if i >= 0:
 			candidates.append(route_points[i])
 	for point in candidates:
-		var at := point + Vector3(1.9 if pads.size() % 2 == 0 else -1.9, 0, 0)
+		# 641b: pad2 (the 0.74 mark) stood 1.9 m east of the trail at (-3, 2),
+		# dead behind the market spire from the PATH5 arrival camera (qa_372
+		# pad2(4) hits; still docs/qa/641b/stills/arrival/641-arrival-path5.png).
+		# It now stands on the west shoulder, 1.9 m west of the same trail
+		# point, in clear view of the arrival camera.
+		var side := 1.9 if pads.size() % 2 == 0 else -1.9
+		if pads.size() == 2:
+			side = -1.9
+		var at := point + Vector3(side, 0, 0)
 		at.y = _ground_at(at.x, at.z)
 		var node := Node3D.new()
 		node.name = "PopPad%d" % pads.size()

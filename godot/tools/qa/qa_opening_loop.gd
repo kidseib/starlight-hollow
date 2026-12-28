@@ -286,8 +286,12 @@ func _scenario() -> void:
 		_check(false, "A real jump catches the floating sunbeam")
 		return
 
-	var bud := Vector3(0.0, game.world.height_at(0.0, 4.0), 4.0)
-	if not await _walk_to(bud + Vector3(0, 0, 5.0), 1.6, 45.0):
+	# 641b: the golden bud is above the Star Tree at (-8, -5). The stand is 5.9 m
+	# south of the trunk, outside the 1.45 m trunk collider and inside the 1.32 rad
+	# look limit (pitch 1.19 rad): the same stand qa_380_flow, qa_386_flow and
+	# qa_first_five use. Old: bud anchor (0, 4), walk to (0, 9).
+	var bud := Vector3(MeadowWorld.STAR_TREE_X, game.world.height_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z + 4.9), MeadowWorld.STAR_TREE_Z + 4.9)
+	if not await _walk_to(bud + Vector3(0, 0, 1.0), 1.6, 45.0):
 		_check(false, "The measure walks under the golden bud")
 		return
 	var beam: Node3D = game.opening.beams.get("meadow-sunbeam-root")

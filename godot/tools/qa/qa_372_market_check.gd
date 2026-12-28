@@ -41,7 +41,14 @@ const SPIRE_AT := Vector3(4.6, 0.0, -1.4)
 # stills),
 # so this one name is the measured expected exception; any other blocked
 # pickup or target still fails. No tolerance changed.
-const ARRIVAL_HIDDEN_PICKUPS := ["pickup27"]
+# 641b: re-measured. The fun-pass pads moved with the re-routed trail: pad2 at
+# (-3, 2) stood dead behind the spire from the same camera (pad2(4) hits; still
+# docs/qa/641b/stills/arrival/641-arrival-path5.png) and pickup27 has moved to
+# (19.65, 0.60, 1.87), off the arrival frame. The pad moved to the west shoulder
+# of the same trail point in fun_pass.gd (_build_pads), so the measured hidden
+# list from the PATH5 arrival camera is []; the expected list now reads [] and
+# the check stays the same: any blocked pickup or target fails.
+const ARRIVAL_HIDDEN_PICKUPS := []
 const SPIRE_SCALE := 1.0
 const SPOTS := [
 	[5.5, -2.0, 0.66], [8.5, -2.0, 0.62], [3.5, -1.5, 0.64], [10.0, -3.5, 0.66],
@@ -970,7 +977,8 @@ func _scenario() -> void:
 	targets.append(["focal_canopy", focal_at])
 	targets.append(["moon_market", moon_pos + Vector3(0, 1.5, 0)])
 	targets.append(["sun_gate_centre", Vector3(0.55, float(world.height_at(0.55, 14.2)) + 4.0, 14.2)])
-	targets.append(["star_tree_trunk", Vector3(0.0, float(world.height_at(0.0, 5.5)) + 2.0, 5.5)])
+	# 641b: the trunk moved from (0, 5.4) to (-8, -5) (MeadowWorld.STAR_TREE_X/Z).
+	targets.append(["star_tree_trunk", Vector3(MeadowWorld.STAR_TREE_X, float(world.height_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z)) + 2.0, MeadowWorld.STAR_TREE_Z)])
 	for i in LANE.size():
 		targets.append(["lane%d" % i, Vector3(LANE[i].x, float(world.height_at(LANE[i].x, LANE[i].y)) + 0.15, LANE[i].y)])
 	for wp in [[1.1, 11.0], [1.8, 14.0], [0.8, 17.0], [0.0, 8.0], [0.0, 5.0]]:
