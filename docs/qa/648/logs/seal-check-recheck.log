@@ -7,3 +7,4 @@ present  logs/build.log             2,117 bytes  the guarded build's console tra
          build.log lines: GATE OK=1 Built=1
 present  logs/suite-summary.txt  exit=0
 SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check recheck exit=0
