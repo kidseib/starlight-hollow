@@ -1,7 +1,7 @@
 extends "res://tools/qa/qa_base.gd"
 
 ## Piece 641 stills: the hub from the load-in eye at the real spawn, and the
-## Star Tree close up after its move off the hub axis to (-8, -5).
+## Star Tree portrait after its move off the hub axis to (-8, -5).
 
 
 func _scenario() -> void:
@@ -24,16 +24,43 @@ func _scenario() -> void:
 		str(explorer.camera.global_position.round()), str(explorer.global_position.round()),
 		rad_to_deg(explorer.global_rotation.y), str(tree.global_position.round()) if tree != null else "none"])
 	await _capture("641-hub-load-in")
-	# 2. Star Tree close up: 8.5 m south-east of the trunk, facing the tree face.
-	var tx: float = MeadowWorld.STAR_TREE_X + 2.0
-	var tz: float = MeadowWorld.STAR_TREE_Z + 8.5
-	explorer.global_position = Vector3(tx, game.island._ground_at(tx, tz) + 0.05, tz)
+	# 2. Star Tree portrait: the child stands 13 m south-east of the trunk (tree
+	# + (8.0, 10.3)) and the shot looks 4.5 m up the tree (the lowest look that
+	# keeps the top star in frame: top_px 15, base_px 445 of 720). height_at is the
+	# terrain height, not a ray: the trunk collider sits on the axis and
+	# answered a ray with its own top (y 8.0), which tilted the first close-up
+	# at the sky.
+	var tx: float = MeadowWorld.STAR_TREE_X + 8.0
+	var tz: float = MeadowWorld.STAR_TREE_Z + 10.3
+	var base_y: float = game.world.height_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z)
+	explorer.global_position = Vector3(tx, game.world.height_at(tx, tz) + 0.05, tz)
 	explorer.velocity = Vector3.ZERO
 	await _frames(4)
-	var look := Vector3(MeadowWorld.STAR_TREE_X, game.island._ground_at(MeadowWorld.STAR_TREE_X, MeadowWorld.STAR_TREE_Z) + 3.6, MeadowWorld.STAR_TREE_Z)
+	var look := Vector3(MeadowWorld.STAR_TREE_X, base_y + 4.5, MeadowWorld.STAR_TREE_Z)
 	await _turn_to(look, 0.05)
 	await _pitch_to(look)
 	await _seconds(0.8)
-	print("STILL641 close stand=%s look=%s" % [str(explorer.global_position.round()), str(look.round())])
+	var top_p: Vector2 = explorer.camera.unproject_position(Vector3(MeadowWorld.STAR_TREE_X, 16.25, MeadowWorld.STAR_TREE_Z))
+	var low_p: Vector2 = explorer.camera.unproject_position(Vector3(MeadowWorld.STAR_TREE_X, base_y, MeadowWorld.STAR_TREE_Z))
+	var left_p: Vector2 = explorer.camera.unproject_position(Vector3(MeadowWorld.STAR_TREE_X - 7.7, base_y + 9.0, MeadowWorld.STAR_TREE_Z))
+	var right_p: Vector2 = explorer.camera.unproject_position(Vector3(MeadowWorld.STAR_TREE_X + 7.7, base_y + 9.0, MeadowWorld.STAR_TREE_Z))
+	var box := AABB()
+	var first := true
+	if tree != null:
+		for node in tree.find_children("*", "MeshInstance3D", true, false):
+			var mi := node as MeshInstance3D
+			if mi.mesh == null:
+				continue
+			var b: AABB = mi.global_transform * mi.get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+	print("STILL641 close stand=%s cam=%s look=%s base_y=%.2f tree=%s fov=%.1f" % [
+		str(explorer.global_position.round()), str(explorer.camera.global_position.round()),
+		str(look.round()), base_y, str(tree.global_position.round()) if tree != null else "none", explorer.camera.fov])
+	if not first:
+		print("STILL641 close tree_box min=(%.2f, %.2f, %.2f) max=(%.2f, %.2f, %.2f) dist=%.2f m" % [
+			box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z,
+			Vector2(explorer.global_position.x - MeadowWorld.STAR_TREE_X, explorer.global_position.z - MeadowWorld.STAR_TREE_Z).length()])
+	print("STILL641 close frame(720): top_px=%.0f base_px=%.0f left_px=%.0f right_px=%.0f" % [top_p.y, low_p.y, left_p.x, right_p.x])
 	await _capture("641-star-tree-close")
 	_complete()

@@ -1,0 +1,87 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=114
+CACHE221 miss zone=meadow mem_mb=184.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=0
+ROUTE641 pickups=40 route_points=40
+ROUTE641 #0 pos=(-5.24, 0.04, 19.54) raw=(-5.59, 19.54) slide=0.35 ground=-0.91 base_above=0.88 walk_in=true crouch=false big=true step=0.00
+ROUTE641 #1 pos=(-0.68, 0.15, 13.97) raw=(-0.33, 13.97) slide=0.35 ground=-0.83 base_above=0.88 walk_in=true crouch=false big=false step=7.21
+ROUTE641 #2 pos=(2.45, 1.12, 8.78) raw=(2.10, 8.78) slide=0.35 ground=-0.50 base_above=1.60 walk_in=false crouch=false big=false step=6.06
+ROUTE641 #3 pos=(-5.62, -0.21, -1.16) raw=(-5.27, -1.16) slide=0.35 ground=-1.00 base_above=0.88 walk_in=true crouch=false big=false step=12.80  <-- NEAR TREE
+ROUTE641 #4 pos=(-7.16, -0.34, 2.15) raw=(-7.51, 2.15) slide=0.35 ground=-1.13 base_above=0.88 walk_in=true crouch=false big=false step=3.65  <-- NEAR TREE
+ROUTE641 #5 pos=(-7.16, -0.70, 13.82) raw=(-6.81, 13.82) slide=0.35 ground=-1.14 base_above=0.43 walk_in=true crouch=false big=false step=11.66
+ROUTE641 #6 pos=(-5.28, 0.12, 23.65) raw=(-5.63, 23.65) slide=0.35 ground=-0.87 base_above=0.88 walk_in=true crouch=false big=true step=10.01
+ROUTE641 #7 pos=(2.74, 0.74, 15.07) raw=(3.09, 15.07) slide=0.35 ground=-0.94 base_above=1.60 walk_in=false crouch=false big=false step=11.75
+ROUTE641 #8 pos=(12.56, -0.10, 7.13) raw=(12.21, 7.13) slide=0.35 ground=-0.94 base_above=0.88 walk_in=true crouch=false big=false step=12.63
+ROUTE641 #9 pos=(12.40, -0.15, 4.63) raw=(12.75, 4.63) slide=0.35 ground=-0.92 base_above=0.88 walk_in=true crouch=false big=false step=2.51
+ROUTE641 #10 pos=(2.40, 0.14, 11.07) raw=(2.05, 11.07) slide=0.35 ground=-0.69 base_above=0.88 walk_in=true crouch=false big=false step=11.90
+ROUTE641 #11 pos=(-8.39, -0.12, 16.87) raw=(-8.04, 16.87) slide=0.35 ground=-1.07 base_above=0.88 walk_in=true crouch=false big=false step=12.25
+ROUTE641 #12 pos=(-6.19, 0.80, 20.16) raw=(-6.54, 20.16) slide=0.35 ground=-0.91 base_above=1.60 walk_in=false crouch=false big=true step=3.96
+ROUTE641 #13 pos=(4.80, -0.17, 19.84) raw=(5.15, 19.84) slide=0.35 ground=-1.08 base_above=0.88 walk_in=true crouch=false big=false step=10.99
+ROUTE641 #14 pos=(9.87, -0.22, 17.47) raw=(9.52, 17.47) slide=0.35 ground=-1.01 base_above=0.88 walk_in=true crouch=false big=false step=5.59
+ROUTE641 #15 pos=(0.34, 0.25, 9.45) raw=(0.69, 9.45) slide=0.35 ground=-0.53 base_above=0.88 walk_in=true crouch=false big=false step=12.46
+ROUTE641 #16 pos=(-8.01, -0.34, 2.07) raw=(-8.36, 2.07) slide=0.35 ground=-1.22 base_above=0.88 walk_in=true crouch=false big=false step=11.15  <-- NEAR TREE
+ROUTE641 #17 pos=(-18.33, 0.48, -5.96) raw=(-17.98, -5.96) slide=0.35 ground=-1.22 base_above=1.60 walk_in=false crouch=false big=false step=13.07
+ROUTE641 #18 pos=(-26.87, -0.06, -13.34) raw=(-27.22, -13.34) slide=0.35 ground=-1.02 base_above=0.88 walk_in=true crouch=false big=true step=11.29
+ROUTE641 #19 pos=(-24.01, 0.02, -21.47) raw=(-23.66, -21.47) slide=0.35 ground=-0.83 base_above=0.88 walk_in=true crouch=false big=false step=8.62
+ROUTE641 #20 pos=(-14.31, -0.16, -29.01) raw=(-14.66, -29.01) slide=0.35 ground=-0.93 base_above=0.88 walk_in=true crouch=false big=false step=12.29
+ROUTE641 #21 pos=(-6.34, 0.49, -37.19) raw=(-5.99, -37.19) slide=0.35 ground=-0.32 base_above=0.88 walk_in=true crouch=false big=false step=11.42
+ROUTE641 #22 pos=(3.60, 1.67, -38.96) raw=(3.25, -38.96) slide=0.35 ground=0.02 base_above=1.60 walk_in=false crouch=false big=false step=10.10
+ROUTE641 #23 pos=(12.32, -0.34, -31.42) raw=(12.67, -31.42) slide=0.35 ground=-1.33 base_above=0.88 walk_in=true crouch=false big=false step=11.53
+ROUTE641 #24 pos=(21.83, -0.09, -23.24) raw=(21.48, -23.24) slide=0.35 ground=-1.02 base_above=0.88 walk_in=true crouch=false big=true step=12.54
+ROUTE641 #25 pos=(26.73, -0.00, -13.79) raw=(29.57, -15.47) slide=3.30 ground=-0.81 base_above=0.88 walk_in=true crouch=false big=false step=10.65
+ROUTE641 #26 pos=(27.65, 0.18, -3.44) raw=(27.30, -3.44) slide=0.35 ground=-0.60 base_above=0.88 walk_in=true crouch=false big=false step=10.39
+ROUTE641 #27 pos=(19.65, 0.59, 1.87) raw=(20.00, 1.87) slide=0.35 ground=-1.00 base_above=1.60 walk_in=false crouch=false big=false step=9.60
+ROUTE641 #28 pos=(5.95, 0.44, 0.59) raw=(7.60, 2.24) slide=2.33 ground=-0.54 base_above=0.88 walk_in=true crouch=false big=false step=13.76
+ROUTE641 #29 pos=(-4.85, 0.14, 1.97) raw=(-4.50, 1.97) slide=0.35 ground=-0.83 base_above=0.88 walk_in=true crouch=false big=false step=10.88  <-- NEAR TREE
+ROUTE641 #30 pos=(-15.73, -0.73, 2.34) raw=(-16.08, 2.34) slide=0.35 ground=-1.71 base_above=0.99 walk_in=true crouch=false big=true step=10.89
+ROUTE641 #31 pos=(-25.62, -0.62, -0.01) raw=(-28.08, 2.07) slide=3.23 ground=-1.40 base_above=0.88 walk_in=true crouch=false big=false step=10.17
+ROUTE641 #32 pos=(-19.70, 0.25, -4.13) raw=(-20.05, -4.13) slide=0.35 ground=-1.27 base_above=1.60 walk_in=false crouch=false big=false step=7.21
+ROUTE641 #33 pos=(-10.50, -0.07, -11.40) raw=(-10.15, -11.40) slide=0.35 ground=-0.99 base_above=0.88 walk_in=true crouch=false big=false step=11.72  <-- NEAR TREE
+ROUTE641 #34 pos=(0.37, -0.14, -18.03) raw=(0.02, -18.03) slide=0.35 ground=-1.13 base_above=0.88 walk_in=true crouch=false big=false step=12.73
+ROUTE641 #35 pos=(9.24, -0.42, -25.30) raw=(9.59, -25.30) slide=0.35 ground=-1.35 base_above=0.88 walk_in=true crouch=false big=false step=11.47
+ROUTE641 #36 pos=(18.97, -0.28, -31.65) raw=(19.04, -31.93) slide=0.29 ground=-1.09 base_above=0.88 walk_in=true crouch=false big=true step=11.62
+ROUTE641 #37 pos=(13.18, 0.22, -32.20) raw=(13.53, -32.20) slide=0.35 ground=-1.27 base_above=1.60 walk_in=false crouch=false big=false step=5.81
+ROUTE641 #38 pos=(2.45, -0.31, -29.19) raw=(2.10, -29.19) slide=0.35 ground=-1.16 base_above=0.88 walk_in=true crouch=false big=false step=11.15
+ROUTE641 #39 pos=(-1.32, -0.55, -18.66) raw=(-0.97, -18.66) slide=0.35 ground=-1.07 base_above=0.43 walk_in=true crouch=true big=false step=11.18
+ROUTE641 density={"bonk":1,"clatter":1,"interactions":0,"pads":3,"pickups":40,"pots":3,"puffs":2,"route_points":40,"zone":"meadow"}
