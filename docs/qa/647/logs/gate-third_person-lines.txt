@@ -1,0 +1,5 @@
+AIM283 gap=0.00000 rad view_pitch=1.1666 ray_pitch=1.1666
+ASSIST clean=(18.0, 7.0, 13.0) eye=(27.0, 0.0, 13.0) aim_hit=<Object#null> target=<null>
+ASSIST band third=0.04 first=0.96
+ERROR: FAIL: third person helps a near miss (0.04 m band)
+ERROR: FAIL: both views help to the same offset (0.04 vs 0.96 m)

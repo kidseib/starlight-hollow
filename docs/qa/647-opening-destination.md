@@ -68,7 +68,9 @@ Seen on screen (both sizes): the Grove arrival still shows the dark sky lantern 
 
 Started 2026-12-28 13:30:31 UTC. Result: see section 6 result below and `docs/qa/647/logs/gate-summary.txt`.
 
-SUITE_RESULT
+- `suite-summary.txt` (`docs/qa/647/logs/gate-summary.txt`, 14:17:03 UTC): `commit=f49403256c236657ebf23b0683b43fb2a62168d1`, `tree=dirty` (the runner's own `--import` rewrote 6 `.import` files in the main tree; restored with `git checkout` after the run), `entries=125`, `pass-lines=5156`, `fail-lines=0`, `exit=1`, `verdict=SUITE FAILED: 1 script(s)`.
+- The one red entry: `third_person` 54 checks, 2 failures (`godot/build/qa/647-gate/third_person.log`, copied to `docs/qa/647/logs/gate-third_person.log`): `third person helps a near miss (0.04 m band)` and `both views help to the same offset (0.04 vs 0.96 m)`. The 646 gate at `432ceb2` read `ASSIST band third=0.92 first=0.96`; this run reads `third=0.04 first=0.96`, with the same `clear`/`eye` values and `view_pitch=1.1666` (646: `1.1786`) at the `AIM283` mark after `game._travel("grove")` and the steep-down look.
+- Cause not found within the time cap. A lead: this piece changed the arrival look pitch (`_enter_island` sets `explorer.look_pitch = 0.0`), and `qa_third_person` travels to Grove and then does a steep-down look and measures the third-person aim-assist band; the next step is to run `qa_third_person` alone at `a9e35ca` and at `bf82444` to see whether the arrival reset moves that band or whether the run is a flake. The destination probe checks themselves did not touch this path, and the 1280x720/1200x690 `qa_opening_loop` runs above were taken before the suite started or in its first minutes.
 
 ## 7. Not proven / still red
 
