@@ -548,12 +548,15 @@ func _plant_trees() -> void:
 		_add_scene(TREE_PATHS[key], Vector3(x, 0, z), rng.randf_range(1.6, 2.4), rng.randf() * TAU)
 
 
-# 623b: the Star Tree stands 1.4 m further north (z 4.0 -> 5.4, x 0): in the
-# 170-06 boot camera its trunk covered the left border and the "Pe" of the
-# Cove name plate. The GLB itself is unchanged; its placement, its collider
-# (a child of the node), its limbs, roots, vines, leaves, stars and face all
-# move with this constant. No path point changes.
-const STAR_TREE_Z := 5.4
+# 641: the Star Tree stands at the hub's north-west shoulder, off the
+# arrival and north lane axis, at x -8.0, z -5.0 (was x 0, z 5.4 on the axis,
+# where the ground-level trunk closed the load-in ray to the Falls arch and
+# the spawn-to-centre walk). The GLB itself is unchanged; its placement, its
+# collider (a child of the node), its limbs, roots, vines, leaves, stars,
+# face, workshop board, lamp ring, sun beam and key all move with these two
+# constants. No path point changes.
+const STAR_TREE_X := -8.0
+const STAR_TREE_Z := -5.0
 
 # 623c: the Market Lantern Spire stands between the Cove and Grove name
 # plates of the 170-06 boot camera at (4.6, height_at, -1.4), scale 1.0,
@@ -573,7 +576,7 @@ const SPIRE_FOOT_HEIGHT_627B := 0.46
 
 
 func _build_star_tree() -> void:
-	star_tree = _add_scene("res://assets/models/star_tree_alpha8.glb", Vector3(0, 0, STAR_TREE_Z), 4.6, 0.18)
+	star_tree = _add_scene("res://assets/models/star_tree_alpha8.glb", Vector3(STAR_TREE_X, 0, STAR_TREE_Z), 4.6, 0.18)
 	if star_tree == null:
 		return
 	_rebase_tree_parts(star_tree)
@@ -594,7 +597,7 @@ func _build_star_tree() -> void:
 		patch_mesh.rings = 6
 		patch.mesh = patch_mesh
 		patch.material_override = moss
-		patch.position = Vector3(cos(angle) * 1.2, 0.2, STAR_TREE_Z + sin(angle) * 1.2)
+		patch.position = Vector3(STAR_TREE_X + cos(angle) * 1.2, 0.2, STAR_TREE_Z + sin(angle) * 1.2)
 		patch.scale = Vector3(1.2, 0.28, 1.0)
 		add_child(patch)
 	var glow := MeshInstance3D.new()
@@ -610,7 +613,7 @@ func _build_star_tree() -> void:
 	glow_mat.emission = Color("#ffb24e")
 	glow_mat.emission_energy_multiplier = 0.45
 	glow.material_override = glow_mat
-	glow.position = Vector3(0, 6.0, STAR_TREE_Z + 1.65)
+	glow.position = Vector3(STAR_TREE_X, 6.0, STAR_TREE_Z + 1.65)
 	add_child(glow)
 	var rune := TorusMesh.new()
 	rune.inner_radius = 1.65
@@ -625,7 +628,7 @@ func _build_star_tree() -> void:
 	rune_mat.emission = Color("#ffbe5e")
 	rune_mat.emission_energy_multiplier = 0.55
 	rune_node.material_override = rune_mat
-	rune_node.position = Vector3(0, 4.9, STAR_TREE_Z)
+	rune_node.position = Vector3(STAR_TREE_X, 4.9, STAR_TREE_Z)
 	rune_node.rotation.x = PI / 2
 	add_child(rune_node)
 	var vine_green := StandardMaterial3D.new()
@@ -641,7 +644,7 @@ func _build_star_tree() -> void:
 		# crossed the Cove plate text; they now drop 1.20..1.30 m so they end
 		# above the plate rows there and still read as vines from the path. The
 		# three far vines keep their old drop.
-		var top := Vector3(cos(angle) * radius, 7.0 + (i % 2) * 0.5, STAR_TREE_Z + sin(angle) * radius)
+		var top := Vector3(STAR_TREE_X + cos(angle) * radius, 7.0 + (i % 2) * 0.5, STAR_TREE_Z + sin(angle) * radius)
 		var length := 2.4 + (i % 4) * 0.55 if i < 3 else 1.20 + 0.05 * (i - 3)
 		var vine := MeshInstance3D.new()
 		var vine_mesh := CylinderMesh.new()
@@ -683,7 +686,7 @@ func _build_star_tree() -> void:
 	for i in 22:
 		var angle := TAU * i / 22.0 + rng.randf_range(-0.14, 0.14)
 		var radius := rng.randf_range(1.9, 4.1)
-		var at := Vector3(cos(angle) * radius, rng.randf_range(6.4, 10.6), STAR_TREE_Z + sin(angle) * radius)
+		var at := Vector3(STAR_TREE_X + cos(angle) * radius, rng.randf_range(6.4, 10.6), STAR_TREE_Z + sin(angle) * radius)
 		var size := rng.randf_range(0.52, 1.15)
 		leaf_multi.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(
 			size * rng.randf_range(1.0, 1.35), size * rng.randf_range(0.62, 0.92), size * rng.randf_range(0.9, 1.2))), at))
@@ -711,7 +714,7 @@ func _build_star_tree() -> void:
 		var radius := rng.randf_range(1.6, 3.8)
 		var size := rng.randf_range(0.10, 0.18)
 		star_multi.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * size),
-			Vector3(cos(angle) * radius, rng.randf_range(5.8, 8.6), STAR_TREE_Z + sin(angle) * radius)))
+			Vector3(STAR_TREE_X + cos(angle) * radius, rng.randf_range(5.8, 8.6), STAR_TREE_Z + sin(angle) * radius)))
 	var stars := MultiMeshInstance3D.new()
 	stars.multimesh = star_multi
 	var star_material := StandardMaterial3D.new()
@@ -728,7 +731,7 @@ func _build_star_tree() -> void:
 	tree_light.light_color = Color("#ffd18a")
 	tree_light.light_energy = 1.4
 	tree_light.omni_range = 16.0
-	tree_light.position = Vector3(0, 3.0, STAR_TREE_Z + 2.0)
+	tree_light.position = Vector3(STAR_TREE_X, 3.0, STAR_TREE_Z + 2.0)
 	add_child(tree_light)
 
 
@@ -745,14 +748,14 @@ func _rebase_tree_parts(tree: Node3D) -> void:
 		if part.name.begins_with("limb_") or part.name.begins_with("root_") or part.name.begins_with("thread_") or part.name.begins_with("light_") or part.name.begins_with("trunk_band"):
 			part.hide()
 	var box := trunk.global_transform * trunk.mesh.get_aabb()
-	tree.position.y += height_at(0, STAR_TREE_Z) + 0.02 - box.position.y
+	tree.position.y += height_at(STAR_TREE_X, STAR_TREE_Z) + 0.02 - box.position.y
 	var bark := Scenery.material(Color("#694d38"))
 	for i in 6:
 		var angle := TAU * i / 6.0
 		var direction := Vector3(cos(angle), 0, sin(angle))
-		var end := Vector3(0, 0, STAR_TREE_Z) + direction * (1.60 + 0.18 * (i % 3))
+		var end := Vector3(STAR_TREE_X, 0, STAR_TREE_Z) + direction * (1.60 + 0.18 * (i % 3))
 		end.y = height_at(end.x, end.z) + 0.07
-		var start := Vector3(0, height_at(0, STAR_TREE_Z) + 0.72, STAR_TREE_Z) + direction * 0.64
+		var start := Vector3(STAR_TREE_X, height_at(STAR_TREE_X, STAR_TREE_Z) + 0.72, STAR_TREE_Z) + direction * 0.64
 		_branch(self, start, end, 0.22, bark)
 
 
@@ -786,8 +789,8 @@ func _shape_star_tree(tree: Node3D) -> void:
 		for i in count:
 			var angle := TAU * i / count + tier.x * 9.0
 			var reach := height * (0.085 + 0.015 * (i % 3))
-			var from := Vector3(cos(angle) * trunk_width * 0.6, at_y, STAR_TREE_Z + sin(angle) * trunk_width * 0.6)
-			var to := Vector3(cos(angle) * reach, at_y + height * (0.08 + 0.02 * (i % 2)), STAR_TREE_Z + sin(angle) * reach)
+			var from := Vector3(STAR_TREE_X + cos(angle) * trunk_width * 0.6, at_y, STAR_TREE_Z + sin(angle) * trunk_width * 0.6)
+			var to := Vector3(STAR_TREE_X + cos(angle) * reach, at_y + height * (0.08 + 0.02 * (i % 2)), STAR_TREE_Z + sin(angle) * reach)
 			_branch(self, from, to, trunk_width * 1.2, bark)
 			var leaf := Scenery.material(Color("#4f8f5e"))
 			Scenery.orb(self, height * 0.030, to, leaf)
@@ -800,7 +803,7 @@ func _shape_star_tree(tree: Node3D) -> void:
 ## bark value, a straight edge, no roots. This adds a flare at the foot, four
 ## strips of different bark, and five roots that break the silhouette.
 func _dress_star_tree() -> void:
-	var foot := height_at(0.0, STAR_TREE_Z)
+	var foot := height_at(STAR_TREE_X, STAR_TREE_Z)
 	var dark := Scenery.material(Color("#5d3f2b"), 0.9)
 	var mid := Scenery.material(Color("#6f4d33"), 0.9)
 	var pale := Scenery.material(Color("#84603f"), 0.9)
@@ -811,13 +814,13 @@ func _dress_star_tree() -> void:
 	flare.bottom_radius = 2.35
 	flare.height = 1.5
 	flare.radial_segments = 18
-	var skirt := Scenery.place(self, flare, Vector3(0, foot + 0.62, STAR_TREE_Z), dark)
+	var skirt := Scenery.place(self, flare, Vector3(STAR_TREE_X, foot + 0.62, STAR_TREE_Z), dark)
 	skirt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	# Four vertical bark strips, each a different value, so the trunk turns.
 	var strips := [dark, mid, pale, mid]
 	for i in 4:
 		var angle := TAU * float(i) / 4.0 + 0.35
-		var strip := Scenery.column(self, 0.22, 3.4, Vector3(cos(angle) * 1.32, foot + 1.9, STAR_TREE_Z + sin(angle) * 1.32), strips[i], 7)
+		var strip := Scenery.column(self, 0.22, 3.4, Vector3(STAR_TREE_X + cos(angle) * 1.32, foot + 1.9, STAR_TREE_Z + sin(angle) * 1.32), strips[i], 7)
 		strip.scale = Vector3(1.0, 1.0, 0.55)
 		strip.rotation.y = angle
 	# Five roots that leave the flare and break the straight edge at 8 m.
@@ -828,7 +831,7 @@ func _dress_star_tree() -> void:
 		root.bottom_radius = 0.42
 		root.height = 2.2
 		root.radial_segments = 8
-		var piece := Scenery.place(self, root, Vector3(cos(angle) * 2.3, foot + 0.28, STAR_TREE_Z + sin(angle) * 2.3), mid)
+		var piece := Scenery.place(self, root, Vector3(STAR_TREE_X + cos(angle) * 2.3, foot + 0.28, STAR_TREE_Z + sin(angle) * 2.3), mid)
 		piece.rotation = Vector3(0.0, -angle, PI * 0.5)
 		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
@@ -841,7 +844,7 @@ func _fit_tree_face(tree: Node3D) -> void:
 	# 623b: the face sits 0.16 m closer to the trunk (bark.end.z - 0.26): at the
 	# moved position (z 5.4) the chase camera pose at (-0.39, 1.80, 7.08) hit the
 	# left eye orb (qa_541_cam_occluders meadow); the eye surface was at 7.14.
-	var at := Vector3(bark.get_center().x, height_at(0, STAR_TREE_Z) + 2.12, bark.end.z - 0.26)
+	var at := Vector3(bark.get_center().x, height_at(STAR_TREE_X, STAR_TREE_Z) + 2.12, bark.end.z - 0.26)
 	var cream := Scenery.material(Color("#ffe4ab"), 0.07)
 	var ink := Scenery.material(Color("#442f36"))
 	var face := Node3D.new()

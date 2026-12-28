@@ -30,8 +30,9 @@ const REACH := 8.0
 ## painted face fills the middle of it. The plate sits on the trunk's front-right
 ## shoulder and the key floats a metre in front of that, so a child sees a key
 ## beside a lock instead of a key stuck to the tree's mouth.
-const KEY_REST := Vector3(0.55, 1.45, 7.45)
-const LOCK_AT := Vector3(0.55, 1.34, 6.45)
+# 641: the key and its lock stay 2.05 m and 1.05 m south of the tree axis.
+const KEY_REST := Vector3(MeadowWorld.STAR_TREE_X + 0.55, 1.45, MeadowWorld.STAR_TREE_Z + 2.05)
+const LOCK_AT := Vector3(MeadowWorld.STAR_TREE_X + 0.55, 1.34, MeadowWorld.STAR_TREE_Z + 1.05)
 const POOL := "key"
 const AFTER_POOL := "key_after"
 const TURN_LINE := ["event-key-turn", "The key turns in the air. It has been waiting for someone small enough to notice it."]

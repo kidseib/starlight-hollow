@@ -4,9 +4,9 @@ extends Node3D
 signal finished
 
 const TITLE_POS := Vector3(0.0, 3.5, 30.0)
-const TITLE_LOOK := Vector3(0.0, 3.2, 5.4)
+const TITLE_LOOK := Vector3(MeadowWorld.STAR_TREE_X, 3.2, MeadowWorld.STAR_TREE_Z)
 const REVEAL_POS := Vector3(2.2, 2.8, 21.0)
-const REVEAL_LOOK := Vector3(0.0, 4.2, 5.4)
+const REVEAL_LOOK := Vector3(MeadowWorld.STAR_TREE_X, 4.2, MeadowWorld.STAR_TREE_Z)
 
 var camera: Camera3D
 var catalog: AdventureContent
@@ -74,7 +74,7 @@ func setup(content: AdventureContent, meadow_world: MeadowWorld, explorer: Explo
 	tree_glow.light_color = Color("#ffd18a")
 	tree_glow.light_energy = 0.0
 	tree_glow.omni_range = 15.0
-	tree_glow.position = Vector3(0, 3.6, 5.2)
+	tree_glow.position = Vector3(MeadowWorld.STAR_TREE_X, 3.6, MeadowWorld.STAR_TREE_Z - 0.2)
 	add_child(tree_glow)
 	title_shot()
 
@@ -275,7 +275,7 @@ func _show_snore() -> void:
 	label.outline_modulate = Color("#2b3347")
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
-	label.position = Vector3(0.8, 7.4, 6.0)
+	label.position = Vector3(MeadowWorld.STAR_TREE_X + 0.8, 7.4, MeadowWorld.STAR_TREE_Z + 0.6)
 	add_child(label)
 	var lift := create_tween()
 	lift.set_parallel(true)
@@ -291,10 +291,10 @@ func _drop_leaf() -> void:
 	leaf.mesh = prism
 	leaf.material_override = Scenery.material(Color("#d8f28a"))
 	add_child(leaf)
-	leaf.position = Vector3(1.1, 4.5, 10.8)
+	leaf.position = Vector3(MeadowWorld.STAR_TREE_X + 1.1, 4.5, MeadowWorld.STAR_TREE_Z + 5.4)
 	var fall := create_tween()
 	fall.set_parallel(true)
-	fall.tween_property(leaf, "position", Vector3(3.7, 2.15, 15.1), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fall.tween_property(leaf, "position", Vector3(MeadowWorld.STAR_TREE_X + 3.7, 2.15, MeadowWorld.STAR_TREE_Z + 9.7), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	fall.tween_property(leaf, "rotation", Vector3(2.4, 2.1, 1.2), 1.5)
 	fall.chain().tween_callback(leaf.queue_free)
 
