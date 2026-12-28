@@ -1,0 +1,4 @@
+gate  C:\Users\error\freebuff\build\starlight-build-11.112\godot\build\qa\641c-gate\suite-summary.txt
+      commit=1cea162106208821687e522b9cc0847fab866405 exit=0 fail-lines=0 tree=clean
+      head=daa6b929fa785f1126b350c81ce92fdbb512b4cf
+REFUSED: the gate ran on 1cea162106208821687e522b9cc0847fab866405 but HEAD is daa6b929fa785f1126b350c81ce92fdbb512b4cf, and the diff between them is not a version stamp only (godot/VERSION + godot/project.godot). Other changed file(s): docs/qa/641b-placement.md, docs/qa/641b/gate-c/adventure.log, docs/qa/641b/gate-c/aim_491.log. Commit only the stamp on top of the gate commit, or gate this commit.
