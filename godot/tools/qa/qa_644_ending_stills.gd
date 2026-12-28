@@ -3,6 +3,11 @@
 # card and the restored title. Same path as qa_643_ending (real Meadow lantern,
 # five per-zone flags, real Hollow lantern), windowed D3D12 1200x690.
 #
+# 645: the card is checked with real on-screen rects, not node text: the panel,
+# every Label and the Button must lie fully inside the viewport rect, and the
+# probe fails when any of them is partly or wholly outside. Runs at 1200x690
+# (EXE) and 1280x720 (editor build or EXE).
+#
 # The grabs here read the viewport directly: qa_base._capture() calls
 # _ensure_playing() (dismisses the restored title) and waits 0.5 s (pushes the
 # star shot past Moss's line), so the card and title stills need their own grab.
@@ -53,10 +58,22 @@ func _scenario() -> void:
 			card_shot = true
 			await _seconds(2.2)
 			var card: PanelContainer = game.hud.ending_card
-			print("END644_STILL card panel rect=%s visible=%s children=%d" % [str(card.get_global_rect()), str(card.visible), card.get_child_count()])
+			var vp: Rect2 = root.get_visible_rect()
+			print("END645_CARD viewport=%s window=%s panel=%s" % [str(vp), str(DisplayServer.window_get_size()), str(card.get_global_rect())])
+			var all_inside: bool = _check_rect(card, vp, "card panel")
+			var labels := 0
+			var buttons := 0
 			for n in card.find_children("*", "Control", true, false):
 				var c := n as Control
 				print("END644_STILL card child %s rect=%s visible=%s mod=%s" % [c.get_class(), str(c.get_global_rect()), str(c.is_visible_in_tree()), str(c.modulate)])
+				if c is Label:
+					labels += 1
+					all_inside = _check_rect(c, vp, "card label '%s'" % (c as Label).text) and all_inside
+				elif c is Button:
+					buttons += 1
+					all_inside = _check_rect(c, vp, "card button '%s'" % (c as Button).text) and all_inside
+			_check(labels == 3 and buttons == 1, "the card has 3 labels and 1 button (labels=%d buttons=%d)" % [labels, buttons])
+			_check(all_inside, "the closing card panel, every label and the button lie fully inside the viewport %s" % str(vp))
 			await _grab("644-ending-card")
 		if card_shot and game.hud.start_card.visible and not game.story_ending_active and not game.entered:
 			title_shot = true
@@ -67,6 +84,16 @@ func _scenario() -> void:
 	_check(star_shot and moss_shot and card_shot and title_shot, "all four ending stills were taken (star=%s moss=%s card=%s title=%s)" % [str(star_shot), str(moss_shot), str(card_shot), str(title_shot)])
 	_check(game.story_ending_plays == 1 and save.story_ending_done(), "the ending played once and the save records it (plays=%d)" % game.story_ending_plays)
 	_complete()
+
+
+## 645: a control is on screen only when it is visible and its whole rect lies
+## inside the viewport. Prints the rect and fails the probe when it does not.
+func _check_rect(c: Control, vp: Rect2, what: String) -> bool:
+	var r: Rect2 = c.get_global_rect()
+	var ok: bool = c.is_visible_in_tree() and r.position.x >= vp.position.x and r.position.y >= vp.position.y and r.end.x <= vp.end.x and r.end.y <= vp.end.y
+	print("END645_CARD %s rect=%s visible=%s inside=%s viewport=%s" % [what, str(r), str(c.is_visible_in_tree()), str(ok), str(vp)])
+	_check(ok, "on screen fully inside the viewport: %s rect=%s" % [what, str(r)])
+	return ok
 
 
 func _grab(name: String) -> void:

@@ -1980,8 +1980,9 @@ func ending_card_open() -> bool:
 func show_ending_card(seconds: float) -> void:
 	if not is_instance_valid(ending_card):
 		ending_card = _modal()
+		var card_width := clampf(size.x - 78.0, 220.0, 416.0)
 		var stack := VBoxContainer.new()
-		stack.custom_minimum_size.x = clampf(size.x - 78.0, 220.0, 416.0)
+		stack.custom_minimum_size.x = card_width
 		stack.add_theme_constant_override("separation", 11)
 		ending_card.add_child(stack)
 		var cover := _label("✦   Starlight Hollow   ✦", 31, Color("#ffdc95"))
@@ -1990,18 +1991,38 @@ func show_ending_card(seconds: float) -> void:
 		var greeting := _label("Every lantern is lit. The night is soft now.", 22, Color("#fff0d7"))
 		greeting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		greeting.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		# 645: give the wrapped labels their real width before the panel's first
+		# reset_size(). With width 0 the wrapped labels measured one character per
+		# line, the panel's minimum height grew to 2471 px, and after it was
+		# centred the labels sat above the top edge (y -891 at 1200x690).
+		greeting.custom_minimum_size.x = card_width
 		stack.add_child(greeting)
 		var thanks := _label("You brought the light home. Come back any time.", 17, Color("#e2c3e6"))
 		thanks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		thanks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		thanks.custom_minimum_size.x = card_width
 		stack.add_child(thanks)
 		ending_card_return = _button(stack, "Back to the title", close_ending_card)
-	_open_modal(ending_card)
-	intro_shade.show()
-	explorer.set_active(false)
-	ending_card_left = seconds
-	if is_instance_valid(ending_card_return):
-		ending_card_return.grab_focus()
+		_open_modal(ending_card)
+		_refit_ending_card.call_deferred()
+		intro_shade.show()
+		explorer.set_active(false)
+		ending_card_left = seconds
+		if is_instance_valid(ending_card_return):
+			ending_card_return.grab_focus()
+
+
+## 645: one frame after the card opens the wrapped labels have their real
+## widths and heights; re-fit the panel to that content and centre it again so
+## the whole card stays inside the viewport (it is never wider than 460 px and
+## its height is now the sum of its own lines, not 2471 px).
+func _refit_ending_card() -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(ending_card) or not ending_card.visible:
+		return
+	ending_card.reset_size()
+	_center_modal(ending_card)
+
 
 
 func close_ending_card() -> void:
