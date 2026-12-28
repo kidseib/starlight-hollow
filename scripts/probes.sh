@@ -40,8 +40,12 @@ run_probe() {
   sed -i 's|^extends "res://tools/qa/qa_base.gd"|extends "qa_base.gd"|' "$dir/$name.gd"
   local args=(--main-pack "$(cygpath -w "$EXE")" --audio-driver Dummy --qa-no-focus-pause
     --data-root="$(cygpath -w "$dir/data")")
+  # 643 audit (owed from 11.112): --resolution 1280x720 equalled the project
+  # start size, so hud.gd `_start_window` maximized the window to 1920x1044.
+  # Windowed sealed probes now run at 1200x690 with STARLIGHT_QA_GRABBER=0 (the
+  # same marker qa.ps1 sets), so the runner always owns the window.
   if [ "$mode" = "windowed" ]; then
-    args+=(--windowed --rendering-driver d3d12 --resolution 1280x720 --position 0,0)
+    args+=(--windowed --rendering-driver d3d12 --resolution 1200x690 --position 0,0)
   else
     args+=(--headless)
   fi
@@ -51,7 +55,7 @@ run_probe() {
   	local t0=$(date +%s)
   echo "PROBE_BIN_RUNNER $BIN_LINE" > "$log"
   # 635: the engine strips --main-pack from OS.get_cmdline_args(); name the pack for the probe.
-  ( cd "$dir" && STARLIGHT_PROBE_PACK="$(cygpath -w "$EXE")" "$G" "${args[@]}" --script "$(cygpath -w "$dir/$name.gd")" -- "$(cygpath -w "$dir/out")" >> "$log" 2> "$err" )
+  ( cd "$dir" && STARLIGHT_QA_GRABBER=0 STARLIGHT_PROBE_PACK="$(cygpath -w "$EXE")" "$G" "${args[@]}" --script "$(cygpath -w "$dir/$name.gd")" -- "$(cygpath -w "$dir/out")" >> "$log" 2> "$err" )
   local rc=$?
   local t1=$(date +%s)
   local errb=$(stat -c %s "$err")

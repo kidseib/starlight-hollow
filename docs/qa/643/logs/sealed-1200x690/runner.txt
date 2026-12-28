@@ -1,0 +1,5 @@
+643 audit: one windowed sealed probe with the fixed window size on the 11.112 EXE.
+command: bash docs/qa/643/scripts/probe-one-643.sh <11.112 StarlightHollow.exe> .toolchain/Godot_v4.7.2-stable_win64_console.exe godot/tools/qa godot/build/qa/643/sealed-probe docs/qa/643/logs/sealed-1200x690 qa_bridge_cross
+windowed qa_bridge_cross exit=0 sec=27 stderr=0 pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 :: QA qa_bridge_cross: 8 check(s), 0 failure(s), 23 s
+START_WINDOW skipped=qa window=1200x690 vsync=1
+PROBE_BIN mode=main-pack ... pack=...windows-11.112-final/StarlightHollow.exe pack_sha256=ed7ee48d619fc7f342f0efda6742e1213f3ba980368a33da006321d7b5000a1f version=godot-alpha.11.112
