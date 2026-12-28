@@ -1,0 +1,2 @@
+PROBE_BIN mode=dev-tree tree=/c/Users/error/freebuff/projects/StarlightHollow/godot head=ca65776 res=1200x690 engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe
+windowed qa_opening_loop exit=1 sec=130 stderr_bytes=459 start_window=START_WINDOW skipped=qa window=1200x690 vsync=1 :: QA qa_opening_loop: 37 check(s), 1 failure(s), 126 s

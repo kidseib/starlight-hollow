@@ -127,11 +127,12 @@ var prompt_target_range := 0.0
 const NAMED_PROMPT_COS := 0.8660254
 const NAMED_CHILD_FACING_COS := 0.5
 const NAMED_SMALL_GROUP := "named_small_scenery"
-## 491: third-person shot point. `aim_point` is where the camera forward ray
-## through the screen centre lands (a target, a blocking surface, or the range
-## end); `aim_hit_valid` says the ray hit something, `aim_blocked` says a
-## non-target surface stopped it before the child's look point, and `aim_locked`
-## is the clear reticle state (a target is under the dot and nothing blocks it).
+## 491 / 647c: third-person shot point. `aim_point` is where the shot ray from
+## the child's head lands, aimed at the point the reticle is on (a target, a
+## blocking surface, or the range end); `aim_hit_valid` says the ray hit
+## something, `aim_blocked` says a non-target surface stopped it before the look
+## point 16 m out, and `aim_locked` is the clear reticle state (a target is
+## under the dot and nothing blocks it).
 var aim_point := Vector3.ZERO
 var aim_hit_valid := false
 var aim_blocked := false
@@ -380,8 +381,8 @@ func _ready() -> void:
 		# is written over the right arm. Manual mode keeps the animation from
 		# overwriting that arm pose later in the frame.
 		body_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	# 491: the third-person aim ray starts at the camera and must never hit the
-	# child's own walking capsule on its way through the screen centre.
+	# 491 / 647c: the third-person aim ray starts at the child's head and must
+	# never hit the child's own walking capsule.
 	aim.add_exception(self)
 	_build_held_blaster()
 	_build_sail()
@@ -1209,16 +1210,33 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_chase_camera(delta)
 	if third_person:
-		# 491: the shot travels along the chase camera's forward ray through the
-		# middle of the screen. The ray starts at the camera, so a near wall on
-		# the camera line is hit at the point the camera ray meets it, and its
-		# length keeps AIM_REACH of reach past the head as the old head ray did.
-		var cam_fwd := -camera.global_basis.z
+		# 647c: the third-person shot ray starts at the child's head, not at the
+		# chase camera. A ray from the camera picked up zap targets between the
+		# camera and the child (a FunPass orb behind her back) as the target, and
+		# it switched the near-miss help off for the target she aims at. The ray
+		# goes from her head to the point the reticle is on (the camera centre
+		# ray, same mask and reach as before), so the reticle still reports what
+		# the player sees; a centre-ray hit behind her head is no target at all.
 		var head_now := global_position + Vector3(0, 1.45, 0)
+		var cam_fwd := -camera.global_basis.z
 		var past_head := maxf((head_now - camera.global_position).dot(cam_fwd), 0.0) + AIM_PAST_HEAD
-		aim.global_position = camera.global_position
-		aim.global_basis = camera.global_basis
-		aim.target_position = Vector3(0, 0, -(past_head + AIM_REACH))
+		var reticle_end := camera.global_position + cam_fwd * (past_head + AIM_REACH)
+		var aim_at_point := head_now + cam_fwd * reticle_end.distance_to(head_now)
+		var aimed_at_hit := false
+		var cam_hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(camera.global_position, reticle_end, aim.collision_mask, [get_rid()]))
+		if not cam_hit.is_empty():
+			var hit_pos: Vector3 = cam_hit.position
+			if (hit_pos - head_now).dot(_look_dir()) > 0.0:
+				aim_at_point = hit_pos
+				aimed_at_hit = true
+		var shot := aim_at_point - head_now
+		# A hit point sits on the surface: the ray runs 0.15 m past it so the
+		# same surface is crossed and reported from this angle too.
+		var shot_len := maxf(shot.length() + (0.15 if aimed_at_hit else 0.0), 0.01)
+		aim.global_position = head_now
+		aim.global_basis = Basis.looking_at(shot / shot_len, Vector3.UP)
+		aim.target_position = Vector3(0, 0, -shot_len)
 	else:
 		aim.position = Vector3.ZERO
 		aim.rotation = Vector3.ZERO
@@ -1229,9 +1247,10 @@ func _physics_process(delta: float) -> void:
 	aim_point = aim.get_collision_point() if aim_hit_valid else aim.to_global(aim.target_position)
 	aim_blocked = false
 	if third_person and aim_hit_valid and target == null:
-		var cam_fwd_now := -camera.global_basis.z
-		var focus_along := (aim_focus_point - camera.global_position).dot(cam_fwd_now)
-		var hit_along := camera.global_position.distance_to(aim_point)
+		var look_now := _look_dir()
+		var head_at := global_position + Vector3(0, 1.45, 0)
+		var focus_along := (aim_focus_point - head_at).dot(look_now)
+		var hit_along := (aim_point - head_at).dot(look_now)
 		if hit_along < focus_along - 0.05:
 			aim_blocked = true
 	# 553: when the pill names the click ("Click  plant the Star Seed"), the aim

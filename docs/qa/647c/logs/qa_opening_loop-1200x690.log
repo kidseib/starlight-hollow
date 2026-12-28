@@ -1,0 +1,358 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.75 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=5
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=415
+CACHE221 miss zone=meadow mem_mb=184.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+CONTROL_WAIT: active=false cinematic=true playing=true
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=8
+PERF warm unhidden=47 of 1410 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=32.3 draws=68 prims=554750 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=23.0 draws=148 prims=566785 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=59
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=342
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=8.0
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=125
+PERF warm previews=78
+PERF warmup total=640
+PERF control total=2204 veil=640 started=10069
+PASS: A cold boot hands real control to the explorer without a forced-active fallback
+PASS: Solving a lesson does not end the opening's quiet rule
+PASS: A saved star wick reloads as carried and still unlit
+PASS: No worksheet instruction is visible at spawn (caption='The way north is shut. The first lantern is past the market.' prompt='')
+DESTINATION_SPAWN: visible=true screen=(336,76) rect=true frustum=true behind=false occluded=false
+FUN_MARK route_t=-1.0 zone=meadow#290816268043 n=0 seen=0 total=0
+TURN_INJECTION current=0.000 want=0.485 mouse=2
+LOOK_GAIN per_px=0.005184 source=measured window_scale=1.0417 sensitivity=2.00
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=secret-meadow-teacup playing=story-open-four why=non_story_cuts_story
+TURN_INJECTION current=0.485 want=1.145 mouse=2
+TURN_INJECTION current=1.145 want=1.422 mouse=2
+LEAFWHISK at=(-5.0, -1.0, 16.0) tangles=3 nearest=5.65 plan=5.23 range=5.80
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=story-open-five
+LEAFWHISK after rescue=true tangles=0
+PASS: The Leafwhisk is put away when the rescue ends
+PITCH_INJECTION current=0.000 want=-0.247 mouse=2
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.1 status=0.3
+SPEECH388 park clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.1 status=0.3
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-one-21bd69ea
+PITCH_INJECTION current=-0.247 want=1.133 mouse=2
+SPEECH388 drop clip=opening-two-8bf026f4 playing=opening-one-21bd69ea why=story_waits
+PERF opening_found total=2.3 tree=0.1 nav=0.0 line=1.5 status=0.7
+SPEECH388 drop clip=opening-three-addf58c5 playing=opening-one-21bd69ea why=story_waits
+PERF opening_complete total=2.0 tree=0.0 cheer=0.2 line=0.8 visibility=0.9 bloom=0.0
+SPEECH388 park clip=opening-three-addf58c5 playing=opening-one-21bd69ea
+SPEECH388 park clip=opening-grove-c5a4a514 playing=opening-one-21bd69ea
+PASS: Three sunbeams open the first gate on the measure
+FUN_MARK route_t=16.0 zone=meadow#290816268043 n=5 seen=0 total=0
+ROUTE_WANT awake from=(-31.0, 10.0, -17.0) to=(-35.0, 3.0, -19.0)
+ROUTE_RUN complete runs=1 at=(-25.0, -1.0, -13.0)
+TRAVEL_VEIL up zone=grove
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=310.2
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=42
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=340
+StaticGeometryBatch: @Node3D@3472 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3569 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3574 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3579 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3584 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3659 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3660 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3670 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3735 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3738 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3750 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3776 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3777 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3822 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=345.8
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+VEIL226 done zone=grove batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+TRAVEL_VEIL down zone=grove frames=7
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+DESTINATION_ONE-THIRD_GROVE: visible=true screen=(343,87) rect=true frustum=true behind=false occluded=false
+FUN_MARK route_t=25.8 zone=grove#823056671198 n=0 seen=0 total=5
+SPEECH388 park clip=story-grove-arrive playing=opening-lantern-grove
+ROUTE_WANT landed at=(-35.0, 3.0, -19.0)
+GROVE_ANSWER reached at=(-1.0, 0.0, 27.0)
+SPEECH388 drop clip=opening-lantern-wick-near playing=story-grove-arrive why=non_story_cuts_story
+SPEECH388 park clip=opening-lantern-wick-take playing=story-grove-arrive
+PASS: A carried wick stays visible when the island refreshes
+FUN_MARK route_t=31.4 zone=grove#823056671198 n=2 seen=0 total=5
+ROUTE_RUN reset
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,story
+CACHE227 field zone=meadow key=collected before={} after={"grove:20":true,"meadow:9":true}
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true}
+CACHE227 field zone=meadow key=story before={} after={"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=371.5
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=352
+CACHE221 miss zone=meadow mem_mb=379.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FUN_MARK route_t=37.7 zone=meadow#1485521821239 n=0 seen=0 total=7
+TRAVEL_VEIL down zone=meadow frames=7
+FUN_MARK route_t=53.7 zone=meadow#1485521821239 n=2 seen=0 total=7
+ROUTE_RUN reset
+TRAVEL_VEIL up zone=words
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=373.8
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=2
+GROUP265 build=friends zone=words ms=6
+GROUP265 build=curios zone=words ms=28
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=334
+CACHE221 miss zone=words mem_mb=405.1
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_LIGHT zone=words ambient=0.160 warmth=0.85 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+VEIL226 done zone=words batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@4972 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@4972 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1404 from=(16.0,-30.3)
+SKY_WARM ms=296
+TRAVEL_VEIL down zone=words frames=7
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+DESTINATION_TWO-THIRDS_WORDS: visible=true screen=(344,88) rect=true frustum=true behind=false occluded=false
+FUN_MARK route_t=64.0 zone=words#1886497289636 n=0 seen=0 total=9
+SPEAK_COST len=0.00 voice=0.49 hud=0.20 ms
+PAYOFF_COST write=0.01 lit=0.11 audio=0.68 line=2.67 guide=0.02 ms
+PERF payoff total=4.5 write=0.0 lit=0.1 audio=0.7 line=2.7 guide=0.0 ring=1.0 rec1=2.60 rec2=0.07 handoff=0.00 parse=0.01 park_total=0.01 celebrate=0.51 effect=0.03 set_zone=0.03 cheer=0.11
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+PAYOFF_SAVE after_payoff_ms=33.4 write_ms=1.72
+LANTERN_AT_DEST: zone=words carrying=false lit=true payoff=true player=(-33.88623, -0.313232, -25.37963) dest=(-38.0, 34.0, -38.0) active=true
+OPENING_LOOP_SIM seconds=65.4 wall=74.2 gap=8.8
+FUN_MARK route_t=74.2 zone=words#1886497289636 n=1 seen=0 total=9
+FRAME_SLOW ms=23.32 process=15.98 draws=107 setup_cpu=0.50 game_clock=71.55 samples=614 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_NEW_MATERIALS count=3 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2152 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternPlinth/@MeshInstance3D@2182 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternPlinth/@MeshInstance3D@2183 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/StarlightLantern/StarlightLanternPlinth/@MeshInstance3D@2183
+PITCH_INJECTION current=0.000 want=1.187 mouse=2
+FRAME_SLOW ms=22.39 process=15.98 draws=106 setup_cpu=0.56 game_clock=71.57 samples=615 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_NEW_MATERIALS count=10 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2126 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2141 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2167 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2171 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2172 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2173 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2174 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2175 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2176 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2177 mat=
+FRAME_NEW_MESHES count=7 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2171, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2172, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2173, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2174, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2175, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2176, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2177
+PAYOFF_FRAME max=23.32 over_budget=2 over=[23.3, 22.4] samples=631
+FRAME_SLOW ms=27.02 process=17.72 draws=126 setup_cpu=0.37 game_clock=71.86 samples=632 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_SLOW ms=304.42 process=17.72 draws=124 setup_cpu=0.31 game_clock=72.51 samples=664 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+ROUTE_RUN reset
+HANDOFF caption='I wonder who lit the other return lanterns. Let's go find them.' voice=opening-lantern-next.ogg playing=true queue=0
+PASS: At payoff +5 s Honey names the next want in words
+PASS: At payoff +5 s the next-want caption is on screen
+PASS: At payoff +5 s both next-want points are on the player camera (2/2)
+PASS: The disk checkpoint, not only memory, contains the lit lantern
+PASS: The disk checkpoint keeps the collected star wick
+FRAME_SLOW ms=283.44 process=15.70 draws=124 setup_cpu=0.33 game_clock=78.18 samples=996 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4643/words-animals/@MeshInstance3D@4891 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4643/words-animals/@MeshInstance3D@4891
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,story
+CACHE227 field zone=meadow key=collected before={"grove:20":true,"meadow:9":true} after={"grove:20":true,"meadow:10":true,"meadow:16":true,"meadow:6":true,"meadow:9":true,"words:17":true,"words:8":true}
+CACHE227 field zone=meadow key=discoveries before={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true} after={"meadow-crate-bell":true,"meadow-starling":true,"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true}
+CACHE227 field zone=meadow key=story before={"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true} after={"mossy-home":true,"opening-lantern-ask":true,"star-lantern-lit":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true,"story-words-arrive":true}
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=440.7
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=358
+CACHE221 miss zone=meadow mem_mb=447.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FRAME_SLOW ms=857.51 process=15.61 draws=101 setup_cpu=0.25 game_clock=89.60 samples=1970 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=313 /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@9 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@10 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@11 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@15 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@18 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@24 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@33 mat=, /root/SunbeamMeadow/MossySpot/ContactShadow mat=, /root/SunbeamMeadow/@Node3D@78/Ground mat=, /root/SunbeamMeadow/@Node3D@78/@MeshInstance3D@80 mat=, /root/SunbeamMeadow/@Node3D@78/Root Scene/RootNode/Lilypad mat=Green, /root/SunbeamMeadow/@Node3D@78/@Node3D@85/RootNode/Plant_4 mat=Green
+FRAME_NEW_MESHES count=657 /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@9, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@10, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@11, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@12, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@13, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@14, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@15, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@18, /root/SunbeamMeadow/ShapeStation/@Node3D@19/@MeshInstance3D@20, /root/SunbeamMeadow/ShapeStation/@Node3D@19/@MeshInstance3D@21, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@22, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@23
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+FRAME_SLOW ms=212.64 process=15.61 draws=807 setup_cpu=0.05 game_clock=89.73 samples=1971 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=24 /root/SunbeamMeadow/@Node3D@78/@Node3D@814/RootNode/WoodLog_Moss mat=Wood, /root/SunbeamMeadow/@Node3D@78/@Node3D@819/RootNode/Bush_1 mat=Green, /root/SunbeamMeadow/@Node3D@78/@Node3D@842/StaticBatch4 mat=, /root/SunbeamMeadow/@Node3D@78/@Node3D@842/StaticBatch5 mat=, /root/SunbeamMeadow/@Node3D@78/MarketFoundDrop/Body/Find/@MeshInstance3D@2226 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/ContactShadow mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/@MeshInstance3D@6161 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch0 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch1 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch2 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch3 mat=, /root/SunbeamMeadow/@Node3D@6135/meadow-color/StaticBatch4 mat=
+FRAME_NEW_MESHES count=62 /root/SunbeamMeadow/@Node3D@78/@Node3D@159/RootNode/CommonTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@165/RootNode/BirchTree_3, /root/SunbeamMeadow/@Node3D@78/@Node3D@216/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@219/RootNode/CommonTree_2, /root/SunbeamMeadow/@Node3D@78/@Node3D@261/RootNode/Willow_2, /root/SunbeamMeadow/@Node3D@78/@Node3D@279/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@282/RootNode/Willow_3, /root/SunbeamMeadow/@Node3D@78/@Node3D@814/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@815/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@816/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@817/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@818/RootNode/WoodLog_Moss
+FRAME_SLOW ms=201.84 process=855.50 draws=706 setup_cpu=0.67 game_clock=89.87 samples=1972 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=189.61 process=855.50 draws=688 setup_cpu=0.53 game_clock=90.01 samples=1973 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=173.41 process=855.50 draws=674 setup_cpu=0.52 game_clock=90.14 samples=1974 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+TRAVEL_VEIL down zone=meadow frames=7
+FRAME_SLOW ms=163.21 process=189.67 draws=643 setup_cpu=0.48 game_clock=90.66 samples=1991 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+ROUTE_RUN reset
+PASS: The measure walks to the little lantern
+PASS: Approaching the little lantern triggers the second ask
+PASS: The second ask is visible in words on screen (caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.' expect='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.')
+FRAME_SLOW ms=22.56 process=15.70 draws=233 setup_cpu=0.68 game_clock=94.78 samples=2237 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=270.54 process=15.70 draws=233 setup_cpu=0.51 game_clock=95.43 samples=2269 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+PASS: Standing at the lantern escalates to a hint without a second action
+PASS: The hint escalates rather than repeating the ask (caption='Point at the little lantern and hold E. Keep your hand there until it catches.' expect='Point at the little lantern and hold E. Keep your hand there until it catches.')
+PASS: The hint wording follows the device (pad='Point at the little lantern and hold X. Keep your hand there until it catches.' touch='Point at the little lantern and hold ✦. Keep your hand there until it catches.' keyboard='Point at the little lantern and hold E. Keep your hand there until it catches.' on screen='Point at the little lantern and hold E. Keep your hand there until it catches.')
+FRAME_SLOW ms=22.84 process=15.98 draws=233 setup_cpu=0.36 game_clock=105.25 samples=2858 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+FRAME_SLOW ms=265.65 process=15.98 draws=228 setup_cpu=0.38 game_clock=105.92 samples=2890 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+ROUTE_RUN reset
+SPEECH388 drop clip=meadow-return-lit playing=meadow-return-hint why=owed_prompt
+CHAPTER2_SAVE after_payoff_ms=33.2 write_ms=2.32
+SPEECH388 drop clip=honey-that-sun-clock-has-one-job-and-i-bb9a2c3c2f4c playing=meadow-return-hint why=owed_prompt
+PASS: A real hold pays off the second ask
+PASS: The payoff lights the first sleeping return lantern in the sky
+PASS: The second payoff wakes exactly one of the sleeping return lanterns (awake 1 of 2)
+PASS: The second payoff is written to its own story flag
+PASS: The second payoff reaches the disk checkpoint
+PASS: A reload keeps the second payoff instead of losing it
+PASS: A lit chapter 2 lantern has no live zap target, so it cannot pay twice
+PASS: The cold-start route reaches the payoff inside twelve minutes (74.2 s)
+PASS: The destination is projected on screen at spawn
+PASS: The destination is projected on screen at the first third
+PASS: The destination is projected on screen at the second third
+PASS: The permanent payoff is saved on the star-lantern-lit flag
+PASS: The route contains real interactions (15)
+OPENING_LOOP: seconds=74.2 fun=10 story=5 interactions=15 per_minute=12.1 destination={"one-third Grove":true,"spawn":true,"two-thirds Words":true}
+CHAPTER2: seconds=112.0 ask=true ask_visible=true hint=true hint_visible=true payoff=true
+PASS: The route makes no teleport-sized movement (max step 0.11 m, 0 fall rescues)
+PASS: The route never forces the explorer active (inactive frames 0)
+OPENING_LOOP_ROUTE: spawn=0% grove=33% words=66% payoff=100% teleports=0 forced_control=0 max_step=0.11
+QA_TURN_INJECTIONS=38 PITCH_INJECTIONS=5 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=343.1
+QA qa_opening_loop: 37 check(s), 1 failure(s), 126 s
