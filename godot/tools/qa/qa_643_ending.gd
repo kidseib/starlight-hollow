@@ -94,8 +94,14 @@ func _scenario() -> void:
 	game._cancel_narration("probe")
 	for zone_id in ["grove", "falls", "peaks", "words", "cove"]:
 		save.story["lantern-" + zone_id] = true
+	# Also arm the five-Starberry key scene (stars without `ended`), so the
+	# ending's guard is tested: a save owed Honey's confession at the tree must
+	# not start it on top of the ending's lines.
+	for zone_id in catalog.star_order:
+		save.stars[zone_id] = true
 	save.write()
 	_check(save.story_lantern_count() == 6, "six lit lantern flags count six (%d)" % save.story_lantern_count())
+	_check(FinaleRules.armed(save.stars, catalog.star_order, save.ended), "the five-Starberry key scene is armed on this save")
 	game._travel("hollow")
 	await _frames(6)
 	_check(game.island.id == "hollow", "the child arrives in the Hollow (zone=%s)" % game.island.id)
@@ -152,6 +158,7 @@ func _scenario() -> void:
 	var amb_after := 0.0
 	var tree_light_after := 0.0
 	var star_visible := false
+	var finale_stage_at_star := -1
 	var hum_playing_after := true
 	var hum_db_after := 0.0
 	var moss_ms := 0
@@ -209,6 +216,7 @@ func _scenario() -> void:
 				star_visible = is_instance_valid(game.tree_top_star) and game.tree_top_star.visible
 				hum_playing_after = game.sound.eater.playing
 				hum_db_after = game.sound.eater.volume_db
+				finale_stage_at_star = game.star_finale.stage if is_instance_valid(game.star_finale) else -1
 			if cap == MOSS_LINE and moss_ms == 0:
 				moss_ms = now
 			if cap == BOAT_ONE and boat1_ms == 0:
@@ -229,6 +237,7 @@ func _scenario() -> void:
 	_check(amb_after > normal_ambient + 1e-6, "ambient lifts further than a normal 7-lantern relight (%.3f vs %.3f, ending %.3f)" % [amb_after, normal_ambient, ending_ambient])
 	_check(absf(fog_after - ending_fog) < 2e-6 and absf(amb_after - ending_ambient) < 2e-3, "the measured night is the ending pull-back (fog %.6f, ambient %.3f)" % [fog_after, amb_after])
 	_check(not hum_playing_after and hum_db_after <= -80.0, "the Eater's hum stops (playing=%s, %.1f dB; was %.1f dB over the dark Hollow)" % [str(hum_playing_after), hum_db_after, hum_before])
+	_check(finale_stage_at_star <= 1, "the armed key scene stays quiet while the ending owns the tree (stage %d: armed, not talking)" % finale_stage_at_star)
 
 	var i_moss: int = captions_end.find(MOSS_LINE)
 	var i_one: int = captions_end.find(BOAT_ONE)
@@ -281,6 +290,7 @@ func _scenario() -> void:
 	_check(not game.hud.start_card.visible and game.explorer.active, "Play on the finished save returns to play")
 	await _seconds(3.5)
 	_check(game.story_ending_plays == 1 and not game.story_ending_active and not game.hud.ending_card_open(), "the ending does not play again on the same save (plays=%d)" % game.story_ending_plays)
+	_check(is_instance_valid(game.star_finale) and game.star_finale.stage >= 2, "after the ending the armed key scene is free to start (stage %d)" % (game.star_finale.stage if is_instance_valid(game.star_finale) else -1))
 	game._on_relit_beat("hollow", Vector3.ZERO, [], false)
 	await _frames(6)
 	_check(game.story_ending_plays == 1 and not game.story_ending_active, "a second relit beat cannot start the ending again (plays=%d)" % game.story_ending_plays)

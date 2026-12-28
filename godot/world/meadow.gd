@@ -2260,21 +2260,25 @@ func _physics_process(delta: float) -> void:
 			opening_step = -1
 			hud.practice_step = -1
 			station.approach()
+		# 643: an old save (or an ending that was cut off) that already has every
+		# zone lantern lit still gets the ending the next time the meadow is under
+		# the child. The save flag stops a second start. This comes before the
+		# star finale so the ending owns the tree while it runs: a save with the
+		# five-Starberry key scene already armed must not start Honey's confession
+		# on top of the ending's lines. After the ending (and the title) Play
+		# resumes with the key scene still free to start as it always could.
+		if not story_ending_active and not progress.story_ending_done() and _story_lanterns_all_lit():
+			_begin_story_ending("meadow")
 		# The tree's last scene belongs to Honey and the key, not to walking into
 		# a trigger. The fallback keeps an old save (or a beat that failed to
 		# build) from ever stranding a child at the finish.
-		if island.id == "meadow" and FinaleRules.armed(progress.stars, catalog.star_order, progress.ended):
+		if island.id == "meadow" and not story_ending_active and FinaleRules.armed(progress.stars, catalog.star_order, progress.ended):
 			if is_instance_valid(star_finale):
 				star_finale.honey = island.honey if is_instance_valid(island) else null
 				star_finale.player = explorer
 				star_finale.approach(explorer.global_position, explorer.reduced_motion)
 			elif explorer.position.distance_to(Vector3(MeadowWorld.STAR_TREE_X, 0, MeadowWorld.STAR_TREE_Z)) < 8.0:
 				_wake_star_tree()
-		# 643: an old save (or an ending that was cut off) that already has every
-		# zone lantern lit still gets the ending the next time the meadow is under
-		# the child. The save flag stops a second start.
-		if not story_ending_active and not progress.story_ending_done() and _story_lanterns_all_lit():
-			_begin_story_ending("meadow")
 
 
 	_qa_phys_report(qa_phys_t0)

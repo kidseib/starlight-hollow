@@ -17,7 +17,7 @@ and the lantern-count night and hum in `IslandHour` and `AdventureSound`).
 | file | change |
 | --- | --- |
 | `godot/world/adventure/adventure_save.gd` | story whitelist gains `story-ending`; new `story_ending_done()` reads `story["story-ending"]`. No save-shape change: an older save loads with the key absent (= not finished) and a fresh save starts without it. |
-| `godot/world/meadow.gd` | the ending: trigger in `_on_relit_beat` when `story_lantern_count() >= 7` (the existing `lantern-<zone>` flags, all seven `ZONE_LANTERNS`) and not finished; the same check on a meadow frame (so an old save with all seven lit still gets it); `_begin_story_ending` writes `story-ending` before the first shot and defers `_run_story_ending`; `_place_at_story_tree` puts the child at `STAR_TREE_STAND` (-8, 0, 2.0 = 7.0 m south of the tree axis at (-8, -5)), facing it; `_light_story_tree` lights `tree_top_star` and `tree_light` (5.2), re-applies the hour with the ending pull-back, calls `sound.stop_eater()` and plays the existing `restore` effect; `_update_tree` keeps the star lit for a finished save; `_travel(id, no_leave)` lets the ending skip the leaving line; `_return_to_title_from_ending` puts the real title card back (heading "Starlight Hollow", button "Play", `entered = false`, child inactive). |
+| `godot/world/meadow.gd` | the ending: trigger in `_on_relit_beat` when `story_lantern_count() >= 7` (the existing `lantern-<zone>` flags, all seven `ZONE_LANTERNS`) and not finished; the same check on a meadow frame before the star finale (so an old save with all seven lit still gets it, and the ending owns the tree while it runs: an armed five-Starberry key scene stays at stage 1 at the tree and is free to start again after Play); `_begin_story_ending` writes `story-ending` before the first shot and defers `_run_story_ending`; `_place_at_story_tree` puts the child at `STAR_TREE_STAND` (-8, 0, 2.0 = 7.0 m south of the tree axis at (-8, -5)), facing it; `_light_story_tree` lights `tree_top_star` and `tree_light` (5.2), re-applies the hour with the ending pull-back, calls `sound.stop_eater()` and plays the existing `restore` effect; `_update_tree` keeps the star lit for a finished save; `_travel(id, no_leave)` lets the ending skip the leaving line; `_return_to_title_from_ending` puts the real title card back (heading "Starlight Hollow", button "Play", `entered = false`, child inactive). |
 | `godot/world/island_hour.gd` | `apply_hour` adds the ending pull-back only when `checkpoint.story_ending_done()`: `fog_far = max(0.42, fog_far - 0.12)` and `ambient_lift += 0.10`. With seven lanterns lit that is 0.46 vs 0.58 fog and 1.38 vs 1.28 ambient (fog -20.7%, ambient +7.8% over the relight arithmetic). `STORY_NIGHT` prints the same line as before, with ` ending=1` appended only when the boost applies. |
 | `godot/world/adventure/adventure_sound.gd` | `stop_eater()`: stops the Eater player at -80 dB (`EATER_LIT_DB`) and sets `eater_stopped`; `set_eater` and `tick` do not restart or ramp it while stopped. A finished save calls it at boot, so the hum never starts on a reload either. |
 | `godot/ui/hud.gd` | `show_ending_card(seconds)` / `close_ending_card()` / `ending_card_open()` and signal `ending_card_closed`: the closing card ("Starlight Hollow", "Every lantern is lit. The night is soft now.", "You brought the light home. Come back any time.", button "Back to the title"). It closes on the button, cancel/pause/accept, or by itself after 6 s. It is in `modal_open()`, `hide_menu()`, `_dismiss_panel`, `_unhandled_input` and `_pause`. |
@@ -33,35 +33,35 @@ Trigger: the last zone lantern's `relit_beat` (its `lantern-<zone>` flag makes
 `story_lantern_count()` 7). The hollow's own line (`moss-light-hollow`, "The
 Hollow is lit. Listen. The wind has a hum in it.") plays first and finishes.
 
-| shot | what happens | measured (probe2, windowed) |
+| shot | what happens | measured (probe3, windowed) |
 | --- | --- | --- |
-| home | travel veil up, `_travel("meadow", true)`, child placed on the Star Tree lawn, veil down | start -> at tree **6.23 s** (game marks; probe 4.54 s from start to meadow arrival) |
-| star | star lights (`tree_top_star.visible` true, `tree_light` 5.20), `apply_hour` with the ending boost, `sound.stop_eater()`, `restore` effect | tree -> star **1.71 s** (probe) |
+| home | travel veil up, `_travel("meadow", true)`, child placed on the Star Tree lawn, veil down | start -> at tree **6.18 s** (game marks; probe 4.49 s from start to meadow arrival) |
+| star | star lights (`tree_top_star.visible` true, `tree_light` 5.20), `apply_hour` with the ending boost, `sound.stop_eater()`, `restore` effect | tree -> star **1.70 s** (probe) |
 | Moss | `moss-ending`: "I came. You kept a light on for me." through `_record` -> `_speak` -> `hud.say` | star -> line **0.82 s**; clip 2.545 s |
-| Paper Boat 1 | `boat-ending-one`: "I am free! The dark has let me go." | line -> line **2.95 s**; clip 3.452 s |
+| Paper Boat 1 | `boat-ending-one`: "I am free! The dark has let me go." | line -> line **2.98 s**; clip 3.452 s |
 | Paper Boat 2 | `boat-ending-two`: "I will sail home across the stars. Thank you!" | line -> line **3.90 s**; clip 3.612 s |
 | closing card | `hud.show_ending_card(6.0)` | line -> card **3.60 s**; card up 6.01 s (auto-close) |
 | title | `hud.show_menu(false)`, `explorer.set_active(false)`, `entered = false` | card -> title **6.01 s** |
 
-Measured probe2 run: **total 23.54 s** from the lantern payment to the title
+Measured probe3 run: **total 23.52 s** from the lantern payment to the title
 (under 60 s), every shot under 8 s (largest game-mark shot: start -> tree
-6.23 s; largest probe shot: card -> title 6.01 s). `END643` marks in
+6.18 s; largest probe shot: card -> title 6.01 s). `END643` marks in
 `docs/qa/643/logs/qa_643_ending.log`:
 
 ```
 END643 start plays=1 source=relit lit=7 zone=hollow
 END643 mark=start at=0.01 ... zone=hollow ... active=true
-END643 mark=tree at=6.24 shot=6.23 ... zone=meadow ... active=true
+END643 mark=tree at=6.18 shot=6.18 ... zone=meadow ... active=true
 END643 star fog=0.000306 ambient=0.759 tree_light=5.20 star_visible=true hum_playing=false hum_db=-80.0 ending=true
-END643 mark=star at=6.25 shot=0.01 ... star=true hum_stopped=true card=false active=true
-END643 mark=moss_line at=7.06 shot=0.82 ... active=true
-END643 mark=boat_one at=10.01 shot=2.95 ... active=true
-END643 mark=boat_two at=13.91 shot=3.90 ... active=true
-END643 mark=card at=17.52 shot=3.60 ... card=true active=false
+END643 mark=star at=6.19 shot=0.01 ... star=true hum_stopped=true card=false active=true
+END643 mark=moss_line at=7.01 shot=0.82 ... active=true
+END643 mark=boat_one at=9.99 shot=2.98 ... active=true
+END643 mark=boat_two at=13.89 shot=3.90 ... active=true
+END643 mark=card at=17.50 shot=3.61 ... card=true active=false
 END643 card text=✦   Starlight Hollow   ✦ | Every lantern is lit. The night is soft now. | You brought the light home. Come back any time. | Back to the title
 END643 title_restored title=true play=Play active=false ended=true
-END643 mark=title at=23.52 shot=6.01 ... card=false active=false
-END643 times total=23.54 s shots={ "last_line_to_start": 0.014, "start_to_tree": 4.538, "tree_to_star": 1.709, "star_to_moss": 0.821, "moss_to_boat1": 2.948, "boat1_to_boat2": 3.902, "boat2_to_card": 3.602, "card_to_title": 6.009 }
+END643 mark=title at=23.51 shot=6.01 ... card=false active=false
+END643 times total=23.52 s shots={ "last_line_to_start": 0.014, "start_to_tree": 4.489, "tree_to_star": 1.702, "star_to_moss": 0.822, "moss_to_boat1": 2.983, "boat1_to_boat2": 3.903, "boat2_to_card": 3.603, "card_to_title": 6.008 }
 ```
 
 No line opens a box: the child stays active (`explorer.active` true) and
@@ -72,14 +72,16 @@ closing card, after the last line. All captions go through `hud.say` (which
 calls `_device_words`); the three lines and the card contain no "Press E" or
 "Press Q" in keyboard, pad or touch wording.
 
-## 3. What was measured (new probe `qa_643_ending`, windowed 1280x720, 66 checks, 0 failures)
+## 3. What was measured (new probe `qa_643_ending`, windowed 1280x720, 69 checks, 0 failures)
 
-Command: `qa.ps1 -Scenario tools/qa/qa_643_ending.gd -Out build/qa/643/probe2`
-(project mode, D3D12, `forward_plus`, 74 s). Log:
-`docs/qa/643/logs/qa_643_ending.log`. First run `probe1` was 64/2: two probe
-checks were wrong (the deferred start is synchronous to `_pay()`; the probe
-read the closing card's own modal as a modal during the lines); both were
-probe logic and were fixed, no game assertion was weakened.
+Command: `qa.ps1 -Scenario tools/qa/qa_643_ending.gd -Out build/qa/643/probe3`
+(project mode, D3D12, `forward_plus`, 72 s). Log:
+`docs/qa/643/logs/qa_643_ending.log`. Run history: `probe1` 64/2 (two probe
+checks were wrong: the start is synchronous to `_pay()` by design and the
+travel is deferred; the probe read the closing card's own modal as a modal
+during the lines), `probe2` 66/0, then the armed key-scene guard was added to
+`meadow.gd` and three checks were added, `probe3` 69/0. No game assertion was
+weakened; the declared reds were not touched.
 
 - **Old save loads:** a literal old-shape save (version 1, no `story-ending`
   key, one `lantern-meadow`, `lantern_ways: ["grove"]`) loads through
@@ -114,6 +116,11 @@ probe logic and were fixed, no game assertion was weakened.
   "Back to the title"; closes itself after 6 s; the title comes back
   (`start_card.visible` true, heading "Starlight Hollow", button "Play",
   `explorer.active` false, `entered` false, `story_ending_active` false).
+- **Armed key scene stays quiet:** the probe sets the five Starberries on the
+  save (`ended` false), so `FinaleRules.armed` is true when the Meadow is
+  rebuilt for the ending; at the star the key scene is at stage **1** (armed,
+  not talking); after the ending and Play it is at stage **2** (free to
+  start).
 - **Exactly once:** `story_ending_plays` **1** at the title; Play on the same
   save returns to play and after 3.5 s the ending did not restart; an extra
   `_on_relit_beat("hollow", ...)` call does not start it again; she walks
@@ -166,9 +173,11 @@ cast; its part of the ending is the hum stopping. Added to `docs/VOICE.md`
 - A quick-press dismissal of the closing card was not exercised; the probe
   lets the 6 s timer close it. Cancel/pause/accept routes are wired like the
   celebration book but not pressed here.
+- The armed key scene was proved with stars set on the save; a natural route
+  where Honey's confession starts right after the ending's Play was not walked.
 - The `ending643` suite entry is windowed at 1280x720; it was not run sealed
   in the 11.112 EXE (that build does not contain this piece).
 
 ## 6. Suites
 
-See §7 below (filled from the two full runs).
+(filled in §7 below from the two full runs of the suite after the fix commit)
