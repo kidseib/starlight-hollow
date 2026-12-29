@@ -1,0 +1,7 @@
+headless qa_third_person exit=0 sec=33 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+windowed qa_third_person exit=0 sec=43 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 39 s
+boot-headless exit=0 sec=30 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-windowed exit=0 sec=42 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/660-smoke/boot-w
+headless qa_492_hit_miss_guard exit=0 sec=8 stderr=133 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+windowed ending643 (qa_643_ending.gd, 1280x720) exit=0 sec=76 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 72 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/660/logs/smoke-ending643.log:END643 probe window=(1920, 1044) renderer=forward_plus data_root=user://qa-1798519234-5280

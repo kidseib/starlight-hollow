@@ -47,6 +47,10 @@ var carried_root: Node3D
 var plinth: Node3D
 var plinth_socket: MeshInstance3D
 var plinth_ring: MeshInstance3D
+## 660: two crossed upright gold hoops around the plinth heart, the warm accent
+## that makes the payoff plinth read as the goal from the walk in. Lit state only
+## (drawn at a thousandth of size before lit, like the payoff ring).
+var plinth_halo: Array[MeshInstance3D] = []
 
 var lit := false
 var carrying := false
@@ -424,15 +428,31 @@ func _build_plinth() -> void:
 	plinth.global_position = Vector3(DEST.x, y, DEST.y)
 	var stone := Scenery.material(Color("#8d806e"), 0.0)
 	var bronze := Scenery.material(Color("#9a7449"), 0.10)
-	var gold := Scenery.material(Color("#ffd36e"), 0.70)
+	# 660: the lit ring is solid amber-gold (the pylon's own gold family), not the
+	# old thin cream emission, so it reads as gold in the dusk light.
+	var gold := _solid_glow(Color("#ffc24d"), Color("#ff9a2e"), 1.15, 0.35)
 	Scenery.column(plinth, 2.65, 0.20, Vector3(0, 0.10, 0), stone, 20)
 	Scenery.ring(plinth, 2.05, 0.075, Vector3(0, 0.23, 0), bronze)
 	Scenery.column(plinth, 0.62, 0.34, Vector3(0, 0.35, 0), stone, 12)
 	plinth_socket = Scenery.orb(plinth, 0.34, Vector3(0, 0.60, 0), gold)
 	plinth_socket.scale = Vector3(1.0, 0.55, 1.0)
 	plinth_socket.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	plinth_ring = Scenery.ring(plinth, 0.78, 0.035, Vector3(0, 0.64, 0), gold)
+	# 660: the ring is wider (2.3 m across) and thicker (10 cm) than the 1.56 m /
+	# 3.5 cm line it replaces, and two crossed upright gold hoops stand around the
+	# heart like the sky lantern's own halo. Drawn at a thousandth of its size from
+	# the Words arrival so the mesh and pass are warm before the payoff frame.
+	plinth_ring = Scenery.ring(plinth, 1.15, 0.10, Vector3(0, 0.64, 0), gold)
 	plinth_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	plinth_halo.clear()
+	var hoop_a := Scenery.ring(plinth, 0.90, 0.09, Vector3(0, 1.05, 0), gold)
+	hoop_a.rotation.x = PI * 0.5
+	plinth_halo.append(hoop_a)
+	var hoop_b := Scenery.ring(plinth, 0.90, 0.09, Vector3(0, 1.05, 0), gold)
+	hoop_b.rotation.z = PI * 0.5
+	plinth_halo.append(hoop_b)
+	for hoop in plinth_halo:
+		hoop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hoop.scale = Vector3(0.001, 0.001, 0.001)
 	for i in 6:
 		var angle := TAU * float(i) / 6.0
 		Scenery.column(plinth, 0.06, 0.55, Vector3(cos(angle) * 1.70, 0.38, sin(angle) * 1.70), bronze, 6)
@@ -459,6 +479,9 @@ func _apply_lit() -> void:
 		plinth_socket.material_override = socket_lit_mat if lit else socket_dark_mat
 	if is_instance_valid(plinth_ring):
 		plinth_ring.visible = lit
+	for hoop in plinth_halo:
+		if is_instance_valid(hoop):
+			hoop.scale = Vector3.ONE if lit else Vector3(0.001, 0.001, 0.001)
 
 
 
