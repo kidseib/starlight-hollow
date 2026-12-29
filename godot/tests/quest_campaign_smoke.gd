@@ -281,7 +281,16 @@ func _use_ending(index: int) -> void:
     var target: ZapTarget = game.island.regional_ending.choices[index].target
     explorer.position = target.global_position + Vector3(0.2, -1.08, 3.05)
     await _frames(4)
-    await _zap(target.global_position)
+    # 671: gate attempt 2 on 56fe522 had one failure in six runs of this file:
+    # the first E press right after the teleport did nothing (the ray was on the
+    # target in 4/4 traced runs; the second press selected the ending). Press
+    # again, bounded, only while nothing is selected yet, as _zap(point, owner)
+    # already does for a collectible orb across the line. The replay call still
+    # presses once because its ending is already selected.
+    for attempt in 3:
+        await _zap(target.global_position)
+        if not game.island.regional_ending.selected.is_empty():
+            return
 
 
 func _pieces(quest: IslandQuest) -> void:
