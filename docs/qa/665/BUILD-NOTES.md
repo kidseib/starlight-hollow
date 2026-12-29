@@ -8,7 +8,8 @@ Desktop copy `C:\Users\error\Desktop\StarlightHollow-11.118-2026-12-28`, ally zi
 
 - Commit `1157c34cb1b9ce6d1fe79a93c619c84f33a9b79f` on `godot-development`, tree clean, pushed.
 - That commit is the 11.118 tree with the piece 666 fix on top (`1157c34`); the gate ran on
-  this exact commit in a fresh clone (`build/starlight-build-11.118`, `core.autocrlf=false`).
+  this exact commit in the clean build clone `build/starlight-build-11.118` (`core.autocrlf=false`),
+  reset from `e9a5f10` to `1157c34` before the run (`gate-clone.txt`).
 - Version string: `godot-alpha.11.118` (`godot/VERSION`, `godot/project.godot`, `e9a5f10`).
 
 ## What changed since 11.117
@@ -25,8 +26,11 @@ Desktop copy `C:\Users\error\Desktop\StarlightHollow-11.118-2026-12-28`, ally zi
 | 666 | `1157c34` | The second plinth hoop gets its own radius (0.90 -> 0.905) so it no longer shares one cached TorusMesh with the first hoop. Same crossed-hoop look; the unlit shrink (scale 0.001) now moves it in the `qa_458_flicker` same-place check (basis diff 0.02 bar) |
 | - | `e9a5f10` | Version bump to `godot-alpha.11.118` |
 
-Nothing else in the game changed: 11.118 = 11.117 + the rows above. No existing asset, probe,
-threshold, budget or timeout was changed. 652 (Cove jetty) was already in 11.117.
+Nothing else in the game changed: 11.118 = 11.117 + the rows above. No shipped asset,
+threshold, budget or timeout was changed. One probe changed: `godot/tools/qa/qa_opening_loop.gd`
+(57 changed lines: the 657/659 `WORDS_ARRIVAL` print trace, the caption-state watcher and one
+reworded check message). Logging only: no check added or removed, and the 22.2 ms payoff
+budget is the same. The 666 commit changed no probe. 652 (Cove jetty) was already in 11.117.
 
 Why the hoop fix: in 11.118's first full gate (at `e9a5f10`, recorded in
 `docs/qa/665-build-11.118.md`) `flicker` was 63 checks / 2 failures. `qa_458_flicker.gd`
@@ -38,7 +42,7 @@ state still differs by 1.414. Measured: `qa_458_flicker` 63 checks / 0 failures 
 
 ## Gate
 
-`docs/qa/665/scripts/gate-665.sh`, fresh clone at `1157c34`, 2026-12-29 09:03:56 - 09:53:18 UTC.
+`docs/qa/665/scripts/gate-665.sh`, clean clone `build/starlight-build-11.118` reset to `1157c34`, 2026-12-29 09:03:56 - 09:53:18 UTC.
 
 ```
 commit=1157c34cb1b9ce6d1fe79a93c619c84f33a9b79f
@@ -54,11 +58,15 @@ verdict=SUITE PASSED
 The entry list is the same `run_suite.sh` list as 11.117 (125 entries; 5158 pass lines,
 the same count as the 11.117 gate). Logs: `docs/qa/665/logs/gate-console.log`,
 `gate-summary.txt`, `gate-runner.log`, `gate-head.txt`, `gate-clone.txt`; per-entry logs in
-the clone `build/qa/665-gate/` (copied to `logs/suite-summary.txt` as `suite-summary.txt`).
+the clone `build/qa/665-gate/`; the summary is `logs/suite-summary.txt`. The 665 red-run flicker
+log is kept as `docs/qa/665/logs/gate-flicker-665-red.log`; the green `1157c34` log is
+`docs/qa/665/logs/gate-flicker.log`.
 
 ## Export and pack
 
-`bash docs/qa/665/scripts/export-665.sh` at 09:54:33 - 09:54:55 UTC (`export.log`):
+`bash docs/qa/665/scripts/export-665.sh` at 09:54:33 - 09:54:55 UTC (`export.log` holds `head`,
+`GATE OK` and `Built`; the `PACK OK` line is at `export-console.log:2284`, the full console
+transcript):
 
 ```
 head=1157c34cb1b9ce6d1fe79a93c619c84f33a9b79f
@@ -75,12 +83,14 @@ deleted and the export rewritten from the same commit, same gate stamps.)
 
 ## Packed proof (exported EXE, `--main-pack`, `docs/qa/665/scripts/packed-665.sh`)
 
-All runs: 1200x690 windowed unless noted, pack SHA-256 `54f06eb6...fc827`.
+All runs: 1200x690 windowed unless noted, pack SHA-256 `54f06eb6...fc827`. The logs of
+these 666 packed runs are kept in `docs/qa/665/logs/666-run/`; the top-level
+`words-*.log` and `payoff-*.log` hold the 668 quiet-host repeats.
 
 | Step | Run | Exit | Result |
 |---|---|---|---|
 | boots | headless (`--headless`) | 0 | `BUILD170_EXPORT ok=true checks=37 failures=0`, 27 s, stderr 0 B, version `godot-alpha.11.118` |
-| boots | window | 0 | `BUILD170_EXPORT ok=true checks=38 failures=0`, 47 s, stderr 0 B, 3 stills written |
+| boots | window | 0 | `BUILD170_EXPORT ok=true checks=38 failures=0`, 47 s, stderr 0 B, 9 stills written |
 | boots | gl-fallback (`--rendering-driver opengl3`) | 0 | `START294 summary tag=gl first_frame_ms=58926 enter_ms=59481 control_ms=66758 veil_ms=3483 frames=559`, 73 s, stderr 0 B |
 | words | qa_opening_loop 1200x690 run 1 (`STARLIGHT_QA_ARRIVAL_STALL_MS=4000 STARLIGHT_QA_STORY_TRACE=1`) | 1 | `QA qa_opening_loop: 37 check(s), 1 failure(s), 130 s`. The one failure: `FAIL: The lit payoff has no frame over budget (max 38.4 ms)`. Words arrival: `PASS: No worksheet instruction is visible at Words arrival` |
 | words | qa_opening_loop 1200x690 run 2 (same env) | 1 | `QA qa_opening_loop: 37 check(s), 1 failure(s), 136 s`. The one failure: the lit payoff frame budget (`max 38.5 ms`, 19 frames over). Words arrival PASS |
@@ -113,7 +123,7 @@ budget, and the frames sampled while the payoff is lit.
 | Run | Ring | Avg ms (all) | p95 ms | Worst ms | Over 22.2 ms (lit frames) | Lit samples | All samples |
 |---|---|---|---|---|---|---|---|
 | words run 1 (`qa_opening_loop`) | shown | - | - | 38.36 | 2 | - | 629 |
-| words run 2 (`qa_opening_loop`) | shown | - | - | 38.53 | 19 | - | 472 |
+| words run 2 (`qa_opening_loop`) | shown | - | - | 38.53 | 19 | - | 477 |
 | payoff on 1 | shown | 16.76 | 17.66 | 24.79 | 2 (of 53) | 53 | 630 |
 | payoff no-ring 1 | hidden | 22.21 | 32.73 | 34.63 | 17 (of 41) | 41 | 477 |
 | payoff on 2 | shown | 23.00 | 33.67 | 33.75 | 18 (of 39) | 39 | 472 |
@@ -122,20 +132,56 @@ budget, and the frames sampled while the payoff is lit.
 `PAYOFF_COST` (CPU cost of the payoff step, from words run 1): write 0.00, lit 0.05, audio
 0.39, line 19.24, guide 0.02 ms.
 
-Is the ~2.5 ms ring cost real? **Not proven.** Only one of the six runs was on a quiet host:
-payoff on 1, average 16.76 ms (at the 60 Hz cap across the window), p95 17.66, worst 24.79,
-with 2 of 53 lit frames over 22.2 ms. The three ring-off / repeat runs were slow across the
-whole window, not only at the payoff or only with the ring hidden: averages 22.21 - 28.61 ms
-over all samples, p95 32.73 - 34.67, 16 - 18 lit frames over, one 257.9 ms hitch. There is
-no clean ring-hidden run on this host to compare with the clean ring-shown run, so the pair
-does not isolate the ring. The clean ring-shown run's two over-budget frames (24.8, 22.9 ms)
-are consistent with a small added cost, but under the same host load the ring-off runs do not
-do better. The 660 observation (24.36 / 24.06 ms with ring vs 21.50 ms baseline) was not
-attributed either. Next step: run the `QA665_HIDE_RING=1` pair on an idle host. The lit
-payoff frame check fails in 6 of 6 packed runs here (it passed in the 11.117 gate, 5158
-pass lines, when the host was quiet).
+666 runs on 29 December: only payoff on 1 was on a quiet host (average 16.76 ms = the cap,
+p95 17.66, worst 24.79, 2 of 53 lit frames over). The three ring-off / repeat runs were slow
+across the whole window (averages 22.21 - 28.61 ms, p95 32.73 - 34.67, 16 - 18 lit frames
+over, one 257.9 ms hitch), so that day the pair did not isolate the ring.
 
-Truth for the ally: on a loaded host this build can miss 22.2 ms on a few payoff frames.
+**668 quiet-host result** (same EXE and pack hash, 10:38 - 11:15 UTC on 29 December). A run
+counts as quiet when the whole-window average and p95 are in line with the 666 quiet run
+(avg 16.76, p95 17.66); runs slow across the whole window were repeated.
+
+| Run (668) | Ring | Avg ms (all) | p95 ms | Worst ms | Over 22.2 ms (lit) | Lit samples | All samples |
+|---|---|---|---|---|---|---|---|
+| payoff on 1, try 1 | shown | 16.87 | 21.08 | 24.45 | 1 (24.4) | 53 | 630 |
+| payoff on 1, try 2 | shown | 16.88 | 19.18 | 24.03 | 2 (24.0, 23.6) | 53 | 629 |
+| payoff on, solo 1 | shown | 16.79 | 18.22 | 23.93 | 2 (23.9, 22.6) | 54 | 630 |
+| payoff on, solo 2 | shown | 16.94 | 20.81 | 24.62 | 2 (24.6, 23.6) | 53 | 629 |
+| payoff no-ring, solo 1 | hidden | 16.79 | 18.73 | 23.47 | 1 (23.5) | 54 | 630 |
+| payoff no-ring, solo 2 | hidden | 16.82 | 18.23 | 23.91 | 2 (23.9, 22.6) | 53 | 629 |
+| words run 1, try 1 | shown | - | - | 24.19 | 2 (24.0, 24.2) | - | 623 |
+| words run 1, try 2 | shown | - | - | 23.99 | 1 (24.0) | - | 630 |
+
+Repeated because they were slow across the whole window (not used for the answer): noring 1
+try 1 avg 22.92, noring 1 try 2 avg 23.24, on 2 try 1 avg 22.41, on 2 try 2 avg 22.72,
+noring 2 try 1 avg 22.90, noring 2 try 2 avg 22.17, words run 2 try 1 max 40.00 (20 over),
+words run 2 try 2 max 34.12 (17 over); all p95 31 - 35 ms. Quiet runs are logged in
+`docs/qa/665/logs/` (`payoff-on-solo.log` = solo 2, the solo logs of runs 1 and 2 of the
+other ring state, `payoff-on1.log`, the words logs) and in `668-try1/`, `668-try2/`,
+`668-solo/`; solo no-ring 1 is recorded in `packed-console.txt` (`worst=23.47 over=1
+lit_samples=54`).
+
+**Answer: 660's ring does not push the lit payoff frame over 22.2 ms by itself.** With the
+ring hidden the worst lit frame is 23.47 ms (1 of 54 over by 1.27 ms) and 23.91 ms (2 over);
+with the ring shown the quiet runs read 24.45 (1 over), 24.03 (2 over), 23.93 (2 over), 24.62
+(2 over) and 23.99 / 24.19 in the words probe (1 / 2 over). In the paired solo runs the ring
+costs 0.02 ms on the worst frame (23.93 shown vs 23.91 hidden); across all quiet runs it adds
+about 0 to 1.0 ms. The miss of 22.2 ms (by 1.3 - 2.4 ms) is there with the ring hidden too,
+so cutting the ring would not clear the check. No code was changed; the budget was not moved.
+Caveat: `QA665_HIDE_RING=1` hides every new 660 mesh (ground ring and both halo hoops) but
+keeps 660's brighter shared gold material on the socket, so the hidden run is not an exact
+pre-660 frame. 660's own before/after pair (21.50 ms baseline vs 24.36 / 24.06) suggested
+about 2.5 ms; the clean pair here does not repeat that size.
+
+The lit payoff frame check is not a gate entry: `qa_opening_loop.gd` is not in
+`godot/tools/qa/run_suite.sh` (125 entries) and no gate log contains it. Its record across
+builds (budget 22.2 ms, never moved): 11.115 packed 1200x690 21.35 ms / 0 over; 11.115 packed
+1280x720 24.17 ms / 1 over (red); 11.117 packed run 1 22.68 ms / 1 over (red), run 2 36.44 ms /
+19 over (red, host-slow across the window); 11.118 packed red in 6 of 6 runs, the quietest
+run 2 lit frames over (24.8, 22.9 ms).
+
+Truth for the ally: on a quiet host the lit payoff frame reaches about 23.9 - 24.6 ms (1 - 2
+frames over 22.2 ms), and 23.5 - 23.9 ms with the ring hidden; on a loaded host it is worse.
 The frame budget was not moved.
 
 ## Stills (`stills/`, also copied to `docs/qa/665/stills/`)
@@ -176,9 +222,16 @@ v1.0 (Apache-2.0, resampled 24 -> 48 kHz, Ogg Vorbis), Fredoka / Nunito (OFL 1.1
   verifies both, runs `diff -rq` and `seal_check.ps1`, then rebuilds
   `C:\Users\error\Desktop\StarlightHollow-ally-11.118.zip` from the Desktop folder.
 - The zip is rebuilt after the notes and record are inside the folder, so the final zip size and
-  SHA-256 are recorded where the script writes them: `logs/zip-console.txt`, `logs/zip-sha.txt`
-  (in the stamp and on Desktop), `logs/reseal-sha-stamp.log`, `logs/reseal-sha-desktop.log`,
-  `logs/reseal-diff.txt`, `logs/reseal-seal-check.log` under `docs/qa/665/logs/`.
+  SHA-256 are written by the script to `docs/qa/665/logs/zip-console.txt` and `zip-sha.txt` (the
+  folder does not carry them), with `reseal-sha-stamp.log`, `reseal-sha-desktop.log`,
+  `reseal-diff.txt`, `reseal-seal-check.log` in the same place.
+- 668 (after the 667 audit): notes, credits header, record and payoff result corrected; the
+  reseal ran again and copied `BUILD-NOTES.md`, `CREDITS.md`, `logs/build-11.118-record.md` and
+  `logs/668-notes-fix-record.md` into the stamp and Desktop folders, remade `SHA256SUMS` in
+  both (40 OK in each, `diff -rq` 0 lines, `seal_check.ps1` exit 0), and rebuilt the zip from
+  the corrected Desktop folder (44 entries). The EXE and every data file, licence and log are
+  byte-identical to the 666 seal; only the documents listed in `docs/qa/668-build-11.118-notes-fix.md`
+  changed. Final zip bytes and SHA-256: `docs/qa/665/logs/zip-console.txt`, `zip-sha.txt`.
 
 ## Proven / not proven
 
@@ -189,7 +242,11 @@ Proven on this tree (`1157c34`), on this machine:
   ending 69/0 to card and title; plinth lit/unlit 6/0; Words stall trace and hold 13/0.
 
 Not proven / open:
-- The lit payoff frame budget (22.2 ms) failed in all 6 packed runs today (host load; worst clean run 24.79 ms).
-- Ring cost (~2.5 ms): not isolated; no clean ring-hidden run.
+- The lit payoff frame budget (22.2 ms), a probe-only check (not a gate entry), is still missed on
+  a quiet host: 23.9 - 24.6 ms with the ring (1 - 2 lit frames over), 23.47 and 23.91 ms with
+  the ring hidden (1 - 2 over). It fails in every packed run of 11.118, quiet or loaded.
+- Exact ring cost: 0.02 ms in the paired solo runs (shown 23.93 vs hidden 23.91 ms), about 0 to
+  1.0 ms across all quiet runs; the hidden run keeps 660's brighter socket material, so it is
+  not an exact pre-660 frame.
 - No human play session, no handheld or low-end machine, no real audio device (Dummy driver), no controller.
 - 663 / 663b are not in this build.

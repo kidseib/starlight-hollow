@@ -1,0 +1,2 @@
+PAYOFF_COST write=0.01 lit=0.06 audio=0.50 line=4.90 guide=0.01 ms
+PAYOFF_FRAME max=24.19 over_budget=2 over=[24.0, 24.2] samples=623

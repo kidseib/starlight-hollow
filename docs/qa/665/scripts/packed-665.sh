@@ -74,14 +74,22 @@ if [ "$STEP" = "boots" ]; then
   run_boot gl-fallback --qa-start294 --qa-tag=gl --qa-no-focus-pause --resolution 1200x690 --windowed --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3 --qa-out="$(cygpath -w "$S/gl-stills")"
 elif [ "$STEP" = "words" ]; then
   run_win words-1200x690-run1 "$TOOLS/qa_opening_loop.gd" "-" 1200x690 STARLIGHT_QA_ARRIVAL_STALL_MS=4000 STARLIGHT_QA_STORY_TRACE=1
+  sleep 20
   run_win words-1200x690-run2 "$TOOLS/qa_opening_loop.gd" "-" 1200x690 STARLIGHT_QA_ARRIVAL_STALL_MS=4000 STARLIGHT_QA_STORY_TRACE=1
 elif [ "$STEP" = "arrival" ]; then
   run_win arrival-1200x690 "$MAIN/docs/qa/665/scripts/qa_665_words_arrival.gd" "$STAMP/stills" 1200x690 STARLIGHT_QA_ARRIVAL_STALL_MS=4000 STARLIGHT_QA_STORY_TRACE=1
 elif [ "$STEP" = "payoff" ]; then
   run_win payoff-on1 "$MAIN/docs/qa/665/scripts/qa_665_payoff.gd" "-" 1200x690
+  sleep 20
   run_win payoff-noring1 "$MAIN/docs/qa/665/scripts/qa_665_payoff.gd" "-" 1200x690 QA665_HIDE_RING=1
+  sleep 20
   run_win payoff-on2 "$MAIN/docs/qa/665/scripts/qa_665_payoff.gd" "-" 1200x690
+  sleep 20
   run_win payoff-noring2 "$MAIN/docs/qa/665/scripts/qa_665_payoff.gd" "-" 1200x690 QA665_HIDE_RING=1
+elif [ "$STEP" = "noring" ]; then
+  run_win payoff-noring-solo "$MAIN/docs/qa/665/scripts/qa_665_payoff.gd" "-" 1200x690 QA665_HIDE_RING=1
+elif [ "$STEP" = "on" ]; then
+  run_win payoff-on-solo "$MAIN/docs/qa/665/scripts/qa_665_payoff.gd" "-" 1200x690
 elif [ "$STEP" = "ending" ]; then
   run_win ending-1200x690 "$TOOLS/qa_643_ending.gd" "-" 1200x690
 elif [ "$STEP" = "hold659" ]; then

@@ -15,7 +15,9 @@ EV="$MAIN/docs/qa/665/logs"
 [ -f "$STAMP/StarlightHollow.exe" ] || { echo "reseal-665.sh: no stamp" >&2; exit 2; }
 for D in "$STAMP" "$DESK/$NAME"; do
   cp "$MAIN/docs/qa/665/BUILD-NOTES.md" "$D/BUILD-NOTES.md"
+  cp "$MAIN/docs/qa/665/CREDITS.md" "$D/CREDITS.md"
   cp "$MAIN/docs/qa/666-build-11.118.md" "$D/logs/build-11.118-record.md"
+  if [ -f "$MAIN/docs/qa/668-build-11.118-notes-fix.md" ]; then cp "$MAIN/docs/qa/668-build-11.118-notes-fix.md" "$D/logs/668-notes-fix-record.md"; fi
   ( cd "$D" || exit 1
     rm -f SHA256SUMS
     find . -type f ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort | while read -r rel; do
