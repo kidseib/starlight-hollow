@@ -90,6 +90,7 @@ func _scenario() -> void:
 		game.hud.visible = false
 	if not await _go("cove"):
 		_check(false, "the probe reaches the Cove")
+		_allow_early_exit()
 		return
 	await _seconds(1.2)
 	var island = game.island
@@ -239,3 +240,4 @@ func _scenario() -> void:
 		print("AUD359_TALLER_ITEM i=%d name=%s class=%s top=%.4f visible=%s" % [i, e.name, e.cls, e.top, str(e.vis)])
 	_check(lh_top > max_new_top + 2.0, "new props below lighthouse")
 	print("AUD359_SCENE_DONE")
+	_complete()

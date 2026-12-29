@@ -1,0 +1,299 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.116 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=337
+CACHE221 miss zone=meadow mem_mb=184.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=9
+PERF warm unhidden=47 of 1410 radius=8
+PERF warm unhide=6
+PERF warm turn_pose yaw=-0.61 ms=31.2 draws=68 prims=556642 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=18.1 draws=148 prims=566785 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=53
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=344
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=9.1
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=115
+PERF warm previews=74
+PERF warmup total=621
+PERF control total=699 veil=621 started=9377
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=306.5
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 16 plate(s)
+StageDressing: Puzzle0Open replaced 16 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 201 meshes -> 18 draw(s)
+StaticGeometryBatch: Puzzle0Open 169 meshes -> 16 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 407 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=2
+GROUP265 build=friends zone=cove ms=9
+GROUP265 build=curios zone=cove ms=15
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_JETTY_652 deck_top=-0.140 local_x=[-5.94, 5.94] local_z=[-1.18, 1.18] area=24.92 bodies=1
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+COVE_JETTY_652 deck_x=[2.82, 5.18] rim_opening x=[2.77, 6.46] z=[-55.94, -44.06] guard_free_centres=[2.82, 6.13]
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=340.0
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+StaticGeometryBatch: @Node3D@3203 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@3212 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3220 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3231 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3238 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+AUD359_ENV fog_enabled=true fog_density=0.0005700 fog_color=(0.8991, 0.9252, 0.8852, 1.0) fog_sky=0.100 tonemap_mode=0 exposure=0.9600 ambient=0.5600 glow=false ssao=false volumetric=false renderer=forward_plus driver=d3d12
+AUD359_STORY low
+PASS: CoveSea exists
+AUD359_NODE name=CoveSea class=Node3D children=1 geometry=1 shadow_off=true instances=
+PASS: CoveSea geometry cast_shadow is off
+PASS: CoveRockShelves exists
+AUD359_NODE name=CoveRockShelves class=MultiMeshInstance3D children=0 geometry=1 shadow_off=true instances=12
+PASS: CoveRockShelves geometry cast_shadow is off
+PASS: CoveSeaRocks exists
+AUD359_NODE name=CoveSeaRocks class=MultiMeshInstance3D children=0 geometry=1 shadow_off=true instances=12
+PASS: CoveSeaRocks geometry cast_shadow is off
+PASS: CoveStrandDriftwood exists
+AUD359_NODE name=CoveStrandDriftwood class=MultiMeshInstance3D children=0 geometry=1 shadow_off=true instances=6
+PASS: CoveStrandDriftwood geometry cast_shadow is off
+PASS: CoveStrandWeed exists
+AUD359_NODE name=CoveStrandWeed class=MultiMeshInstance3D children=0 geometry=1 shadow_off=true instances=5
+PASS: CoveStrandWeed geometry cast_shadow is off
+PASS: CoveStrandShells exists
+AUD359_NODE name=CoveStrandShells class=MultiMeshInstance3D children=0 geometry=1 shadow_off=true instances=5
+PASS: CoveStrandShells geometry cast_shadow is off
+PASS: CoveRowboat exists
+AUD359_NODE name=CoveRowboat class=Node3D children=1 geometry=1 shadow_off=true instances=
+PASS: CoveRowboat geometry cast_shadow is off
+PASS: CoveNetPoles exists
+AUD359_NODE name=CoveNetPoles class=MultiMeshInstance3D children=0 geometry=1 shadow_off=true instances=3
+PASS: CoveNetPoles geometry cast_shadow is off
+PASS: CoveJetty exists
+AUD359_NODE name=CoveJetty class=Node3D children=2 geometry=1 shadow_off=true instances=
+PASS: CoveJetty geometry cast_shadow is off
+AUD359_SHADOW geometry_nodes=9 mesh_nodes=3 multimesh_nodes=6 all_shadow_off=true
+PASS: nine new geometry nodes = 3 meshes + 6 multimeshes, all shadow off
+AUD359_SEA y=-1.5000 verts=672 tris=672 aabb=[P: (-250.0, 0.0, -250.0), S: (500.0, 0.00001, 500.0)] material=ShaderMaterial shader_path=res://world/cove_sea.gdshader unshaded=true cull_disabled=true depth_mode=false fog_disabled=false blend=false alpha_code=false discard_code=false sin_count=3 smoothstep_count=1 shader_sha256=f4ef6600166cab65244ee91ba044a4703ce49c2c891bc5a484a2f004631b5a9c
+AUD359_LIGHTHOUSE pos=0.000000,0.562336,14.000000 top=7.872586 foot=0.562336 above_foot=7.310250 terrain=0.562336
+PASS: lighthouse top above 7 m
+AUD359_PROP name=CoveRockShelves top=-0.534803 instances=12
+AUD359_PROP name=CoveSeaRocks top=0.519999 instances=12
+AUD359_PROP name=CoveStrandDriftwood top=1.724599 instances=6
+AUD359_PROP name=CoveStrandWeed top=1.984010 instances=5
+AUD359_PROP name=CoveStrandShells top=1.252234 instances=5
+AUD359_PROP name=CoveNetPoles top=3.280625 instances=3
+AUD359_PROP name=CoveRowboat top=1.637214
+AUD359_PROP name=CoveJetty top=1.860000
+AUD359_NEWTOP max=3.280625 name=CoveNetPoles margin=4.591961
+AUD359_BEAM path=/root/SunbeamMeadow/@Node3D@2483/@Node3D@3157/@MeshInstance3D@3170 top=14.055586 visible=false beacon_active=false
+PASS: lighthouse taller than every new prop
+AUD359_TALLER count=138
+AUD359_TALLER_ITEM i=0 name=@MeshInstance3D@2168 class=MeshInstance3D top=52.5000 visible=false
+AUD359_TALLER_ITEM i=1 name=@MeshInstance3D@2146 class=MeshInstance3D top=48.5000 visible=false
+AUD359_TALLER_ITEM i=2 name=HourStars class=MultiMeshInstance3D top=47.9560 visible=false
+AUD359_TALLER_ITEM i=3 name=@MeshInstance3D@2128 class=MeshInstance3D top=41.7500 visible=false
+AUD359_TALLER_ITEM i=4 name=@MeshInstance3D@2139 class=MeshInstance3D top=40.7300 visible=false
+AUD359_TALLER_ITEM i=5 name=@MeshInstance3D@2127 class=MeshInstance3D top=40.5300 visible=false
+AUD359_TALLER_ITEM i=6 name=@MeshInstance3D@2141 class=MeshInstance3D top=40.2000 visible=false
+AUD359_TALLER_ITEM i=7 name=@MeshInstance3D@2126 class=MeshInstance3D top=40.1303 visible=false
+AUD359_TALLER_ITEM i=8 name=@MeshInstance3D@2137 class=MeshInstance3D top=39.9700 visible=false
+AUD359_TALLER_ITEM i=9 name=@MeshInstance3D@2129 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=10 name=@MeshInstance3D@2130 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=11 name=@MeshInstance3D@2131 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=12 name=@MeshInstance3D@2132 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=13 name=@MeshInstance3D@2133 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=14 name=@MeshInstance3D@2136 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=15 name=@MeshInstance3D@2135 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=16 name=@MeshInstance3D@2134 class=MeshInstance3D top=39.8000 visible=false
+AUD359_TALLER_ITEM i=17 name=@MeshInstance3D@2145 class=MeshInstance3D top=38.4000 visible=false
+AUD359_TALLER_ITEM i=18 name=@MeshInstance3D@2172 class=MeshInstance3D top=35.5149 visible=false
+AUD359_TALLER_ITEM i=19 name=ScatterClouds class=MultiMeshInstance3D top=35.4625 visible=true
+AUD359_TALLER_ITEM i=20 name=@MeshInstance3D@2140 class=MeshInstance3D top=35.4500 visible=false
+AUD359_TALLER_ITEM i=21 name=@MeshInstance3D@2175 class=MeshInstance3D top=35.1946 visible=false
+AUD359_TALLER_ITEM i=22 name=sky-static5 class=MeshInstance3D top=35.0765 visible=false
+AUD359_TALLER_ITEM i=23 name=@MeshInstance3D@2176 class=MeshInstance3D top=34.7574 visible=false
+AUD359_TALLER_ITEM i=24 name=@MeshInstance3D@2142 class=MeshInstance3D top=34.1000 visible=false
+AUD359_TALLER_ITEM i=25 name=@MeshInstance3D@2171 class=MeshInstance3D top=34.1000 visible=false
+AUD359_TALLER_ITEM i=26 name=sky-static4 class=MeshInstance3D top=33.9164 visible=false
+AUD359_TALLER_ITEM i=27 name=@MeshInstance3D@2173 class=MeshInstance3D top=33.4926 visible=false
+AUD359_TALLER_ITEM i=28 name=@MeshInstance3D@2174 class=MeshInstance3D top=33.0554 visible=false
+AUD359_TALLER_ITEM i=29 name=@MeshInstance3D@2177 class=MeshInstance3D top=32.7351 visible=false
+AUD359_TALLER_ITEM i=30 name=sky-static7 class=MeshInstance3D top=32.2892 visible=false
+AUD359_TALLER_ITEM i=31 name=@MeshInstance3D@2121 class=MeshInstance3D top=32.2500 visible=false
+AUD359_TALLER_ITEM i=32 name=@MeshInstance3D@2178 class=MeshInstance3D top=31.6000 visible=false
+AUD359_TALLER_ITEM i=33 name=@MeshInstance3D@2120 class=MeshInstance3D top=29.6500 visible=false
+AUD359_TALLER_ITEM i=34 name=@MeshInstance3D@2117 class=MeshInstance3D top=29.5930 visible=false
+AUD359_TALLER_ITEM i=35 name=@MeshInstance3D@2119 class=MeshInstance3D top=29.5800 visible=false
+AUD359_TALLER_ITEM i=36 name=@MeshInstance3D@2111 class=MeshInstance3D top=29.2500 visible=false
+AUD359_TALLER_ITEM i=37 name=@MeshInstance3D@2122 class=MeshInstance3D top=29.1750 visible=false
+AUD359_TALLER_ITEM i=38 name=@MeshInstance3D@2123 class=MeshInstance3D top=29.1750 visible=false
+AUD359_TALLER_ITEM i=39 name=@MeshInstance3D@2124 class=MeshInstance3D top=29.1750 visible=false
+AUD359_TALLER_ITEM i=40 name=@MeshInstance3D@2125 class=MeshInstance3D top=29.1750 visible=false
+AUD359_TALLER_ITEM i=41 name=sky-static3 class=MeshInstance3D top=29.0788 visible=false
+AUD359_TALLER_ITEM i=42 name=@MeshInstance3D@2118 class=MeshInstance3D top=28.3400 visible=false
+AUD359_TALLER_ITEM i=43 name=@MeshInstance3D@2138 class=MeshInstance3D top=28.2100 visible=false
+AUD359_TALLER_ITEM i=44 name=@MeshInstance3D@2167 class=MeshInstance3D top=27.8250 visible=false
+AUD359_TALLER_ITEM i=45 name=@MeshInstance3D@2110 class=MeshInstance3D top=26.6500 visible=false
+AUD359_TALLER_ITEM i=46 name=@MeshInstance3D@2107 class=MeshInstance3D top=26.5930 visible=false
+AUD359_TALLER_ITEM i=47 name=@MeshInstance3D@2109 class=MeshInstance3D top=26.5800 visible=false
+AUD359_TALLER_ITEM i=48 name=@MeshInstance3D@2115 class=MeshInstance3D top=26.1750 visible=false
+AUD359_TALLER_ITEM i=49 name=@MeshInstance3D@2114 class=MeshInstance3D top=26.1750 visible=false
+AUD359_TALLER_ITEM i=50 name=@MeshInstance3D@2113 class=MeshInstance3D top=26.1750 visible=false
+AUD359_TALLER_ITEM i=51 name=@MeshInstance3D@2112 class=MeshInstance3D top=26.1750 visible=false
+AUD359_TALLER_ITEM i=52 name=@MeshInstance3D@2108 class=MeshInstance3D top=25.3400 visible=false
+AUD359_TALLER_ITEM i=53 name=@MeshInstance3D@2203 class=MeshInstance3D top=25.0016 visible=false
+AUD359_TALLER_ITEM i=54 name=sky-static4 class=MeshInstance3D top=24.5443 visible=true
+AUD359_TALLER_ITEM i=55 name=sky-static5 class=MeshInstance3D top=23.9316 visible=true
+AUD359_TALLER_ITEM i=56 name=sky-static7 class=MeshInstance3D top=20.9528 visible=true
+AUD359_TALLER_ITEM i=57 name=@MeshInstance3D@2035 class=MeshInstance3D top=20.1160 visible=false
+AUD359_TALLER_ITEM i=58 name=sky-static3 class=MeshInstance3D top=19.4629 visible=true
+AUD359_TALLER_ITEM i=59 name=RestoreShaft class=MeshInstance3D top=16.4500 visible=false
+AUD359_TALLER_ITEM i=60 name=canopy class=MeshInstance3D top=16.2504 visible=false
+AUD359_TALLER_ITEM i=61 name=@MeshInstance3D@2034 class=MeshInstance3D top=15.7160 visible=false
+AUD359_TALLER_ITEM i=62 name=StaticBatch2 class=MeshInstance3D top=15.7000 visible=false
+AUD359_TALLER_ITEM i=63 name=@MeshInstance3D@2166 class=MeshInstance3D top=15.7000 visible=false
+AUD359_TALLER_ITEM i=64 name=@MeshInstance3D@2033 class=MeshInstance3D top=15.6860 visible=false
+AUD359_TALLER_ITEM i=65 name=@MeshInstance3D@2032 class=MeshInstance3D top=15.6060 visible=false
+AUD359_TALLER_ITEM i=66 name=sky-static6 class=MeshInstance3D top=15.6000 visible=false
+AUD359_TALLER_ITEM i=67 name=sky-static class=MeshInstance3D top=15.5994 visible=false
+AUD359_TALLER_ITEM i=68 name=@MeshInstance3D@2165 class=MeshInstance3D top=15.4250 visible=false
+AUD359_TALLER_ITEM i=69 name=StaticBatch1 class=MeshInstance3D top=15.4250 visible=false
+AUD359_TALLER_ITEM i=70 name=@MeshInstance3D@2038 class=MeshInstance3D top=15.2720 visible=false
+AUD359_TALLER_ITEM i=71 name=@MeshInstance3D@2039 class=MeshInstance3D top=15.2720 visible=false
+AUD359_TALLER_ITEM i=72 name=@MeshInstance3D@2040 class=MeshInstance3D top=15.2720 visible=false
+AUD359_TALLER_ITEM i=73 name=@MeshInstance3D@2041 class=MeshInstance3D top=15.2720 visible=false
+AUD359_TALLER_ITEM i=74 name=@MeshInstance3D@2042 class=MeshInstance3D top=15.2720 visible=false
+AUD359_TALLER_ITEM i=75 name=@MeshInstance3D@2037 class=MeshInstance3D top=15.2720 visible=false
+AUD359_TALLER_ITEM i=76 name=@MeshInstance3D@2164 class=MeshInstance3D top=14.8500 visible=false
+AUD359_TALLER_ITEM i=77 name=sky-static2 class=MeshInstance3D top=14.3859 visible=false
+AUD359_TALLER_ITEM i=78 name=@MeshInstance3D@2163 class=MeshInstance3D top=14.2824 visible=false
+AUD359_TALLER_ITEM i=79 name=Mesh3 class=MeshInstance3D top=14.1875 visible=false
+AUD359_TALLER_ITEM i=80 name=@MeshInstance3D@3170 class=MeshInstance3D top=14.0556 visible=false
+AUD359_TALLER_ITEM i=81 name=Mesh6 class=MeshInstance3D top=13.9688 visible=false
+AUD359_TALLER_ITEM i=82 name=@MeshInstance3D@2103 class=MeshInstance3D top=13.8819 visible=false
+AUD359_TALLER_ITEM i=83 name=@MeshInstance3D@2104 class=MeshInstance3D top=13.8819 visible=false
+AUD359_TALLER_ITEM i=84 name=Mesh7 class=MeshInstance3D top=13.3237 visible=false
+AUD359_TALLER_ITEM i=85 name=Mesh8 class=MeshInstance3D top=12.7265 visible=false
+AUD359_TALLER_ITEM i=86 name=@MeshInstance3D@2162 class=MeshInstance3D top=12.4550 visible=false
+AUD359_TALLER_ITEM i=87 name=StarHalo class=MeshInstance3D top=12.4100 visible=false
+AUD359_TALLER_ITEM i=88 name=Mesh9 class=MeshInstance3D top=12.4046 visible=false
+AUD359_TALLER_ITEM i=89 name=@MeshInstance3D@1030 class=MeshInstance3D top=12.3140 visible=false
+AUD359_TALLER_ITEM i=90 name=@MeshInstance3D@2161 class=MeshInstance3D top=12.1600 visible=false
+AUD359_TALLER_ITEM i=91 name=@MeshInstance3D@2160 class=MeshInstance3D top=11.9500 visible=false
+AUD359_TALLER_ITEM i=92 name=TitleFrame class=MeshInstance3D top=11.8857 visible=true
+AUD359_TALLER_ITEM i=93 name=Mesh5 class=MeshInstance3D top=11.8413 visible=false
+AUD359_TALLER_ITEM i=94 name=@MeshInstance3D@3139 class=MeshInstance3D top=11.7357 visible=true
+AUD359_TALLER_ITEM i=95 name=TitlePlate class=MeshInstance3D top=11.5757 visible=true
+AUD359_TALLER_ITEM i=96 name=@MultiMeshInstance3D@373 class=MultiMeshInstance3D top=11.4820 visible=false
+AUD359_TALLER_ITEM i=97 name=Mesh4 class=MeshInstance3D top=11.3508 visible=false
+AUD359_TALLER_ITEM i=98 name=@MeshInstance3D@2152 class=MeshInstance3D top=11.2750 visible=false
+AUD359_TALLER_ITEM i=99 name=@MeshInstance3D@2159 class=MeshInstance3D top=11.2750 visible=false
+AUD359_TALLER_ITEM i=100 name=@MeshInstance3D@2158 class=MeshInstance3D top=11.2750 visible=false
+AUD359_TALLER_ITEM i=101 name=@MeshInstance3D@2157 class=MeshInstance3D top=11.2750 visible=false
+AUD359_TALLER_ITEM i=102 name=@MeshInstance3D@2156 class=MeshInstance3D top=11.2750 visible=false
+AUD359_TALLER_ITEM i=103 name=@MeshInstance3D@1147 class=MeshInstance3D top=11.0008 visible=true
+AUD359_TALLER_ITEM i=104 name=@MeshInstance3D@1146 class=MeshInstance3D top=10.6008 visible=true
+AUD359_TALLER_ITEM i=105 name=@MeshInstance3D@2155 class=MeshInstance3D top=10.2800 visible=false
+AUD359_TALLER_ITEM i=106 name=@MeshInstance3D@1144 class=MeshInstance3D top=10.0508 visible=true
+AUD359_TALLER_ITEM i=107 name=@MeshInstance3D@3169 class=MeshInstance3D top=9.4183 visible=true
+AUD359_TALLER_ITEM i=108 name=ScatterRidgeNear class=MultiMeshInstance3D top=9.1579 visible=true
+AUD359_TALLER_ITEM i=109 name=sky-static class=MeshInstance3D top=9.0345 visible=true
+AUD359_TALLER_ITEM i=110 name=sky-static6 class=MeshInstance3D top=9.0253 visible=true
+AUD359_TALLER_ITEM i=111 name=MarketLanternSpire class=MeshInstance3D top=8.6736 visible=false
+AUD359_TALLER_ITEM i=112 name=@MeshInstance3D@2101 class=MeshInstance3D top=8.6514 visible=false
+AUD359_TALLER_ITEM i=113 name=@MultiMeshInstance3D@374 class=MultiMeshInstance3D top=8.6494 visible=false
+AUD359_TALLER_ITEM i=114 name=@MeshInstance3D@1091 class=MeshInstance3D top=8.6000 visible=false
+AUD359_TALLER_ITEM i=115 name=@MeshInstance3D@1090 class=MeshInstance3D top=8.6000 visible=false
+AUD359_TALLER_ITEM i=116 name=@MeshInstance3D@1089 class=MeshInstance3D top=8.6000 visible=false
+AUD359_TALLER_ITEM i=117 name=@MeshInstance3D@3162 class=MeshInstance3D top=8.5746 visible=true
+AUD359_TALLER_ITEM i=118 name=@MeshInstance3D@3163 class=MeshInstance3D top=8.5543 visible=true
+AUD359_TALLER_ITEM i=119 name=@MeshInstance3D@3165 class=MeshInstance3D top=8.5543 visible=true
+AUD359_TALLER_ITEM i=120 name=@MeshInstance3D@3166 class=MeshInstance3D top=8.5543 visible=true
+AUD359_TALLER_ITEM i=121 name=@MeshInstance3D@3167 class=MeshInstance3D top=8.5543 visible=true
+AUD359_TALLER_ITEM i=122 name=@MeshInstance3D@3168 class=MeshInstance3D top=8.5543 visible=true
+AUD359_TALLER_ITEM i=123 name=@MeshInstance3D@3164 class=MeshInstance3D top=8.5543 visible=true
+AUD359_TALLER_ITEM i=124 name=wish-tree-static class=MeshInstance3D top=8.5071 visible=false
+AUD359_TALLER_ITEM i=125 name=CommonTree_3 class=MeshInstance3D top=8.4881 visible=false
+AUD359_TALLER_ITEM i=126 name=@MeshInstance3D@2154 class=MeshInstance3D top=8.4300 visible=false
+AUD359_TALLER_ITEM i=127 name=@MeshInstance3D@2099 class=MeshInstance3D top=8.3884 visible=false
+AUD359_TALLER_ITEM i=128 name=scatter-static5 class=MeshInstance3D top=8.3871 visible=false
+AUD359_TALLER_ITEM i=129 name=trunk class=MeshInstance3D top=8.3329 visible=false
+AUD359_TALLER_ITEM i=130 name=MeadowSunGate class=MeshInstance3D top=8.3177 visible=false
+AUD359_TALLER_ITEM i=131 name=CommonTree_2 class=MeshInstance3D top=8.2797 visible=false
+AUD359_TALLER_ITEM i=132 name=BirchTree_3 class=MeshInstance3D top=8.2211 visible=false
+AUD359_TALLER_ITEM i=133 name=@MeshInstance3D@2098 class=MeshInstance3D top=8.1884 visible=false
+AUD359_TALLER_ITEM i=134 name=scatter-static2 class=MeshInstance3D top=8.1811 visible=false
+AUD359_TALLER_ITEM i=135 name=CommonTree_2 class=MeshInstance3D top=8.1558 visible=false
+AUD359_TALLER_ITEM i=136 name=BirchTree_1 class=MeshInstance3D top=8.1210 visible=false
+AUD359_TALLER_ITEM i=137 name=CommonTree_2 class=MeshInstance3D top=7.9385 visible=false
+PASS: new props below lighthouse
+AUD359_SCENE_DONE
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=352.4
+QA qa_359_scene: 24 check(s), 1 failure(s), 14 s

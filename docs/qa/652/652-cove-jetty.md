@@ -331,3 +331,41 @@ Notes on the raw x values asked for:
 - No exported EXE run; the other gate entries were not re-run (only the probes
   in the table above).
 
+## 652c - `qa_359_scene` now calls `_complete()`
+
+Probe-only fix; no game file, no `qa_base.gd` change, no guard change, no
+VERSION change, no export.
+
+- `godot/tools/qa/qa_359_scene.gd`: added `_complete()` after the last check
+  (`new props below lighthouse`) and the `AUD359_SCENE_DONE` print, where the
+  checks are done; added `_allow_early_exit()` in the early-return branch
+  (`not await _go("cove")`, the same pattern as `qa_238_secrets.gd`). No check
+  was touched.
+- Re-run windowed 1200x690, same command as 652b:
+  `logs/p2-qa_359_scene.log`, `logs/p2-qa_359_scene-stderr.log` (0 bytes).
+  **Exit 0; `QA qa_359_scene: 23 check(s), 0 failure(s), 15 s`**; 23 PASS lines,
+  0 FAIL lines; ends `AUD359_SCENE_DONE`.
+- Why 23 and not 24: in the 652b run the completion guard added a check only
+  when it failed (24 = 23 real checks + 1 guard FAIL). With `_complete()` the
+  guard adds no check, so the probe reports its 23 real checks. No 24th check
+  exists to pass.
+- Same numbers as 652b: `AUD359_NODE name=CoveNetPoles class=MultiMeshInstance3D
+  children=0 geometry=1 shadow_off=true instances=3`, `AUD359_NODE name=CoveJetty
+  class=Node3D children=2 geometry=1 shadow_off=true instances=`, `AUD359_SEA
+  y=-1.5000 verts=672 tris=672 ...`, `AUD359_NEWTOP max=3.280625
+  name=CoveNetPoles margin=4.591961`. The 23 PASS lines and every AUD359 line
+  are identical to the 652b log except one pre-existing tall mesh
+  (`AUD359_TALLER_ITEM i=7 name=@MeshInstance3D@2126 top=40.1303 -> 40.1354`,
+  not a Cove node) and run timings. The 652b log is kept as
+  `logs/p2-qa_359_scene-before.log`.
+- Search for the same missing call: `docs/qa` holds 13 probes that extend
+  `qa_base`; all 13 already call `_complete()`, so none is affected. In
+  `godot/tools/qa` (outside `docs/qa`) 169 non-gate probes that extend `qa_base`
+  have no `_complete()` call (old audit, still and capture probes), and 6 guard
+  fixtures (`qa_359_fixture_check_fail`, `qa_359_fixture_early_exit`,
+  `qa_359_fixture_guarded`, `qa_359_fixture_unguarded`,
+  `qa_360_fixture_early_exit`, `qa_361_fixture_allow_then_crash`) test the guard
+  or the early-exit opt-out and have no `_complete()`. All 125 gate entries in `run_suite.sh`
+  that extend `qa_base` call `_complete()` (or do not extend `qa_base`). Not
+  fixed here; listed only.
+
