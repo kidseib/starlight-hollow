@@ -21,8 +21,9 @@ position and does not contain this piece; both go into the next build.
   portals, friends, curios, landmark. **There is no per-zone, per-hour key in
   `content.json`**: a zone names only its starting hour.
 * **Zone air** (`godot/world/adventure/island_runtime.gd`, `ZONE_LIGHT` table
-  + `apply_zone_light` + `_apply_zone_air`): one flat row per zone that is
-  applied after every hour change. Keys it already had: `ambient_energy`,
+  + `apply_zone_light` + `_apply_zone_air`): one flat row for each of five zones
+  (`meadow`, `grove`, `falls`, `peaks`, `words`; `cove` and `hollow` have no
+  row), applied after every hour change. Keys it already had: `ambient_energy`,
   `ambient_warmth`, `ambient_color`, `ambient_mix`, `fog_color`, `fog_mix`,
   `fog_density_mul`, `sky_top`, `sky_horizon`, `sky_mix`, `sun_color`,
   `sun_mix`, `sun_energy_mul`, `sun_angle`, `key_energy`/`key_color`/
@@ -38,10 +39,13 @@ position and does not contain this piece; both go into the next build.
   blending, clamping, the meadow ending rule, the `hours` whitelist — runs
   unchanged. No new system, no new content key, no change to `apply_hour`.
   `ZONE_AIR` now prints `hour=` so each still's values can be read in the log.
-* **Rule for the rows**: each listed hour row sets every key explicitly; the
-  zone's own `hour_start` row repeats the zone row exactly (Grove green-noon,
-  Peaks golden), so those two islands' default look is byte-identical to 677
-  (checked against the 677 log: same `ZONE_AIR` values). Words started at dusk,
+* **Rule for the rows**: each listed hour row sets the colour, angle and energy
+  keys explicitly (`key_energy` stays inherited from the zone row, 0.0; Peaks
+  golden also writes `fog_density_mul: 1.0` where the zone row had no key, the
+  same applied value as no multiplier). The zone's own `hour_start` row gives
+  the same applied air as the 677 zone row (Grove green-noon is identical
+  key-for-key; Peaks golden logs the same `ZONE_AIR` values in the 677 and 678
+  logs), so those two islands' default look is unchanged from 677. Words started at dusk,
   and its dusk row is now long and violet with an amber horizon (the one
   deliberate change to a default hour, asked for by the brief).
 * **Grass**: the hour's `grass` colour (used for the sky ground) is not
@@ -70,9 +74,9 @@ pairs that clearly differ; it was discarded and every number below is from
 | Words | arrival | 17.45 | 1.67 (green-noon/low-tide) / 36.50 (low-tide/night) | **39.39** | 5.09 (green-noon/low-tide) / 98.53 (low-tide/night) | x2.26 |
 | Words | walk | 15.68 | 1.70 (green-noon/low-tide) / 32.93 (low-tide/night) | **36.37** | 4.49 (green-noon/low-tide) / 85.25 (low-tide/night) | x2.32 |
 
-Every island's seven hours now differ at least twice as much as before, and
-the smallest pair (still the two closest hours) rose from 0.85–3.99 to
-3.03–5.09. Capture: the 677 probe re-run for `--zones=grove,peaks,words` into
+Every island's seven hours now differ more (x1.89 to x3.30; Grove walk at
+x1.89 is just under twice, the other five rows are over twice), and the
+smallest pair (still the two closest hours) rose from 0.85–3.99 to 3.03–5.09. Capture: the 677 probe re-run for `--zones=grove,peaks,words` into
 `docs/qa/678/stills-after/` (42 stills, 1200x690, D3D12, HUD on, 78 checks,
 0 failures; log `docs/qa/678/logs/after-capture.log`).
 
@@ -220,7 +224,8 @@ Changed dev tree, fresh data roots, logs in `docs/qa/678/logs/`
 ## 5b. Commits
 
 * `d4583c3` 678: per-hour zone air for Grove, Peaks and Words via `ZONE_LIGHT` `by_hour` rows (code, 42 after stills, measurement scripts and logs)
-* record + `MISSION_STATE.md` checkpoint on top of it
+* `8164fe5` 678: smoke logs and `MISSION_STATE.md` checkpoint
+* `b8a5ca3` 678: `docs/qa/678-hour-separation.md` record
 
 ## 6. What is still not proven
 
