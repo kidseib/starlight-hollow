@@ -41,7 +41,7 @@ func _run() -> void:
 	_check(next_chapter.size() == 2 and next_chapter[0] == "story-grove-arrive", "The next chapter is spoken after a Starberry")
 	var total := 0
 	for id: String in game.catalog.star_order:
-		_cross_arch(id)
+		await _cross_arch(id)
 		await _frames(18)
 		_check(game.island.id == id, "Walk-through arch loads " + id)
 		_check(explorer.is_on_floor(), "Imported terrain supports the player in " + id)
@@ -61,7 +61,7 @@ func _run() -> void:
 			explorer.position = game.island.berry.position + Vector3.DOWN
 			await _frames(4)
 		_check(game.progress.stars.has(id), "Walking into the Starberry collects it in " + id)
-		_cross_arch("meadow")
+		await _cross_arch("meadow")
 		await _frames(6)
 		_check(game.island.id == "meadow", "Return arch leads home from " + id)
 	_check(total == 27, "All 27 island signs were exercised")
@@ -77,7 +77,7 @@ func _run() -> void:
 	await _exercise_clock()
 	await _exercise_hollow()
 	await _exercise_writer()
-	_cross_arch("words")
+	await _cross_arch("words")
 	await _frames(6)
 	await _exercise_library()
 	var saved_revision: int = game.progress.checkpoint
@@ -237,7 +237,7 @@ func _alpha_tour() -> void:
 	await _capture("alpha-import-save")
 	game.hud._close_modal(game.hud.import_window)
 	game._enter()
-	_cross_arch("cove")
+	await _cross_arch("cove")
 	await _frames(12)
 	var lesson: LessonStation = game.island.lessons[0]
 	explorer.position = lesson.to_global(Vector3(-2.4, 0.24, 6.8))
@@ -252,21 +252,21 @@ func _render_tour() -> void:
 	_unlock_all_for_tour()
 	await _capture("sunbeam-meadow")
 	for id in ["grove", "falls", "peaks", "words", "cove"]:
-		_cross_arch(id)
+		await _cross_arch(id)
 		await _frames(8)
 		var lesson: LessonStation = game.island.lessons[0]
 		explorer.position = lesson.to_global(Vector3(-0.6, 0.3, 7.0))
 		_aim(lesson.global_position + Vector3.UP * 2.0)
 		await _frames(4)
 		await _capture(id)
-		_cross_arch("meadow")
+		await _cross_arch("meadow")
 		await _frames(8)
 	for kind in ["petal", "dust", "mote"]:
 		game.progress.gifts[kind] = 3
 	game.progress.arbor = 6
 	game.progress.wishes = 1
 	game.island.unlock_hollow()
-	_cross_arch("hollow")
+	await _cross_arch("hollow")
 	await _frames(11)
 	await _capture("lantern-hollow")
 	for slot in 2:
@@ -297,7 +297,7 @@ func _exercise_clock() -> void:
 
 
 func _exercise_hollow() -> void:
-	_cross_arch("grove")
+	await _cross_arch("grove")
 	await _frames(16)
 	for item: Dictionary in game.island.curios:
 		if item.spec.kind == "petal":
@@ -313,7 +313,7 @@ func _exercise_hollow() -> void:
 			_key(KEY_Q, false)
 			break
 	_check(game.progress.bundles.petal == 1, "Leafwhisk gathering puts a posy in the basket")
-	_cross_arch("meadow")
+	await _cross_arch("meadow")
 	await _frames(12)
 	for kind in ["petal", "dust", "mote"]:
 		game.progress.bundles[kind] = 9
@@ -323,18 +323,18 @@ func _exercise_hollow() -> void:
 		game.garden._offer()
 	_check(game.progress.garden_full() and game.progress.arbor == 6 and game.progress.wishes == 1,
 		"Nine gifts fill the garden, six light the arbor, and the next makes a wish")
-	_cross_arch("hollow")
+	await _cross_arch("hollow")
 	await _frames(18)
 	_check(game.island.id == "hollow" and explorer.is_on_floor(), "The first real wish opens Lantern Hollow")
 	_check(game.island.gate_items.has("hollow-ferns"), "The Ferny Music Box remains behind its fern veil")
 	await _solve_bonus(game.island.lessons[0])
 	await _capture("lantern-hollow")
-	_cross_arch("meadow")
+	await _cross_arch("meadow")
 	await _frames(16)
 
 
 func _exercise_writer() -> void:
-	_cross_arch("peaks")
+	await _cross_arch("peaks")
 	await _frames(18)
 	var writer: SkyWriter = game.sky_writer
 	explorer.position = writer.to_global(Vector3(0, 0.15, 4.5))
@@ -355,7 +355,7 @@ func _exercise_writer() -> void:
 			_key(KEY_E, false)
 			await _frames(3)
 	_check(writer.finished and game.progress.solved.has("peaks-trace"), "Holding and tracing writes capital L and T")
-	_cross_arch("meadow")
+	await _cross_arch("meadow")
 	await _frames(16)
 
 
@@ -531,10 +531,19 @@ func _aim(point: Vector3) -> void:
 
 
 func _cross_arch(destination: String) -> void:
+	var from: String = game.island.id
 	for portal: Node3D in game.island.portals:
 		if portal.get_meta("destination") == destination:
 			_check(not portal.get_meta("locked"), "Arch to %s is awake before travel" % destination)
 			explorer.position = portal.position + Vector3.UP * 0.14
+			# 671: while an ending owns the channel the arch refuses travel until
+			# the ending's own lines finish; the portal emits every tick the child
+			# stands in it, so the move runs on the first tick after release. These
+			# runs use --fixed-fps 60, so frames alone pass in milliseconds of real
+			# time; wait in real time, bounded, for the move.
+			var deadline := Time.get_ticks_msec() + 40000
+			while game.island.id == from and Time.get_ticks_msec() < deadline:
+				await physics_frame
 			return
 	_check(false, "Missing arch to " + destination)
 

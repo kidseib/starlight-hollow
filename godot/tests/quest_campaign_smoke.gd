@@ -48,7 +48,7 @@ func _run() -> void:
     _check(game.progress.island_unlocked("grove"), "Meadow signs open the normal campaign path")
 
     for id: String in game.catalog.star_order:
-        _cross_arch(id)
+        await _cross_arch(id)
         await _frames(18)
         _check(game.island.id == id, "Normal arch travel reaches " + id)
         var quest: IslandQuest = game.island.quest
@@ -105,7 +105,7 @@ func _run() -> void:
             if is_instance_valid(game.island.berry):
                 game.island.berry.queue_free()
                 game.island.berry = null
-        _cross_arch("meadow")
+        await _cross_arch("meadow")
         await _frames(6)
         if id == "grove":
             var returned_seed: Vector3 = game.star_reward.global_position + Vector3.UP * 1.25
@@ -135,7 +135,7 @@ func _run() -> void:
     _check(game.progress.quests.size() == 5 and game.progress.ended, "Reload keeps all five quests and the final restoration")
     _check(game.progress.stars.has("grove"), "Reload recovers a Grove star omitted by older builds")
     _check(game.progress.wishing_lights_complete(), "Reload preserves the completed Wishing Lights")
-    _cross_arch("hollow")
+    await _cross_arch("hollow")
     await _frames(18)
     # With a real display, the arch travel can still be behind the travel veil
     # after 18 physics frames; wait (bounded) for the real island and its node.
@@ -148,13 +148,13 @@ func _run() -> void:
         await _world_action(return_finale.page_post)
     _check(game.hud.celebration_book_open(), "The celebration book stays replayable after reload")
     await _press_escape()
-    _cross_arch("meadow")
+    await _cross_arch("meadow")
     await _frames(12)
     for id in ["falls", "peaks", "words", "cove"]:
         _check(game.progress.stars.has(id), "Reload retains the adventure Starberry in " + id)
     _check(game.progress.sparkles() == before, "Reload does not pay quest rewards twice")
     for id: String in game.catalog.star_order:
-        _cross_arch(id)
+        await _cross_arch(id)
         await _frames(18)
         var quest: IslandQuest = game.island.quest
         _check(quest.complete and quest.carrying.is_empty(), "Reload restores completed " + id)
@@ -167,7 +167,7 @@ func _run() -> void:
             _check(game.island.regional_ending.selected == "words-ending-shade" and game.island.regional_ending.shade.visible, "Reload restores the selected stage ending without replay")
         if id == "cove":
             _check(game.island.beacon_active and game.island.regional_ending.shore_lights.visible, "Reload restores the lighthouse and shore lights")
-        _cross_arch("meadow")
+        await _cross_arch("meadow")
         await _frames(6)
 
     await _stop_game()
@@ -179,7 +179,7 @@ func _run() -> void:
 
 func _exercise_wishing_lights() -> void:
     _check(game.progress.wishes == 0 and game.progress.island_unlocked("hollow") and game.moon_trail.visible, "Restoration lights the way to Hollow without a garden wish")
-    _cross_arch("hollow")
+    await _cross_arch("hollow")
     await _frames(18)
     var finale = game.island.wishing_lights
     _check(game.island.gate_items.has("hollow-ferns"), "The original Hollow discoveries stay available")
@@ -217,7 +217,7 @@ func _exercise_wishing_lights() -> void:
     _check(game.hud.celebration_book_open() and not explorer.active, "The book opens the credits and pauses movement")
     await _press_escape()
     _check(explorer.active and not game.hud.celebration_book_open(), "Closing the book returns player control")
-    _cross_arch("meadow")
+    await _cross_arch("meadow")
     await _frames(12)
 
 
@@ -483,10 +483,19 @@ func _boot() -> void:
 
 
 func _cross_arch(destination: String) -> void:
+    var from: String = game.island.id
     for portal: Node3D in game.island.portals:
         if portal.get_meta("destination") == destination:
             _check(not portal.get_meta("locked"), "Arch to %s is awake" % destination)
             explorer.position = portal.position + Vector3.UP * 0.14
+            # 671: while an ending owns the channel the arch refuses travel until
+            # the ending's own lines finish; the portal emits every tick the child
+            # stands in it, so the move runs on the first tick after release. These
+            # runs use --fixed-fps 60, so frames alone pass in milliseconds of real
+            # time; wait in real time, bounded, for the move.
+            var deadline := Time.get_ticks_msec() + 40000
+            while game.island.id == from and Time.get_ticks_msec() < deadline:
+                await physics_frame
             return
     _check(false, "Missing arch to " + destination)
 
