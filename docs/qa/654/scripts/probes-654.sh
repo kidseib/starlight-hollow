@@ -5,7 +5,7 @@
 set -u
 MAIN=/c/Users/error/freebuff/projects/StarlightHollow
 CLONE=/c/Users/error/freebuff/build/starlight-build-11.117
-EXE=/c/Users/error/Desktop/StarlightHollow-11.117-2026-12-28/StarlightHollow.exe
+EXE=/c/Users/error/freebuff/build/StarlightHollow-11.117-2026-12-28/StarlightHollow.exe
 G="C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe"
 S=/c/Users/error/freebuff/build/654-run
 EV="$MAIN/docs/qa/654/logs"
