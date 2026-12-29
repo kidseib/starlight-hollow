@@ -1,0 +1,6 @@
+ERROR: FAIL: T1: the travel to Meadow cuts no line (cut=true clip=moss-light-hollow at=3.78s)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_t1 (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/scripts/probe_663_ending_interrupt.gd:239)
+       [2] _watch_travel (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/scripts/probe_663_ending_interrupt.gd:289)
