@@ -7,7 +7,8 @@ All pushed. No export, no stamp, no sealed 11.118 folder or Desktop was touched.
 No threshold, budget, timeout or probe rule moved, and no existing probe was
 edited. Two existing smoke tests (`tests/adventure_smoke.gd`,
 `tests/quest_campaign_smoke.gd`) got timing-only harness fixes in `_cross_arch`
-and `_use_ending`; no check text or count changed (section 4).
+and `_use_ending`; no check text or count changed (section 4). The full headless
+gate passed on `468c879` (attempt 3, section 4).
 
 ## 1. What changed in game code
 
@@ -108,7 +109,9 @@ Both deviations are stated here, not hidden.
 
 ## 2. Checks (all counts from this build's runs)
 
-Logs are in `docs/qa/671/logs/`; run script `docs/qa/671/run-671.sh`.
+Logs are in `docs/qa/671/logs/`; run script `docs/qa/671/run-671.sh` (`smoke`
+adds the third-person windowed and boot smokes with the flags of
+`docs/qa/662/scripts/smoke-662.sh`).
 
 | Check | Probe / mode | Result | Log |
 |---|---|---|---|
@@ -120,10 +123,13 @@ Logs are in `docs/qa/671/logs/`; run script `docs/qa/671/run-671.sh`.
 | New ending-gate probe, headless run B | `probe_ending_gate.gd` headless Dummy | 53 PASS, 0 FAIL, exit 0, stderr 0, 369 s | `probe_ending_gate_b-headless.log` |
 | New ending-gate probe, windowed real audio | `probe_ending_gate.gd` windowed, real `WASAPI` device, 1200x690 d3d12 | 53 PASS, 0 FAIL, exit 0, stderr 0, 374 s | `probe_ending_gate_w-windowed.log` |
 | 662 Words stall runs (x2) + idle | `docs/qa/662/scripts/run-662.sh` (1200x690, Dummy) | each 37 checks / 1 failure (the known non-gate payoff frame on stderr; 36 `PASS:` lines), Words arrival PASS line present; stall runs: `STORY_INTRO ... owed_arrival=true`, tail `hold=true queue=1`, guide at `ct=5.36 voice_clip=chapter93-story-guide queue=0`; idle: `voice_playing=true owed_arrival=false`, guide `ct=5.36` | `words-671-stall-1.log` (147 s), `words-671-stall-2.log` (135 s), `words-671-idle.log` (128 s) |
-| 643 ending | suite `ending643` (windowed) | attempt 2 (`56fe522`): `QA qa_643_ending: 69 check(s), 0 failure(s), 71 s`, 69 `PASS:` lines, 0 FAIL. Attempt 3 (`468c879`): pending | gate log |
-| Finale smoke | suite `finale` | attempt 2 (`56fe522`): `QA finale: 63 check(s), 0 failure(s)`, 0 FAIL. Attempt 3: pending | gate log |
-| Smoke set + speech gate entries | suite (`third_person`, `hit_miss`, `voice_channel`, `story_protection`, `story_gaps`, `speech_gaps`, `opening`, `opening_quiet`, `voice_library`, `voice_preload`) | attempt 2 (`56fe522`), all 0 failures: `third_person` 54/0 (30 s), `hit_miss` 36/0, `voice_channel` 8/0, `story_protection` 19/0, `story_gaps` 16/0, `speech_gaps` 12/0, `opening` 49 `PASS:` 0 failures, `opening_quiet` 6 `PASS:` 0 failures, `voice_library` 5 `PASS:`, `voice_preload` 708 `PASS:` 0 failures. Attempt 3: pending | gate logs |
-| Full gate | fresh clone at `637285e` (attempt 1), at `56fe522` (attempt 2), at `468c879` (attempt 3), `qa.ps1 -Out build/qa/671-gate` | attempt 1 RED, attempt 2 RED (one flaky test, fixed in `468c879`), attempt 3 running since 14:47 UTC (about 49 min). See section 4 | gate logs |
+| 643 ending | suite `ending643` (windowed) | attempt 3 (`468c879`): `QA qa_643_ending: 69 check(s), 0 failure(s), 72 s`, 69 `PASS:` lines, 0 FAIL | `gate-attempt3-ending643.log` |
+| Finale smoke | suite `finale` | attempt 3 (`468c879`): `QA finale: 63 check(s), 0 failure(s)`, 0 FAIL | `gate-attempt3-finale.log` |
+| Smoke set + speech gate entries | suite (`third_person`, `hit_miss`, `voice_channel`, `story_protection`, `story_gaps`, `speech_gaps`, `opening`, `opening_quiet`, `voice_library`, `voice_preload`) | attempt 3 (`468c879`), all 0 failures: `third_person` 54/0 (30 s), `hit_miss` 36/0, `voice_channel` 8/0 (17 s), `story_protection` 19/0 (34 s), `story_gaps` 16/0 (25 s), `speech_gaps` 12/0 (19 s), `opening` 49 `PASS:` 0 failures, `opening_quiet` 6 `PASS:` 0 failures, `voice_library` 5 `PASS:`, `voice_preload` 708 `PASS:` 0 failures | gate logs |
+| Third person, windowed | `qa_third_person.gd` windowed, Dummy audio, 1200x690 d3d12 (`run-671.sh smoke` on `468c879`) | `QA qa_third_person: 56 check(s), 0 failure(s), 41 s`, exit 0, stderr 0, 47 s | `smoke-qa_third_person-windowed.log` |
+| Boot smoke, headless | `-- --qa-build-170` (`run-671.sh smoke` on `468c879`) | `BUILD170_EXPORT ok=true checks=37 failures=0`, exit 0, stderr 0, 30 s | `smoke-boot-headless.log` |
+| Boot smoke, windowed | `-- --qa-build-170` windowed, 1200x690 d3d12 (`run-671.sh smoke` on `468c879`) | `BUILD170_EXPORT ok=true checks=38 failures=0` (one check more with a display), stills written, exit 0, stderr 0, 53 s | `smoke-boot-windowed.log` |
+| Full gate | fresh clone at `468c879` (`build/671-clone3`), `qa.ps1 -Out build/qa/671-gate` | **attempt 3 GREEN**: entries 125, pass-lines 5158, fail-lines 0, exit 0, `SUITE PASSED`, gate end 15:36:36 UTC. Attempts 1 and 2 were red (section 4) | `gate-attempt3-*` |
 
 Key log lines:
 - 663 T2: `SPEECH388 drop clip=call-site-73fe2768 playing=moss-light-hollow why=ending_owns_channel`,
@@ -219,18 +225,51 @@ bounded to 3 presses, only while no ending is selected yet (same pattern as
 replay call still presses once because an ending is already selected. No check
 text or count changed. Two reruns: 0 failures (61 s, 59 s).
 
-### Attempt 3 — commit `468c879`, clone `build/671-clone3` (running)
+### Attempt 3 — commit `468c879`, clone `build/671-clone3` (GREEN)
 
-Started 14:47:17 UTC (clone clean at `468c8790579376908613101f55adf349ecc3ab7d`),
-expected end about 15:35 UTC. Poll:
-`cat /c/Users/error/freebuff/build/671-clone3/godot/build/qa/671-gate/suite-summary.txt`
-and `/c/Users/error/freebuff/build/671-gate3-console.log`. Result: **pending**.
-Next step: copy `suite-summary.txt`, `671-gate3-console.log` and
-`671-gate3-clone.txt` to `docs/qa/671/logs/gate-attempt3-*`, re-extract the
-counts for `ending643`, `finale`, `third_person`, `hit_miss` and the speech
-entries from the attempt-3 logs, replace the "attempt 3: pending" text in
-section 2 and this section, then run the boot smoke headless and windowed and
-`qa_third_person` windowed (commands in `docs/qa/662/scripts/smoke-662.sh`).
+Started 14:47:17 UTC, ended 15:36:36 UTC. `suite-summary.txt`:
+
+```
+suite run 2026-12-29 15:36:36 UTC
+commit=468c8790579376908613101f55adf349ecc3ab7d
+tree=dirty
+entries=125
+pass-lines=5158
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+```
+
+Console: the only non-pass line is `ok guard_fixture (expected loud crash:
+exit=1 failures=2)`, then `SUITE PASSED`, `GATE_EXIT=0`. No `FAIL` line.
+`adventure` and `quest_campaign` both pass. `git status --porcelain` in the
+clone shows no tracked change and the same 17 untracked
+`godot/tools/qa/*.uid` sidecars (`tree=dirty`).
+
+Counts read from the attempt-3 logs: `ending643` 69 checks / 0 failures (72 s,
+69 `PASS:` lines); `finale` 63 / 0; `third_person` 54 / 0 (30 s); `hit_miss`
+36 / 0; `voice_channel` 8 / 0 (17 s); `story_protection` 19 / 0 (34 s);
+`story_gaps` 16 / 0 (25 s); `speech_gaps` 12 / 0 (19 s); `opening` 49 `PASS:`
+lines, 0 failures; `opening_quiet` 6 `PASS:`, 0 failures; `voice_library` 5
+`PASS:`; `voice_preload` 708 `PASS:`, 0 failures. Total `^PASS` lines over the
+125 logs: 5158.
+
+Logs: `logs/gate-attempt3-suite-summary.txt`, `gate-attempt3-console.log`,
+`gate-attempt3-clone.txt`, and the entry logs `gate-attempt3-{ending643,finale,
+third_person,hit_miss,adventure,quest_campaign}.log`.
+
+### Smoke set the headless gate does not cover (`468c879`, dev project, `run-671.sh smoke`)
+
+Flags identical to `docs/qa/662/scripts/smoke-662.sh`:
+
+| Smoke | Result | Log |
+|---|---|---|
+| `qa_third_person` windowed, Dummy audio, 1200x690 d3d12 | `QA qa_third_person: 56 check(s), 0 failure(s), 41 s`, exit 0, stderr 0, 47 s | `smoke-qa_third_person-windowed.log` (+ `-stderr.log`) |
+| boot `--qa-build-170` headless | `BUILD170_EXPORT ok=true checks=37 failures=0`, exit 0, stderr 0, 30 s | `smoke-boot-headless.log` (+ `-stderr.log`) |
+| boot `--qa-build-170` windowed, 1200x690 d3d12 | `BUILD170_EXPORT ok=true checks=38 failures=0`, stills written, exit 0, stderr 0, 53 s | `smoke-boot-windowed.log` (+ `-stderr.log`) |
+
+`smoke-console.txt` holds the three summary lines. The gate counts here are
+the 54 / 56 shape from the plan (headless gate entry 54, the windowed run 56).
 
 ## 5. What the windowed real-audio run proved, and what it did not
 
