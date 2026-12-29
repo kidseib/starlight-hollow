@@ -3451,7 +3451,9 @@ func _request_travel(id: String) -> void:
 	# 671: an ending owns the channel and the child's travel. The portal emits
 	# `portal_reached` every tick the child stands inside it, so the move happens
 	# on the first tick after the ending releases. No travel is deferred into it.
-	if not ending_owner.is_empty():
+	# 674: a claimed story ending (pending behind the key's wake beat, before any
+	# owner) also holds the child home, so the wake cannot be hidden by travel.
+	if not ending_owner.is_empty() or story_ending_active:
 		return
 	travel_queued = true
 	_travel_behind_veil.call_deferred(id)
@@ -5631,7 +5633,21 @@ func _begin_story_ending(source: String) -> void:
 		story_ending_pending = true
 		story_ending_source = source
 		return
+	# 674: the key is turned and the tree's wake beat is on its way (stage 4 is
+	# the turn line's flight). That beat owns the channel first, exactly like a
+	# beat that already owns: the story ending waits behind it, so Honey's
+	# ending, invite and after lines play before Moss and the boat.
+	if _key_turn_in_flight():
+		story_ending_pending = true
+		story_ending_source = source
+		return
 	_ending_start_story(source)
+
+
+## 674: the key was zapped and the tree has not woken yet. `star_finale.stage`
+## is 4 between `turn()` and `_wake()`, and the wake beat is then on its way.
+func _key_turn_in_flight() -> bool:
+	return is_instance_valid(star_finale) and star_finale.stage == 4
 
 
 func _ending_start_story(source: String) -> void:
@@ -5671,10 +5687,23 @@ func _story_ending_mark(name: String, extra := "") -> void:
 	print(line)
 
 
+## 674: the pause card is up while the child is still in play (the title is not
+## play, the ending card is not play).
+func _ending_paused() -> bool:
+	return entered and is_instance_valid(explorer) and not explorer.active
+
+
+## 674: the story ending's waits freeze while the pause card is up, so no shot
+## starts or speaks under it; the remainder runs after resume.
 func _story_ending_wait(seconds: float) -> void:
-	var until := Time.get_ticks_msec() + int(round(seconds * 1000.0))
-	while Time.get_ticks_msec() < until:
+	var left := int(round(seconds * 1000.0))
+	var last := Time.get_ticks_msec()
+	while left > 0:
 		await get_tree().process_frame
+		var now := Time.get_ticks_msec()
+		if not _ending_paused():
+			left -= now - last
+		last = now
 
 
 ## The child stands south of the Star Tree, facing it, on the real meadow

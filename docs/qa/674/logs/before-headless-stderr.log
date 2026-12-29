@@ -1,0 +1,25 @@
+ERROR: FAIL: O4b the wake beat is not lost: the turn line, then ending, invite, after once each in order (turn 1, ending 1, invite 0, after 0, idx 0/4/-1/-1)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _o4b_turn_in_flight_then_story (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/674/scripts/probe_ending_overlap.gd:306)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: O4b the ending settled in play, nothing speaks after the title, the key is spent and the queues are empty (title true, after title [], stage 5, locked false, line=[] queued=[chapter94-invite] pending=[] cut=[] owner='tree_beat')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _o4b_turn_in_flight_then_story (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/674/scripts/probe_ending_overlap.gd:310)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: O4c the tree does not wake and no line starts under the pause card (paused true, woke true, spoke true)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _o4c_pause_during_turn_line (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/674/scripts/probe_ending_overlap.gd:359)
+       [2] _quiet (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/674/scripts/probe_ending_overlap.gd:716)
+       [3] _frames (res://tools/qa/qa_base.gd:295)
+ERROR: FAIL: O8 no ending line starts or speaks under the pause card (spoke true, clip 'moss-ending', played under pause ["moss-ending.ogg"])
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _o8_pause_in_story_gap (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/674/scripts/probe_ending_overlap.gd:567)
+       [2] _frames (res://tools/qa/qa_base.gd:295)

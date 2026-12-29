@@ -155,6 +155,11 @@ func tick(delta: float) -> void:
 		if is_instance_valid(key_light):
 			key_light.light_energy = 2.1 + sin(time * 3.1) * 0.45
 	elif stage == 4:
+		# 674: the turn's flight and its wake beat wait while the child is out
+		# of control (the pause card up, or back at the title). No line starts
+		# under a pause or outside play.
+		if is_instance_valid(player) and not player.active:
+			return
 		turn_at -= delta
 		if turn_at <= 0.0 and not locked:
 			_wake()
