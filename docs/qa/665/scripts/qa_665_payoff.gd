@@ -10,6 +10,23 @@ class FrameProbe:
 	var report_pending := false
 	var hide_ring := false
 	var game: Node
+	var mark_usec := 0
+	# 669: per-frame trace details (only read on slow or lit frames, deferred, so
+	# the monitor reads never sit inside the measured frame).
+	var extra_pending := false
+	# 669: probe-only experiment switches (never in the shipped game).
+	# dark_look: on the first lit frame put the dark look back before the frame is
+	# drawn, so the frame keeps the payoff CPU work but not the lit picture.
+	var dark_look := false
+	var dark_done := false
+	# prewarm_lit: draw the lit look for two frames a few seconds before the
+	# payoff, then put it back, so the lit picture's first draw is not on the beat.
+	var prewarm_lit := false
+	# quiet_before: stop the voice channel 9 m before the payoff, so the payoff
+	# line takes a quiet channel and `_cut_line_for` does not call voice.stop().
+	var quiet_before := false
+	var quiet_gap := 9.0
+	var quiet_done := false
 
 	func _process(_delta: float) -> void:
 		if not is_instance_valid(game) or not is_instance_valid(game.explorer) or not game.explorer.active:
@@ -30,7 +47,32 @@ class FrameProbe:
 					for hoop in sl.plinth_halo:
 						if is_instance_valid(hoop):
 							hoop.visible = false
-			samples.append({"ms": frame_ms, "lit": star_lit, "payoff": star_payoff})
+				if dark_look and star_lit and not dark_done:
+					dark_done = true
+					var sl2 = game.star_lantern
+					sl2.lit = false
+					sl2._apply_lit()
+					sl2.lit = true
+			if quiet_before and not quiet_done and is_instance_valid(game.star_lantern) and is_instance_valid(game.explorer):
+				var slq = game.star_lantern
+				if not slq.lit and slq.carrying:
+					var dq: Vector3 = slq.destination_ground()
+					var qgap := Vector2(game.explorer.global_position.x - dq.x, game.explorer.global_position.z - dq.z).length()
+					if qgap < quiet_gap:
+						quiet_done = true
+						var was_playing: bool = game.voice.playing
+						var sup_before = game.get("suppress_finish")
+						game.set("suppress_finish", true)
+						var stop_usec := Time.get_ticks_usec()
+						if game.voice.playing:
+							game.voice.stop()
+						var stop_ms := float(Time.get_ticks_usec() - stop_usec) / 1000.0
+						game.set("suppress_finish", sup_before)
+						print("F669_QUIET_BEFORE was_playing=%s gap=%.2f stop_ms=%.2f post_playing=%s" % [str(was_playing), qgap, stop_ms, str(game.voice.playing)])
+			samples.append({"ms": frame_ms, "lit": star_lit, "payoff": star_payoff, "t": float(now - mark_usec) / 1000.0})
+			if (star_lit or frame_ms > 17.8) and not extra_pending:
+				extra_pending = true
+				_read_extra.call_deferred(samples.size() - 1)
 			# Never walk the scene on the measured frame: that inflated the next
 			# frame's process time in 11.21. Record the frame now and name its new
 			# meshes after the frame has been submitted.
@@ -38,6 +80,47 @@ class FrameProbe:
 				report_pending = true
 				_report_slow.call_deferred(frame_ms, star_lit, star_payoff)
 		last_usec = now
+
+	func _read_extra(idx: int) -> void:
+		extra_pending = false
+		if idx < 0 or idx >= samples.size() or not is_instance_valid(game):
+			return
+		var s: Dictionary = samples[idx]
+		s["draws"] = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+		s["proc"] = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		s["setup"] = RenderingServer.get_frame_setup_time_cpu()
+		if is_instance_valid(game.hud):
+			s["card"] = game.hud.caption_card.visible
+			s["caplen"] = game.hud.caption.text.length()
+			if is_instance_valid(game.hud.caption):
+				s["caph"] = int(game.hud.caption_card.size.y)
+		if is_instance_valid(game.voice):
+			s["vplay"] = game.voice.playing
+			s["clip"] = game.voice.stream.resource_path.get_file().get_basename() if game.voice.stream != null else ""
+		s["q"] = game.line_queue.size()
+		s["now_lit"] = game.star_lantern.lit if is_instance_valid(game.star_lantern) else false
+		if is_instance_valid(game):
+			s["guide"] = str(game.hud.get("guide_active")) if is_instance_valid(game.hud) else "?"
+			s["gtime"] = snappedf(float(game.get("guide_time")) if game.get("guide_time") != null else -1.0, 0.01)
+
+	## 669: print the frame timeline around the first lit frame (diagnostic only:
+	## no check reads these rows).
+	func dump_trace(before: int, after: int) -> void:
+		var first := -1
+		for i in samples.size():
+			if bool(samples[i].lit):
+				first = i
+				break
+		if first < 0:
+			return
+		print("F669_TRACE first_lit=%d total=%d window=[%d..%d]" % [first, samples.size(), maxi(0, first - before), mini(samples.size() - 1, first + after)])
+		for i in range(maxi(0, first - before), mini(samples.size(), first + after + 1)):
+			var s: Dictionary = samples[i]
+			var tag := "LIT" if bool(s.lit) else "   "
+			if s.has("draws"):
+				print("F669 %d %s t=%.3f ms=%.2f draws=%d setup=%.2f card=%s caplen=%d caph=%d vplay=%s clip=%s q=%d guide=%s gtime=%.2f" % [i, tag, float(s.t), float(s.ms), int(s.draws), float(s.setup), str(s.card), int(s.caplen), int(s.caph), str(s.vplay), str(s.clip), int(s.q), str(s.get("guide", "?")), float(s.get("gtime", -1.0))])
+			else:
+				print("F669 %d %s t=%.3f ms=%.2f" % [i, tag, float(s.t), float(s.ms)])
 
 	func _seed_seen() -> void:
 		# Frustum-aware: a stall is the first frame that rasterizes a mesh, and a
@@ -92,6 +175,7 @@ class FrameProbe:
 		if is_instance_valid(game):
 			_seed_seen()
 		last_usec = Time.get_ticks_usec()
+		mark_usec = last_usec
 		watching = true
 
 	func lit_max_ms() -> float:
@@ -443,7 +527,54 @@ func _scenario() -> void:
 	frame_probe = FrameProbe.new()
 	frame_probe.game = game
 	frame_probe.hide_ring = OS.get_environment("QA665_HIDE_RING") == "1"
+	frame_probe.dark_look = OS.get_environment("QA669_DARK_LOOK") == "1"
+	frame_probe.prewarm_lit = OS.get_environment("QA669_PREWARM_LIT") == "1"
+	frame_probe.quiet_before = OS.get_environment("QA669_QUIET_BEFORE") != "" and OS.get_environment("QA669_QUIET_BEFORE") != "0"
+	if OS.get_environment("QA669_QUIET_BEFORE").to_float() > 0.0:
+		frame_probe.quiet_gap = OS.get_environment("QA669_QUIET_BEFORE").to_float()
 	root.add_child(frame_probe)
+	if frame_probe.prewarm_lit and is_instance_valid(game.star_lantern):
+		var slw = game.star_lantern
+		slw.lit = true
+		slw._apply_lit()
+		await _frames(2)
+		slw.lit = false
+		slw._apply_lit()
+		await _frames(2)
+		print("F669_PREWARM_LIT done t=%.3f" % [float(Time.get_ticks_usec() - Time.get_ticks_usec()) / 1000.0])
+	if OS.get_environment("QA669_TRACE") == "1" and is_instance_valid(game.star_lantern):
+		# 669: idle-time benchmark of the speech-guard helpers `_cut_line_for` /
+		# `_record` / `_speak` call on the payoff frame (diagnostic only).
+		var gb: Node = game
+		var tb := Time.get_ticks_usec()
+		for k in 20:
+			gb._is_story_clip("opening-lantern-lit")
+		var t_story := float(Time.get_ticks_usec() - tb) / 20000.0
+		tb = Time.get_ticks_usec()
+		for k in 20:
+			gb._voice_stream_id()
+		var t_vid := float(Time.get_ticks_usec() - tb) / 20000.0
+		tb = Time.get_ticks_usec()
+		for k in 20:
+			gb._prompt_on_channel()
+		var t_prompt := float(Time.get_ticks_usec() - tb) / 20000.0
+		tb = Time.get_ticks_usec()
+		for k in 20:
+			gb._parked_story_waits()
+		var t_park := float(Time.get_ticks_usec() - tb) / 20000.0
+		tb = Time.get_ticks_usec()
+		for k in 20:
+			gb._opening_speech_protected()
+		var t_prot := float(Time.get_ticks_usec() - tb) / 20000.0
+		tb = Time.get_ticks_usec()
+		for k in 20:
+			gb._opening_arc()
+		var t_arc := float(Time.get_ticks_usec() - tb) / 20000.0
+		tb = Time.get_ticks_usec()
+		for k in 20:
+			gb.catalog.clip("opening-lantern-lit").get_length()
+		var t_clip := float(Time.get_ticks_usec() - tb) / 20000.0
+		print("F669_BENCH story=%.4f vid=%.4f prompt=%.4f park=%.4f protected=%.4f arc=%.4f clip_len=%.4f ms" % [t_story, t_vid, t_prompt, t_park, t_prot, t_arc, t_clip])
 	frame_probe.mark()
 	# 637: the last leg walks to the game's own payoff point (the Words plinth),
 	# not the old ground point (-38, -35) which the rim wall made unreachable.
@@ -469,14 +600,34 @@ func _scenario() -> void:
 	_harvest_fun()
 	# This first frame is the payoff beat itself, looking up at the lit lantern
 	# before another ambient quip can replace Honey's closing line.
-	await _turn_to(DESTINATION, 0.08)
-	await _pitch_to(DESTINATION)
-	await _seconds(0.25)
+	var f669_trace := OS.get_environment("QA669_TRACE") == "1"
+	# 669: QA669_NO_TURN=1 holds the probe's own look turn until after the window
+	# print, so a stall caused by the harness's first injected mouse step is not
+	# counted as a lit payoff frame. The turn still runs before the hand-off check.
+	var f669_no_turn := OS.get_environment("QA669_NO_TURN") == "1"
+	if f669_trace:
+		print("F669_MARK before_turn t=%.3f n=%d" % [float(Time.get_ticks_usec() - frame_probe.mark_usec) / 1000.0, frame_probe.samples.size()])
+	if not f669_no_turn:
+		await _turn_to(DESTINATION, 0.08)
+	if f669_trace:
+		print("F669_MARK after_turn t=%.3f n=%d" % [float(Time.get_ticks_usec() - frame_probe.mark_usec) / 1000.0, frame_probe.samples.size()])
+	if not f669_no_turn:
+		await _pitch_to(DESTINATION)
+	if f669_trace:
+		print("F669_MARK after_pitch t=%.3f n=%d" % [float(Time.get_ticks_usec() - frame_probe.mark_usec) / 1000.0, frame_probe.samples.size()])
+	await _seconds(0.25 if not f669_no_turn else 0.60)
+	if f669_trace:
+		print("F669_MARK after_wait t=%.3f n=%d" % [float(Time.get_ticks_usec() - frame_probe.mark_usec) / 1000.0, frame_probe.samples.size()])
 	var payoff_frame_max: float = frame_probe.lit_max_ms()
 	var payoff_over_budget: int = frame_probe.lit_over_budget()
 	print("PAYOFF_FRAME max=%.2f over_budget=%d over=[%s] samples=%d" % [payoff_frame_max, payoff_over_budget, frame_probe.lit_over_ms(), frame_probe.samples.size()])
 	print("PAYOFF_FRAME_EXTRA avg=%.2f p95=%.2f worst=%.2f over=%d lit_samples=%d all_samples=%d hide_ring=%s" % [frame_probe.lit_avg_ms(), frame_probe.lit_p95_ms(), payoff_frame_max, payoff_over_budget, frame_probe.lit_samples(), frame_probe.samples.size(), str(frame_probe.hide_ring)])
+	if OS.get_environment("QA669_TRACE") == "1":
+		frame_probe.dump_trace(8, 48)
 	_check(payoff_over_budget == 0, "The lit payoff has no frame over budget (max %.1f ms)" % payoff_frame_max)
+	if f669_no_turn:
+		await _turn_to(DESTINATION, 0.08)
+		await _pitch_to(DESTINATION)
 	await _capture("11.21-opening-payoff")
 	# The brief's missing hand-off check: five seconds after the lit payoff, the
 	# same friend must name the next want and both next-want points must project

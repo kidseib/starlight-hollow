@@ -1,0 +1,33 @@
+ERROR: FAIL: The lit payoff has no frame over budget (max 23.6 ms)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:622)
+       [2] _seconds (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:301)
+ERROR: FAIL: At payoff +5 s Honey names the next want in words
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:642)
+       [2] _seconds (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:301)
+ERROR: FAIL: The second ask is visible in words on screen (caption='This lit' expect='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:687)
+       [2] _wait_caption_line (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:972)
+       [3] _frames (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:295)
+ERROR: FAIL: The hint escalates rather than repeating the ask (caption='Point at' expect='Point at the little lantern and hold E. Keep your hand there until it catches.')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:702)
+       [2] _wait_caption_line (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:972)
+       [3] _frames (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:295)
+ERROR: FAIL: The hint wording follows the device (pad='Point at the little lantern and hold X. Keep your hand there until it catches.' touch='Point at the little lantern and hold ✦. Keep your hand there until it catches.' keyboard='Point at the little lantern and hold E. Keep your hand there until it catches.' on screen='Point at')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:717)
+       [2] _wait_caption_line (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_665_payoff.gd:972)
+       [3] _frames (C:/Users/error/freebuff/build/665-run/win/payoff-on-solo/qa_base.gd:295)
