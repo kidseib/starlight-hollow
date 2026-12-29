@@ -7236,6 +7236,10 @@
             -36
           ],
           "yaw": 0,
+          "sign_shift": [
+            -4.6,
+            0
+          ],
           "title": "Sunbeam Meadow",
           "color": 16765286,
           "needs": ""

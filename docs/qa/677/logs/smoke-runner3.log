@@ -1,0 +1,5 @@
+gui sign-guard exit=1 sec=80 stderr=1290 :: QA qa_515_sign_depth: 83 check(s), 3 failure(s), 75 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/sign-guard-stderr.log:ERROR: FAIL: hub arch 'Pattern Peaks' name draws over its plate with no clipped glyph pixels (41073 over plate vs 43949 over world, 93.5%)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/sign-guard-stderr.log:ERROR: FAIL: hub arch 'Storysong Glade' name draws over its plate with no clipped glyph pixels (47472 over plate vs 50589 over world, 93.8%)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/sign-guard-stderr.log:ERROR: FAIL: hub arch 'Lantern Hollow' name draws over its plate with no clipped glyph pixels (43131 over plate vs 45993 over world, 93.8%)
+SMOKE3_EXIT=0

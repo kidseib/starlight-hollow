@@ -811,3 +811,49 @@ HollowTerrainBatch sources=184 nodes=33
 HollowMaterials shared=214
 StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
 STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Travelled to hollow
+PASS: hollow has an hourglass
+PASS: hollow starts at its saved or authored hour
+PASS: hollow hour line has a shipped recording
+STORY_NIGHT zone=hollow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PASS: hollow hourglass advances the hour
+PASS: hollow hour choice is saved
+PASS: hollow new hour line has a shipped recording
+PASS: A reload restores the chosen hour
+PASS: An invented hour is rejected
+PASS: The hourglass hint has a shipped recording
+CACHE221 free zone=hollow why=unproved
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=135
+CACHE221 miss zone=meadow mem_mb=419.9
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Walking near the hourglass fires the hint line
+PASS: The island relays the hint to the meadow's speech queue
+PASS: The hint queues behind speech already playing
+CACHE234 drop cached=2 mem_mb=260.9
+Island hours smoke: 0 failure(s)

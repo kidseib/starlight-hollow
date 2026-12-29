@@ -1,0 +1,519 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.120 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=5
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=530
+CACHE221 miss zone=meadow mem_mb=184.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=42
+PERF warm unhidden=47 of 1412 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=18.3 draws=141 prims=559316 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=15.5 draws=148 prims=566773 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=37
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=401
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=10.8
+PERF warm sprites=0
+PERF warm sprites=17
+PERF warm hud=155
+PERF warm previews=88
+PERF warmup total=753
+PERF control total=4561 veil=753 started=10686
+PASS: zone meadow loads for the sign depth probe
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@Label3D@1195 at=(10.0, 3.0, 11.0) angle_deg=0 dist=4.9 rect=[P: (113, 179), S: (926, 288)] sign_px=7035 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1195) draws no pixel over the blocker (sign_px=7035, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@StaticBody3D@1197/@Label3D@1201 at=(9.0, 1.0, 9.0) angle_deg=0 dist=3.6 rect=[P: (433, 201), S: (286, 243)] sign_px=2597 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1201) draws no pixel over the blocker (sign_px=2597, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@StaticBody3D@1203/@Label3D@1207 at=(10.0, 1.0, 10.0) angle_deg=0 dist=3.6 rect=[P: (433, 201), S: (286, 243)] sign_px=2362 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1207) draws no pixel over the blocker (sign_px=2362, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@StaticBody3D@1209/@Label3D@1213 at=(11.0, 1.0, 11.0) angle_deg=0 dist=3.6 rect=[P: (433, 201), S: (286, 243)] sign_px=2498 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1213) draws no pixel over the blocker (sign_px=2498, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@StaticBody3D@1215/@Label3D@1219 at=(12.0, 1.0, 12.0) angle_deg=0 dist=3.6 rect=[P: (432, 201), S: (288, 243)] sign_px=3153 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1219) draws no pixel over the blocker (sign_px=3153, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@Node3D@1220/@StaticBody3D@1225/@Label3D@1227 at=(9.0, 1.0, 10.0) angle_deg=0 dist=3.6 rect=[P: (440, 206), S: (272, 233)] sign_px=1332 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1227) draws no pixel over the blocker (sign_px=1332, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@Node3D@1220/@StaticBody3D@1229/@Label3D@1231 at=(9.0, 1.0, 11.0) angle_deg=0 dist=3.6 rect=[P: (440, 206), S: (272, 233)] sign_px=525 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1231) draws no pixel over the blocker (sign_px=525, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=other path=@Node3D@1178/@Node3D@1220/@StaticBody3D@1233/@Label3D@1235 at=(10.0, 1.0, 12.0) angle_deg=0 dist=3.6 rect=[P: (440, 206), S: (272, 233)] sign_px=1627 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] other (@Label3D@1235) draws no pixel over the blocker (sign_px=1627, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=arch_title path=@Node3D@1470/@Node3D@1528/@Label3D@1541 at=(-29.0, 8.0, -16.0) angle_deg=0 dist=10.9 rect=[P: (131, 0), S: (890, 652)] sign_px=224105 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] arch_title (@Label3D@1541) draws no pixel over the blocker (sign_px=224105, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=arch_title path=@Node3D@1470/@Node3D@1543/@Label3D@1556 at=(0.0, 8.0, -41.0) angle_deg=0 dist=10.9 rect=[P: (131, 0), S: (890, 652)] sign_px=224184 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] arch_title (@Label3D@1556) draws no pixel over the blocker (sign_px=224184, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=arch_title path=@Node3D@1470/@Node3D@1558/@Label3D@1571 at=(29.0, 8.0, -16.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=337668 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] arch_title (@Label3D@1571) draws no pixel over the blocker (sign_px=337668, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=arch_title path=@Node3D@1470/@Node3D@1573/@Label3D@1586 at=(25.0, 8.0, 2.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=333981 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] arch_title (@Label3D@1586) draws no pixel over the blocker (sign_px=333981, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=arch_title path=@Node3D@1470/@Node3D@1588/@Label3D@1601 at=(-33.0, 7.0, 2.0) angle_deg=0 dist=10.9 rect=[P: (92, 0), S: (968, 659)] sign_px=222448 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] arch_title (@Label3D@1601) draws no pixel over the blocker (sign_px=222448, over=0, blocker=true)
+SIGN515 OCCLUDE zone=meadow type=arch_title path=@Node3D@1470/@Node3D@1603/@Label3D@1616 at=(22.0, 9.0, -33.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=336891 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [meadow] arch_title (@Label3D@1616) draws no pixel over the blocker (sign_px=336891, over=0, blocker=true)
+SIGN515 HUBREAD zone=meadow arch=Letterleaf Grove title='Letterleaf Grove' label_px_world=48231 label_px_plate=45425 glyph_ratio=0.942 plate_expected_px=349864 plate_dark_px=334361 plate_ratio=0.956 label_ok=true plate_ok=true
+PASS: hub arch 'Letterleaf Grove' name draws over its plate with no clipped glyph pixels (45425 over plate vs 48231 over world, 94.2%)
+PASS: hub arch 'Letterleaf Grove' dark plate covers its projected quad (334361 of 349864 px, 95.6%)
+SIGN515 HUBREAD zone=meadow arch=Tallybrook Falls title='Tallybrook Falls' label_px_world=48519 label_px_plate=45627 glyph_ratio=0.940 plate_expected_px=349864 plate_dark_px=334361 plate_ratio=0.956 label_ok=true plate_ok=true
+PASS: hub arch 'Tallybrook Falls' name draws over its plate with no clipped glyph pixels (45627 over plate vs 48519 over world, 94.0%)
+PASS: hub arch 'Tallybrook Falls' dark plate covers its projected quad (334361 of 349864 px, 95.6%)
+SIGN515 HUBREAD zone=meadow arch=Pattern Peaks title='Pattern Peaks' label_px_world=43949 label_px_plate=41073 glyph_ratio=0.935 plate_expected_px=349864 plate_dark_px=334361 plate_ratio=0.956 label_ok=false plate_ok=true
+PASS: hub arch 'Pattern Peaks' dark plate covers its projected quad (334361 of 349864 px, 95.6%)
+SIGN515 HUBREAD zone=meadow arch=Storysong Glade title='Storysong Glade' label_px_world=50589 label_px_plate=47472 glyph_ratio=0.938 plate_expected_px=349864 plate_dark_px=334361 plate_ratio=0.956 label_ok=false plate_ok=true
+PASS: hub arch 'Storysong Glade' dark plate covers its projected quad (334361 of 349864 px, 95.6%)
+SIGN515 HUBREAD zone=meadow arch=Pebblecount Cove title='Pebblecount Cove' label_px_world=52404 label_px_plate=49287 glyph_ratio=0.941 plate_expected_px=349864 plate_dark_px=334361 plate_ratio=0.956 label_ok=true plate_ok=true
+PASS: hub arch 'Pebblecount Cove' name draws over its plate with no clipped glyph pixels (49287 over plate vs 52404 over world, 94.1%)
+PASS: hub arch 'Pebblecount Cove' dark plate covers its projected quad (334361 of 349864 px, 95.6%)
+SIGN515 HUBREAD zone=meadow arch=Lantern Hollow title='Lantern Hollow' label_px_world=45993 label_px_plate=43131 glyph_ratio=0.938 plate_expected_px=349864 plate_dark_px=334361 plate_ratio=0.956 label_ok=false plate_ok=true
+PASS: hub arch 'Lantern Hollow' dark plate covers its projected quad (334361 of 349864 px, 95.6%)
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=291.4
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=41
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=383
+StaticGeometryBatch: @Node3D@3462 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3559 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3564 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3569 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3574 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3649 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3650 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3660 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3725 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3728 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3740 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3766 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3767 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3812 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=327.1
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: zone grove loads for the sign depth probe
+SIGN515 OCCLUDE zone=grove type=arch_title path=@Node3D@2477/@Node3D@2916/@Label3D@2921 at=(0.0, 8.0, 45.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=333038 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] arch_title (@Label3D@2921) draws no pixel over the blocker (sign_px=333038, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=character_beat path=@Node3D@2477/CharacterBeat/CharacterBeatSign at=(40.0, 2.0, 13.0) angle_deg=0 dist=3.6 rect=[P: (457, 232), S: (238, 182)] sign_px=501 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] character_beat (CharacterBeatSign) draws no pixel over the blocker (sign_px=501, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=character_beat path=@Node3D@2477/CharacterBeat/CharacterBeatFootnote at=(40.0, 2.0, 13.0) angle_deg=0 dist=3.6 rect=[P: (435, 237), S: (282, 173)] sign_px=313 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] character_beat (CharacterBeatFootnote) draws no pixel over the blocker (sign_px=313, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=character_beat path=@Node3D@2477/CharacterBeat/CharacterBeatPlaque at=(40.0, 1.0, 13.0) angle_deg=0 dist=3.6 rect=[P: (456, 240), S: (240, 167)] sign_px=161 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] character_beat (CharacterBeatPlaque) draws no pixel over the blocker (sign_px=161, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=quest_glyph path=@Node3D@2477/@Node3D@3409/QuestTarget/Socket0/@Sprite3D@3417 at=(-1.0, 2.0, 18.0) angle_deg=0 dist=3.6 rect=[P: (491, 239), S: (170, 169)] sign_px=2004 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] quest_glyph (@Sprite3D@3417) draws no pixel over the blocker (sign_px=2004, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=quest_glyph path=@Node3D@2477/@Node3D@3409/QuestTarget/Socket1/@Sprite3D@3419 at=(0.0, 2.0, 18.0) angle_deg=0 dist=3.6 rect=[P: (491, 239), S: (170, 169)] sign_px=2023 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] quest_glyph (@Sprite3D@3419) draws no pixel over the blocker (sign_px=2023, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=quest_glyph path=@Node3D@2477/@Node3D@3409/QuestTarget/Socket2/@Sprite3D@3421 at=(1.0, 2.0, 18.0) angle_deg=0 dist=3.6 rect=[P: (491, 239), S: (170, 169)] sign_px=2017 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] quest_glyph (@Sprite3D@3421) draws no pixel over the blocker (sign_px=2017, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=quest_glyph path=@Node3D@2477/@Node3D@3409/grove-letter-s/@Sprite3D@3424 at=(-19.0, 0.0, 9.0) angle_deg=26 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=1171 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] quest_glyph (@Sprite3D@3424) draws no pixel over the blocker (sign_px=1171, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=quest_glyph path=@Node3D@2477/@Node3D@3409/grove-letter-u/@Sprite3D@3428 at=(24.0, 1.0, 19.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=1153 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] quest_glyph (@Sprite3D@3428) draws no pixel over the blocker (sign_px=1153, over=0, blocker=true)
+SIGN515 OCCLUDE zone=grove type=quest_glyph path=@Node3D@2477/@Node3D@3409/grove-letter-n/@Sprite3D@3432 at=(3.0, 0.0, -9.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=1321 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [grove] quest_glyph (@Sprite3D@3432) draws no pixel over the blocker (sign_px=1321, over=0, blocker=true)
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=365.6
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=10
+GROUP265 build=friends zone=falls ms=53
+GROUP265 build=curios zone=falls ms=39
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=428.2
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+PASS: zone falls loads for the sign depth probe
+SIGN515 OCCLUDE zone=falls type=arch_title path=@Node3D@4046/@Node3D@4962/@Label3D@4967 at=(0.0, 9.0, 45.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=333267 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] arch_title (@Label3D@4967) draws no pixel over the blocker (sign_px=333267, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=wick_bench path=@Node3D@4046/WickBench/WickBenchSign at=(-3.0, 1.0, 19.0) angle_deg=0 dist=3.6 rect=[P: (449, 227), S: (254, 192)] sign_px=526 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] wick_bench (WickBenchSign) draws no pixel over the blocker (sign_px=526, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=wick_bench path=@Node3D@4046/WickBench/WickBenchFootnote at=(-3.0, 1.0, 19.0) angle_deg=0 dist=3.6 rect=[P: (465, 239), S: (222, 169)] sign_px=137 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] wick_bench (WickBenchFootnote) draws no pixel over the blocker (sign_px=137, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=wick_bench path=@Node3D@4046/WickBench/WickBenchPlaque at=(-2.0, 1.0, 20.0) angle_deg=26 dist=3.6 rect=[P: (458, 239), S: (236, 169)] sign_px=194 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] wick_bench (WickBenchPlaque) draws no pixel over the blocker (sign_px=194, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=quest_glyph path=@Node3D@4046/@Node3D@5332/QuestTarget/CountingWheel/@Node3D@5381/@Sprite3D@5391 at=(-1.0, 1.0, 19.0) angle_deg=26 dist=3.6 rect=[P: (479, 227), S: (194, 192)] sign_px=589 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] quest_glyph (@Sprite3D@5391) draws no pixel over the blocker (sign_px=589, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=quest_glyph path=@Node3D@4046/@Node3D@5332/QuestTarget/CountingWheel/@Node3D@5381/@Sprite3D@5399 at=(0.0, 1.0, 19.0) angle_deg=52 dist=3.6 rect=[P: (479, 227), S: (194, 192)] sign_px=655 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] quest_glyph (@Sprite3D@5399) draws no pixel over the blocker (sign_px=655, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=quest_glyph path=@Node3D@4046/@Node3D@5332/QuestTarget/CountingWheel/@Node3D@5381/@Sprite3D@5407 at=(1.0, 1.0, 19.0) angle_deg=-26 dist=3.6 rect=[P: (479, 227), S: (194, 192)] sign_px=946 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] quest_glyph (@Sprite3D@5407) draws no pixel over the blocker (sign_px=946, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=quest_glyph path=@Node3D@4046/@Node3D@5332/falls-paddle-one/@Sprite3D@5427 at=(-9.0, 1.0, 24.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=193 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] quest_glyph (@Sprite3D@5427) draws no pixel over the blocker (sign_px=193, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=quest_glyph path=@Node3D@4046/@Node3D@5332/falls-paddle-two/@Sprite3D@5431 at=(9.0, 1.0, 23.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=783 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] quest_glyph (@Sprite3D@5431) draws no pixel over the blocker (sign_px=783, over=0, blocker=true)
+SIGN515 OCCLUDE zone=falls type=quest_glyph path=@Node3D@4046/@Node3D@5332/falls-paddle-three/@Sprite3D@5435 at=(-4.0, 1.0, 21.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=720 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [falls] quest_glyph (@Sprite3D@5435) draws no pixel over the blocker (sign_px=720, over=0, blocker=true)
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=464.0
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Closed 56 meshes -> 15 draw(s)
+StaticGeometryBatch: Puzzle1Open 53 meshes -> 13 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 147 source mesh(es) -> 40 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=3
+GROUP265 build=friends zone=peaks ms=61
+GROUP265 build=curios zone=peaks ms=42
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=487.2
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+PASS: zone peaks loads for the sign depth probe
+SIGN515 OCCLUDE zone=peaks type=arch_title path=@Node3D@5764/@Node3D@6229/@Label3D@6234 at=(0.0, 8.0, 45.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=333297 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] arch_title (@Label3D@6234) draws no pixel over the blocker (sign_px=333297, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=character_beat path=@Node3D@5764/CharacterBeat/CharacterBeatSign at=(-22.0, 1.0, 23.0) angle_deg=0 dist=3.6 rect=[P: (457, 232), S: (238, 182)] sign_px=485 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] character_beat (CharacterBeatSign) draws no pixel over the blocker (sign_px=485, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=character_beat path=@Node3D@5764/CharacterBeat/CharacterBeatFootnote at=(-22.0, 1.0, 23.0) angle_deg=0 dist=3.6 rect=[P: (435, 237), S: (282, 173)] sign_px=338 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] character_beat (CharacterBeatFootnote) draws no pixel over the blocker (sign_px=338, over=0, blocker=true)
+SIGN515 SKIP zone=peaks type=character_beat path=@Node3D@5764/CharacterBeat/CharacterBeatPlaque reason=plaque sits inside the hearth front stone
+SIGN515 OCCLUDE zone=peaks type=quest_glyph path=@Node3D@5764/@Node3D@6426/QuestTarget/@Sprite3D@6434 at=(-1.0, 1.0, 18.0) angle_deg=0 dist=3.6 rect=[P: (480, 228), S: (192, 190)] sign_px=1122 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] quest_glyph (@Sprite3D@6434) draws no pixel over the blocker (sign_px=1122, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=quest_glyph path=@Node3D@5764/@Node3D@6426/QuestTarget/@Sprite3D@6437 at=(0.0, 1.0, 18.0) angle_deg=0 dist=3.6 rect=[P: (480, 228), S: (192, 190)] sign_px=1270 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] quest_glyph (@Sprite3D@6437) draws no pixel over the blocker (sign_px=1270, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=quest_glyph path=@Node3D@5764/@Node3D@6426/QuestTarget/@Sprite3D@6441 at=(1.0, 1.0, 18.0) angle_deg=0 dist=3.6 rect=[P: (480, 228), S: (192, 190)] sign_px=2073 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] quest_glyph (@Sprite3D@6441) draws no pixel over the blocker (sign_px=2073, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=quest_glyph path=@Node3D@5764/@Node3D@6426/peaks-pad-sun/@Sprite3D@6466 at=(-7.0, 0.0, 24.0) angle_deg=0 dist=3.6 rect=[P: (478, 227), S: (196, 193)] sign_px=686 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] quest_glyph (@Sprite3D@6466) draws no pixel over the blocker (sign_px=686, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=quest_glyph path=@Node3D@5764/@Node3D@6426/peaks-pad-leaf/@Sprite3D@6476 at=(0.0, 0.0, 21.0) angle_deg=0 dist=3.6 rect=[P: (478, 227), S: (196, 193)] sign_px=1722 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] quest_glyph (@Sprite3D@6476) draws no pixel over the blocker (sign_px=1722, over=0, blocker=true)
+SIGN515 OCCLUDE zone=peaks type=quest_glyph path=@Node3D@5764/@Node3D@6426/peaks-pad-star/@Sprite3D@6486 at=(7.0, 0.0, 24.0) angle_deg=0 dist=3.6 rect=[P: (478, 227), S: (196, 193)] sign_px=622 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [peaks] quest_glyph (@Sprite3D@6486) draws no pixel over the blocker (sign_px=622, over=0, blocker=true)
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=495.9
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=2
+GROUP265 build=friends zone=words ms=53
+GROUP265 build=curios zone=words ms=40
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=396
+CACHE221 miss zone=words mem_mb=528.6
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words fog=f4d7bd fog_density=0.001140 ambient=d8bbb4 ambient_e=0.640 sky_top=976a46 sky_horizon=ffe3cc sun=ffc984 sun_e=0.80 sun_rot=(-24, -28)
+ZONE_LIGHT zone=words ambient=0.640 warmth=0.95 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@7013 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@7013 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1784 from=(16.0,-30.3)
+SKY_WARM ms=514
+PASS: zone words loads for the sign depth probe
+SIGN515 OCCLUDE zone=words type=arch_title path=@Node3D@6684/@Node3D@7390/@Label3D@7395 at=(0.0, 9.0, 45.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=333286 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] arch_title (@Label3D@7395) draws no pixel over the blocker (sign_px=333286, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=oddities_sign path=@Node3D@6684/Oddities/@Node3D@7484/@Label3D@7487 at=(3.0, 2.0, 4.0) angle_deg=0 dist=4.2 rect=[P: (119, 196), S: (914, 255)] sign_px=10220 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] oddities_sign (@Label3D@7487) draws no pixel over the blocker (sign_px=10220, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=page_story path=@Node3D@6684/PagePuffStory/StoryCardMossy/StoryCardTitle at=(19.0, 1.0, 29.0) angle_deg=0 dist=3.6 rect=[P: (480, 238), S: (192, 171)] sign_px=231 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] page_story (StoryCardTitle) draws no pixel over the blocker (sign_px=231, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=page_story path=@Node3D@6684/PagePuffStory/StoryCardStarry/StoryCardTitle at=(20.0, 1.0, 29.0) angle_deg=0 dist=3.6 rect=[P: (476, 238), S: (200, 171)] sign_px=208 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] page_story (StoryCardTitle) draws no pixel over the blocker (sign_px=208, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=page_story path=@Node3D@6684/PagePuffStory/StoryChoiceHeader at=(20.0, 2.0, 29.0) angle_deg=0 dist=3.6 rect=[P: (439, 236), S: (274, 175)] sign_px=374 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] page_story (StoryChoiceHeader) draws no pixel over the blocker (sign_px=374, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=regional_ending path=@Node3D@6684/RegionalEnding/@Node3D@7904/@Label3D@7910 at=(-3.0, 2.0, 20.0) angle_deg=0 dist=3.6 rect=[P: (393, 222), S: (366, 202)] sign_px=2388 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] regional_ending (@Label3D@7910) draws no pixel over the blocker (sign_px=2388, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=regional_ending path=@Node3D@6684/RegionalEnding/@Node3D@7913/@Label3D@7919 at=(3.0, 2.0, 20.0) angle_deg=0 dist=3.6 rect=[P: (367, 220), S: (418, 206)] sign_px=3086 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] regional_ending (@Label3D@7919) draws no pixel over the blocker (sign_px=3086, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=quest_glyph path=@Node3D@6684/@Node3D@7859/QuestTarget/@Sprite3D@7866 at=(-1.0, 1.0, 18.0) angle_deg=52 dist=3.6 rect=[P: (471, 220), S: (210, 206)] sign_px=1118 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] quest_glyph (@Sprite3D@7866) draws no pixel over the blocker (sign_px=1118, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=quest_glyph path=@Node3D@6684/@Node3D@7859/QuestTarget/@Sprite3D@7869 at=(0.0, 1.0, 18.0) angle_deg=52 dist=3.6 rect=[P: (471, 220), S: (210, 206)] sign_px=1895 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] quest_glyph (@Sprite3D@7869) draws no pixel over the blocker (sign_px=1895, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=quest_glyph path=@Node3D@6684/@Node3D@7859/QuestTarget/@Sprite3D@7873 at=(1.0, 1.0, 18.0) angle_deg=52 dist=3.6 rect=[P: (471, 220), S: (210, 206)] sign_px=1019 over_blocker_px=0 probe_px=(0.98,0.01,0.98) blocker_ok=true ok=true
+PASS: [words] quest_glyph (@Sprite3D@7873) draws no pixel over the blocker (sign_px=1019, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=quest_glyph path=@Node3D@6684/@Node3D@7859/words-page-sun/@Sprite3D@7880 at=(-9.0, 1.0, 24.0) angle_deg=0 dist=3.6 rect=[P: (424, 173), S: (304, 297)] sign_px=17706 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [words] quest_glyph (@Sprite3D@7880) draws no pixel over the blocker (sign_px=17706, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=quest_glyph path=@Node3D@6684/@Node3D@7859/words-page-dog/@Sprite3D@7888 at=(9.0, 1.0, 23.0) angle_deg=0 dist=3.6 rect=[P: (424, 173), S: (304, 297)] sign_px=28841 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [words] quest_glyph (@Sprite3D@7888) draws no pixel over the blocker (sign_px=28841, over=0, blocker=true)
+SIGN515 OCCLUDE zone=words type=quest_glyph path=@Node3D@6684/@Node3D@7859/words-page-hat/@Sprite3D@7896 at=(-4.0, 1.0, 21.0) angle_deg=0 dist=3.6 rect=[P: (424, 173), S: (304, 297)] sign_px=26452 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [words] quest_glyph (@Sprite3D@7896) draws no pixel over the blocker (sign_px=26452, over=0, blocker=true)
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=506.1
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 16 plate(s)
+StageDressing: Puzzle0Open replaced 16 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 201 meshes -> 18 draw(s)
+StaticGeometryBatch: Puzzle0Open 169 meshes -> 16 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 407 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=2
+GROUP265 build=friends zone=cove ms=66
+GROUP265 build=curios zone=cove ms=21
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_JETTY_652 deck_top=-0.140 local_x=[-5.94, 5.94] local_z=[-1.18, 1.18] area=24.92 bodies=1
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+COVE_JETTY_652 deck_x=[2.82, 5.18] rim_opening x=[2.77, 6.46] z=[-55.94, -44.06] guard_free_centres=[2.82, 6.13]
+COVE_READ_356 shelves=12 rocks=12 drift=6 weed=5 shell=5 nets=3
+CACHE221 miss zone=cove mem_mb=533.2
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+StaticGeometryBatch: @Node3D@8891 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@8900 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8908 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8919 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8926 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+PASS: zone cove loads for the sign depth probe
+SIGN515 OCCLUDE zone=cove type=arch_title path=@Node3D@8171/@Node3D@8821/@Label3D@8826 at=(0.0, 9.0, 45.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=333555 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [cove] arch_title (@Label3D@8826) draws no pixel over the blocker (sign_px=333555, over=0, blocker=true)
+SIGN515 OCCLUDE zone=cove type=regional_ending path=@Node3D@8171/RegionalEnding/@Node3D@9047/@Label3D@9056 at=(3.0, 3.0, 17.0) angle_deg=0 dist=3.6 rect=[P: (288, 215), S: (576, 217)] sign_px=3226 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [cove] regional_ending (@Label3D@9056) draws no pixel over the blocker (sign_px=3226, over=0, blocker=true)
+SIGN515 OCCLUDE zone=cove type=quest_glyph path=@Node3D@8171/@Node3D@9013/cove-shell-one/@Sprite3D@9023 at=(-9.0, 2.0, 24.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=2644 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [cove] quest_glyph (@Sprite3D@9023) draws no pixel over the blocker (sign_px=2644, over=0, blocker=true)
+SIGN515 OCCLUDE zone=cove type=quest_glyph path=@Node3D@8171/@Node3D@9013/cove-shell-two/@Sprite3D@9033 at=(9.0, 2.0, 23.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=2848 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [cove] quest_glyph (@Sprite3D@9033) draws no pixel over the blocker (sign_px=2848, over=0, blocker=true)
+SIGN515 OCCLUDE zone=cove type=quest_glyph path=@Node3D@8171/@Node3D@9013/cove-shell-three/@Sprite3D@9043 at=(-4.0, 2.0, 21.0) angle_deg=0 dist=3.6 rect=[P: (484, 232), S: (184, 182)] sign_px=2247 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [cove] quest_glyph (@Sprite3D@9043) draws no pixel over the blocker (sign_px=2247, over=0, blocker=true)
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=483.1
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=2
+GROUP265 build=friends zone=hollow ms=44
+GROUP265 build=curios zone=hollow ms=76
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=506.1
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10161 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10180 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: zone hollow loads for the sign depth probe
+SIGN515 OCCLUDE zone=hollow type=arch_title path=@Node3D@9333/@Node3D@9806/@Label3D@9811 at=(-5.0, 7.0, -35.0) angle_deg=0 dist=9.0 rect=[P: (96, 0), S: (960, 646)] sign_px=334852 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [hollow] arch_title (@Label3D@9811) draws no pixel over the blocker (sign_px=334852, over=0, blocker=true)
+SIGN515 OCCLUDE zone=hollow type=wishing_lights path=@Node3D@9333/WishingLights/@Node3D@10180/@Label3D@10191 at=(-4.0, 1.0, 8.0) angle_deg=0 dist=3.6 rect=[P: (351, 218), S: (450, 210)] sign_px=1674 over_blocker_px=0 probe_px=(0.98,0.00,0.98) blocker_ok=true ok=true
+PASS: [hollow] wishing_lights (@Label3D@10191) draws no pixel over the blocker (sign_px=1674, over=0, blocker=true)
+SIGN515 SUMMARY signs=63 failed=0
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=409.7
+QA qa_515_sign_depth: 83 check(s), 3 failure(s), 75 s

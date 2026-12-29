@@ -14,3 +14,13 @@ boot-headless exit=0 sec=27 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failur
 boot-window exit=0 sec=40 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/677-run/boot-win
 headless third-headless exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
 gui third-window exit=0 sec=49 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 42 s
+headless island_hours exit=0 sec=30 stderr=1171 :: 
+first_five exit=1 sec=56 stderr=0 report=1 :: ROUTE_REPORT: {"adapter":"AMD Radeon Graphics","beat_frames_over_budget":2,"beat_gate_pass":false,"beat_max_ms":140.675999999999,"beat_p95_ms":16.848,"beat_repe
+ROUTE_REPORT: report written to C:\Users\error\freebuff\build\677-run\first_five\data/first_five.json
+gui stills-guard exit=0 sec=35 stderr=0 :: QA qa_581_hud_legibility: 19 check(s), 0 failure(s), 28 s
+gui aim-guard exit=0 sec=19 stderr=0 :: QA qa_491_3p_aim: 41 check(s), 0 failure(s), 12 s
+gui look-guard exit=0 sec=65 stderr=0 :: QA qa_489_look_flicker: 15 check(s), 0 failure(s), 58 s
+gui sign-guard exit=1 sec=80 stderr=1290 :: QA qa_515_sign_depth: 83 check(s), 3 failure(s), 75 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/sign-guard-stderr.log:ERROR: FAIL: hub arch 'Pattern Peaks' name draws over its plate with no clipped glyph pixels (41073 over plate vs 43949 over world, 93.5%)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/sign-guard-stderr.log:ERROR: FAIL: hub arch 'Storysong Glade' name draws over its plate with no clipped glyph pixels (47472 over plate vs 50589 over world, 93.8%)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/sign-guard-stderr.log:ERROR: FAIL: hub arch 'Lantern Hollow' name draws over its plate with no clipped glyph pixels (43131 over plate vs 45993 over world, 93.8%)
