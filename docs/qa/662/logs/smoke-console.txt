@@ -1,0 +1,10 @@
+headless probe_hold_659 exit=0 sec=3 stderr=399 :: HOLD659 done fails=0 (24 PASS, 0 FAIL checks; stderr = exit leak warnings only)
+headless qa_third_person exit=0 sec=33 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+windowed qa_third_person exit=0 sec=43 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 39 s
+boot-headless exit=0 sec=28 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0
+boot-windowed exit=0 sec=41 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0
+headless qa_492_hit_miss_guard exit=0 sec=8 stderr=250 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless probe_661_ending_stall exit=0 sec=81 stderr=0 :: QA probe_661_ending_stall: 23 check(s), 0 failure(s), 77 s
+headless finale_smoke exit=0 sec=2 stderr=0 :: QA finale: 63 check(s), 0 failure(s)
+windowed qa_643_ending exit=0 sec=74 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 71 s
+SMOKE_DONE

@@ -1707,6 +1707,23 @@ func _hold_clip_allowed() -> bool:
 	return ended.begins_with("opening-") or _is_zone_lantern_clip(ended) or _is_zone_intro_clip(ended)
 
 
+## 662: true when the clip that was on the channel has ended (voice idle, no
+## chirp caption) but its caption card is still showing with display time left,
+## and that caption may keep the card (an arrival caption, 661). Same threshold
+## as caption_hold_needed(). Used by `_story_intro()` so the intro cannot jump
+## the arrival caption when a slow travel frame ended its clip early.
+func _arrival_caption_owed() -> bool:
+	if voice.playing or voice.stream_paused:
+		return false
+	if Time.get_ticks_msec() < _chirp_until_msec:
+		return false
+	if story_ending_active or not is_instance_valid(hud) or not hud.captions_enabled or not hud.caption_card.visible:
+		return false
+	if hud.caption_time <= CAPTION_TAIL + CAPTION_HOLD_MARGIN:
+		return false
+	return _hold_clip_allowed()
+
+
 ## 659/661: true when the line that just ended still owns the caption card and
 ## the caption has not had its own display time yet: the card is visible and
 ## `caption_time` is still above its 0.35 s tail plus a small margin (a normal
@@ -2732,6 +2749,20 @@ func _build_island(id: String) -> void:
 		_build_bridge_lantern()
 	if is_instance_valid(star_lantern):
 		star_lantern.refresh_island(island)
+	# 662: QA only. Forces the Words travel frame to run long enough that the
+	# arrival clip (about 2.4 s on the Dummy driver) ends before `_story_intro()`
+	# runs, the shape of the 661 busy1 slow Words travel. A plain busy wait keeps
+	# `voice.playing` true until the main thread processes a frame, so the stream
+	# is stopped here as the ended clip is seen on the next frame (it emits the
+	# same `finished` the engine emits at the end of a clip). Inert when unset.
+	var arrival_stall := int(OS.get_environment("STARLIGHT_QA_ARRIVAL_STALL_MS"))
+	if arrival_stall > 0 and id == "words":
+		OS.delay_msec(arrival_stall)
+		var was_stream := _voice_stream_id()
+		if voice.playing:
+			voice.stop()
+		print("WORDS_ARRIVAL_STALL ms=%d clip=%s voice_playing=%s stream=%s ct=%.2f" % [
+			arrival_stall, was_stream, str(voice.playing), _voice_stream_id(), hud.caption_time if is_instance_valid(hud) else -1.0])
 	# 637: the sky lantern payoff switches the sound to `wishing-lights`, whose
 	# 19.2 s theme and 7 s ambience are synthesized sample by sample in GDScript
 	# on first use. Building them on the Words arrival (the travel is still
@@ -5099,6 +5130,24 @@ func _story_intro() -> bool:
 		# policy and speaks when the story line ends.
 		if voice.playing and _is_story_clip(_voice_stream_id()):
 			line = SpeechPolicy.waiting(line)
+	# 662: the arrival clip can end before this runs (a travel frame long enough
+	# for the clip to finish while the island is built). Its caption is still on
+	# the card with display time left; the intro line must not replace it. It
+	# waits in the same queue as the playing case (the WAIT append above) and the
+	# 659 hold releases it at the caption's tail. Only an arrival caption can
+	# hold; an ending or Storysong line never does (661).
+	var owed_arrival := not voice.playing and _arrival_caption_owed()
+	if OS.get_environment("STARLIGHT_QA_STORY_TRACE") == "1":
+		print("STORY_INTRO zone=%s line=%s voice_playing=%s stream=%s ct=%.2f card=%s queue=%d parked=%s hold=%s owed_arrival=%s" % [
+			island.id, str(line[0]), str(voice.playing), _voice_stream_id(),
+			hud.caption_time if is_instance_valid(hud) else -1.0,
+			str(hud.caption_card.visible) if is_instance_valid(hud) else "?",
+			line_queue.size(), str(queued_recording), str(caption_hold_pending), str(owed_arrival)])
+	if owed_arrival:
+		line_queue.append(line)
+		if caption_hold_needed():
+			return true
+		line_queue.pop_back()
 	_record(line)
 	return true
 
