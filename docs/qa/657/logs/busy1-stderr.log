@@ -1,0 +1,8 @@
+SCRIPT ERROR: Parse Error: Cannot infer the type of "card" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://world/meadow.gd:5014)
+ERROR: Failed to load script "res://world/meadow.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "card" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tools/qa/qa_opening_loop.gd:658)
+ERROR: Failed to load script "res://tools/qa/qa_opening_loop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)

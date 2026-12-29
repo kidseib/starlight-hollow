@@ -1,0 +1,38 @@
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Nil'.
+   at: _opening_arc (res://world/meadow.gd:4020)
+   GDScript backtrace (most recent call first):
+       [0] _opening_arc (res://world/meadow.gd:4020)
+       [1] _qa_trace_caption (res://world/meadow.gd:5022)
+       [2] _cancel_narration (res://world/meadow.gd:1551)
+       [3] _load_island (res://world/meadow.gd:2553)
+       [4] _ready (res://world/meadow.gd:441)
+       [5] _boot (res://tools/qa/qa_base.gd:213)
+       [6] _run (res://tools/qa/qa_base.gd:150)
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Nil'.
+   at: _opening_arc (res://world/meadow.gd:4020)
+   GDScript backtrace (most recent call first):
+       [0] _opening_arc (res://world/meadow.gd:4020)
+       [1] _qa_trace_caption (res://world/meadow.gd:5022)
+       [2] _cancel_narration (res://world/meadow.gd:1554)
+       [3] _load_island (res://world/meadow.gd:2553)
+       [4] _ready (res://world/meadow.gd:441)
+       [5] _boot (res://tools/qa/qa_base.gd:213)
+       [6] _run (res://tools/qa/qa_base.gd:150)
+ERROR: FAIL: No worksheet instruction is visible at Words arrival (caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' prompt='')
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _assert_opening_quiet (res://tools/qa/qa_opening_loop.gd:679)
+       [2] _scenario (res://tools/qa/qa_opening_loop.gd:396)
+ERROR: FAIL: The lit payoff has no frame over budget (max 38.3 ms)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://tools/qa/qa_opening_loop.gd:441)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: the probe printed no engine SCRIPT ERROR (2 seen; first: res://world/meadow.gd:4020 Invalid access to property or key 'id' on a base object of type 'Nil'.)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _run (res://tools/qa/qa_base.gd:165)
+       [2] _shutdown (res://tools/qa/qa_base.gd:281)

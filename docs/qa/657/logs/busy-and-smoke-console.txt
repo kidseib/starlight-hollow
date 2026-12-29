@@ -1,0 +1,18 @@
+final-busy exit=1 load=8 PAYOFF_FRAME max=45.66 over_budget=23 over=[29.5, 45.7, 42.0, 39.4, 35.0, 36.9, 31.6, 34.0, 34.4, 37.3, 38.2, 33.2, 37.2, 32.8, 30.6, 31.6, 32.6, 35.4, 38.5, 32.6, 29.3, 30.9, 25.1] samples=733 QA qa_opening_loop: 37 check(s), 1 failure(s), 146 s 
+== stderr FAILs
+ERROR: FAIL: The lit payoff has no frame over budget (max 45.7 ms)
+== words arrival window
+WORDS_ARRIVAL t=0.001 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.68 voice_playing=false voice_clip=opening-lantern-words queue=1 parked=[] story_flag=true captions_enabled=true frame=3438
+WORDS_ARRIVAL t=0.251 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.55 voice_playing=false voice_clip=opening-lantern-words queue=1 parked=[] story_flag=true captions_enabled=true frame=3439
+WORDS_ARRIVAL t=0.524 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.41 voice_playing=false voice_clip=opening-lantern-words queue=1 parked=[] story_flag=true captions_enabled=true frame=3440
+WORDS_ARRIVAL t=0.768 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.28 voice_playing=false voice_clip=opening-lantern-words queue=1 parked=[] story_flag=true captions_enabled=true frame=3441
+WORDS_ARRIVAL t=1.044 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.14 voice_playing=false voice_clip=opening-lantern-words queue=1 parked=[] story_flag=true captions_enabled=true frame=3442
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+headless qa_third_person exit=0 sec=35 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+windowed qa_third_person exit=0 sec=49 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 42 s
+boot-headless exit=0 sec=29 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-windowed exit=0 sec=52 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/657-smoke/boot-w
+headless qa_492_hit_miss_guard exit=0 sec=6 stderr=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+SMOKE_DONE
+POST_DONE
+03:26:10

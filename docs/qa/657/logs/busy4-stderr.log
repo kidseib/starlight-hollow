@@ -1,0 +1,32 @@
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Nil'.
+   at: _opening_arc (res://world/meadow.gd:4053)
+   GDScript backtrace (most recent call first):
+       [0] _opening_arc (res://world/meadow.gd:4053)
+       [1] _qa_trace_caption (res://world/meadow.gd:5055)
+       [2] _cancel_narration (res://world/meadow.gd:1558)
+       [3] _load_island (res://world/meadow.gd:2586)
+       [4] _ready (res://world/meadow.gd:445)
+       [5] _boot (res://tools/qa/qa_base.gd:213)
+       [6] _run (res://tools/qa/qa_base.gd:150)
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Nil'.
+   at: _opening_arc (res://world/meadow.gd:4053)
+   GDScript backtrace (most recent call first):
+       [0] _opening_arc (res://world/meadow.gd:4053)
+       [1] _qa_trace_caption (res://world/meadow.gd:5055)
+       [2] _cancel_narration (res://world/meadow.gd:1561)
+       [3] _load_island (res://world/meadow.gd:2586)
+       [4] _ready (res://world/meadow.gd:445)
+       [5] _boot (res://tools/qa/qa_base.gd:213)
+       [6] _run (res://tools/qa/qa_base.gd:150)
+ERROR: FAIL: The lit payoff has no frame over budget (max 38.1 ms)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://tools/qa/qa_opening_loop.gd:441)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: the probe printed no engine SCRIPT ERROR (2 seen; first: res://world/meadow.gd:4053 Invalid access to property or key 'id' on a base object of type 'Nil'.)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _run (res://tools/qa/qa_base.gd:165)
+       [2] _shutdown (res://tools/qa/qa_base.gd:281)

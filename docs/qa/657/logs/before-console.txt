@@ -1,0 +1,3 @@
+run1 exit=0 PAYOFF_FRAME max=21.08 over_budget=0 over=[] samples=628 QA qa_opening_loop: 37 check(s), 0 failure(s), 133 s 
+run2 exit=1 PAYOFF_FRAME max=24.83 over_budget=3 over=[24.8, 23.8, 24.2] samples=630 QA qa_opening_loop: 37 check(s), 1 failure(s), 129 s 
+run3 exit=1 PAYOFF_FRAME max=22.97 over_budget=1 over=[23.0] samples=630 QA qa_opening_loop: 37 check(s), 1 failure(s), 126 s 
