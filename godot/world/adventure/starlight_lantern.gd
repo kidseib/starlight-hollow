@@ -447,7 +447,11 @@ func _build_plinth() -> void:
 	var hoop_a := Scenery.ring(plinth, 0.90, 0.09, Vector3(0, 1.05, 0), gold)
 	hoop_a.rotation.x = PI * 0.5
 	plinth_halo.append(hoop_a)
-	var hoop_b := Scenery.ring(plinth, 0.90, 0.09, Vector3(0, 1.05, 0), gold)
+	# 666: 0.905 instead of 0.90 so the two crossed hoops do not share one cached
+	# TorusMesh (the flicker guard flags two same-mesh instances at one origin when
+	# the unlit 0.001 warm scale makes their basis columns read 0.0014 apart).
+	# Same crossed-hoop look, 5 mm wider; the lit/unlit behaviour is unchanged.
+	var hoop_b := Scenery.ring(plinth, 0.905, 0.09, Vector3(0, 1.05, 0), gold)
 	hoop_b.rotation.z = PI * 0.5
 	plinth_halo.append(hoop_b)
 	for hoop in plinth_halo:
