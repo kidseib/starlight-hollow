@@ -39,7 +39,14 @@ Ceiling 22.2 ms; the probe stops sampling when the payoff window closes.
 |---|---|---|---|---|
 | run 1 | 1200x690 | 37 / 1 | max=22.68 over_budget=1 over=[22.7] samples=632 | clean; 1 of 632 frames over by 0.48 ms |
 | run 2 | 1200x690 | 37 / 2 | max=36.44 over_budget=19 over=[36.4, 23.9, 31.3, 24.6, 30.7, 27.7, 31.7, 28.0, 32.2, 29.1, 28.5, 31.0, 29.3, 26.2, 30.6, 28.3, 31.1, 29.9, 28.6] samples=477 | disturbed: 19 of 477 over, host busy |
+Run 1's one FAIL is the payoff check. Run 2's two FAILs are the payoff check **and** `No worksheet instruction is visible at Words arrival` (an intermittent arrival-caption timing finding under host load, older than this build: it also showed in 11.116's packed run 2 and in this build's probes.sh run; not caused by 11.117; the probe is not in the gate).
 This is the same pattern as 11.116 (clean run 1 22.64 ms, 1 of 631 over; one disturbed run with 19 frames over; host load moves the number). No threshold or ceiling was moved. No same-hour 11.115 control was run.
+
+## Sealed-EXE probes (`scripts/probes.sh`, 22 probes)
+- 18 exit 0. `qa_356_cove_check` 90 checks / 0 failures, exit 0. `qa_541_cam_occluders` 11/0. `qa_327_reach` 128/0.
+- `island_hours_smoke` (headless) did not run in this list: runner path fault, probe never started. The same probe passed on the same EXE in the headless list above (290/0, exit 0).
+- `qa_opening_loop`: 37 checks / 2 failures — the payoff-frame check under host load (`max=42.35 ms, 20 of 476 over`) and the Words arrival caption FAIL above.
+- `qa_331_perf`: 7 checks / 1 failure (6 PASS + completion-guard FAIL; old probe with no `_complete()`, no payoff check; measured at its own 1920x1080 window). `qa_331_stills`: 24 checks / 1 failure (23 PASS + completion-guard FAIL; old probe with no `_complete()`; 15 stills; shot at its own 1280x720 window). Neither fault is caused by this build.
 
 ## Jetty walk in the packed EXE (`qa_652_jetty_walk.gd` on the EXE, 1200x690)
 - 18 checks / 0 failures, exit 0, 44 s, stderr 0 B, real window 1200x690.
@@ -47,13 +54,13 @@ This is the same pattern as 11.116 (clean run 1 22.64 ms, 1 of 631 over; one dis
 - Feet heights: shore 0.608 (on the shore); land end 0.311 (+0.001 above deck, stood on the deck); mid 0.311 (+0.001, on the deck); far end 0.311 (+0.001, on the deck); jump takeoff 0.311, apex 1.457 (+1.147), landed 0.310 (-0.000, on the deck); off the +x side into the water feet -2.400 (0.900 m below the sea); after climbing out, back on deck 0.311 (+0.001, on the deck).
 
 ## Seal, hashes, Desktop, ally zip
-- `SHA256SUMS` covers every file in this folder (itself excluded); `sha256sum -c` exits 0 with every line OK in this folder and in the Desktop copy `C:/Users/error/Desktop/StarlightHollow-11.117-2026-12-28`; `diff -rq` reports no difference; `seal_check.ps1 -Seal` exits 0.
+- `SHA256SUMS` covers every file in this folder (itself excluded, 48 entries); `sha256sum -c` exits 0 with every line OK (48 OK) in this folder and in the Desktop copy `C:/Users/error/Desktop/StarlightHollow-11.117-2026-12-28` (each **49 files, 219,474,968 bytes**); `diff -rq` reports no difference; `seal_check.ps1 -Seal` exits 0.
 - `StarlightHollow-11.116-2026-12-28` (build stamp and Desktop copy) was moved to `C:/Users/error/freebuff/build/old-builds/`; the Desktop holds one playable build (11.117) plus the ally zips.
-- Ally zip `C:/Users/error/Desktop/StarlightHollow-ally-11.117.zip`: built from the Desktop folder; its entry count, size and SHA-256 are in `docs/qa/654-build-11.117.md`.
+- Ally zip `C:/Users/error/Desktop/StarlightHollow-ally-11.117.zip`: **52 entries, 141,060,824 bytes, SHA-256 `fef14d66d4487cd46ce62a74d13f1ff4cbf7baa9a1cbd222c91f15e568a5d67b`**, built from the Desktop folder. That is the 654 zip. The record copy inside the zip cannot hold the zip's own hash, because changing the record changes the zip. After the 655 audit fixes (656) the records were corrected and the folders re-sealed; the newest zip numbers are in the 656 hand-off report. The EXE is unchanged (208,635,392 bytes, SHA-256 6376d91d894949f873a5876edd61273c24832fdbcca873d85daf5d95a62265f8).
 - `CREDITS.md`, `ASSET_CREDITS.md`, `RUNTIME_CREDITS.md` and `licenses/` are the same credits files 11.116 shipped; no new asset, sound, font or library was added.
 
 ## Not proven
 - No human play, no pad or touch on real hardware, no ROG Ally / handheld run, no handheld frame rate.
 - The payoff numbers move with host load: run 1 was 22.68 ms (1 of 632 over), run 2 36.44 ms (19 of 477 over). No same-hour 11.115 control was run.
-- The Falls and Words ribbons were not walked in this build (Words was re-checked at 5b6c657, 22/0; Falls only by the shared code path).
+- The Falls ribbon was not walked in this build (its claim rests on the shared empty-opening code path). The Words rim was walked in this build by the gate entry `rim_wall` at `9f81984`: 22 PASS / 0 FAIL, log identical to 11.116's.
 - Only the jetty walk route was walked in the EXE (land end, full length, far end, jump, +x step-off into the water, climb back, return on deck); other step-off points and the whole rim were not swept.

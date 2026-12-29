@@ -391,7 +391,9 @@ VERSION change, no export.
 - Search for the same missing call: `docs/qa` holds 13 probes that extend
   `qa_base`; all 13 already call `_complete()`, so none is affected. In
   `godot/tools/qa` (outside `docs/qa`) 169 non-gate probes that extend `qa_base`
-  have no `_complete()` call (old audit, still and capture probes), and 6 guard
+  have no `_complete()` call (old audit, still and capture probes), for example
+  `qa_331_stills` and `qa_331_perf` (both ran in 654's probes list and each
+  showed the guard FAIL: 23 PASS + 1 guard, and 6 PASS + 1 guard), and 6 guard
   fixtures (`qa_359_fixture_check_fail`, `qa_359_fixture_early_exit`,
   `qa_359_fixture_guarded`, `qa_359_fixture_unguarded`,
   `qa_360_fixture_early_exit`, `qa_361_fixture_allow_then_crash`) test the guard
