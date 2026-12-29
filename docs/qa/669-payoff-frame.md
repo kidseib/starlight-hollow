@@ -24,8 +24,7 @@ logging and probe-only switches (all off unless set):
 | `STARLIGHT_QA_CAPTION_TEXT_ONLY=1` | existing game switch: `_speak` keeps voice, lays out 8 caption chars | game (11.118) |
 
 Quiet runs only (first run after a 25–35 s pause, avg 16.8–16.9 ms, p95 18–20 ms). Logs in `docs/qa/669/`.
-All 8 runs: `fails: 0`, `PASS` lines 36–38, 0 script/parse errors (all payoff, handoff, next-want, save and
-destination checks pass).
+All 9 logs in `docs/qa/669/`: `fails: 0`, 0 script/parse errors; PASS lines 36 (baseline and most switches), 35 (`no-voice`), 32 (`caption-textonly` — the 8-character caption switch skips the 4 checks that match caption text). All payoff, handoff, next-want, save and destination checks pass; the `no-voice` log adds `PASS: The lit payoff has no frame over budget (max 20.6 ms)`.
 
 ## 2. Per-frame breakdown around the lit payoff moment
 
@@ -88,7 +87,7 @@ All runs: same probe, same budget 22.2 ms, quiet host (avg 16.75–16.96, p95 18
 
 | # | Candidate cause | Switch | Lit frame ms | rec1 ms | `_light_lantern` total ms | Frames over 22.2 in window | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | baseline | none | 23.73 (base2) / 24.88 (warm) | 5.00 / 5.24 | 6.5 / 6.8 | 2 (lit, +0.58 s) | — |
+| 0 | baseline | none | 23.73 (base2); 26.15 (base-on, over [26.1, 22.9]) | 5.00 / 5.24 | 6.5 / 6.8 | 2 (lit, +0.58 s) | — |
 | 1 | 660 payoff ring | `QA665_HIDE_RING=1` (668) | 23.47 / 23.91 | 4.99 | 6.6 | 1–2 | **not the cause** (0.02 ms paired) |
 | 2 | lit look drawn on the frame (socket material/emission, hoops, motes, beam, fog/shadow state) | `QA669_DARK_LOOK=1` | **24.88** | 5.25 | 7.0 | 2 (24.9, 23.5) | **not the cause** — frame unchanged with the dark look drawn, draws still 157 |
 | 3 | first-use pipeline / warm of the lit look on that frame | `QA669_PREWARM_LIT=1` | **23.70** | 4.91 | 6.4 | 2 (23.7, 23.5; 580 22.09) | **not the cause** |
