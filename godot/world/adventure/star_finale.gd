@@ -57,6 +57,10 @@ var script_index := 0
 var spin := 0.0
 var turn_at := -1.0
 var after_spoken := false
+## 671: true while the story ending owns the story tree. The key takes no
+## prompt, no turn and no target collider, and a turn already in flight cannot
+## wake the tree inside the ending.
+var locked := false
 var base_y := 0.0
 var calm := false
 var time := 0.0
@@ -152,13 +156,13 @@ func tick(delta: float) -> void:
 			key_light.light_energy = 2.1 + sin(time * 3.1) * 0.45
 	elif stage == 4:
 		turn_at -= delta
-		if turn_at <= 0.0:
+		if turn_at <= 0.0 and not locked:
 			_wake()
 
 
 
 func prompt(at: Vector3) -> String:
-	if not visible or stage != 3 or not is_instance_valid(key):
+	if locked or not visible or stage != 3 or not is_instance_valid(key):
 		return ""
 	if at.distance_to(key.global_position) > 6.5:
 		return ""
@@ -167,7 +171,7 @@ func prompt(at: Vector3) -> String:
 
 ## The child zapped the key. One turn, one tree, one save.
 func turn() -> void:
-	if stage != 3:
+	if locked or stage != 3:
 		return
 	stage = 4
 	target.collision_layer = 0
@@ -236,7 +240,7 @@ func _offer_key() -> void:
 ## world, on the meadow, and waiting to be turned.
 func _refresh_target() -> void:
 	if is_instance_valid(target):
-		target.collision_layer = 2 if visible and stage == 3 else 0
+		target.collision_layer = 2 if visible and stage == 3 and not locked else 0
 
 
 func _wake() -> void:

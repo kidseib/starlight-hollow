@@ -172,6 +172,27 @@ var story_star_lit := false
 ## tree light and night from its own load (under the travel veil), so the star
 ## shot does not repeat that work on its frame.
 var story_star_warm := false
+## 671: the ending owner. Empty in normal play; "tree_beat" (Star Tree wake),
+## "finale" (`_begin_ending`) or "story" (seven-lantern ending). While set, only
+## the ending writes the speech channel, caption, queue and cut slot. Its own
+## lines play from `ending_script` in order, once each; every other line is put
+## in `ending_pending` (story or WAIT/FORCE) or dropped by rule. Nothing is
+## replayed while it owns the channel.
+var ending_owner := ""
+var ending_script: Array = []
+var ending_step := 0
+var ending_pending: Array = []
+var story_ending_pending := false
+var story_ending_source := "relit"
+## 671: true while the ending itself calls `_speak` for its own script line.
+var _ending_writing := false
+## 671: true once the story ending's closing card is open: no line is queued
+## behind the card.
+var ending_queue_closed := false
+## 671: set by `_finish_recording` when the owned story line ends, so the
+## ending's script steps follow the clip's real finish and not a poll.
+var _ending_line_done := false
+signal ending_line_finished
 var entered := false
 var warmup_done := false
 var warmup_running := false
@@ -416,7 +437,7 @@ func _ready() -> void:
 	market.narrated.connect(_record)
 	market.chimed.connect(func() -> void: sound.effect("coin"))
 	market.purchased.connect(func(confirmation: Array) -> void:
-		queued_recording = confirmation
+		_set_pending_line(confirmation)
 		_refresh_status()
 	)
 	add_child(market)
@@ -432,7 +453,7 @@ func _ready() -> void:
 	garden.changed.connect(_refresh_status)
 	garden.wish_made.connect(func() -> void:
 		island.unlock_hollow()
-		queued_recording = catalog.lines.awake
+		_set_pending_line(catalog.lines.awake)
 	)
 	add_child(garden)
 	meadow_extras.append(garden)
@@ -1396,6 +1417,12 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 261: a wall-clock mark on the narrator's own path, so a stall frame at a
 	# line can be attributed from inside the call instead of guessed at.
 	var mark_started := Time.get_ticks_usec()
+	# 671: backstop for direct callers (station lines, Mossy's fact, berry, and
+	# chirps). While an ending owns the channel nothing else writes it; only the
+	# ending's own script line passes, through `_ending_writing`.
+	if not ending_owner.is_empty() and not _ending_writing:
+		_note_speech_drop(clip.resource_path.get_file().get_basename() if clip != null else "chirp", "ending_owns_channel")
+		return
 	# 404/406: a non-story line never cuts a playing story line anywhere in
 	# play. Most callers pass through _record, which drops it before _speak;
 	# this guards the direct _speak callers (station lesson lines and Mossy's
@@ -1507,6 +1534,12 @@ func _record(line: Array) -> void:
 	last_record_parse_ms = float(Time.get_ticks_usec() - parse_started) / 1000.0
 	if parsed == null:
 		return
+	# 671: an ending owns the channel. Nothing reaches `_speak` or the shared
+	# queues from outside the ending: a story or WAIT/FORCE line waits in the
+	# ending's own ordered list, anything else is dropped by rule.
+	if not ending_owner.is_empty() and not _ending_writing:
+		_ending_queue_line(line)
+		return
 	# 637: the owed prompt rules (same as _queue_or_record): a prompt takes the
 	# channel over a scenery line and waits only behind a story line; scenery is
 	# dropped while a prompt is on the channel or owed.
@@ -1566,6 +1599,14 @@ func _record(line: Array) -> void:
 func _cancel_narration(reason: String) -> void:
 	caption_hold_pending = false
 	caption_hold_owed = false
+	_chirp_until_msec = 0
+	_chirp_seq += 1
+	# 671: while an ending owns the channel its script and pending list are its
+	# own. The only caller during ownership is the ending's own travel after the
+	# pre-ending clip has ended, so nothing of the ending is cleared here.
+	if not ending_owner.is_empty():
+		NarrationLog.cancel_zone(island.id if is_instance_valid(island) else "boot", reason)
+		return
 	if voice.playing:
 		voice.stop()
 	queued_recording = []
@@ -1574,8 +1615,6 @@ func _cancel_narration(reason: String) -> void:
 	cut_line = []
 	cut_clip = ""
 	cut_resume = -1.0
-	_chirp_until_msec = 0
-	_chirp_seq += 1
 	NarrationLog.cancel_zone(island.id if is_instance_valid(island) else "boot", reason)
 
 
@@ -1583,6 +1622,13 @@ func _cancel_narration(reason: String) -> void:
 ## id, or "" for a chirp) takes it. Nothing is kept when the channel is quiet or
 ## already holds the same clip.
 func _capture_cut(next_id: String) -> void:
+	# 671: the 571 cut/replay rule is suspended while an ending owns the channel.
+	# Nothing cut before or during the ending is kept or replayed.
+	if not ending_owner.is_empty():
+		cut_line = []
+		cut_clip = ""
+		cut_resume = -1.0
+		return
 	# 637: an owed prompt that takes the channel from a scenery line drops the
 	# scenery instead of replaying it after the prompt (scenery can wait).
 	if _is_owed_prompt_clip(next_id):
@@ -1633,6 +1679,10 @@ func _capture_cut(next_id: String) -> void:
 func _finish_chirp(seq: int) -> void:
 	if seq != _chirp_seq:
 		return
+	# 671: a chirp timer can never advance an ending or replay a clip. The gate
+	# already invalidated any chirp timer that was armed before it.
+	if not ending_owner.is_empty():
+		return
 	# 661: a chirp's caption is never held: its stream may still be an earlier
 	# arrival clip, and quips/hints are not arrival lines.
 	_finish_recording(true)
@@ -1647,6 +1697,11 @@ func _finish_chirp(seq: int) -> void:
 ## right after with SpeechPolicy.waiting, so the chapter close plays whole
 ## before the next chapter opens.
 func _cut_line_for(line: Array) -> void:
+	# 671: while an ending owns the channel the line is dropped before the voice
+	# is touched, so it cannot stop the ending's clip or strand its script.
+	if not ending_owner.is_empty():
+		_note_speech_drop(str(line[0]) if not line.is_empty() else "", "ending_owns_channel")
+		return
 	if voice.playing:
 		suppress_finish = true
 		voice.stop()
@@ -1662,6 +1717,16 @@ func _finish_recording(skip_hold := false) -> void:
 		return
 	# The line that was on the channel has ended (a clip, or a chirp's hold).
 	_chirp_until_msec = 0
+	# 671: while an ending owns the channel this is the end of its current line,
+	# never the shared drain. It never replays `cut_line` and never reads the
+	# shared queues; it never early-returns before advancing the ending.
+	if not ending_owner.is_empty():
+		if ending_owner == "story":
+			_ending_line_done = true
+			ending_line_finished.emit()
+		else:
+			_ending_advance()
+		return
 	# 659: a clip whose caption has not had its own display time keeps the card:
 	# what queued behind it waits for that time instead of replacing it. The
 	# hold release passes `skip_hold` so the release call cannot re-arm itself.
@@ -1739,7 +1804,7 @@ func caption_hold_needed() -> bool:
 		return false
 	if cut_line.is_empty() and (not (queued_recording is Array) or queued_recording.is_empty()) and line_queue.is_empty():
 		return false
-	if story_ending_active or not _hold_clip_allowed():
+	if story_ending_active or not ending_owner.is_empty() or not _hold_clip_allowed():
 		return false
 	caption_hold_pending = true
 	caption_hold_owed = false
@@ -1760,7 +1825,7 @@ func _caption_hold_process() -> void:
 		if blocked:
 			caption_hold_pending = false
 			caption_hold_owed = true
-		elif story_ending_active or not is_instance_valid(hud) or not hud.captions_enabled \
+		elif story_ending_active or not ending_owner.is_empty() or not is_instance_valid(hud) or not hud.captions_enabled \
 				or not hud.caption_card.visible or hud.caption_time <= CAPTION_TAIL or not _hold_clip_allowed():
 			caption_hold_pending = false
 			_finish_recording(true)
@@ -1807,7 +1872,7 @@ func _complete() -> void:
 	_celebrate(station)
 	_first_done()
 	if progress.solved.has("meadow-color"):
-		queued_recording = catalog.lines.arches
+		_set_pending_line(catalog.lines.arches)
 
 
 ## 382: the clip id on the one voice channel, read even after it stops so the
@@ -1882,6 +1947,9 @@ func _parked_story_waits_reason() -> String:
 ## One slot only, because queued_recording already drains before line_queue; a
 ## second line falls back to speaking now rather than being lost.
 func _defer_opening_line(line: Array) -> bool:
+	if not ending_owner.is_empty():
+		_ending_queue_line(line)
+		return true
 	if not queued_recording.is_empty():
 		return false
 	queued_recording = line
@@ -1987,6 +2055,9 @@ var last_park_total_ms := 0.0
 
 
 func _park_story_line(line: Array, why: String) -> void:
+	if not ending_owner.is_empty():
+		_ending_queue_line(line)
+		return
 	var park_started := Time.get_ticks_usec()
 	if not queued_recording.is_empty() and queued_recording is Array and queued_recording.size() > 0:
 		_note_speech_drop(str(queued_recording[0]), why)
@@ -2009,6 +2080,9 @@ func _note_speech_drop(clip_id: String, why: String) -> void:
 
 
 func _on_island_narrated(line: Array) -> void:
+	if not ending_owner.is_empty():
+		_ending_queue_line(line)
+		return
 	# 382: inside the opening arc the zone lantern line waits its turn instead of
 	# cutting an opening line that is speaking. Honey's quip lines stay off the
 	# speech channel so they cannot start and be cut by the next reward line
@@ -2061,7 +2135,7 @@ func _on_spark_hint() -> void:
 	if line.is_empty():
 		return
 	if _opening_speech_protected() and voice.playing and _is_story_clip(_voice_stream_id()):
-		line_queue.append(line)
+		_queue_line(line)
 		return
 	_queue_or_record(line)
 
@@ -2186,9 +2260,9 @@ func _complete_lesson(lesson: LessonStation) -> void:
 	_celebrate(lesson)
 	_first_done()
 	if island.update_berry():
-		queued_recording = catalog.lines.collect
+		_set_pending_line(catalog.lines.collect)
 	elif island.id == "meadow" and progress.solved.has("meadow-color") and station.solved:
-		queued_recording = catalog.lines.arches
+		_set_pending_line(catalog.lines.arches)
 	_refresh_status()
 
 
@@ -3374,6 +3448,11 @@ func _set_opening_visibility() -> void:
 func _request_travel(id: String) -> void:
 	if travel_queued:
 		return
+	# 671: an ending owns the channel and the child's travel. The portal emits
+	# `portal_reached` every tick the child stands inside it, so the move happens
+	# on the first tick after the ending releases. No travel is deferred into it.
+	if not ending_owner.is_empty():
+		return
 	travel_queued = true
 	_travel_behind_veil.call_deferred(id)
 
@@ -3726,7 +3805,7 @@ func _collect_berry() -> void:
 	# The berry is a main-path star: the mystery advances here even if this child
 	# never found a single hidden treasure.
 	_mystery_clue()
-	queued_recording = catalog.lines.wake if progress.stars.size() == catalog.star_order.size() else catalog.lines.home
+	_set_pending_line(catalog.lines.wake if progress.stars.size() == catalog.star_order.size() else catalog.lines.home)
 	var next_chapter := _next_chapter_line()
 	if not next_chapter.is_empty():
 		_queue_line(next_chapter)
@@ -4499,6 +4578,7 @@ func _refresh_words_guide() -> void:
 
 func _speech_busy() -> bool:
 	return voice.playing or not line_queue.is_empty() or not queued_recording.is_empty() \
+		or not ending_pending.is_empty() \
 		or (is_instance_valid(hud) and hud.caption_card.visible)
 
 
@@ -5003,12 +5083,277 @@ func _update_tree() -> void:
 				story_star_warm = true
 
 
+## 671: keeps the shared pending slot pointing at the next owned line while an
+## ending owns the channel. The existing QA watches decide the channel is quiet
+## from the shared slots alone (`queued_recording`, `line_queue`, `cut_line`),
+## and the ending's lines do not sit in them; without this a watch would see the
+## one frame where the audio stream has ended but its `finished` signal has not
+## run yet and stop 0.6 s later, in the middle of the next owned line. The
+## ending never reads the slot back (its script and `ending_pending` are the
+## only source), nothing else can write it while the ending owns, and release
+## clears it.
+func _ending_mirror_next() -> void:
+	var next: Array = []
+	if ending_step < ending_script.size():
+		next = ending_script[ending_step]
+	elif not ending_pending.is_empty():
+		next = ending_pending[0]
+	elif ending_owner != "story" and story_ending_pending and not STORY_ENDING_LINES.is_empty():
+		next = STORY_ENDING_LINES[0]
+	queued_recording = next.duplicate() if not next.is_empty() else []
+
+
+## 671: the one ending gate. Called at the very start of `_wake_star_tree`,
+## `_begin_ending` and `_begin_story_ending`, before any line is recorded. It
+## stops any chirp, empties the cut slot, moves the shared queues into
+## `ending_pending` by the ending rule, takes the channel for a beat script (the
+## story ending lets the pre-ending clip finish whole), turns ownership on and
+## starts the first script line.
+func _ending_take(owner: String, script: Array) -> void:
+	_chirp_seq += 1
+	_chirp_until_msec = 0
+	ending_queue_closed = false
+	if not cut_line.is_empty() and not str(cut_line[0]).is_empty():
+		_note_speech_drop(str(cut_line[0]), "ending_owns_channel")
+	cut_line = []
+	cut_clip = ""
+	cut_resume = -1.0
+	ending_pending.clear()
+	var parked: Array = queued_recording if queued_recording is Array else []
+	if not parked.is_empty():
+		if parked[0] is Array:
+			for item in parked:
+				if item is Array:
+					_ending_queue_line(item)
+		else:
+			_ending_queue_line(parked)
+	queued_recording = []
+	for item in line_queue:
+		if item is Array:
+			_ending_queue_line(item)
+	line_queue.clear()
+	if owner != "story" and (voice.playing or voice.stream_paused):
+		var cut_id := _voice_stream_id()
+		if not cut_id.is_empty():
+			_note_speech_drop(cut_id, "ending_owns_channel")
+		suppress_finish = true
+		voice.stop()
+		suppress_finish = false
+		voice.stream_paused = false
+	ending_owner = owner
+	ending_script = script.duplicate()
+	ending_step = 0
+	_ending_line_done = false
+	caption_hold_pending = false
+	caption_hold_owed = false
+	_ending_mirror_next()
+	_ending_advance()
+
+
+## 671: the one rule for a line that arrives while an ending owns the channel,
+## and for a line already waiting when the gate runs. A story line, or a
+## WAIT/FORCE line, waits in `ending_pending` in arrival order; every other line
+## (and every line after the closing card opens) is dropped with the log reason.
+func _ending_queue_line(line: Array) -> void:
+	var parsed := SpeechPolicy.parse(line)
+	if parsed == null:
+		return
+	if ending_queue_closed or parsed.clip.is_empty():
+		_note_speech_drop(parsed.clip, "ending_owns_channel")
+		return
+	var keep: bool = _is_story_clip(parsed.clip) \
+		or parsed.policy == SpeechPolicy.Mode.WAIT \
+		or parsed.policy == SpeechPolicy.Mode.FORCE
+	if not keep:
+		_note_speech_drop(parsed.clip, "ending_owns_channel")
+		return
+	ending_pending.append([parsed.clip, parsed.caption])
+
+
+## 671: the one way a non-ending caller parks a single pending line. While an
+## ending owns the channel the line meets the ending rule instead of overwriting
+## the shared slot.
+func _set_pending_line(line: Array) -> void:
+	if line.is_empty():
+		return
+	if not ending_owner.is_empty():
+		_ending_queue_line(line)
+		return
+	queued_recording = line
+
+
+## 671: the ending's own advance for the beat scripts (`tree_beat`, `finale`).
+## Runs from the gate (first line) and from `_finish_recording` when an owned
+## line ends. The story ending's shots are followed by its coroutine awaiting
+## `ending_line_finished`.
+func _ending_advance() -> void:
+	if ending_owner.is_empty() or ending_owner == "story":
+		return
+	if ending_step < ending_script.size():
+		var line: Array = ending_script[ending_step]
+		ending_step += 1
+		_ending_play_line(line)
+		return
+	if not ending_pending.is_empty():
+		_ending_play_line(ending_pending.pop_front())
+		return
+	if story_ending_pending:
+		story_ending_pending = false
+		var source := story_ending_source
+		_ending_release()
+		_ending_start_story(source)
+		return
+	_ending_release()
+
+
+func _ending_play_line(line: Array) -> void:
+	if not _ending_start_owned(line):
+		get_tree().create_timer(2.2).timeout.connect(_ending_finish_missing_clip)
+
+
+func _ending_finish_missing_clip() -> void:
+	if ending_owner.is_empty() or _ending_writing:
+		return
+	if ending_owner == "story":
+		_ending_line_done = true
+		ending_line_finished.emit()
+	else:
+		_ending_advance()
+
+
+## 671: starts one owned line on the channel and returns true when a clip is
+## playing (the caller then waits for its finish). A missing clip is captioned
+## for the same hold a chirp would use so the script cannot strand.
+func _ending_start_owned(line: Array) -> bool:
+	if line.size() < 2:
+		return false
+	var clip_id := str(line[0])
+	var caption := str(line[1])
+	var clip: AudioStream = catalog.clip(clip_id) if not clip_id.is_empty() else null
+	if clip == null:
+		_voice_caption = caption
+		_chirp_until_msec = 0
+		NarrationLog.add("playing", clip_id if not clip_id.is_empty() else "chirp", island.id if is_instance_valid(island) else "boot", "captioned", caption.left(56))
+		if is_instance_valid(hud):
+			hud.say(caption, 2.2)
+		_ending_mirror_next()
+		return false
+	_ending_line_done = false
+	_ending_writing = true
+	_speak(clip, caption, true)
+	_ending_writing = false
+	_ending_mirror_next()
+	return true
+
+
+func _ending_play_owned(line: Array) -> void:
+	if _ending_start_owned(line):
+		while not _ending_line_done:
+			await ending_line_finished
+	else:
+		await _story_ending_wait(2.2)
+
+
+func _ending_start_next_shot() -> bool:
+	if ending_step >= ending_script.size():
+		return false
+	var line: Array = ending_script[ending_step]
+	ending_step += 1
+	return _ending_start_owned(line)
+
+
+func _ending_await_shot(started: bool) -> void:
+	if started:
+		while not _ending_line_done:
+			await ending_line_finished
+	else:
+		await _story_ending_wait(2.2)
+
+
+## 671: the story ending waits until the pre-ending clip (normally the last
+## lantern's owner line) has ended whole and is not paused. Nothing can start
+## behind it because the ending already owns the channel.
+func _ending_wait_channel_idle() -> void:
+	while voice != null and (voice.playing or voice.stream_paused):
+		await get_tree().process_frame
+
+
+## 671: the one release of ownership. Called when a beat script ends and by
+## `_return_to_title_from_ending` (through `_ending_abort_story`).
+func _ending_release() -> void:
+	ending_owner = ""
+	ending_script = []
+	ending_step = 0
+	ending_pending.clear()
+	ending_queue_closed = false
+	_ending_writing = false
+	_ending_line_done = false
+	queued_recording = []
+
+
+func _ending_drop_pending() -> void:
+	for item in ending_pending:
+		if item is Array and not item.is_empty():
+			_note_speech_drop(str(item[0]), "ending_owns_channel")
+	ending_pending.clear()
+
+
+func _ending_abort_story() -> void:
+	_ending_drop_pending()
+	_ending_release()
+	story_ending_active = false
+	story_ending_pending = false
+	_set_ending_key_lock(false)
+
+
+## 671: the key of starlight is quiet while the story ending owns the tree:
+## no prompt, no turn, no target collider, and the travel to Meadow cannot
+## re-arm it. After the title the key is live again at the same stage.
+func _set_ending_key_lock(locked: bool) -> void:
+	if is_instance_valid(star_finale):
+		star_finale.locked = locked
+		star_finale._refresh_target()
+
+
+## 671: Honey's after line at the Star Tree, built from her own bank so the
+## ending's script carries it instead of a shared queue.
+func _honey_after_line() -> Array:
+	if not is_instance_valid(star_finale):
+		return []
+	var pool: Array = star_finale.lines.script(StarFinale.AFTER_POOL)
+	if pool.is_empty():
+		return []
+	var text := String(pool[0][0])
+	var clip_id := str(star_finale.lines.clip_id(text))
+	if clip_id.is_empty():
+		return []
+	return [clip_id, text]
+
+
+func _play_honey_after_pose() -> void:
+	if not is_instance_valid(star_finale):
+		return
+	var pool: Array = star_finale.lines.script(StarFinale.AFTER_POOL)
+	if pool.is_empty():
+		return
+	if is_instance_valid(star_finale.honey):
+		star_finale.honey.hold_at = Vector3.INF
+		star_finale.honey.perform(String(pool[0][1]), 3.6)
+
+
+const STORY_ENDING_LINES := [
+	["moss-ending", "I came. You kept a light on for me."],
+	["boat-ending-one", "I am free! The dark has let me go."],
+	["boat-ending-two", "I will sail home across the stars. Thank you!"],
+]
+
+
 func _begin_ending() -> void:
 	ending_time = 0.0
 	if is_instance_valid(ending_light):
 		ending_light.light_energy = 2.2
-	_record(catalog.lines.get("finale", catalog.lines.ending))
-	queued_recording = catalog.lines.thanks
+	# 671: the same gate. Its own ordered script: finale, thanks.
+	_ending_take("finale", [catalog.lines.get("finale", catalog.lines.ending), catalog.lines.thanks])
 
 
 ## The key of starlight and Honey's restitution, built on every visit whether
@@ -5039,10 +5384,16 @@ func _wake_star_tree() -> void:
 		island.honey.region = "after"
 	if is_instance_valid(mossy_creature) and not explorer.reduced_motion:
 		mossy_creature.react("celebrate", 2.8)
-	_record(catalog.lines.ending)
-	queued_recording = catalog.finale.lines.invite
+	# 671: the wake beat owns the channel from its first line. Its three lines
+	# are its own ordered script: ending line, invite, Honey's after line.
+	var script: Array = [catalog.lines.ending, catalog.finale.lines.invite]
+	var after_line := _honey_after_line()
+	if not after_line.is_empty():
+		script.append(after_line)
 	if is_instance_valid(star_finale):
-		star_finale.after()
+		star_finale.after_spoken = true
+		_play_honey_after_pose()
+	_ending_take("tree_beat", script)
 
 
 func _add_ending_bloom() -> void:
@@ -5153,14 +5504,21 @@ func _story_intro() -> bool:
 
 
 func _queue_line(line: Array) -> void:
-	if not line.is_empty():
-		line_queue.append(line)
+	if line.is_empty():
+		return
+	if not ending_owner.is_empty():
+		_ending_queue_line(line)
+		return
+	line_queue.append(line)
 
 
 ## Fifo for opening clues: a sunbeam or spark line must wait its turn, not
 ## overwrite another line that is already waiting.
 func _queue_or_record(line: Array) -> void:
 	if line.is_empty():
+		return
+	if not ending_owner.is_empty():
+		_ending_queue_line(line)
 		return
 	# 637: an owed action prompt (the chapter 2 ask and its hold hint) outranks
 	# scenery. Scenery lines (the arch line, the hourglass line, Honey's quips)
@@ -5267,6 +5625,18 @@ func _begin_story_ending(source: String) -> void:
 	if story_ending_active or progress.story_ending_done():
 		return
 	story_ending_active = true
+	# 671: an ending already owns the channel. The story ending waits for it
+	# (after its own lines and pending lines) and starts through the same gate.
+	if not ending_owner.is_empty():
+		story_ending_pending = true
+		story_ending_source = source
+		return
+	_ending_start_story(source)
+
+
+func _ending_start_story(source: String) -> void:
+	story_ending_active = true
+	story_ending_pending = false
 	story_ending_plays += 1
 	story_ending_started_ms = Time.get_ticks_msec()
 	story_ending_last_ms = 0
@@ -5278,6 +5648,8 @@ func _begin_story_ending(source: String) -> void:
 		story_ending_plays, source, progress.story_lantern_count(),
 		island.id if is_instance_valid(island) else "-",
 	])
+	_ending_take("story", STORY_ENDING_LINES)
+	_set_ending_key_lock(true)
 	_run_story_ending.call_deferred()
 
 
@@ -5302,12 +5674,6 @@ func _story_ending_mark(name: String, extra := "") -> void:
 func _story_ending_wait(seconds: float) -> void:
 	var until := Time.get_ticks_msec() + int(round(seconds * 1000.0))
 	while Time.get_ticks_msec() < until:
-		await get_tree().process_frame
-
-
-func _story_ending_wait_voice(max_seconds: float) -> void:
-	var until := Time.get_ticks_msec() + int(round(max_seconds * 1000.0))
-	while voice.playing and Time.get_ticks_msec() < until:
 		await get_tree().process_frame
 
 
@@ -5359,16 +5725,20 @@ func _light_story_tree() -> String:
 ## 643: the ending's shots. Every shot is under 8 s and the whole run under
 ## 60 s: home (the last lantern's line, then the travel veil), the star, Moss's
 ## answer to the opening, the Paper Boat's two freed lines, the closing card,
-## and the title. No line opens a box that stops the child moving; the lines go
-## through `_record` -> `_speak` -> `hud.say`, the one caption and voice channel.
+## and the title. 671: the ending owns the channel for all of it. Its own three
+## lines play from `ending_script`, each once, and the travel home waits for
+## the pre-ending clip to finish whole and not paused. Lines that arrive in
+## between wait in `ending_pending` and play after the third shot, before the
+## card;
+## the card closes the queue.
 func _run_story_ending() -> void:
 	if not is_instance_valid(explorer) or not is_instance_valid(hud):
-		story_ending_active = false
+		_ending_abort_story()
 		return
 	_story_ending_mark("start")
-	await _story_ending_wait_voice(4.5)
+	await _ending_wait_channel_idle()
 	if not is_instance_valid(island):
-		story_ending_active = false
+		_ending_abort_story()
 		return
 	if island.id != "meadow":
 		_raise_travel_veil()
@@ -5386,17 +5756,20 @@ func _run_story_ending() -> void:
 	var star_line := _light_story_tree()
 	_story_ending_mark("star", star_line)
 	await _story_ending_wait(0.8)
-	_record(["moss-ending", "I came. You kept a light on for me."])
+	var started_moss := _ending_start_next_shot()
 	_story_ending_mark("moss_line")
-	await _story_ending_wait_voice(7.5)
+	await _ending_await_shot(started_moss)
 	await _story_ending_wait(0.4)
-	_record(["boat-ending-one", "I am free! The dark has let me go."])
+	var started_one := _ending_start_next_shot()
 	_story_ending_mark("boat_one")
-	await _story_ending_wait_voice(7.5)
+	await _ending_await_shot(started_one)
 	await _story_ending_wait(0.4)
-	_record(["boat-ending-two", "I will sail home across the stars. Thank you!"])
+	var started_two := _ending_start_next_shot()
 	_story_ending_mark("boat_two")
-	await _story_ending_wait_voice(7.5)
+	await _ending_await_shot(started_two)
+	while not ending_pending.is_empty():
+		await _ending_play_owned(ending_pending.pop_front())
+	ending_queue_closed = true
 	story_ending_closed = false
 	var card_until := Time.get_ticks_msec() + 9000
 	hud.show_ending_card(6.0)
@@ -5412,7 +5785,9 @@ func _run_story_ending() -> void:
 func _return_to_title_from_ending() -> void:
 	caption_hold_pending = false
 	caption_hold_owed = false
-	story_ending_active = false
+	# 671: the one release point. Any line still waiting is dropped (the card was
+	# the closed door); the key and the ending state are cleared.
+	_ending_abort_story()
 	entered = false
 	opening_step = -1
 	hud.practice_step = -1
