@@ -135,6 +135,10 @@ var handoff_quiet := 0.0
 ## Set while a voice clip is being stopped on purpose, so its `finished` signal
 ## does not advance the queue over the caption that replaces it.
 var suppress_finish := false
+## 657: true while a line ended with its caption still unseen (one frame stalled
+## longer than the voice clip). The queued line waits in `_process` until the
+## caption has had its own display time, so it is never swallowed unseen.
+var caption_hold_pending := false
 ## Session-only record of which mystery beats have played, so a long visit does
 ## not repeat the confession every time a secret is found.
 var mystery_beats := {}
@@ -1425,6 +1429,7 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 		# Honey's commentary is a chirp with a caption and has no baked clip.
 		# Without this branch every quip would dereference a null stream.
 		# 571 (L3): a forced chirp that takes the channel keeps what it cut.
+		caption_hold_pending = false
 		_capture_cut("")
 		if voice.playing:
 			# stop() emits finished, which would immediately pop the queue over
@@ -1458,6 +1463,7 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 576 (B3): a voice clip on the channel is never ended by an older chirp's
 	# hold timer.
 	_chirp_seq += 1
+	caption_hold_pending = false
 	var cost_len_start := Time.get_ticks_usec()
 	var clip_length := clip.get_length()
 	var cost_voice_start := Time.get_ticks_usec()
@@ -1547,6 +1553,7 @@ func _record(line: Array) -> void:
 
 
 func _cancel_narration(reason: String) -> void:
+	caption_hold_pending = false
 	if voice.playing:
 		voice.stop()
 	queued_recording = []
@@ -1641,6 +1648,10 @@ func _finish_recording() -> void:
 		return
 	# The line that was on the channel has ended (a clip, or a chirp's hold).
 	_chirp_until_msec = 0
+	# 657: a clip whose caption has not had a frame on screen yet keeps the card:
+	# what queued behind it waits for its display time instead of replacing it.
+	if caption_hold_needed():
+		return
 	# 568 (O3) / 571 (L3): the line that took the channel ended; replay the line
 	# it cut (or resume it from where it was paused), whole, before anything
 	# parked behind it.
@@ -1666,6 +1677,20 @@ func _finish_recording() -> void:
 		if _opening_arc() and not progress.opening_ready() and _is_opening_voice_clip(_voice_stream_id()):
 			return
 		_record(line_queue.pop_front())
+
+
+## 657: true when the line that just ended still owns the caption card and that
+## caption has not been drawn on any frame yet (Words arrival on a slow host: one
+## frame stalled longer than the voice clip, so `finished` arrived before the
+## caption was ever shown). Returns true and arms the hold when a line is queued
+## behind it; `_process` releases the hold once the caption has had its time.
+func caption_hold_needed() -> bool:
+	if not is_instance_valid(hud) or not hud.caption_unseen():
+		return false
+	if cut_line.is_empty() and (not (queued_recording is Array) or queued_recording.is_empty()) and line_queue.is_empty():
+		return false
+	caption_hold_pending = true
+	return true
 
 
 ## 571 (L3): a clip that was paused when another line took the channel is
@@ -2372,6 +2397,12 @@ func _qa_phys_report(qa_phys_t0: int) -> void:
 func _process(delta: float) -> void:
 	clock += delta
 	handoff_quiet = maxf(0.0, handoff_quiet - delta)
+	# 657: release a held queue once the unseen caption has had its display time
+	# (caption_time counts down to the 0.35 s tail a clip leaves when it ends).
+	if caption_hold_pending:
+		if not is_instance_valid(hud) or not hud.caption_card.visible or hud.caption_time <= 0.35:
+			caption_hold_pending = false
+			_finish_recording()
 	# The one trusted modal flag in the game: the celebration book, settings and
 	# the parent gate all count, so Honey stays quiet while any of them is open.
 	if is_instance_valid(island) and is_instance_valid(island.honey):

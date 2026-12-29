@@ -378,9 +378,21 @@ func _scenario() -> void:
 		_check(false, "The measure walks through the Words arch")
 		return
 	if not await _wait_for_island("words"):
-		_check(false, "Walking the arch carries the measure into Words")
+		_check(false, "The measure walks through the Words arch")
 		return
-	await _seconds(1.0)
+	# 657: sample the caption state through the one-second arrival window (the
+	# same wall-clock wait as `_seconds(1.0)`), printing every change, so a
+	# failed check can be read as a state instead of guessed at.
+	var words_t0 := Time.get_ticks_msec()
+	var words_deadline := words_t0 + 1000
+	var words_last := ""
+	while Time.get_ticks_msec() < words_deadline:
+		var words_state := _words_caption_state()
+		if words_state != words_last:
+			words_last = words_state
+			print("WORDS_ARRIVAL t=%.3f %s" % [float(Time.get_ticks_msec() - words_t0) / 1000.0, words_state])
+		await physics_frame
+	print("WORDS_ARRIVAL t=%.3f %s" % [float(Time.get_ticks_msec() - words_t0) / 1000.0, _words_caption_state()])
 	_assert_opening_quiet("Words arrival")
 	await _sample_destination("two-thirds Words")
 	await _capture("11.20-opening-words-arrival")
@@ -638,6 +650,19 @@ func _latest_disk_story() -> Array:
 			best_revision = revision
 			best_story = story
 	return best_story
+
+
+## 657: the caption, card and speech channel at the Words arrival window.
+func _words_caption_state() -> String:
+	var cap: String = str(game.hud.caption.text) if is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"
+	var card: bool = game.hud.caption_card.visible if is_instance_valid(game.hud) and is_instance_valid(game.hud.caption_card) else false
+	var clip := ""
+	if game.voice != null and game.voice.stream != null:
+		clip = game.voice.stream.resource_path.get_file().get_basename()
+	return "caption='%s' card=%s caption_time=%.2f voice_playing=%s voice_clip=%s queue=%d parked=%s story_flag=%s captions_enabled=%s frame=%d" % [
+		cap, str(card), float(game.hud.caption_time) if is_instance_valid(game.hud) else -1.0,
+		str(game.voice.playing) if game.voice != null else "?", clip, game.line_queue.size(), str(game.queued_recording),
+		str(game.progress.story.has("story-words-arrive")), str(game.hud.captions_enabled), Engine.get_process_frames()]
 
 
 func _assert_opening_quiet(label: String) -> void:

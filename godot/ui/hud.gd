@@ -145,6 +145,11 @@ var captions_enabled := true
 ## override behind by writing a public flag; the cinematic owns the hold through
 ## methods and releases it in finish().
 var _captioned_hold := false
+## 657: false from the moment `say()` sets a new caption until a processed frame
+## has drawn it. The game reads this through `caption_unseen()` so a queued line
+## never replaces a caption that has not had a frame on screen (a long frame
+## stall can outlast the voice clip that set it).
+var _caption_drawn := false
 var large_ui := false
 ## Caption size is a separate accessibility axis from the large control HUD:
 ## a child may need the words bigger without changing every prompt and button.
@@ -351,6 +356,11 @@ func captions_held() -> bool:
 	return _captioned_hold
 
 
+## 657: true while the caption on the card has not been drawn on any frame yet.
+func caption_unseen() -> bool:
+	return caption_time > 0.0 and caption_card.visible and not _caption_drawn
+
+
 func _process(delta: float) -> void:
 	var playing := is_instance_valid(explorer) and explorer.active
 	aim_pulse = fmod(aim_pulse + delta * 2.4, 1.0) if aiming else 0.0
@@ -395,6 +405,8 @@ func _process(delta: float) -> void:
 		if ending_card_left <= 0.0:
 			close_ending_card()
 	caption_card.visible = caption_time > 0 and (playing or _captioned_hold) and captions_enabled and not startup_cover()
+	if caption_card.visible:
+		_caption_drawn = true
 	caption.add_theme_font_size_override("font_size", CAPTION_FONT_SIZES[clampi(caption_size, 1, 3) - 1])
 	if caption_card.visible:
 		_fit_caption_card()
@@ -650,6 +662,7 @@ func say(line: String, duration: float) -> void:
 	if OS.get_environment("STARLIGHT_QA_NO_CAPTION") == "1":
 		caption.text = ""
 		caption_time = 0.0
+		_caption_drawn = false
 		caption_card.hide()
 		queue_redraw()
 		return
@@ -660,10 +673,12 @@ func say(line: String, duration: float) -> void:
 	if line.strip_edges().is_empty():
 		caption.text = ""
 		caption_time = 0.0
+		_caption_drawn = false
 		caption_card.hide()
 		queue_redraw()
 		return
 	caption.text = line
+	_caption_drawn = false
 	caption_time = maxf(2.0, duration + 0.35)
 	# The line can land after this frame's `_process`, so show and fit the card
 	# here as well: the first frame it is drawn on is the first frame it plays
