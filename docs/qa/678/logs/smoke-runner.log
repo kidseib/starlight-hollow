@@ -1,0 +1,3 @@
+boot-headless exit=0 sec=27 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-window exit=0 sec=40 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/678-run/boot-win
+headless island_hours exit=0 sec=32 stderr=1171 :: 

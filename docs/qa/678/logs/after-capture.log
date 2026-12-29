@@ -1,0 +1,409 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.120 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=5
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=331
+CACHE221 miss zone=meadow mem_mb=184.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=33
+PERF warm unhidden=47 of 1412 radius=8
+PERF warm unhide=6
+PERF warm turn_pose yaw=-0.61 ms=16.2 draws=141 prims=559328 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=15.9 draws=148 prims=566785 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=35
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=389
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=9.6
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=139
+PERF warm previews=76
+PERF warmup total=701
+PERF control total=4505 veil=701 started=9244
+PASS: control arrives before the stills
+PASS: zone filter grove is an island
+PASS: zone filter peaks is an island
+PASS: zone filter words is an island
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=301.8
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=40
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=310
+StaticGeometryBatch: @Node3D@3462 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3559 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3564 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3569 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3574 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3649 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3650 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3660 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3725 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3728 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3740 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3766 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3767 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3812 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=337.5
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PASS: grove is the loaded island for its stills
+PASS: grove hands control back before its stills
+PASS: grove has an hourglass
+STORY_NIGHT zone=grove hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=grove hour=dawn fog=d8dcc9 fog_density=0.000898 ambient=949a87 ambient_e=0.385 sky_top=437673 sky_horizon=d4dbd1 sun=e8ce9d sun_e=0.70 sun_rot=(-14, -58)
+ZONE_LIGHT zone=grove ambient=0.385 warmth=0.35 key=0
+PASS: grove hour is dawn
+QA677_LOOK zone=grove hour=dawn view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000898 fog=d8dcc9 ambient=949a87 ambient_e=0.385 sun=e8ce9d sun_e=0.70 sun_rot=(-14, -58) sky_top=437673 sky_horizon=d4dbd1 third=true reticle=clear hud=true
+PASS: Saved grove-dawn-arrival.png
+SPEECH388 park clip=story-grove-arrive playing=opening-lantern-grove
+QA677_LOOK zone=grove hour=dawn view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000898 fog=d8dcc9 ambient=949a87 ambient_e=0.385 sun=e8ce9d sun_e=0.70 sun_rot=(-14, -58) sky_top=437673 sky_horizon=d4dbd1 third=true reticle=clear hud=true
+PASS: Saved grove-dawn-walk.png
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PASS: grove hour is green-noon
+QA677_LOOK zone=grove hour=green-noon view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000523 fog=d9eacf ambient=769780 ambient_e=0.335 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22) sky_top=367672 sky_horizon=c6e1b3 third=true reticle=clear hud=true
+PASS: Saved grove-green-noon-arrival.png
+QA677_LOOK zone=grove hour=green-noon view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000523 fog=d9eacf ambient=769780 ambient_e=0.335 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22) sky_top=367672 sky_horizon=c6e1b3 third=true reticle=clear hud=true
+PASS: Saved grove-green-noon-walk.png
+STORY_NIGHT zone=grove hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=grove hour=mist fog=d3decf fog_density=0.001500 ambient=749186 ambient_e=0.360 sky_top=4b7670 sky_horizon=ccd7cc sun=e6e7d1 sun_e=0.34 sun_rot=(-30, -100)
+ZONE_LIGHT zone=grove ambient=0.360 warmth=0.40 key=0
+PASS: grove hour is mist
+QA677_LOOK zone=grove hour=mist view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001500 fog=d3decf ambient=749186 ambient_e=0.360 sun=e6e7d1 sun_e=0.34 sun_rot=(-30, -100) sky_top=4b7670 sky_horizon=ccd7cc third=true reticle=clear hud=true
+PASS: Saved grove-mist-arrival.png
+QA677_LOOK zone=grove hour=mist view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001500 fog=d3decf ambient=749186 ambient_e=0.360 sun=e6e7d1 sun_e=0.34 sun_rot=(-30, -100) sky_top=4b7670 sky_horizon=ccd7cc third=true reticle=clear hud=true
+PASS: Saved grove-mist-walk.png
+STORY_NIGHT zone=grove hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=grove hour=golden fog=edd9a9 fog_density=0.000983 ambient=ab9970 ambient_e=0.330 sky_top=61715a sky_horizon=edd192 sun=ffbd64 sun_e=0.70 sun_rot=(-12, -70)
+ZONE_LIGHT zone=grove ambient=0.330 warmth=0.45 key=0
+PASS: grove hour is golden
+QA677_LOOK zone=grove hour=golden view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000983 fog=edd9a9 ambient=ab9970 ambient_e=0.330 sun=ffbd64 sun_e=0.70 sun_rot=(-12, -70) sky_top=61715a sky_horizon=edd192 third=true reticle=clear hud=true
+PASS: Saved grove-golden-arrival.png
+QA677_LOOK zone=grove hour=golden view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000983 fog=edd9a9 ambient=ab9970 ambient_e=0.330 sun=ffbd64 sun_e=0.70 sun_rot=(-12, -70) sky_top=61715a sky_horizon=edd192 third=true reticle=clear hud=true
+PASS: Saved grove-golden-walk.png
+STORY_NIGHT zone=grove hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=grove hour=dusk fog=c3a9c4 fog_density=0.001482 ambient=776b98 ambient_e=0.200 sky_top=464981 sky_horizon=d4a6c8 sun=ff998d sun_e=0.36 sun_rot=(-6, -28)
+ZONE_LIGHT zone=grove ambient=0.200 warmth=0.35 key=0
+PASS: grove hour is dusk
+QA677_LOOK zone=grove hour=dusk view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001482 fog=c3a9c4 ambient=776b98 ambient_e=0.200 sun=ff998d sun_e=0.36 sun_rot=(-6, -28) sky_top=464981 sky_horizon=d4a6c8 third=true reticle=clear hud=true
+PASS: Saved grove-dusk-arrival.png
+QA677_LOOK zone=grove hour=dusk view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001482 fog=c3a9c4 ambient=776b98 ambient_e=0.200 sun=ff998d sun_e=0.36 sun_rot=(-6, -28) sky_top=464981 sky_horizon=d4a6c8 third=true reticle=clear hud=true
+PASS: Saved grove-dusk-walk.png
+STORY_NIGHT zone=grove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+ZONE_AIR zone=grove hour=low-tide fog=e2eee2 fog_density=0.000598 ambient=afccc1 ambient_e=0.448 sky_top=3d8390 sky_horizon=e2f2e6 sun=fff3d0 sun_e=0.97 sun_rot=(-55, -15)
+ZONE_LIGHT zone=grove ambient=0.448 warmth=0.50 key=0
+PASS: grove hour is low-tide
+QA677_LOOK zone=grove hour=low-tide view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000598 fog=e2eee2 ambient=afccc1 ambient_e=0.448 sun=fff3d0 sun_e=0.97 sun_rot=(-55, -15) sky_top=3d8390 sky_horizon=e2f2e6 third=true reticle=clear hud=true
+PASS: Saved grove-low-tide-arrival.png
+QA677_LOOK zone=grove hour=low-tide view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000598 fog=e2eee2 ambient=afccc1 ambient_e=0.448 sun=fff3d0 sun_e=0.97 sun_rot=(-55, -15) sky_top=3d8390 sky_horizon=e2f2e6 third=true reticle=clear hud=true
+PASS: Saved grove-low-tide-walk.png
+STORY_NIGHT zone=grove hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=grove hour=night fog=556b85 fog_density=0.000983 ambient=304367 ambient_e=0.187 sky_top=182f4a sky_horizon=3c5c7c sun=acc3ff sun_e=0.32 sun_rot=(-24, 150)
+ZONE_LIGHT zone=grove ambient=0.187 warmth=0.20 key=0
+PASS: grove hour is night
+QA677_LOOK zone=grove hour=night view=arrival cam=(0.85, 3.17, 36.00) eye=(0.00, -0.08, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000983 fog=556b85 ambient=304367 ambient_e=0.187 sun=acc3ff sun_e=0.32 sun_rot=(-24, 150) sky_top=182f4a sky_horizon=3c5c7c third=true reticle=clear hud=true
+PASS: Saved grove-night-arrival.png
+QA677_LOOK zone=grove hour=night view=walk cam=(0.85, 3.99, 27.51) eye=(0.00, -0.08, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000983 fog=556b85 ambient=304367 ambient_e=0.187 sun=acc3ff sun_e=0.32 sun_rot=(-24, 150) sky_top=182f4a sky_horizon=3c5c7c third=true reticle=clear hud=true
+PASS: Saved grove-night-walk.png
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=363.2
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Closed 56 meshes -> 15 draw(s)
+StaticGeometryBatch: Puzzle1Open 53 meshes -> 13 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 147 source mesh(es) -> 40 draw(s)
+PEAKS_DRESS clumps=208 snow=6 shards=34 boulders=7 kerb=0 kerb_removed=27 blooms=24 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=3
+GROUP265 build=friends zone=peaks ms=8
+GROUP265 build=curios zone=peaks ms=12
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=388.2
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+ROUTE_RUN reset
+PASS: peaks is the loaded island for its stills
+PASS: peaks hands control back before its stills
+PASS: peaks has an hourglass
+STORY_NIGHT zone=peaks hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=peaks hour=dawn fog=ded9e9 fog_density=0.000731 ambient=a9b0de ambient_e=0.523 sky_top=5a73c1 sky_horizon=e1d6f1 sun=ddced4 sun_e=0.70 sun_rot=(-14, -55)
+ZONE_LIGHT zone=peaks ambient=0.523 warmth=0.15 key=0
+PASS: peaks hour is dawn
+QA677_LOOK zone=peaks hour=dawn view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000731 fog=ded9e9 ambient=a9b0de ambient_e=0.523 sun=ddced4 sun_e=0.70 sun_rot=(-14, -55) sky_top=5a73c1 sky_horizon=e1d6f1 third=true reticle=clear hud=true
+PASS: Saved peaks-dawn-arrival.png
+QA677_LOOK zone=peaks hour=dawn view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000731 fog=ded9e9 ambient=a9b0de ambient_e=0.523 sun=ddced4 sun_e=0.70 sun_rot=(-14, -55) sky_top=5a73c1 sky_horizon=e1d6f1 third=true reticle=blocked hud=true
+PASS: Saved peaks-dawn-walk.png
+STORY_NIGHT zone=peaks hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=peaks hour=green-noon fog=e2ebf4 fog_density=0.000355 ambient=b9cff5 ambient_e=0.648 sky_top=4483cc sky_horizon=dbeff7 sun=f7f4ef sun_e=1.00 sun_rot=(-66, -18)
+ZONE_LIGHT zone=peaks ambient=0.648 warmth=0.20 key=0
+PASS: peaks hour is green-noon
+QA677_LOOK zone=peaks hour=green-noon view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000355 fog=e2ebf4 ambient=b9cff5 ambient_e=0.648 sun=f7f4ef sun_e=1.00 sun_rot=(-66, -18) sky_top=4483cc sky_horizon=dbeff7 third=true reticle=clear hud=true
+PASS: Saved peaks-green-noon-arrival.png
+QA677_LOOK zone=peaks hour=green-noon view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000355 fog=e2ebf4 ambient=b9cff5 ambient_e=0.648 sun=f7f4ef sun_e=1.00 sun_rot=(-66, -18) sky_top=4483cc sky_horizon=dbeff7 third=true reticle=blocked hud=true
+PASS: Saved peaks-green-noon-walk.png
+STORY_NIGHT zone=peaks hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=peaks hour=mist fog=d5ded9 fog_density=0.001500 ambient=a8bac4 ambient_e=0.609 sky_top=697e98 sky_horizon=cad3d6 sun=e0e3d5 sun_e=0.37 sun_rot=(-26, -105)
+ZONE_LIGHT zone=peaks ambient=0.609 warmth=0.20 key=0
+PASS: peaks hour is mist
+QA677_LOOK zone=peaks hour=mist view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001500 fog=d5ded9 ambient=a8bac4 ambient_e=0.609 sun=e0e3d5 sun_e=0.37 sun_rot=(-26, -105) sky_top=697e98 sky_horizon=cad3d6 third=true reticle=clear hud=true
+PASS: Saved peaks-mist-arrival.png
+QA677_LOOK zone=peaks hour=mist view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001500 fog=d5ded9 ambient=a8bac4 ambient_e=0.609 sun=e0e3d5 sun_e=0.37 sun_rot=(-26, -105) sky_top=697e98 sky_horizon=cad3d6 third=true reticle=blocked hud=true
+PASS: Saved peaks-mist-walk.png
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PASS: peaks hour is golden
+QA677_LOOK zone=peaks hour=golden view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000855 fog=e5e3ee ambient=b1b3ee ambient_e=0.575 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35) sky_top=5761b9 sky_horizon=eae2e2 third=true reticle=clear hud=true
+PASS: Saved peaks-golden-arrival.png
+QA677_LOOK zone=peaks hour=golden view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000855 fog=e5e3ee ambient=b1b3ee ambient_e=0.575 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35) sky_top=5761b9 sky_horizon=eae2e2 third=true reticle=blocked hud=true
+PASS: Saved peaks-golden-walk.png
+STORY_NIGHT zone=peaks hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=peaks hour=dusk fog=cda9ce fog_density=0.001311 ambient=9079c4 ambient_e=0.360 sky_top=463b86 sky_horizon=e0a3c7 sun=ff9bb1 sun_e=0.39 sun_rot=(-5, -24)
+ZONE_LIGHT zone=peaks ambient=0.360 warmth=0.15 key=0
+PASS: peaks hour is dusk
+QA677_LOOK zone=peaks hour=dusk view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001311 fog=cda9ce ambient=9079c4 ambient_e=0.360 sun=ff9bb1 sun_e=0.39 sun_rot=(-5, -24) sky_top=463b86 sky_horizon=e0a3c7 third=true reticle=clear hud=true
+PASS: Saved peaks-dusk-arrival.png
+QA677_LOOK zone=peaks hour=dusk view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001311 fog=cda9ce ambient=9079c4 ambient_e=0.360 sun=ff9bb1 sun_e=0.39 sun_rot=(-5, -24) sky_top=463b86 sky_horizon=e0a3c7 third=true reticle=blocked hud=true
+PASS: Saved peaks-dusk-walk.png
+STORY_NIGHT zone=peaks hour=low-tide lit=0 fog=0.000570 ambient=0.560
+ZONE_AIR zone=peaks hour=low-tide fog=e9e8e9 fog_density=0.000513 ambient=cdd3ed ambient_e=0.644 sky_top=5181be sky_horizon=efeee0 sun=fff3d4 sun_e=0.92 sun_rot=(-58, -8)
+ZONE_LIGHT zone=peaks ambient=0.644 warmth=0.30 key=0
+PASS: peaks hour is low-tide
+QA677_LOOK zone=peaks hour=low-tide view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000513 fog=e9e8e9 ambient=cdd3ed ambient_e=0.644 sun=fff3d4 sun_e=0.92 sun_rot=(-58, -8) sky_top=5181be sky_horizon=efeee0 third=true reticle=clear hud=true
+PASS: Saved peaks-low-tide-arrival.png
+QA677_LOOK zone=peaks hour=low-tide view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000513 fog=e9e8e9 ambient=cdd3ed ambient_e=0.644 sun=fff3d4 sun_e=0.92 sun_rot=(-58, -8) sky_top=5181be sky_horizon=efeee0 third=true reticle=blocked hud=true
+PASS: Saved peaks-low-tide-walk.png
+STORY_NIGHT zone=peaks hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=peaks hour=night fog=525f91 fog_density=0.000898 ambient=4c59a2 ambient_e=0.289 sky_top=182755 sky_horizon=344785 sun=a2b8ff sun_e=0.36 sun_rot=(-24, 150)
+ZONE_LIGHT zone=peaks ambient=0.289 warmth=0.00 key=0
+PASS: peaks hour is night
+QA677_LOOK zone=peaks hour=night view=arrival cam=(0.85, 2.28, 36.00) eye=(0.00, -0.97, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000898 fog=525f91 ambient=4c59a2 ambient_e=0.289 sun=a2b8ff sun_e=0.36 sun_rot=(-24, 150) sky_top=182755 sky_horizon=344785 third=true reticle=clear hud=true
+PASS: Saved peaks-night-arrival.png
+QA677_LOOK zone=peaks hour=night view=walk cam=(0.85, 3.16, 27.51) eye=(0.00, -0.92, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000898 fog=525f91 ambient=4c59a2 ambient_e=0.289 sun=a2b8ff sun_e=0.36 sun_rot=(-24, 150) sky_top=182755 sky_horizon=344785 third=true reticle=blocked hud=true
+PASS: Saved peaks-night-walk.png
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=410.8
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=13
+GROUP265 build=curios zone=words ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=325
+CACHE221 miss zone=words mem_mb=442.3
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@5294 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@5294 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1488 from=(16.0,-30.3)
+SKY_WARM ms=443
+ROUTE_RUN reset
+PASS: words is the loaded island for its stills
+PASS: words hands control back before its stills
+PASS: words has an hourglass
+STORY_NIGHT zone=words hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=words hour=dawn fog=ebd5c7 fog_density=0.000731 ambient=dfc2ba ambient_e=0.523 sky_top=736482 sky_horizon=f5dbd7 sun=f0c69f sun_e=0.66 sun_rot=(-15, -55)
+ZONE_LIGHT zone=words ambient=0.523 warmth=0.50 key=0
+PASS: words hour is dawn
+QA677_LOOK zone=words hour=dawn view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000731 fog=ebd5c7 ambient=dfc2ba ambient_e=0.523 sun=f0c69f sun_e=0.66 sun_rot=(-15, -55) sky_top=736482 sky_horizon=f5dbd7 third=true reticle=clear hud=true
+PASS: Saved words-dawn-arrival.png
+QA677_LOOK zone=words hour=dawn view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000731 fog=ebd5c7 ambient=dfc2ba ambient_e=0.523 sun=f0c69f sun_e=0.66 sun_rot=(-15, -55) sky_top=736482 sky_horizon=f5dbd7 third=true reticle=clear hud=true
+PASS: Saved words-dawn-walk.png
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+PASS: words hour is green-noon
+QA677_LOOK zone=words hour=green-noon view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000376 fog=efebd8 ambient=f3edca ambient_e=0.648 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20) sky_top=6894b7 sky_horizon=faf2d6 third=true reticle=clear hud=true
+PASS: Saved words-green-noon-arrival.png
+QA677_LOOK zone=words hour=green-noon view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000376 fog=efebd8 ambient=f3edca ambient_e=0.648 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20) sky_top=6894b7 sky_horizon=faf2d6 third=true reticle=clear hud=true
+PASS: Saved words-green-noon-walk.png
+STORY_NIGHT zone=words hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=words hour=mist fog=e6e3d4 fog_density=0.001500 ambient=d8d8c8 ambient_e=0.522 sky_top=7e8a83 sky_horizon=dcdbcf sun=ece3ca sun_e=0.37 sun_rot=(-24, -100)
+ZONE_LIGHT zone=words ambient=0.522 warmth=0.60 key=0
+PASS: words hour is mist
+QA677_LOOK zone=words hour=mist view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001500 fog=e6e3d4 ambient=d8d8c8 ambient_e=0.522 sun=ece3ca sun_e=0.37 sun_rot=(-24, -100) sky_top=7e8a83 sky_horizon=dcdbcf third=true reticle=clear hud=true
+PASS: Saved words-mist-arrival.png
+QA677_LOOK zone=words hour=mist view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001500 fog=e6e3d4 ambient=d8d8c8 ambient_e=0.522 sun=ece3ca sun_e=0.37 sun_rot=(-24, -100) sky_top=7e8a83 sky_horizon=dcdbcf third=true reticle=clear hud=true
+PASS: Saved words-mist-walk.png
+STORY_NIGHT zone=words hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=words hour=golden fog=ffdba8 fog_density=0.000898 ambient=ffd39e ambient_e=0.575 sky_top=93674a sky_horizon=ffd295 sun=ffbe68 sun_e=0.78 sun_rot=(-11, -42)
+ZONE_LIGHT zone=words ambient=0.575 warmth=0.85 key=0
+PASS: words hour is golden
+QA677_LOOK zone=words hour=golden view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000898 fog=ffdba8 ambient=ffd39e ambient_e=0.575 sun=ffbe68 sun_e=0.78 sun_rot=(-11, -42) sky_top=93674a sky_horizon=ffd295 third=true reticle=clear hud=true
+PASS: Saved words-golden-arrival.png
+QA677_LOOK zone=words hour=golden view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000898 fog=ffdba8 ambient=ffd39e ambient_e=0.575 sun=ffbe68 sun_e=0.78 sun_rot=(-11, -42) sky_top=93674a sky_horizon=ffd295 third=true reticle=clear hud=true
+PASS: Saved words-golden-walk.png
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PASS: words hour is dusk
+QA677_LOOK zone=words hour=dusk view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001311 fog=d8afb4 ambient=ae8cb4 ambient_e=0.440 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30) sky_top=5f457e sky_horizon=ffc0a2 third=true reticle=clear hud=true
+PASS: Saved words-dusk-arrival.png
+QA677_LOOK zone=words hour=dusk view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.001311 fog=d8afb4 ambient=ae8cb4 ambient_e=0.440 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30) sky_top=5f457e sky_horizon=ffc0a2 third=true reticle=clear hud=true
+PASS: Saved words-dusk-walk.png
+STORY_NIGHT zone=words hour=low-tide lit=0 fog=0.000570 ambient=0.560
+ZONE_AIR zone=words hour=low-tide fog=f1edde fog_density=0.000513 ambient=efeed8 ambient_e=0.728 sky_top=7993ad sky_horizon=f9f6e6 sun=fff5d6 sun_e=0.97 sun_rot=(-56, -12)
+ZONE_LIGHT zone=words ambient=0.728 warmth=0.90 key=0
+PASS: words hour is low-tide
+QA677_LOOK zone=words hour=low-tide view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000513 fog=f1edde ambient=efeed8 ambient_e=0.728 sun=fff5d6 sun_e=0.97 sun_rot=(-56, -12) sky_top=7993ad sky_horizon=f9f6e6 third=true reticle=clear hud=true
+PASS: Saved words-low-tide-arrival.png
+QA677_LOOK zone=words hour=low-tide view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000513 fog=f1edde ambient=efeed8 ambient_e=0.728 sun=fff5d6 sun_e=0.97 sun_rot=(-56, -12) sky_top=7993ad sky_horizon=f9f6e6 third=true reticle=clear hud=true
+PASS: Saved words-low-tide-walk.png
+STORY_NIGHT zone=words hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=words hour=night fog=5f6485 fog_density=0.000983 ambient=585c90 ambient_e=0.323 sky_top=1a2241 sky_horizon=3c4976 sun=b9c7ff sun_e=0.40 sun_rot=(-24, 150)
+ZONE_LIGHT zone=words ambient=0.323 warmth=0.30 key=0
+PASS: words hour is night
+QA677_LOOK zone=words hour=night view=arrival cam=(0.85, 3.39, 36.00) eye=(0.00, 0.14, 32.00) yaw=0.000 pitch=0.000 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000983 fog=5f6485 ambient=585c90 ambient_e=0.323 sun=b9c7ff sun_e=0.40 sun_rot=(-24, 150) sky_top=1a2241 sky_horizon=3c4976 third=true reticle=clear hud=true
+PASS: Saved words-night-arrival.png
+QA677_LOOK zone=words hour=night view=walk cam=(0.85, 4.20, 27.51) eye=(0.00, 0.12, 24.00) yaw=0.000 pitch=-0.220 camdist=4.47 camsafe=1.00 body=true exp=0.960 fog_on=true fog_density=0.000983 fog=5f6485 ambient=585c90 ambient_e=0.323 sun=b9c7ff sun_e=0.40 sun_rot=(-24, 150) sky_top=1a2241 sky_horizon=3c4976 third=true reticle=clear hud=true
+PASS: Saved words-night-walk.png
+PASS: every island was shot at every hour (42 stills)
+QA677_HOURS order=["dawn", "green-noon", "mist", "golden", "dusk", "low-tide", "night"] zones=["grove", "peaks", "words"] stills=42
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=376.0
+QA qa_677_look_hours: 78 check(s), 0 failure(s), 59 s

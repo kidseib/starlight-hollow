@@ -195,6 +195,17 @@ const ZONE_LIGHT := {
 		"sun_energy_mul": 0.82,
 		"sun_angle": [-38.0, -22.0],
 		"key_energy": 0.0,
+		# 678: each hour gets its own air from the same keys; the green-noon row
+		# repeats the zone row above exactly, so the zone's own hour is unchanged.
+		"by_hour": {
+			"dawn": {"ambient_energy": 0.70, "ambient_warmth": 0.35, "ambient_color": 0x40675a, "ambient_mix": 0.55, "fog_color": 0xc8dccb, "fog_mix": 0.65, "fog_density_mul": 1.35, "sky_top": 0x3a6f5c, "sky_horizon": 0xc2dcc4, "sky_mix": 0.70, "sun_color": 0xd6e3c4, "sun_mix": 0.55, "sun_energy_mul": 0.90, "sun_angle": [-14.0, -58.0]},
+			"green-noon": {"ambient_energy": 0.62, "ambient_warmth": 0.55, "ambient_color": 0x2e5a44, "ambient_mix": 0.60, "fog_color": 0xcfe8c8, "fog_mix": 0.60, "fog_density_mul": 1.25, "sky_top": 0x2c6e58, "sky_horizon": 0xb9d9a0, "sky_mix": 0.72, "sun_color": 0xffd68a, "sun_mix": 0.70, "sun_energy_mul": 0.82, "sun_angle": [-38.0, -22.0]},
+			"mist": {"ambient_energy": 0.62, "ambient_warmth": 0.40, "ambient_color": 0x4a6b5c, "ambient_mix": 0.70, "fog_color": 0xcfdccc, "fog_mix": 0.80, "fog_density_mul": 1.45, "sky_top": 0x4a7568, "sky_horizon": 0xc8d4c4, "sky_mix": 0.78, "sun_color": 0xd9e2d2, "sun_mix": 0.65, "sun_energy_mul": 0.55, "sun_angle": [-30.0, -100.0]},
+			"golden": {"ambient_energy": 0.66, "ambient_warmth": 0.45, "ambient_color": 0x6a6a44, "ambient_mix": 0.55, "fog_color": 0xe4d9a8, "fog_mix": 0.65, "fog_density_mul": 1.15, "sky_top": 0x5a7a4a, "sky_horizon": 0xe6d79c, "sky_mix": 0.72, "sun_color": 0xffc46a, "sun_mix": 0.75, "sun_energy_mul": 0.95, "sun_angle": [-12.0, -70.0]},
+			"dusk": {"ambient_energy": 0.50, "ambient_warmth": 0.35, "ambient_color": 0x5a5482, "ambient_mix": 0.60, "fog_color": 0xb9a8cf, "fog_mix": 0.70, "fog_density_mul": 1.30, "sky_top": 0x4a4f8a, "sky_horizon": 0xc9a8d8, "sky_mix": 0.80, "sun_color": 0xff9e9c, "sun_mix": 0.70, "sun_energy_mul": 0.65, "sun_angle": [-6.0, -28.0]},
+			"low-tide": {"ambient_energy": 0.80, "ambient_warmth": 0.50, "ambient_color": 0x7fa898, "ambient_mix": 0.50, "fog_color": 0xdff0e2, "fog_mix": 0.60, "fog_density_mul": 1.05, "sky_top": 0x3f8a86, "sky_horizon": 0xdff0e0, "sky_mix": 0.68, "sun_color": 0xfff3d6, "sun_mix": 0.55, "sun_energy_mul": 1.05, "sun_angle": [-55.0, -15.0]},
+			"night": {"ambient_energy": 0.55, "ambient_warmth": 0.20, "ambient_color": 0x243d5c, "ambient_mix": 0.75, "fog_color": 0x4a6888, "fog_mix": 0.75, "fog_density_mul": 1.15, "sky_top": 0x1b3550, "sky_horizon": 0x3e6280, "sky_mix": 0.82, "sun_color": 0xa9c2ff, "sun_mix": 0.80, "sun_energy_mul": 0.85, "sun_angle": [-24.0, 150.0]},
+		},
 	},
 	"falls": {
 		"ambient_energy": 1.15,
@@ -227,6 +238,16 @@ const ZONE_LIGHT := {
 		"sun_energy_mul": 0.86,
 		"sun_angle": [-42.0, -35.0],
 		"key_energy": 0.0,
+		# 678: the golden row repeats the zone row above exactly.
+		"by_hour": {
+			"dawn": {"ambient_energy": 0.95, "ambient_warmth": 0.15, "ambient_color": 0x8fa2e8, "ambient_mix": 0.75, "fog_color": 0xd6d8f5, "fog_mix": 0.75, "fog_density_mul": 1.10, "sky_top": 0x5a6ec8, "sky_horizon": 0xd9d6f2, "sky_mix": 0.78, "sun_color": 0xcfd8ff, "sun_mix": 0.70, "sun_energy_mul": 0.90, "sun_angle": [-14.0, -55.0]},
+			"green-noon": {"ambient_energy": 1.20, "ambient_warmth": 0.20, "ambient_color": 0xa8c0ff, "ambient_mix": 0.70, "fog_color": 0xdfeaff, "fog_mix": 0.70, "fog_density_mul": 0.85, "sky_top": 0x3f7fd6, "sky_horizon": 0xd6ecff, "sky_mix": 0.70, "sun_color": 0xf2f3ff, "sun_mix": 0.60, "sun_energy_mul": 1.05, "sun_angle": [-66.0, -18.0]},
+			"mist": {"ambient_energy": 1.05, "ambient_warmth": 0.20, "ambient_color": 0x99aab8, "ambient_mix": 0.75, "fog_color": 0xd2dcd8, "fog_mix": 0.82, "fog_density_mul": 1.20, "sky_top": 0x6f7f9a, "sky_horizon": 0xc6d0d2, "sky_mix": 0.82, "sun_color": 0xd3ddd8, "sun_mix": 0.70, "sun_energy_mul": 0.60, "sun_angle": [-26.0, -105.0]},
+			"golden": {"ambient_energy": 1.15, "ambient_warmth": 0.0, "ambient_color": 0x9fabff, "ambient_mix": 0.80, "fog_color": 0xdfe6ff, "fog_mix": 0.80, "fog_density_mul": 1.0, "sky_top": 0x4f63c8, "sky_horizon": 0xe4ebff, "sky_mix": 0.78, "sun_color": 0xe6efff, "sun_mix": 0.80, "sun_energy_mul": 0.86, "sun_angle": [-42.0, -35.0]},
+			"dusk": {"ambient_energy": 0.90, "ambient_warmth": 0.15, "ambient_color": 0x8a72c8, "ambient_mix": 0.75, "fog_color": 0xc9a8d8, "fog_mix": 0.78, "fog_density_mul": 1.15, "sky_top": 0x4a3d8f, "sky_horizon": 0xd9a4d4, "sky_mix": 0.82, "sun_color": 0xffa0c8, "sun_mix": 0.75, "sun_energy_mul": 0.70, "sun_angle": [-5.0, -24.0]},
+			"low-tide": {"ambient_energy": 1.15, "ambient_warmth": 0.30, "ambient_color": 0xc4c4ee, "ambient_mix": 0.65, "fog_color": 0xeae6ec, "fog_mix": 0.70, "fog_density_mul": 0.90, "sky_top": 0x5a86c8, "sky_horizon": 0xf2ead8, "sky_mix": 0.72, "sun_color": 0xfff2dc, "sun_mix": 0.60, "sun_energy_mul": 1.00, "sun_angle": [-58.0, -8.0]},
+			"night": {"ambient_energy": 0.85, "ambient_warmth": 0.0, "ambient_color": 0x4a5aa8, "ambient_mix": 0.80, "fog_color": 0x4a5a96, "fog_mix": 0.82, "fog_density_mul": 1.05, "sky_top": 0x1a2a5c, "sky_horizon": 0x34488a, "sky_mix": 0.85, "sun_color": 0x9cb4ff, "sun_mix": 0.80, "sun_energy_mul": 0.95, "sun_angle": [-24.0, 150.0]},
+		},
 	},
 	"words": {
 		"ambient_energy": 1.60,
@@ -243,6 +264,17 @@ const ZONE_LIGHT := {
 		"sun_energy_mul": 1.45,
 		"sun_angle": [-24.0, -28.0],
 		"key_energy": 0.0,
+		# 678: Words started at dusk; its dusk row is now long and violet with an
+		# amber horizon, the zone's own hue kept in the horizon, sun and ambient.
+		"by_hour": {
+			"dawn": {"ambient_energy": 0.95, "ambient_warmth": 0.50, "ambient_color": 0xc8b0b8, "ambient_mix": 0.55, "fog_color": 0xe6d2c8, "fog_mix": 0.70, "fog_density_mul": 1.10, "sky_top": 0x7a5a78, "sky_horizon": 0xf2dcd0, "sky_mix": 0.78, "sun_color": 0xe6d2c0, "sun_mix": 0.60, "sun_energy_mul": 0.85, "sun_angle": [-15.0, -55.0]},
+			"green-noon": {"ambient_energy": 1.20, "ambient_warmth": 0.80, "ambient_color": 0xffe8be, "ambient_mix": 0.55, "fog_color": 0xf2ead8, "fog_mix": 0.70, "fog_density_mul": 0.90, "sky_top": 0x6f96b8, "sky_horizon": 0xfff0d2, "sky_mix": 0.78, "sun_color": 0xfff4d3, "sun_mix": 0.65, "sun_energy_mul": 1.05, "sun_angle": [-64.0, -20.0]},
+			"mist": {"ambient_energy": 0.90, "ambient_warmth": 0.60, "ambient_color": 0xd8cfb8, "ambient_mix": 0.65, "fog_color": 0xe6e2d2, "fog_mix": 0.80, "fog_density_mul": 1.40, "sky_top": 0x8a8f80, "sky_horizon": 0xdcd9c8, "sky_mix": 0.80, "sun_color": 0xe2dcc8, "sun_mix": 0.65, "sun_energy_mul": 0.60, "sun_angle": [-24.0, -100.0]},
+			"golden": {"ambient_energy": 1.15, "ambient_warmth": 0.85, "ambient_color": 0xffd49c, "ambient_mix": 0.60, "fog_color": 0xffdca8, "fog_mix": 0.72, "fog_density_mul": 1.05, "sky_top": 0x9a6a3c, "sky_horizon": 0xffd69c, "sky_mix": 0.80, "sun_color": 0xffc46e, "sun_mix": 0.80, "sun_energy_mul": 1.05, "sun_angle": [-11.0, -42.0]},
+			"dusk": {"ambient_energy": 1.10, "ambient_warmth": 0.75, "ambient_color": 0xb48cb0, "ambient_mix": 0.55, "fog_color": 0xd6b0b8, "fog_mix": 0.70, "fog_density_mul": 1.15, "sky_top": 0x6a4a86, "sky_horizon": 0xffc9a8, "sky_mix": 0.80, "sun_color": 0xffab7a, "sun_mix": 0.78, "sun_energy_mul": 0.95, "sun_angle": [-7.0, -30.0]},
+			"low-tide": {"ambient_energy": 1.30, "ambient_warmth": 0.90, "ambient_color": 0xffecc8, "ambient_mix": 0.50, "fog_color": 0xf6eedc, "fog_mix": 0.70, "fog_density_mul": 0.90, "sky_top": 0x8d9cb0, "sky_horizon": 0xfff6e2, "sky_mix": 0.76, "sun_color": 0xfff6e0, "sun_mix": 0.60, "sun_energy_mul": 1.05, "sun_angle": [-56.0, -12.0]},
+			"night": {"ambient_energy": 0.95, "ambient_warmth": 0.30, "ambient_color": 0x5a5e92, "ambient_mix": 0.70, "fog_color": 0x586088, "fog_mix": 0.78, "fog_density_mul": 1.15, "sky_top": 0x1c2444, "sky_horizon": 0x3e4a78, "sky_mix": 0.85, "sun_color": 0xb9c7ff, "sun_mix": 0.80, "sun_energy_mul": 1.05, "sun_angle": [-24.0, 150.0]},
+		},
 	},
 }
 var zone_key: DirectionalLight3D = null
@@ -1475,6 +1507,14 @@ func apply_zone_light(environment: Environment, sun: DirectionalLight3D, hour_am
 	var spec: Dictionary = ZONE_LIGHT.get(id, {})
 	if spec.is_empty() or environment == null:
 		return
+	# 678: a zone may give an hour its own air. `by_hour` rows use the same keys
+	# as the zone row and win for the hour they name; the zone row stays the
+	# default for any hour it does not name (and for every zone with no
+	# `by_hour`). The hour's grass colour and the shared exposure are untouched.
+	var by_hour: Dictionary = spec.get("by_hour", {})
+	if not by_hour.is_empty() and is_instance_valid(hour) and by_hour.has(hour.hour_key):
+		spec = spec.duplicate()
+		spec.merge(by_hour[hour.hour_key], true)
 	# 651: the story's ending is the payoff and keeps the 11.115 dusk light exactly.
 	# The save records the ending before its first shot, so story_ending_done() is
 	# true while the ending plays and after it. The hub then takes nothing from the
@@ -1554,8 +1594,8 @@ func _apply_zone_air(environment: Environment, sun: DirectionalLight3D, spec: Di
 			var angle: Array = spec.sun_angle
 			sun.rotation_degrees = Vector3(float(angle[0]), float(angle[1]), 0.0)
 			RenderStyle.apply_fill(sun.get_parent().get_node_or_null("SkyFill") as DirectionalLight3D, sun)
-	print("ZONE_AIR zone=%s fog=%s fog_density=%.6f ambient=%s ambient_e=%.3f sky_top=%s sky_horizon=%s sun=%s sun_e=%.2f sun_rot=(%.0f, %.0f)" % [
-		id, environment.fog_light_color.to_html(false), environment.fog_density,
+	print("ZONE_AIR zone=%s hour=%s fog=%s fog_density=%.6f ambient=%s ambient_e=%.3f sky_top=%s sky_horizon=%s sun=%s sun_e=%.2f sun_rot=(%.0f, %.0f)" % [
+		id, hour.hour_key if is_instance_valid(hour) else "-", environment.fog_light_color.to_html(false), environment.fog_density,
 		environment.ambient_light_color.to_html(false), environment.ambient_light_energy,
 		sky.sky_top_color.to_html(false) if sky != null else "-",
 		sky.sky_horizon_color.to_html(false) if sky != null else "-",
