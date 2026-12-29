@@ -163,6 +163,146 @@ that rule the combined probe's T1 check flagged the same 85 ms finish edge of
 No check failed for host load in this run. `qa_opening_loop` (not a 663 gate) is the
 known host-load-sensitive check and was not run.
 
+## 663b — Max's 663a audit: the ending beat can strand (fixed forward)
+
+Max's audit `docs/qa/663a-audit.md` (`b73b062`) measured two new strands from the
+663 guard and one inconsistent rule. All are fixed forward in the same
+`godot/world/meadow.gd`; nothing was reverted (`7731dcd` base and 662 stay).
+
+### What was wrong (663b, from the code and Max's §2)
+
+1. **E2a — a clip or chirp playing when the ending line starts.** The ending
+   line cut it into `cut_line`. When the ending line ended, `_finish_recording`
+   called `_record(cut_line)`, the 663 guard dropped it and returned, and
+   `_finish_recording` returned too: `queued_recording` kept `chapter94-invite`,
+   Honey's after line stayed in `line_queue`, the state stayed
+   `voice=false queued=[chapter94-invite] line=[honey-…]`, and every later
+   non-beat line was dropped.
+2. **E2b — a line already queued ahead of Honey's after line.** When the invite
+   ended, `_finish_recording` popped the front line (`call-site-73fe2768`), the
+   guard dropped it while `after` was still in `line_queue` (so
+   `_ending_speech_holds()` was still true), and `after` was never popped.
+3. **CUT story cue during the beat** (`meadow.gd` `_record` guard): a story line
+   with the default CUT policy was dropped with `ending_owns_channel` instead of
+   queued behind the beat.
+
+### Fix (`godot/world/meadow.gd`, +54/-10 lines)
+
+- `_record` guard: a story line (`_is_story_clip(parsed.clip)`) now waits in
+  `line_queue` behind the beat like a WAIT/FORCE line; only a non-story CUT line
+  is dropped with `ending_owns_channel`.
+- `_finish_recording`: when the cut line of a finished clip is not replayed
+  because the beat holds the channel, it is logged and the function falls
+  through to the beat chain and the queue drain (no early return). The same
+  rule applies to a non-beat parked line in `queued_recording`.
+- `_drain_ending_beat_queue()`: while the beat holds the channel, a beat clip
+  waiting in `line_queue` is promoted: a non-beat line ahead of it is dropped
+  (CUT non-story) or moved behind the beat (WAIT/FORCE or a story line), so
+  Honey's after line is never stranded and a story cue queued during the beat
+  still plays once behind it. Once the beat has finished the hold is false and
+  the queue drains normally.
+
+### Probe 663b — before / after
+
+Driver: `docs/qa/663/scripts/probe_663b_strand.gd` (real game, headless, Dummy
+audio, no stall). Scenarios: E1 = Max's Probe E; E2a = a real clip
+(`call-site-73fe2768`) plays when `_wake_star_tree()` starts the ending line;
+E2b = `call-site-73fe2768` is already in `line_queue` ahead of Honey's after
+line; E3 = WAIT story cue (`story-festival`) recorded during the ending line;
+E4 = cut line while Honey's after line plays; E5 = CUT-policy story cue
+(`story-festival`, no third slot) during the ending line; E6 = cut line during
+`chapter94-invite`; E7 = Honey chirp (`_speak(null, caption)`) during the ending
+line. Each scenario checks ending/invite/after each once, in that order, the
+interrupting line count, and that the end state has `voice=false queued=[]
+line=[] cut=[]`.
+
+Before (`docs/qa/663/logs/before-strand.log`, `1c54572` + `b73b062`, probe v1:
+53 checks, 10 failures, 164 s):
+
+```
+E1  ending=1 invite=1 after=1 bolt=0 idx 0/1/2   end queued=[] line=[]
+E2a ending=1 invite=0 after=0 bolt=1 idx ending=1 invite=-1 after=-1
+    end voice=false clip=line-e236523d queued=[chapter94-invite] line=["honey-…"]
+E2b ending=1 invite=1 after=0 bolt=0 idx ending=0 invite=1 after=-1
+    end voice=false clip=chapter94-invite queued=[] line=["honey-…"]
+E3  ending=1 invite=1 after=1 bolt=0; story-festival=1 idx=3 after_idx=2
+E4  ending=1 invite=1 after=1 bolt=0 idx 0/1/2
+E5  SPEECH388 drop clip=story-festival playing=line-e236523d why=ending_owns_channel
+    ending=1 invite=1 after=1; story-festival=0
+E6  ending=1 invite=1 after=1 bolt=0
+E7  ending=1 invite=1 after=1 bolt=0; SPEECH388 drop clip=chirp why=ending_owns_channel
+QA probe_663b_strand: 53 check(s), 10 failure(s)
+```
+
+E2a and E2b match Max's audit exactly; E5 shows the CUT story cue dropped.
+(Probe v1 was run before the probe's E2a expectation was corrected: E2a puts a
+real clip on the channel before the wake, so it is heard once and cut by the
+ending line, and the probe now expects `bolt=1` before the ending, not replayed.)
+
+After (`docs/qa/663/logs/after1-strand.log`, `after2-strand.log`, and
+`after3-strand.log` on the final tree after the null guard; probe v2; each run
+158–161 s, stderr 0, 54 checks / 0 failures):
+
+```
+E1  ending=1 invite=1 after=1 bolt=0 idx 0/1/2   end voice=false queued=[] line=[] cut=[]
+E2a ending=1 invite=1 after=1 bolt=1 idx ending=1 invite=2 after=3 (bolt idx 0, cut, no replay)
+    end voice=false queued=[] line=[] cut=[]
+E2b ending=1 invite=1 after=1 bolt=0 idx 0/1/2   end voice=false queued=[] line=[] cut=[]
+E3  ending=1 invite=1 after=1 bolt=0; story-festival=1 idx=3 after_idx=2  end queued=[] line=[]
+E4  ending=1 invite=1 after=1 bolt=0 idx 0/1/2   end voice=false queued=[] line=[] cut=[]
+E5  ending=1 invite=1 after=1 bolt=0; story-festival=1 idx=3 after_idx=2  end queued=[] line=[]
+E6  ending=1 invite=1 after=1 bolt=0 idx 0/1/2   end voice=false queued=[] line=[] cut=[]
+E7  ending=1 invite=1 after=1 bolt=0 idx 0/1/2   end voice=false queued=[] line=[] cut=[]
+QA probe_663b_strand: 54 check(s), 0 failure(s)   (after1, after2, after3)
+```
+
+Drops logged after: `call-site-73fe2768` in E1, E2a (the cut replay only), E2b
+(the queued front line), E4, E6 (`why=ending_owns_channel`), and `chirp` in E7.
+E3 and E5 queue `story-festival` behind the beat and play it once after Honey's
+after line.
+
+### Smoke counts (this tree, 663b — `docs/qa/663/logs/smoke-console.txt`)
+
+| Check | Result |
+|---|---|
+| 659 hold rule probe | `HOLD659 done fails=0`, 24 PASS / 0 FAIL, exit 0 (see null-guard note below) |
+| `qa_third_person` headless | 54 check(s), 0 failure(s), 30 s |
+| `qa_third_person` windowed | 56 check(s), 0 failure(s), 43 s |
+| boots headless | `BUILD170_EXPORT ok=true checks=37 failures=0` |
+| boots windowed | `BUILD170_EXPORT ok=true checks=38 failures=0` |
+| `qa_492_hit_miss_guard` headless | 36 check(s), 0 failure(s) |
+| 661 ending stall probe headless | 23 check(s), 0 failure(s), 77 s |
+| `finale_smoke` | 63 check(s), 0 failure(s) |
+| `qa_643_ending` windowed | 69 check(s), 0 failure(s), 80 s |
+| Probe 663b headless | after1/after2/after3: 54 check(s), 0 failure(s) each, 157–161 s, stderr 0 |
+
+Null-guard note: the 659 rule probe builds a bare `Meadow` with `voice == null`.
+The first smoke run on the 663b tree had `SCRIPT ERROR: Invalid access to
+property or key 'playing' on a base object of type 'Nil'` at `_ending_speech_holds`
+(`meadow.gd:1974`) in that probe's stderr (the probe still read
+`HOLD659 done fails=0`, exit 0). `_ending_speech_holds()` now checks `voice != null`;
+the 659 probe was re-run clean, and one more strand run (`after3-strand.log`) ran on
+the final tree with the same result. The other smoke checks ran on the tree just
+before that one-line null guard (it changes nothing when `voice != null`).
+
+## Not proven / caveats (663b)
+
+- All 663b probe runs used headless Dummy audio; no windowed 663b run and no real
+audio was driven for the new strand shapes. The windowed `qa_643_ending` run (69/0)
+covers the normal golden-path ending only.
+- E2a puts a real `call-site-73fe2768` clip on the channel before the wake, so it
+is heard once and cut by the ending line; the check is that it is not replayed
+after the beat (`bolt=1`, index before the ending). E1/E2b/E3/E4/E5/E6/E7 have
+`bolt=0` where applicable.
+- In `_drain_ending_beat_queue`, a non-beat WAIT/FORCE or story line that was
+queued ahead of Honey's after line is moved behind the beat, not dropped; a
+CUT non-story line ahead of it is dropped (`ending_owns_channel`). Only E2b's
+CUT line ahead of the after line was driven; the WAIT/story-ahead move was read
+from code.
+- The 7.0 s travel-wait cap and the guard scope (the five beat clips only) are
+unchanged from 663.
+- `qa_opening_loop` was not run; no export was run (dev project).
+
 ## Not proven / caveats
 
 - The ending beat guard is scoped to the five beat clips. It does not claim a

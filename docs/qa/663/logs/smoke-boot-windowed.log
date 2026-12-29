@@ -28,15 +28,15 @@ FAR_READ_376 waystars=10 seed=0x3761
 ROUTE_LURE points=19 span=59.1
 ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
 OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
-GROUP265 build=island_hour zone=meadow ms=10
-GROUP265 build=friends zone=meadow ms=6
-GROUP265 build=curios zone=meadow ms=21
+GROUP265 build=island_hour zone=meadow ms=8
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=19
 StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
 StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
 StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
 StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
 StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
-GROUP265 build=fun_pass zone=meadow ms=485
+GROUP265 build=fun_pass zone=meadow ms=442
 CACHE221 miss zone=meadow mem_mb=181.5
 STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
 ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
@@ -51,24 +51,24 @@ PASS the exported build boots its own game scene
 VEIL282 on stage=handover
 START294 on stage=handover
 SPLASH494 on stage=handover
-PERF warm audio=48
+PERF warm audio=42
 PERF warm unhidden=46 of 1415 radius=8
-PERF warm unhide=11
-PERF warm turn_pose yaw=-0.61 ms=26.9 draws=154 prims=560520 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
-PERF warm turn_pose yaw=0.61 ms=11.9 draws=161 prims=567977 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
-PERF warm turn=42
+PERF warm unhide=8
+PERF warm turn_pose yaw=-0.61 ms=25.8 draws=154 prims=560536 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=12.9 draws=161 prims=567993 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=43
 PERF warm ring_points=2 of 38 poses=0
 PERF warm ring_budget_ms=0 ring_skipped=0
 PERF warm ring=3
 PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
-PERF warm labels=474
-PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=165 ms=13.8
+PERF warm labels=394
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=165 ms=10.6
 PERF warm sprites=0
-PERF warm sprites=22
-PERF warm hud=162
-PERF warm previews=117
-PERF warmup total=884
-PERF control total=0 veil=884 started=0
+PERF warm sprites=17
+PERF warm hud=145
+PERF warm previews=90
+PERF warmup total=748
+PERF control total=0 veil=748 started=0
 PASS the exported build hands the child control (active=true)
 CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=297.2
 RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
@@ -106,14 +106,14 @@ FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=
 PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
 FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
 GROUP265 build=island_hour zone=falls ms=4
-GROUP265 build=friends zone=falls ms=11
-GROUP265 build=curios zone=falls ms=33
+GROUP265 build=friends zone=falls ms=10
+GROUP265 build=curios zone=falls ms=36
 StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
 StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
 GROUP265 build=fun_pass zone=falls ms=0
 RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
 RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
-CACHE221 miss zone=falls mem_mb=360.5
+CACHE221 miss zone=falls mem_mb=360.6
 STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
 ZONE_AIR zone=falls fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
 ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
@@ -141,7 +141,7 @@ STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 it
 StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
 STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
 PASS the exported build reaches Tallybrook Falls
-BUILD170_EXPORT falls_build_ms=5348
+BUILD170_EXPORT falls_build_ms=4983
 BUILD170_SHELF at=(4.20, 0.29, 24.00) top=3.191
 PASS the shipped Falls carries three leaf pads (3)
 PASS the shipped Falls names all three pads
@@ -161,7 +161,7 @@ PASS the shipped Falls dress carries pieces (260 instances in 65 nodes)
 BUILD170_BED id=falls radius=1.6 vertex_in_bed=0 tall_in_bed=0 closest_vertex=1.751 at=(8.36, 0.65, 22.89)
 PASS no tall Falls dress vertex stands inside a pad bed (0 tall of 0 inside, closest 1.75 m of 1.6)
 SPEECH388 drop clip=station-prompt-4ebe4607 playing=story-falls-arrive why=non_story_cuts_story
-BUILD170_STILL name=170-01-meadow-pads-sign size=1200x690 bytes=740494
+BUILD170_STILL name=170-01-meadow-pads-sign size=1200x690 bytes=740799
 BUILD170_PAD_VIEW pad=(7.0, 0.221134, 20.2) child=(8.0, 0.0, 21.0) camera=(12.0, 2.0, 18.0)
 BUILD170_PAD_FLIGHT pad=south rise=3.819 peak=4.201 landed=3.211 miss=0.236 descent=-5.22 grabs=0 launches=1
 PASS the shipped south pad fires once on one landing (1)
@@ -171,7 +171,7 @@ PASS she comes down on the 3.19 m shelf top (feet at 3.21 m)
 PASS she comes down within 0.60 m of the top's centre (0.24 m)
 PASS she lands on the top without a grab (grab state 0)
 PASS the landing is soft, not a slam (descent -5.22 m/s, hard line -7.0)
-BUILD170_STILL name=170-02-meadow-sun-wheel-air size=1200x690 bytes=739538
+BUILD170_STILL name=170-02-meadow-sun-wheel-air size=1200x690 bytes=740690
 BUILD170_RIDE_CAM pad=north height=3.93 camera=(-1.0, 3.0, 26.0)
 BUILD170_PAD_FLIGHT pad=north rise=3.819 peak=4.160 landed=3.211 miss=0.435 descent=-5.22 grabs=0 launches=1
 PASS the shipped north pad fires once on one landing (1)
@@ -182,13 +182,13 @@ PASS she comes down within 0.60 m of the top's centre (0.43 m)
 PASS she lands on the top without a grab (grab state 0)
 PASS the landing is soft, not a slam (descent -5.22 m/s, hard line -7.0)
 PASS the shipped Falls carries the wind column
-BUILD170_WIND column=(11.0, 0.242756, 24.0) base=0.243 cap=6.993 start=1.643 one_s=3.128 ride=4.238 climb=2.595 caught=1
+BUILD170_WIND column=(11.0, 0.242756, 24.0) base=0.243 cap=6.993 start=1.643 one_s=3.128 ride=4.208 climb=2.565 caught=1
 PASS the shipped wind holds her inside the column
-PASS the shipped wind still lifts her (2.59 m in 1.6 s)
-PASS the shipped wind stops at its cap (peak 6.80, cap 6.99)
-BUILD170_STILL name=170-03-falls-wide size=1200x690 bytes=754399
+PASS the shipped wind still lifts her (2.56 m in 1.6 s)
+PASS the shipped wind stops at its cap (peak 6.79, cap 6.99)
+BUILD170_STILL name=170-03-falls-wide size=1200x690 bytes=754505
 BUILD170_WIDE_VIEW child=(-4.0, 0.0, 20.0) cam=(0.0, 3.0, 22.0) fov=66
-CACHE221 keep zone=falls cached=3 alive=2 mem_mb=399.7
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=399.6
 RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
 StageDressing: Puzzle1Closed replaced 6 plate(s)
 StageDressing: Puzzle1Open replaced 6 plate(s)
@@ -207,15 +207,15 @@ OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
 WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
 WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
 WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
-GROUP265 build=island_hour zone=words ms=4
-GROUP265 build=friends zone=words ms=10
-GROUP265 build=curios zone=words ms=33
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=13
+GROUP265 build=curios zone=words ms=47
 StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
 StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
 StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
 StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
 StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
-GROUP265 build=fun_pass zone=words ms=449
+GROUP265 build=fun_pass zone=words ms=530
 CACHE221 miss zone=words mem_mb=430.6
 STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
 ZONE_AIR zone=words fog=f4d7bd fog_density=0.001140 ambient=d8bbb4 ambient_e=0.640 sky_top=976a46 sky_horizon=ffe3cc sun=ffc984 sun_e=0.80 sun_rot=(-24, -28)
@@ -243,8 +243,8 @@ StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
 STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
 StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
 STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
-WORDS_FARWARM ms=1795 from=(16.0,-30.3)
-SKY_WARM ms=548
+WORDS_FARWARM ms=1916 from=(16.0,-30.3)
+SKY_WARM ms=567
 PASS the exported build reaches the Words glade
 PASS the shipped Words builds its ground dress
 BUILD170_DRESS id=words nodes=51 instances=842
@@ -252,12 +252,12 @@ PASS the shipped Words dress carries pieces (842 instances in 51 nodes)
 STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
 ZONE_AIR zone=words fog=f4d7bd fog_density=0.001140 ambient=d8bbb4 ambient_e=0.640 sky_top=976a46 sky_horizon=ffe3cc sun=ffc984 sun_e=0.80 sun_rot=(-24, -28)
 ZONE_LIGHT zone=words ambient=0.640 warmth=0.95 key=0
-BUILD170_STILL name=170-04-words-dusk size=1200x690 bytes=825251
+BUILD170_STILL name=170-04-words-dusk size=1200x690 bytes=825284
 BUILD170_WORDS_VIEW child=(0.0, 0.0, 32.0) camera=(1.0, 3.0, 36.0) middle=(0.0, 0.0, 0.0)
 STORY_NIGHT zone=words hour=night lit=0 fog=0.000855 ambient=0.340
 ZONE_AIR zone=words fog=d6c6ae fog_density=0.000855 ambient=b2a3a1 ambient_e=0.544 sky_top=8f643d sky_horizon=d6d1c5 sun=f5d29b sun_e=0.55 sun_rot=(-24, -28)
 ZONE_LIGHT zone=words ambient=0.544 warmth=0.95 key=0
-BUILD170_STILL name=170-05-words-night size=1200x690 bytes=818697
+BUILD170_STILL name=170-05-words-night size=1200x690 bytes=818890
 BUILD170_WORDS_NIGHT hour=night ambient=(0.6998, 0.6376, 0.6313, 1.0)
 CACHE221 stale zone=meadow
 CACHE227 stale zone=meadow differing=discoveries,story
@@ -265,15 +265,15 @@ CACHE227 field zone=meadow key=discoveries before={} after={"falls-ledge-stone":
 CACHE227 field zone=meadow key=story before={} after={"hour":"","opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true,"story-words-arrive":true}
 CACHE221 keep zone=words cached=3 alive=2 mem_mb=459.9
 OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
-GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=island_hour zone=meadow ms=4
 GROUP265 build=friends zone=meadow ms=2
-GROUP265 build=curios zone=meadow ms=18
+GROUP265 build=curios zone=meadow ms=12
 StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
 StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
 StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
 StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
 StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
-GROUP265 build=fun_pass zone=meadow ms=489
+GROUP265 build=fun_pass zone=meadow ms=550
 CACHE221 miss zone=meadow mem_mb=466.5
 STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
 ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
@@ -282,12 +282,12 @@ PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
 StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
 STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
 PASS the exported build returns to the Meadow
-BUILD170_STILL name=170-06-meadow-arrival size=1200x690 bytes=861275
+BUILD170_STILL name=170-06-meadow-arrival size=1200x690 bytes=861318
 BUILD170_MEADOW_VIEW child=(21.0, -1.0, 2.0) camera=(25.0, 2.0, 1.0) centre=(0.0, 0.0, 0.0)
-BUILD170_STILL name=170-07-market-path size=1200x690 bytes=788637
-BUILD170_STILL name=170-08-market-close size=1200x690 bytes=745634
+BUILD170_STILL name=170-07-market-path size=1200x690 bytes=788183
+BUILD170_STILL name=170-08-market-close size=1200x690 bytes=745777
 PASS the shipped pack carries the far-bank lantern
-BUILD170_STILL name=170-09-bridge-lantern-lit size=1200x690 bytes=824206
+BUILD170_STILL name=170-09-bridge-lantern-lit size=1200x690 bytes=823932
 BUILD170_LANTERN at=(-19.0, -2.0, 5.0) globe=(-19.0, -1.0, 5.0) gate=(-18.0, -1.0, 2.0) stand=(-15.0, -1.0, 6.0) cam=(-12.0, 2.0, 9.0)
 BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-01-meadow-pads-sign.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-02-meadow-sun-wheel-air.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-03-falls-wide.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-04-words-dusk.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-05-words-night.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-06-meadow-arrival.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-07-market-path.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-08-market-close.png", "C:/Users/error/freebuff/build/663-smoke/boot-windowed/data/data/logs/170-09-bridge-lantern-lit.png"] out=
 CACHE234 drop cached=2 mem_mb=335.8

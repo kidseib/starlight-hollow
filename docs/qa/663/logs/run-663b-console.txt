@@ -1,0 +1,3 @@
+PROBE663B_RUN after1 exit=0 sec=161 stderr=0 QA probe_663b_strand: 54 check(s), 0 failure(s), 157 s
+PROBE663B_RUN after2 exit=0 sec=161 stderr=0 QA probe_663b_strand: 54 check(s), 0 failure(s), 157 s
+ALL_DONE_663B

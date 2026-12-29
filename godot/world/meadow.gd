@@ -1517,13 +1517,14 @@ func _record(line: Array) -> void:
 	last_record_parse_ms = float(Time.get_ticks_usec() - parse_started) / 1000.0
 	if parsed == null:
 		return
-	# 663: while the Star Tree ending beat (its ending line, the invite, the
+	# 663/663b: while the Star Tree ending beat (its ending line, the invite, the
 	# thanks or Honey's after line) plays or waits, another line never cuts it,
 	# never clears the pending slot and never leaves it to be replayed: a
-	# WAIT/FORCE line waits in line_queue behind the beat, a CUT line (Max's
-	# Probe E) is dropped.
+	# WAIT/FORCE line and a story line (663b, Max's must-fix 2: a CUT story cue
+	# is queued, not lost) wait in line_queue behind the beat; a non-story CUT
+	# line (Max's Probe E) is dropped.
 	if _ending_speech_holds() and not _is_ending_follow_clip(parsed.clip):
-		if parsed.policy == SpeechPolicy.Mode.WAIT or parsed.policy == SpeechPolicy.Mode.FORCE:
+		if parsed.policy == SpeechPolicy.Mode.WAIT or parsed.policy == SpeechPolicy.Mode.FORCE or _is_story_clip(parsed.clip):
 			line_queue.append([parsed.clip, parsed.caption])
 		else:
 			_note_speech_drop(parsed.clip, "ending_owns_channel")
@@ -1698,21 +1699,64 @@ func _finish_recording(skip_hold := false) -> void:
 		cut_line = []
 		cut_clip = ""
 		cut_resume = -1.0
-		if resume_at >= 0.0:
-			_resume_recording(again, resume_at)
+		var again_id := str(again[0]) if not again.is_empty() else ""
+		if _ending_speech_holds() and not _is_ending_follow_clip(again_id):
+			# 663b: the Star Tree ending beat holds the channel. The line the
+			# ending cut is not replayed (Max's E2a), and this does not return:
+			# the beat's own chain and the queue drain below still run, so the
+			# invite and Honey's after line are never stranded behind it.
+			_note_speech_drop(again_id if not again_id.is_empty() else "chirp", "ending_owns_channel")
 		else:
-			_record(again)
-		return
+			if resume_at >= 0.0:
+				_resume_recording(again, resume_at)
+			else:
+				_record(again)
+			return
 	if not queued_recording.is_empty():
 		var next := queued_recording
 		queued_recording = []
-		_record(next)
-	elif not line_queue.is_empty():
+		var next_id := str(next[0]) if next is Array and not next.is_empty() else ""
+		if _ending_speech_holds() and not _is_ending_follow_clip(next_id):
+			# 663b: a non-beat parked line never blocks the beat chain.
+			_note_speech_drop(next_id if not next_id.is_empty() else "chirp", "ending_owns_channel")
+		else:
+			_record(next)
+			return
+	if not line_queue.is_empty():
 		# 382: an opening line finishing must not pull a stale cold-open story
 		# line onto the channel in the short gap before the next opening beat.
 		if _opening_arc() and not progress.opening_ready() and _is_opening_voice_clip(_voice_stream_id()):
 			return
+		_drain_ending_beat_queue()
+
+
+## 663b: pop the next line waiting behind the Star Tree ending beat. While the
+## beat still holds the channel (a beat clip plays or waits), a beat clip in the
+## queue goes next: a non-beat line ahead of it is dropped when it is a CUT
+## non-story line, or moved behind the beat when it is a WAIT/FORCE line or a
+## story line. So Honey's after line is never stranded behind an earlier line
+## (Max's E2b), story cues queued during the beat still play, and the queue
+## drains once the beat has finished.
+func _drain_ending_beat_queue() -> void:
+	var tries := line_queue.size() + 1
+	while not line_queue.is_empty() and tries > 0:
+		tries -= 1
+		if _ending_speech_holds():
+			var front: Variant = line_queue[0]
+			var front_id := str(front[0]) if front is Array and not front.is_empty() else ""
+			if not _is_ending_follow_clip(front_id):
+				var keep := _is_story_clip(front_id)
+				if not keep:
+					var parsed := SpeechPolicy.parse(front)
+					keep = parsed != null and (parsed.policy == SpeechPolicy.Mode.WAIT or parsed.policy == SpeechPolicy.Mode.FORCE)
+				line_queue.pop_front()
+				if keep:
+					line_queue.append(front)
+				else:
+					_note_speech_drop(front_id if not front_id.is_empty() else "chirp", "ending_owns_channel")
+				continue
 		_record(line_queue.pop_front())
+		return
 
 
 ## 661: true when the line that just ended may keep the caption card for its
@@ -1927,7 +1971,8 @@ func _is_ending_follow_clip(clip_id: String) -> bool:
 ## 663: true while one of the ending beat's clips plays, is parked in the one
 ## pending slot, or waits in line_queue.
 func _ending_speech_holds() -> bool:
-	if voice.playing and _is_ending_follow_clip(_voice_stream_id()):
+	# 663b: `voice` is null in the bare-meadow 659 rule probe.
+	if voice != null and voice.playing and _is_ending_follow_clip(_voice_stream_id()):
 		return true
 	if queued_recording is Array and not queued_recording.is_empty() and _is_ending_follow_clip(str(queued_recording[0])):
 		return true

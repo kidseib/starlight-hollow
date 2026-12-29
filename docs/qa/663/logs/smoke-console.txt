@@ -1,13 +1,15 @@
-headless probe_hold_659 exit=0 sec=3 stderr=399 :: HOLD659 done fails=0
+headless probe_hold_659 exit=0 sec=3 stderr=2868 :: HOLD659 done fails=0
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/logs/smoke-probe_hold_659-stderr.log:SCRIPT ERROR: Invalid access to property or key 'playing' on a base object of type 'Nil'.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/logs/smoke-probe_hold_659-stderr.log:SCRIPT ERROR: Invalid access to property or key 'playing' on a base object of type 'Nil'.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/logs/smoke-probe_hold_659-stderr.log:SCRIPT ERROR: Invalid access to property or key 'playing' on a base object of type 'Nil'.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/logs/smoke-probe_hold_659-stderr.log:SCRIPT ERROR: Invalid access to property or key 'playing' on a base object of type 'Nil'.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/logs/smoke-probe_hold_659-stderr.log:SCRIPT ERROR: Invalid access to property or key 'playing' on a base object of type 'Nil'.
 headless qa_third_person exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
-windowed qa_third_person exit=0 sec=55 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 48 s
+windowed qa_third_person exit=0 sec=49 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s
 boot-headless exit=0 sec=28 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
 boot-windowed exit=0 sec=53 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/663-smoke/boot-w
-headless qa_492_hit_miss_guard exit=0 sec=8 stderr=250 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
-headless probe_661_ending_stall exit=0 sec=81 stderr=0 :: QA probe_661_ending_stall: 23 check(s), 0 failure(s), 77 s
+headless qa_492_hit_miss_guard exit=0 sec=7 stderr=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless probe_661_ending_stall exit=0 sec=82 stderr=0 :: QA probe_661_ending_stall: 23 check(s), 0 failure(s), 77 s
 headless finale_smoke exit=0 sec=1 stderr=0 :: QA finale: 63 check(s), 0 failure(s)
-windowed qa_643_ending exit=0 sec=83 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 77 s
+windowed qa_643_ending exit=0 sec=86 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 80 s
 SMOKE_DONE
-after2 probe_663 exit=1 sec=171 stderr=515 :: QA probe_663_ending_interrupt: 29 check(s), 1 failure(s), 167 s
-/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/663/logs/after2-probeE-stderr.log:ERROR: FAIL: T1: the travel to Meadow cuts no line (cut=true clip=moss-light-hollow at=3.78s)
-ALL_DONE
