@@ -1,0 +1,2 @@
+gui look-677 exit=0 sec=134 stderr=0 :: QA qa_677_look_hours: 171 check(s), 0 failure(s), 128 s
+LOOK_EXIT=0

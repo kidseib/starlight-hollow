@@ -1,0 +1,10 @@
+boot-headless exit=0 sec=27 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-window exit=0 sec=40 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/677-run/boot-win
+headless third-headless exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+gui third-window exit=0 sec=49 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 42 s
+docs/qa/677/scripts/run-677.sh: line 91: local: can only be used in a function
+docs/qa/677/scripts/run-677.sh: line 93: local: can only be used in a function
+docs/qa/677/scripts/run-677.sh: line 94: rc: unbound variable
+docs/qa/677/scripts/run-677.sh: line 79: local: can only be used in a function
+docs/qa/677/scripts/run-677.sh: line 79: dir: unbound variable
+SMOKE_EXIT=1

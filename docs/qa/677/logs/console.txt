@@ -1,0 +1,16 @@
+gui look-677 exit=0 sec=134 stderr=0 :: QA qa_677_look_hours: 171 check(s), 0 failure(s), 128 s
+gui look-zones-677-hollow exit=1 sec=4 stderr=855 :: 
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/look-zones-677-hollow-stderr.log:SCRIPT ERROR: Parse Error: Cannot find member "filter" in base "PackedStringArray".
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/look-zones-677-hollow-stderr.log:SCRIPT ERROR: Parse Error: Function "filter()" not found in base PackedStringArray.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/677/logs/look-zones-677-hollow-stderr.log:SCRIPT ERROR: Parse Error: Cannot infer the type of "plain" variable because the value doesn't have a set type.
+gui look-zones-677-hollow exit=0 sec=33 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+gui look-zones-677-hollow exit=0 sec=32 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+gui look-zones-677-hollow exit=0 sec=33 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+gui look-zones-677-hollow exit=0 sec=33 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+gui look-zones-677-hollow exit=0 sec=32 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+gui look-zones-677-hollow exit=0 sec=33 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+gui look-zones-677-hollow exit=0 sec=33 stderr=0 :: QA qa_677_look_hours: 28 check(s), 0 failure(s), 29 s
+boot-headless exit=0 sec=27 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-window exit=0 sec=40 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/677-run/boot-win
+headless third-headless exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+gui third-window exit=0 sec=49 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 42 s
