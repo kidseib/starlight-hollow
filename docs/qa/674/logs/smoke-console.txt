@@ -1,0 +1,13 @@
+headless probe-674-headless-a exit=0 sec=359 stderr=0 :: QA probe_ending_overlap: 39 check(s), 0 failure(s), 356 s
+headless probe-674-headless-b exit=0 sec=359 stderr=0 :: QA probe_ending_overlap: 39 check(s), 0 failure(s), 356 s
+windowed-audio probe-674-windowed exit=0 sec=396 stderr=0 :: QA probe_ending_overlap: 39 check(s), 0 failure(s), 392 s
+headless 659 exit=0 sec=3 stderr=399 PASS=24 FAIL=0 :: HOLD659 done fails=0
+headless 661 exit=0 sec=83 stderr=0 :: QA probe_661_ending_stall: 23 check(s), 0 failure(s), 80 s
+headless finale exit=0 sec=1 stderr=0 :: QA finale: 63 check(s), 0 failure(s)
+windowed ending643 exit=0 sec=83 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 78 s
+headless third_person-headless exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+windowed third_person-windowed exit=0 sec=50 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s
+boot-headless exit=0 sec=29 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-windowed exit=0 sec=52 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/674-run/boot-win
+headless hit_miss exit=0 sec=8 stderr=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless probe671 exit=0 sec=311 stderr=0 :: QA probe_ending_gate: 53 check(s), 0 failure(s), 307 s
