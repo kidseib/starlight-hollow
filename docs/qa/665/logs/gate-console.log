@@ -1,38 +1,4 @@
 Unable to open Android 'build-tools' directory.
-WARNING: Missing .uid file for path "res://tools/qa/qa_617_stills.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_623d_pickups.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_623_stills.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_629_movement.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_634_audio.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_634_juice.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_636_first_fifteen.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_636_words_walk.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_637_pad_touch_hold.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_637_scan.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_637_still.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_637_words_rim.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_641_arrival_still.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_641_stills.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_643_audit.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_643_ending.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
-WARNING: Missing .uid file for path "res://tools/qa/qa_644_ending_stills.gd". The file was re-created from cache.
-   at: _process_file_system (editor/file_system/editor_file_system.cpp:1391)
 ok   slice (0 failures)
 ok   movement (0 failures)
 ok   movement_feel (0 failures)
@@ -126,7 +92,7 @@ ok   first_guide (0 failures)
 ok   zone_flow (0 failures)
 ok   look_flicker (0 failures)
 ok   loading_splash (0 failures)
-FAIL flicker (exit=1 failures=2 error-lines=0) -> C:\Users\error\freebuff\build\starlight-build-11.118\godot\build\qa\665-gate\flicker.log
+ok   flicker (0 failures)
 ok   windperch611 (0 failures)
 ok   guard_fixture (expected loud crash: exit=1 failures=2)
 ok   audit574_a2 (0 failures)
@@ -158,5 +124,5 @@ ok   ending643 (0 failures)
 ok   adventure (0 failures)
 ok   quest (0 failures)
 ok   quest_campaign (0 failures)
-SUITE FAILED: 1 script(s)
+SUITE PASSED
 summary C:\Users\error\freebuff\build\starlight-build-11.118\godot\build\qa\665-gate/suite-summary.txt

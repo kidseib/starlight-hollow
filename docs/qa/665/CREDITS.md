@@ -1,10 +1,10 @@
-# Credits - Starlight Hollow godot-alpha.11.118 (piece 665)
+# Credits - Starlight Hollow godot-alpha.11.118 (piece 666)
 
 This folder ships the same game content as 11.117: no new model, texture, sound,
-voice clip, font or library was added in 11.118. The code is back at the 662
-tree (`7731dcd`); 663 and 663b were reverted (`c1651d7`, `40953c1`), and the
-version bump `e9a5f10` changed two version strings only. The full, itemised
-credit files are in this folder:
+voice clip, font or library was added in 11.118. The code is the 662 tree
+(`7731dcd`) plus the 666 hoop mesh-key fix (`1157c34`); 663 and 663b were
+reverted (`c1651d7`, `40953c1`), and the version bump `e9a5f10` changed two
+version strings only. The full, itemised credit files are in this folder:
 
 - `ASSET_CREDITS.md` - the development skills vendored under `.claude/skills/`
   (each with source repository, author, licence and pinned commit) and the
