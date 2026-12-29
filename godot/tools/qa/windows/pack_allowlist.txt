@@ -2168,6 +2168,8 @@ world/adventure/wishing_lights.gd.remap
 world/adventure/wishing_lights.gdc
 world/adventure/zone_lantern.gd.remap
 world/adventure/zone_lantern.gdc
+world/ambient_life.gd.remap
+world/ambient_life.gdc
 world/bounce_pad.gd.remap
 world/bounce_pad.gdc
 world/cove_sea.gdshader
