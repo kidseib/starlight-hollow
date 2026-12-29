@@ -7,6 +7,17 @@ Outcome in one line: in normal play the child **could** miss the Words arrival
 caption, on a slow frame. The probe was right and the game was wrong. Fixed in
 the game; the probe's check is unchanged; the probe now prints its state.
 
+> **Correction (piece 658 audit and piece 659).** This 657 fix was not enough.
+> The 658 audit (`docs/658-audit.md`, run on `ae78f56`, 8 `yes` burners) found
+> that the Words caption still fails on a busy host: a stall shorter than the
+> clip drew the caption on one frame, the clip ended on the next frame, the
+> hold did not arm (it keyed on `caption_unseen()`, which was already false),
+> and the queued worksheet guide replaced the caption 0.24 s later. The claim
+> in §4 below that the Words check read 0 failures on all post-fix runs is
+> therefore wrong, and the §7 note about stalls shorter than the clip is the
+> case that still failed. Piece 659 reworked the hold and records the new proof
+> in `docs/qa/659/659-caption-hold.md`.
+
 ## 1. Reproduction first
 
 Command (dev project, windowed, 1200x690, Dummy audio; logs in `logs/`):
@@ -178,13 +189,21 @@ Busy host, final code (`logs/final-busy.log`, 8 `yes`, `logs/final-busy-load.txt
 |---|---|---|---|---|---|
 | final-busy | 37 / 1 | PASS, caption held as designed: `WORDS_ARRIVAL t=0.001` caption='The Words glade is full of songs...', card=true, caption_time=5.68, voice_playing=false, voice_clip=opening-lantern-words, queue=1; at t=1.044 caption_time=5.14, queue=1 | payoff frame 45.7 ms | max=45.66 over=23 over=[29.5, 45.7, 42.0, ...] samples=733 | 146 |
 
-Read this plainly: the Words arrival caption check reads 0 failures on all
-post-fix runs (three idle, one busy, plus the traced busy run), where it read
-FAIL on 2 of 2 busy pre-fix runs. The probe as a whole did **not** read 0
-failures: its payoff-frame check (22.2 ms budget) failed on this host in every post-fix run, idle (23.0-25.1 ms) and busy (45.7 ms), and also failed 2 of
-3 pre-fix idle runs (24.8, 23.0 ms; it passed once at 21.08 ms). That check is
-the known host-load-sensitive measurement, it is outside this change, and its
-threshold and samples were not touched.
+**Corrected in 659:** the table above shows the Words arrival check passing in
+these specific runs (three idle, one busy, plus the traced busy run), where it
+read FAIL on 2 of 2 busy pre-fix runs. It was **not** true that the check
+passed on all post-fix runs. The 658 audit ran the same code (`ae78f56`) with 8
+`yes` burners and read FAIL: the stall was shorter than the clip, so the
+caption was drawn once before the clip ended, the hold keyed on
+`caption_unseen()` never armed, and the guide replaced the caption 0.24 s
+later (`docs/qa/658-audit.md`, busy run 37 checks / 2 failures). The 657 fix
+only covered a stall that ended the clip before any frame drew the caption.
+The probe as a whole also did **not** read 0 failures: its payoff-frame check
+(22.2 ms budget) failed on this host in every post-fix run, idle (23.0-25.1 ms)
+and busy (45.7 ms), and also failed 2 of 3 pre-fix idle runs (24.8, 23.0 ms;
+it passed once at 21.08 ms). That check is the known host-load-sensitive
+measurement, it is outside this change, and its threshold and samples were not
+touched.
 
 ## 5. Still
 
@@ -214,11 +233,14 @@ All five wrote 0 bytes to stderr.
   its natural end during a long frame; that was seen with Dummy audio and is
   not measured on a real output device in normal play.
 - The hold was exercised only by the >= 5.34 s arrival-frame stall (8 `yes`
-  load); stalls shorter than the clip (caption shown late) were not measured.
+  load); stalls shorter than the clip (caption shown late) were not measured in
+  657, and the 658 audit measured them: they **failed** (caption drawn once,
+  clip ends next frame, hold never armed, guide replaces the caption). Piece
+  659 fixes that path and measures it.
 - In the stalled case the caption is held for its 5.34 s of display time, but the
   voice clip is not replayed (it had already played to its end during the
-  stall); the trace shows the queue and the guide afterwards, not the child's
-  hearing.
+  stall);   the trace shows the queue and the guide afterwards, not the child's
+  hearing. (Piece 659 keeps this limit.)
 - The payoff-frame check (`PAYOFF_FRAME`) passes on this host only when the host
   is quiet (21.08 ms once before the change); it failed in all six post-fix idle
   runs at 23.0-25.1 ms. A "0 failures" probe read was therefore not obtained

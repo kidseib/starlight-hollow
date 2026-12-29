@@ -1,0 +1,12 @@
+ERROR: FAIL: The lit payoff has no frame over budget (max 45.6 ms)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://tools/qa/qa_659_pause_hold.gd:500)
+       [2] _seconds (res://tools/qa/qa_base.gd:301)
+ERROR: FAIL: The route never forces the explorer active (inactive frames 148)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario (res://tools/qa/qa_659_pause_hold.gd:666)
+       [2] _capture (res://tools/qa/qa_base.gd:629)
