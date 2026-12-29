@@ -393,6 +393,7 @@ func _scenario() -> void:
 			print("WORDS_ARRIVAL t=%.3f %s" % [float(Time.get_ticks_msec() - words_t0) / 1000.0, words_state])
 		await physics_frame
 	print("WORDS_ARRIVAL t=%.3f %s" % [float(Time.get_ticks_msec() - words_t0) / 1000.0, _words_caption_state()])
+	_watch_words_caption(words_t0)
 	_assert_opening_quiet("Words arrival")
 	await _sample_destination("two-thirds Words")
 	await _capture("11.20-opening-words-arrival")
@@ -652,17 +653,44 @@ func _latest_disk_story() -> Array:
 	return best_story
 
 
-## 657: the caption, card and speech channel at the Words arrival window.
-func _words_caption_state() -> String:
+## 657/659: the caption, card, hold and speech channel at the Words arrival
+## window. `with_time` lets the 659 watcher tell a state change from a timer tick.
+func _words_caption_state(with_time := true) -> String:
 	var cap: String = str(game.hud.caption.text) if is_instance_valid(game.hud) and is_instance_valid(game.hud.caption) else "?"
 	var card: bool = game.hud.caption_card.visible if is_instance_valid(game.hud) and is_instance_valid(game.hud.caption_card) else false
 	var clip := ""
 	if game.voice != null and game.voice.stream != null:
 		clip = game.voice.stream.resource_path.get_file().get_basename()
-	return "caption='%s' card=%s caption_time=%.2f voice_playing=%s voice_clip=%s queue=%d parked=%s story_flag=%s captions_enabled=%s frame=%d" % [
-		cap, str(card), float(game.hud.caption_time) if is_instance_valid(game.hud) else -1.0,
-		str(game.voice.playing) if game.voice != null else "?", clip, game.line_queue.size(), str(game.queued_recording),
+	var time_part := "caption_time=%.2f " % float(game.hud.caption_time) if with_time and is_instance_valid(game.hud) else ""
+	return "caption='%s' card=%s %svoice_playing=%s voice_clip=%s queue=%d hold=%s owed=%s parked=%s story_flag=%s captions_enabled=%s frame=%d" % [
+		cap, str(card), time_part,
+		str(game.voice.playing) if game.voice != null else "?", clip, game.line_queue.size(),
+		str(game.caption_hold_pending), str(game.caption_hold_owed), str(game.queued_recording),
 		str(game.progress.story.has("story-words-arrive")), str(game.hud.captions_enabled), Engine.get_process_frames()]
+
+
+## 659: keep printing the Words arrival caption state after the 1.0 s check
+## window, so the log shows the held caption and the guide that follows it. Runs
+## beside the route; prints on any change and at least every 0.5 s, stops when
+## the worksheet guide plays or after 14 s.
+func _watch_words_caption(t0: int) -> void:
+	var last_key := ""
+	var last_print := -10000
+	while Time.get_ticks_msec() - t0 < 14000:
+		await physics_frame
+		if not is_instance_valid(game) or not is_instance_valid(game.hud):
+			break
+		var now := Time.get_ticks_msec()
+		var key := _words_caption_state(false)
+		if key != last_key or now - last_print >= 500:
+			last_key = key
+			last_print = now
+			print("WORDS_ARRIVAL t=%.3f %s" % [float(now - t0) / 1000.0, _words_caption_state()])
+		var clip := ""
+		if game.voice != null and game.voice.stream != null:
+			clip = game.voice.stream.resource_path.get_file().get_basename()
+		if clip == "chapter93-story-guide" and game.voice.playing:
+			break
 
 
 func _assert_opening_quiet(label: String) -> void:
