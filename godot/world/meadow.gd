@@ -1633,7 +1633,9 @@ func _capture_cut(next_id: String) -> void:
 func _finish_chirp(seq: int) -> void:
 	if seq != _chirp_seq:
 		return
-	_finish_recording()
+	# 661: a chirp's caption is never held: its stream may still be an earlier
+	# arrival clip, and quips/hints are not arrival lines.
+	_finish_recording(true)
 
 
 ## 647: take the speech channel now for a reward line that must be heard on the
@@ -1692,13 +1694,27 @@ func _finish_recording(skip_hold := false) -> void:
 		_record(line_queue.pop_front())
 
 
-## 659: true when the line that just ended still owns the caption card and the
-## caption has not had its own display time yet: the card is visible and
+## 661: true when the line that just ended may keep the caption card for its
+## display time: a zone arrival caption (an opening-* line, a zone lantern owner
+## line, or the zone's story intro). The ending lines and the Storysong scene
+## lines advance on their own timers and events; a parked line behind them can
+## be cleared by the next line or a travel, so they are never held. With no
+## voice stream (the 659 rule probe) the clip is unknown and the rule is allowed.
+func _hold_clip_allowed() -> bool:
+	var ended := _voice_stream_id()
+	if ended.is_empty():
+		return true
+	return ended.begins_with("opening-") or _is_zone_lantern_clip(ended) or _is_zone_intro_clip(ended)
+
+
+## 659/661: true when the line that just ended still owns the caption card and
+## the caption has not had its own display time yet: the card is visible and
 ## `caption_time` is still above its 0.35 s tail plus a small margin (a normal
 ## finish sits at ~0.35; a stalled finish sits near 5.5, whether the caption was
 ## never drawn or was drawn once before the clip ended). Returns true and arms
 ## the hold when a line is queued behind it; `_process` releases the hold once
 ## the caption reaches the tail, or after resume when a pause or modal cleared it.
+## 661: the ending (story_ending_active) and every non-arrival line never hold.
 func caption_hold_needed() -> bool:
 	if not is_instance_valid(hud) or not hud.captions_enabled or not hud.caption_card.visible:
 		return false
@@ -1706,13 +1722,16 @@ func caption_hold_needed() -> bool:
 		return false
 	if cut_line.is_empty() and (not (queued_recording is Array) or queued_recording.is_empty()) and line_queue.is_empty():
 		return false
+	if story_ending_active or not _hold_clip_allowed():
+		return false
 	caption_hold_pending = true
 	caption_hold_owed = false
 	return true
 
 
-## 659: one frame of the caption hold. While armed, release once the caption
-## reaches its 0.35 s tail (or the card is gone / captions are off), calling
+## 659/661: one frame of the caption hold. While armed, release once the caption
+## reaches its 0.35 s tail (or the card is gone / captions are off / the line is
+## not one the hold may keep, or the ending started), calling
 ## `_finish_recording(true)` so the release cannot re-arm in the same call. While
 ## the explorer is inactive or a menu/Codex is open, clear the hold and mark it
 ## owed; on resume it re-arms once the card is back and the caption still has
@@ -1724,7 +1743,8 @@ func _caption_hold_process() -> void:
 		if blocked:
 			caption_hold_pending = false
 			caption_hold_owed = true
-		elif not is_instance_valid(hud) or not hud.caption_card.visible or hud.caption_time <= CAPTION_TAIL:
+		elif story_ending_active or not is_instance_valid(hud) or not hud.captions_enabled \
+				or not hud.caption_card.visible or hud.caption_time <= CAPTION_TAIL or not _hold_clip_allowed():
 			caption_hold_pending = false
 			_finish_recording(true)
 		return
@@ -1737,12 +1757,10 @@ func _caption_hold_process() -> void:
 	if not hud.caption_card.visible:
 		# The HUD shows the card again on its first resumed frame; wait for it.
 		return
-	if hud.caption_time > CAPTION_TAIL + CAPTION_HOLD_MARGIN:
-		if caption_hold_needed():
-			return
-		# Nothing is waiting behind the caption any more.
-		caption_hold_owed = false
+	if hud.caption_time > CAPTION_TAIL + CAPTION_HOLD_MARGIN and caption_hold_needed():
 		return
+	# Nothing is waiting behind the caption any more, or this line may not be
+	# held (661): release after resume.
 	caption_hold_owed = false
 	_finish_recording(true)
 

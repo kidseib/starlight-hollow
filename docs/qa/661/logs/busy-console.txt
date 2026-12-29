@@ -1,0 +1,31 @@
+busy1 exit=1 PAYOFF_FRAME max=21.90 over_budget=0 over=[] samples=733 QA qa_opening_loop: 37 check(s), 1 failure(s), 177 s 
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+WORDS_ARRIVAL t=0.000 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.36 voice_playing=false voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=3213
+WORDS_ARRIVAL t=0.000 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.36 voice_playing=false voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=3213
+stderr=461 bytes
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/logs/busy1-stderr.log:ERROR: FAIL: No worksheet instruction is visible at Words arrival (caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' prompt='')
+busy2 exit=0 PAYOFF_FRAME max=19.31 over_budget=0 over=[] samples=780 QA qa_opening_loop: 37 check(s), 0 failure(s), 152 s 
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+WORDS_ARRIVAL t=0.000 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.67 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3314
+WORDS_ARRIVAL t=6.410 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.35 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_ena
+WORDS_ARRIVAL t=6.433 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.37 voice_playing=true voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=3607
+stderr=0 bytes
+BUSY_DONE
+busy3 exit=1 PAYOFF_FRAME max=34.99 over_budget=9 over=[27.5, 35.0, 30.6, 34.4, 30.0, 25.1, 23.8, 27.3, 22.8] samples=619 QA qa_opening_loop: 37 check(s), 1 failure(s), 142 s 
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+WORDS_ARRIVAL t=0.001 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.67 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3570
+WORDS_ARRIVAL t=6.296 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.33 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_ena
+WORDS_ARRIVAL t=6.318 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.36 voice_playing=true voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=3834
+stderr=342 bytes
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/logs/busy3-stderr.log:ERROR: FAIL: The lit payoff has no frame over budget (max 35.0 ms)
+busy4 exit=1 PAYOFF_FRAME max=45.68 over_budget=29 over=[39.5, 45.7, 39.9, 35.7, 32.9, 29.8, 31.4, 31.4, 32.2, 31.8, 29.3, 29.6, 27.4, 32.3, 31.6, 30.6, 25.1, 23.3, 25.7, 28.5, 27.0, 23.2, 22.9, 33.0, 23.5, 24.7, 25.6, 23.2, 24.7] samples=749 QA qa_opening_loop: 37 check(s), 1 failure(s), 152 s 
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+WORDS_ARRIVAL t=0.000 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.68 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3410
+WORDS_ARRIVAL t=6.684 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.34 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_ena
+WORDS_ARRIVAL t=6.708 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.37 voice_playing=true voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=3713
+stderr=342 bytes
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/logs/busy4-stderr.log:ERROR: FAIL: The lit payoff has no frame over budget (max 45.7 ms)
+BUSY_DONE busy4

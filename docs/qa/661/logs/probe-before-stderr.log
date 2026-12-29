@@ -1,0 +1,48 @@
+ERROR: FAIL: A: the invite line plays once (0)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_invite (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:105)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: A: the invite plays after the ending (ending 0, invite -1)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_invite (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:106)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: A: the ending and invite captions were shown
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_invite (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:109)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: A: the hold does not park the ending's queued invite line
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_invite (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:110)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: B: the thanks line plays once (0)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_thanks (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:157)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: B: the thanks plays after the finale (finale 0, thanks -1)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_thanks (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:158)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: B: the finale and thanks captions were shown
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_thanks (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:159)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)
+ERROR: FAIL: B: the hold does not park the ending's queued thanks line
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _scenario_thanks (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:160)
+       [2] _watch (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/661/scripts/probe_661_ending_stall.gd:311)

@@ -1,0 +1,8 @@
+headless qa_third_person exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+windowed qa_third_person exit=0 sec=43 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 39 s
+boot-headless exit=0 sec=29 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-windowed exit=0 sec=42 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/661-smoke/boot-w
+headless qa_492_hit_miss_guard exit=0 sec=7 stderr=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless finale_smoke exit=0 sec=1 stderr=0 :: QA finale: 63 check(s), 0 failure(s)
+windowed qa_643_ending exit=0 sec=75 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 72 s
+SMOKE_DONE
