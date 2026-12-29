@@ -73,3 +73,29 @@ PERF control total=4681 veil=974 started=13761
 RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
 PASS: hud581: the Meadow bundle exists for a real prompt
 ROUTE_RUN reset
+SPEECH388 drop clip=opening-spark-hint playing=story-first-wick why=owed_prompt
+HUD581 WINDOW=(1200, 690) hud=(1152.0, 662.0) quality=low prompt='✦  Hold to lift the bundle' caption=true
+PASS: hud581: the window is 1200x690 (measured (1200, 690))
+PASS: hud581: a real prompt is on screen ('✦  Hold to lift the bundle')
+HUD581 METRICS prompt_font=21 control_font=18 card=22/19/19 outline=4
+PASS: hud581: the prompt font is at least 21 px (is 21; old 17)
+PASS: hud581: the control strip font is at least 18 px (is 18; old 16)
+PASS: hud581: the adventure card counters are at least 22/19/19 px (are 22/19/19; old 20/16/17)
+PASS: hud581: drawn labels carry a dark outline of at least 4 px (is 4; old 0)
+PASS: hud581: the HUD reports its prompt and control badge rects
+HUD581 GUIDE title=23 objective=22 step=20 prompt=20
+PASS: hud581: the guide card is at least 22/20/20 px (is 22/20/20; old 21/19/19)
+HUD581 CONTRAST badge_alpha=0.949 over_white_worst=9.81
+PASS: hud581: the badge fill is denser than the old 0.874 alpha (is 0.949)
+PASS: hud581: prompt and hint text keep at least 9:1 over a white scene (is 9.81; old 7.6)
+HUD581 RECTS prompt=[P: (442.5, 565.0), S: (267.0, 42.0)] control=[P: (388.0, 613.0), S: (376.0, 42.0)]
+PASS: hud581: the prompt badge is at least 42 px tall (is 42; old 38)
+PASS: hud581: the prompt badge and control strip do not overlap
+PASS: hud581: the still is a 1200x690 frame ((1200, 690))
+HUD581 PIXELS prompt_count=328 prompt_span=34 prompt_image_rect=[P: (460.0, 588.0), S: (280.0, 45.0)] control_count=258 control_span=15 control_image_rect=[P: (404.0, 638.0), S: (392.0, 45.0)]
+PASS: hud581: the prompt glyphs paint at least 250 stroke pixels at 1200x690 (is 328; old 187)
+PASS: hud581: the prompt glyphs span at least 15 frame pixels (is 34; old 13)
+PASS: hud581: the control strip glyphs paint at least 220 stroke pixels at 1200x690 (is 258; old 175)
+PASS: hud581: the control strip glyphs span at least 14 frame pixels (is 15; old 13)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_581_hud_legibility: 19 check(s), 0 failure(s), 29 s

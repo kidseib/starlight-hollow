@@ -1,3 +1,7 @@
 boot-headless exit=0 sec=27 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
 boot-window exit=0 sec=40 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/678-run/boot-win
 headless island_hours exit=0 sec=32 stderr=1171 :: 
+gui stills-guard exit=0 sec=36 stderr=0 :: QA qa_581_hud_legibility: 19 check(s), 0 failure(s), 29 s
+gui look-guard exit=0 sec=64 stderr=0 :: QA qa_489_look_flicker: 15 check(s), 0 failure(s), 57 s
+gui aim-guard exit=0 sec=19 stderr=0 :: QA qa_491_3p_aim: 41 check(s), 0 failure(s), 13 s
+SMOKE_EXIT=0
