@@ -1,0 +1,7 @@
+== qa_359_scene 23:56:41
+qa_359_scene exit=1
+== look_cuts_3 23:56:58
+look_cuts_3 exit=0
+== finds 23:57:21
+finds exit=0
+== windowed batch done 23:59:20
