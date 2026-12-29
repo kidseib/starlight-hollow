@@ -1,0 +1,644 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.117 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=5
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=342
+CACHE221 miss zone=meadow mem_mb=184.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+CONTROL_WAIT: active=false cinematic=true playing=true
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=5
+PERF warm unhidden=47 of 1412 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=27.6 draws=68 prims=554750 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=15.8 draws=148 prims=566781 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=47
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=304
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=7.2
+PERF warm sprites=0
+PERF warm sprites=13
+PERF warm hud=112
+PERF warm previews=72
+PERF warmup total=565
+PERF control total=2126 veil=565 started=9205
+PASS: A cold boot hands real control to the explorer without a forced-active fallback
+PASS: Solving a lesson does not end the opening's quiet rule
+PASS: A saved star wick reloads as carried and still unlit
+PASS: No worksheet instruction is visible at spawn (caption='The way north is shut. The first lantern is past the market.' prompt='')
+DESTINATION_SPAWN: visible=true screen=(336,76) rect=true frustum=true behind=false occluded=false
+FUN_MARK route_t=-1.0 zone=meadow#291084703499 n=0 seen=0 total=0
+TURN_INJECTION current=0.000 want=0.485 mouse=2
+LOOK_GAIN per_px=0.005184 source=measured window_scale=1.0417 sensitivity=2.00
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=secret-meadow-teacup playing=story-open-four why=non_story_cuts_story
+TURN_INJECTION current=0.485 want=1.145 mouse=2
+TURN_INJECTION current=1.145 want=1.422 mouse=2
+LEAFWHISK at=(-5.0, -1.0, 16.0) tangles=3 nearest=5.65 plan=5.23 range=5.80
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=story-open-five
+LEAFWHISK after rescue=true tangles=0
+PASS: The Leafwhisk is put away when the rescue ends
+PITCH_INJECTION current=0.000 want=-0.247 mouse=2
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.1 status=0.4
+SPEECH388 park clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.1 status=0.3
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-one-21bd69ea
+PITCH_INJECTION current=-0.247 want=1.133 mouse=2
+SPEECH388 drop clip=opening-two-8bf026f4 playing=opening-one-21bd69ea why=story_waits
+PERF opening_found total=2.4 tree=0.1 nav=0.0 line=1.5 status=0.7
+SPEECH388 drop clip=opening-three-addf58c5 playing=opening-one-21bd69ea why=story_waits
+PERF opening_complete total=3.1 tree=0.0 cheer=0.7 line=1.1 visibility=1.2 bloom=0.0
+SPEECH388 park clip=opening-three-addf58c5 playing=opening-one-21bd69ea
+SPEECH388 park clip=opening-grove-c5a4a514 playing=opening-one-21bd69ea
+PASS: Three sunbeams open the first gate on the measure
+FUN_MARK route_t=16.0 zone=meadow#291084703499 n=5 seen=0 total=0
+ROUTE_WANT awake from=(-31.0, 10.0, -17.0) to=(-35.0, 3.0, -19.0)
+ROUTE_RUN complete runs=1 at=(-25.0, -1.0, -13.0)
+TRAVEL_VEIL up zone=grove
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=310.5
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=2
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=40
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=334
+StaticGeometryBatch: @Node3D@3474 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3571 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3576 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3581 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3586 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3661 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3662 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3672 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3737 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3740 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3752 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3778 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3779 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3824 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=346.1
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+VEIL226 done zone=grove batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+TRAVEL_VEIL down zone=grove frames=7
+PASS: No worksheet instruction is visible at Grove arrival (caption='The Grove storybook is just ahead. Its warm pages are keeping something safe.' prompt='')
+DESTINATION_ONE-THIRD_GROVE: visible=true screen=(343,87) rect=true frustum=true behind=false occluded=false
+FUN_MARK route_t=25.6 zone=grove#824801501762 n=0 seen=0 total=5
+SPEECH388 park clip=story-grove-arrive playing=opening-lantern-grove
+ROUTE_WANT landed at=(-35.0, 3.0, -19.0)
+GROVE_ANSWER reached at=(-1.0, 0.0, 27.0)
+SPEECH388 park clip=opening-lantern-wick-take playing=opening-lantern-wick-near
+PASS: A carried wick stays visible when the island refreshes
+FUN_MARK route_t=31.2 zone=grove#824801501762 n=2 seen=0 total=5
+ROUTE_RUN reset
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,story
+CACHE227 field zone=meadow key=collected before={} after={"grove:20":true,"meadow:9":true}
+CACHE227 field zone=meadow key=discoveries before={} after={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true}
+CACHE227 field zone=meadow key=story before={} after={"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true}
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=371.7
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=5
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=337
+CACHE221 miss zone=meadow mem_mb=379.9
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FUN_MARK route_t=37.4 zone=meadow#1488055181857 n=0 seen=0 total=7
+TRAVEL_VEIL down zone=meadow frames=7
+FUN_MARK route_t=53.3 zone=meadow#1488055181857 n=2 seen=0 total=7
+ROUTE_RUN reset
+TRAVEL_VEIL up zone=words
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=374.0
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=263 bushes=12 kerb=30 boulders=12 blooms=96 posts=5 hue=10 lanterns=6
+WORDS_TRAILS routes=10 kerb=88 straw=222 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=7
+GROUP265 build=curios zone=words ms=29
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=333
+WORDS_ARRIVAL_STALL ms=4000 clip=opening-lantern-words voice_playing=false stream=opening-lantern-words ct=5.69
+CACHE221 miss zone=words mem_mb=405.3
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words fog=f4d7bd fog_density=0.001140 ambient=d8bbb4 ambient_e=0.640 sky_top=976a46 sky_horizon=ffe3cc sun=ffc984 sun_e=0.80 sun_rot=(-24, -28)
+ZONE_LIGHT zone=words ambient=0.640 warmth=0.95 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+STORY_INTRO zone=words line=chapter93-story-guide voice_playing=false stream=opening-lantern-words ct=5.69 card=true queue=0 parked=[] hold=false owed_arrival=true
+VEIL226 done zone=words batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@4974 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@4974 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+WORDS_FARWARM ms=1354 from=(16.0,-30.3)
+SKY_WARM ms=305
+WORDS_ARRIVAL t=0.001 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.67 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3802
+WORDS_ARRIVAL t=0.122 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.53 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3803
+WORDS_ARRIVAL t=0.251 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.41 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3804
+WORDS_ARRIVAL t=0.380 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.28 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3805
+WORDS_ARRIVAL t=0.508 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.14 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3806
+WORDS_ARRIVAL t=0.525 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.02 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3807
+WORDS_ARRIVAL t=0.542 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.01 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3808
+TRAVEL_VEIL down zone=words frames=7
+WORDS_ARRIVAL t=0.559 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.99 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3809
+WORDS_ARRIVAL t=0.575 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.97 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3810
+WORDS_ARRIVAL t=0.592 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.96 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3811
+WORDS_ARRIVAL t=0.609 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.94 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3812
+WORDS_ARRIVAL t=0.626 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.92 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3813
+WORDS_ARRIVAL t=0.642 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.91 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3814
+WORDS_ARRIVAL t=0.659 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.89 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3815
+WORDS_ARRIVAL t=0.676 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.87 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3816
+WORDS_ARRIVAL t=0.693 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.86 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3817
+WORDS_ARRIVAL t=0.709 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.84 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3818
+WORDS_ARRIVAL t=0.726 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.82 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3819
+WORDS_ARRIVAL t=0.743 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.81 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3820
+WORDS_ARRIVAL t=0.760 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.79 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3821
+WORDS_ARRIVAL t=0.881 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.77 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3822
+WORDS_ARRIVAL t=0.898 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.65 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3823
+WORDS_ARRIVAL t=0.915 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.63 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3824
+WORDS_ARRIVAL t=0.931 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.61 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3825
+WORDS_ARRIVAL t=0.948 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.59 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3826
+WORDS_ARRIVAL t=0.965 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.58 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3827
+WORDS_ARRIVAL t=0.982 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.56 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3828
+WORDS_ARRIVAL t=0.998 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.54 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3829
+WORDS_ARRIVAL t=1.015 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.53 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3830
+PASS: No worksheet instruction is visible at Words arrival (caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' prompt='')
+DESTINATION_TWO-THIRDS_WORDS: visible=true screen=(344,88) rect=true frustum=true behind=false occluded=false
+WORDS_ARRIVAL t=1.032 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.51 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3831
+WORDS_ARRIVAL t=1.049 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.49 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3832
+WORDS_ARRIVAL t=1.065 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.47 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3833
+WORDS_ARRIVAL t=1.082 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.46 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3834
+WORDS_ARRIVAL t=1.099 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.44 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3835
+WORDS_ARRIVAL t=1.116 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.42 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3836
+WORDS_ARRIVAL t=1.133 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.41 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3837
+WORDS_ARRIVAL t=1.149 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.39 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3838
+WORDS_ARRIVAL t=1.166 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.37 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3839
+WORDS_ARRIVAL t=1.183 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.36 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3840
+WORDS_ARRIVAL t=1.200 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.34 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3841
+WORDS_ARRIVAL t=1.216 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.32 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3842
+WORDS_ARRIVAL t=1.233 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.31 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3843
+WORDS_ARRIVAL t=1.250 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.29 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3844
+WORDS_ARRIVAL t=1.266 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.27 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3845
+WORDS_ARRIVAL t=1.283 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.26 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3846
+WORDS_ARRIVAL t=1.300 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.24 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3847
+WORDS_ARRIVAL t=1.316 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.22 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3848
+WORDS_ARRIVAL t=1.333 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.21 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3849
+WORDS_ARRIVAL t=1.350 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.19 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3850
+WORDS_ARRIVAL t=1.367 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.17 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3851
+WORDS_ARRIVAL t=1.383 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.16 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3852
+WORDS_ARRIVAL t=1.400 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.14 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3853
+WORDS_ARRIVAL t=1.417 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.12 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3854
+WORDS_ARRIVAL t=1.434 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.11 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3855
+WORDS_ARRIVAL t=1.450 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.09 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3856
+WORDS_ARRIVAL t=1.467 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.07 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3857
+WORDS_ARRIVAL t=1.484 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.06 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3858
+WORDS_ARRIVAL t=1.500 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.04 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3859
+WORDS_ARRIVAL t=1.517 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.02 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3860
+WORDS_ARRIVAL t=1.534 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=4.01 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3861
+FUN_MARK route_t=67.4 zone=words#1889500411302 n=0 seen=0 total=9
+WORDS_ARRIVAL t=1.799 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.99 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3862
+WORDS_ARRIVAL t=1.812 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.85 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3863
+WORDS_ARRIVAL t=1.829 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.83 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3864
+WORDS_ARRIVAL t=1.846 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.81 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3865
+WORDS_ARRIVAL t=1.862 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.79 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3866
+WORDS_ARRIVAL t=1.879 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.78 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3867
+WORDS_ARRIVAL t=1.896 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.76 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3868
+WORDS_ARRIVAL t=1.912 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.74 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3869
+WORDS_ARRIVAL t=1.929 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.73 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3870
+WORDS_ARRIVAL t=1.946 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.71 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3871
+WORDS_ARRIVAL t=1.962 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.69 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3872
+WORDS_ARRIVAL t=1.979 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.68 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3873
+WORDS_ARRIVAL t=1.996 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.66 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3874
+WORDS_ARRIVAL t=2.013 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.64 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3875
+WORDS_ARRIVAL t=2.029 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.63 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3876
+WORDS_ARRIVAL t=2.046 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.61 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3877
+WORDS_ARRIVAL t=2.063 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.59 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3878
+WORDS_ARRIVAL t=2.079 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.58 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3879
+WORDS_ARRIVAL t=2.096 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.56 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3880
+WORDS_ARRIVAL t=2.113 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.54 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3881
+WORDS_ARRIVAL t=2.130 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.53 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3882
+WORDS_ARRIVAL t=2.147 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.51 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3883
+WORDS_ARRIVAL t=2.164 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.49 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3884
+WORDS_ARRIVAL t=2.180 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.48 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3885
+WORDS_ARRIVAL t=2.197 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.46 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3886
+WORDS_ARRIVAL t=2.214 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.44 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3887
+WORDS_ARRIVAL t=2.230 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.43 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3888
+WORDS_ARRIVAL t=2.247 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.41 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3889
+WORDS_ARRIVAL t=2.264 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.39 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3890
+WORDS_ARRIVAL t=2.281 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.38 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3891
+WORDS_ARRIVAL t=2.297 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.36 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3892
+WORDS_ARRIVAL t=2.314 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.34 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3893
+WORDS_ARRIVAL t=2.331 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.33 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3894
+WORDS_ARRIVAL t=2.348 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.31 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3895
+WORDS_ARRIVAL t=2.364 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.29 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3896
+WORDS_ARRIVAL t=2.381 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.28 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3897
+WORDS_ARRIVAL t=2.398 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.26 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3898
+WORDS_ARRIVAL t=2.415 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.24 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3899
+WORDS_ARRIVAL t=2.431 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.23 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3900
+WORDS_ARRIVAL t=2.448 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.21 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3901
+WORDS_ARRIVAL t=2.465 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.19 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3902
+WORDS_ARRIVAL t=2.481 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.18 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3903
+WORDS_ARRIVAL t=2.498 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.16 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3904
+WORDS_ARRIVAL t=2.515 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.14 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3905
+WORDS_ARRIVAL t=2.532 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.13 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3906
+WORDS_ARRIVAL t=2.548 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.11 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3907
+WORDS_ARRIVAL t=2.565 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.09 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3908
+WORDS_ARRIVAL t=2.582 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.08 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3909
+WORDS_ARRIVAL t=2.598 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.06 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3910
+WORDS_ARRIVAL t=2.615 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.04 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3911
+WORDS_ARRIVAL t=2.632 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.03 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3912
+WORDS_ARRIVAL t=2.649 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=3.01 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3913
+WORDS_ARRIVAL t=2.665 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.99 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3914
+WORDS_ARRIVAL t=2.682 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.98 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3915
+WORDS_ARRIVAL t=2.699 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.96 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3916
+WORDS_ARRIVAL t=2.715 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.94 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3917
+WORDS_ARRIVAL t=2.732 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.93 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3918
+WORDS_ARRIVAL t=2.749 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.91 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3919
+WORDS_ARRIVAL t=2.766 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.89 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3920
+WORDS_ARRIVAL t=2.783 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.88 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3921
+WORDS_ARRIVAL t=2.799 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.86 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3922
+WORDS_ARRIVAL t=2.816 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.84 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3923
+WORDS_ARRIVAL t=2.833 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.83 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3924
+WORDS_ARRIVAL t=2.850 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.81 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3925
+WORDS_ARRIVAL t=2.866 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.79 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3926
+WORDS_ARRIVAL t=2.883 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.78 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3927
+WORDS_ARRIVAL t=2.900 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.76 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3928
+WORDS_ARRIVAL t=2.917 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.74 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3929
+WORDS_ARRIVAL t=2.933 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.73 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3930
+WORDS_ARRIVAL t=2.950 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.71 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3931
+WORDS_ARRIVAL t=2.967 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.69 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3932
+WORDS_ARRIVAL t=2.983 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.68 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3933
+WORDS_ARRIVAL t=3.000 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.66 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3934
+WORDS_ARRIVAL t=3.017 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.64 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3935
+WORDS_ARRIVAL t=3.034 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.63 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3936
+WORDS_ARRIVAL t=3.051 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.61 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3937
+WORDS_ARRIVAL t=3.067 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.59 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3938
+WORDS_ARRIVAL t=3.084 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.58 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3939
+WORDS_ARRIVAL t=3.101 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.56 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3940
+WORDS_ARRIVAL t=3.117 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.54 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3941
+WORDS_ARRIVAL t=3.134 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.53 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3942
+WORDS_ARRIVAL t=3.151 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.51 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3943
+WORDS_ARRIVAL t=3.168 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.49 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3944
+WORDS_ARRIVAL t=3.184 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.48 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3945
+WORDS_ARRIVAL t=3.201 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.46 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3946
+WORDS_ARRIVAL t=3.218 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.44 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3947
+WORDS_ARRIVAL t=3.235 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.43 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3948
+WORDS_ARRIVAL t=3.251 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.41 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3949
+WORDS_ARRIVAL t=3.268 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.39 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3950
+WORDS_ARRIVAL t=3.285 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.38 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3951
+WORDS_ARRIVAL t=3.302 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.36 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3952
+WORDS_ARRIVAL t=3.319 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.34 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3953
+WORDS_ARRIVAL t=3.337 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.33 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3954
+WORDS_ARRIVAL t=3.352 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.31 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3955
+WORDS_ARRIVAL t=3.369 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.29 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3956
+WORDS_ARRIVAL t=3.386 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.28 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3957
+WORDS_ARRIVAL t=3.403 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.26 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3958
+WORDS_ARRIVAL t=3.419 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.24 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3959
+WORDS_ARRIVAL t=3.436 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.23 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3960
+WORDS_ARRIVAL t=3.453 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.21 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3961
+WORDS_ARRIVAL t=3.469 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.19 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3962
+WORDS_ARRIVAL t=3.486 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.18 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3963
+WORDS_ARRIVAL t=3.503 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.16 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3964
+WORDS_ARRIVAL t=3.520 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.14 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3965
+WORDS_ARRIVAL t=3.536 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.13 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3966
+WORDS_ARRIVAL t=3.553 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.11 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3967
+WORDS_ARRIVAL t=3.570 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.09 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3968
+WORDS_ARRIVAL t=3.587 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.08 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3969
+WORDS_ARRIVAL t=3.603 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.06 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3970
+WORDS_ARRIVAL t=3.620 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.04 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3971
+WORDS_ARRIVAL t=3.637 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.03 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3972
+WORDS_ARRIVAL t=3.653 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=2.01 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3973
+WORDS_ARRIVAL t=3.670 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.99 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3974
+WORDS_ARRIVAL t=3.687 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.98 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3975
+WORDS_ARRIVAL t=3.704 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.96 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3976
+WORDS_ARRIVAL t=3.721 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.94 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3977
+WORDS_ARRIVAL t=3.737 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.93 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3978
+WORDS_ARRIVAL t=3.754 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.91 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3979
+WORDS_ARRIVAL t=3.770 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.89 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3980
+WORDS_ARRIVAL t=3.787 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.88 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3981
+WORDS_ARRIVAL t=3.804 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.86 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3982
+WORDS_ARRIVAL t=3.821 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.84 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3983
+WORDS_ARRIVAL t=3.838 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.83 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3984
+WORDS_ARRIVAL t=3.854 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.81 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3985
+WORDS_ARRIVAL t=3.871 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.79 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3986
+WORDS_ARRIVAL t=3.888 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.78 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3987
+WORDS_ARRIVAL t=3.904 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.76 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3988
+WORDS_ARRIVAL t=3.921 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.74 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3989
+WORDS_ARRIVAL t=3.938 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.73 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3990
+WORDS_ARRIVAL t=3.954 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.71 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3991
+WORDS_ARRIVAL t=3.971 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.69 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3992
+WORDS_ARRIVAL t=3.988 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.68 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3993
+WORDS_ARRIVAL t=4.005 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.66 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3994
+WORDS_ARRIVAL t=4.021 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.64 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3995
+WORDS_ARRIVAL t=4.038 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.63 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3996
+WORDS_ARRIVAL t=4.055 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.61 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3997
+WORDS_ARRIVAL t=4.072 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.59 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3998
+WORDS_ARRIVAL t=4.088 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.58 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3999
+WORDS_ARRIVAL t=4.105 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.56 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4000
+WORDS_ARRIVAL t=4.122 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.54 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4001
+WORDS_ARRIVAL t=4.138 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.53 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4002
+WORDS_ARRIVAL t=4.155 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.51 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4003
+WORDS_ARRIVAL t=4.172 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.49 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4004
+WORDS_ARRIVAL t=4.189 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.48 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4005
+WORDS_ARRIVAL t=4.206 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.46 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4006
+WORDS_ARRIVAL t=4.222 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.44 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4007
+WORDS_ARRIVAL t=4.239 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.43 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4008
+WORDS_ARRIVAL t=4.256 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.41 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4009
+WORDS_ARRIVAL t=4.272 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.39 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4010
+WORDS_ARRIVAL t=4.289 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.38 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4011
+WORDS_ARRIVAL t=4.306 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.36 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4012
+WORDS_ARRIVAL t=4.323 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.34 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4013
+WORDS_ARRIVAL t=4.339 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.33 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4014
+WORDS_ARRIVAL t=4.356 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.31 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4015
+WORDS_ARRIVAL t=4.373 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.29 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4016
+WORDS_ARRIVAL t=4.389 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.28 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4017
+WORDS_ARRIVAL t=4.406 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.26 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4018
+WORDS_ARRIVAL t=4.423 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.24 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4019
+WORDS_ARRIVAL t=4.440 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.23 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4020
+WORDS_ARRIVAL t=4.456 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.21 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4021
+WORDS_ARRIVAL t=4.473 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.19 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4022
+WORDS_ARRIVAL t=4.490 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.18 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4023
+WORDS_ARRIVAL t=4.506 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.16 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4024
+WORDS_ARRIVAL t=4.523 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.14 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4025
+WORDS_ARRIVAL t=4.540 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.13 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4026
+WORDS_ARRIVAL t=4.556 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.11 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4027
+WORDS_ARRIVAL t=4.573 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.09 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4028
+WORDS_ARRIVAL t=4.590 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.08 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4029
+WORDS_ARRIVAL t=4.607 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.06 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4030
+WORDS_ARRIVAL t=4.623 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.04 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4031
+WORDS_ARRIVAL t=4.640 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.03 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4032
+WORDS_ARRIVAL t=4.656 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=1.01 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4033
+WORDS_ARRIVAL t=4.673 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.99 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4034
+WORDS_ARRIVAL t=4.690 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.98 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4035
+WORDS_ARRIVAL t=4.707 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.96 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4036
+WORDS_ARRIVAL t=4.723 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.94 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4037
+WORDS_ARRIVAL t=4.740 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.93 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4038
+WORDS_ARRIVAL t=4.757 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.91 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4039
+WORDS_ARRIVAL t=4.773 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.89 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4040
+WORDS_ARRIVAL t=4.790 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.87 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4041
+WORDS_ARRIVAL t=4.807 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.86 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4042
+WORDS_ARRIVAL t=4.824 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.84 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4043
+WORDS_ARRIVAL t=4.840 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.82 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4044
+WORDS_ARRIVAL t=4.857 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.81 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4045
+WORDS_ARRIVAL t=4.874 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.79 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4046
+WORDS_ARRIVAL t=4.890 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.77 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4047
+WORDS_ARRIVAL t=4.907 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.76 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4048
+WORDS_ARRIVAL t=4.924 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.74 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4049
+WORDS_ARRIVAL t=4.940 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.72 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4050
+WORDS_ARRIVAL t=4.957 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.71 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4051
+WORDS_ARRIVAL t=4.974 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.69 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4052
+WORDS_ARRIVAL t=4.990 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.67 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4053
+WORDS_ARRIVAL t=5.007 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.66 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4054
+WORDS_ARRIVAL t=5.024 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.64 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4055
+WORDS_ARRIVAL t=5.041 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.62 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4056
+WORDS_ARRIVAL t=5.057 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.61 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4057
+WORDS_ARRIVAL t=5.074 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.59 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4058
+WORDS_ARRIVAL t=5.091 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.57 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4059
+WORDS_ARRIVAL t=5.108 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.56 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4060
+WORDS_ARRIVAL t=5.124 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.54 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4061
+WORDS_ARRIVAL t=5.141 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.52 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4062
+WORDS_ARRIVAL t=5.158 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.51 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4063
+WORDS_ARRIVAL t=5.174 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.49 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4064
+WORDS_ARRIVAL t=5.191 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.47 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4065
+WORDS_ARRIVAL t=5.208 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.46 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4066
+WORDS_ARRIVAL t=5.224 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.44 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4067
+WORDS_ARRIVAL t=5.241 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.42 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4068
+WORDS_ARRIVAL t=5.258 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.41 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4069
+WORDS_ARRIVAL t=5.275 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.39 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4070
+WORDS_ARRIVAL t=5.291 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.37 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4071
+WORDS_ARRIVAL t=5.308 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.36 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4072
+WORDS_ARRIVAL t=5.325 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=0.34 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=4073
+WORDS_ARRIVAL t=5.341 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.36 voice_playing=true voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=4074
+SPEAK_COST len=0.00 voice=0.47 hud=0.16 ms
+PAYOFF_COST write=0.01 lit=0.06 audio=0.57 line=4.97 guide=0.03 ms
+PERF payoff total=6.5 write=0.0 lit=0.1 audio=0.6 line=5.0 guide=0.0 ring=0.9 rec1=4.87 rec2=0.10 handoff=0.00 parse=0.02 park_total=0.00 celebrate=0.37 effect=0.03 set_zone=0.04 cheer=0.13
+FRAME_SLOW ms=24.50 process=15.78 draws=156 setup_cpu=0.31 game_clock=70.96 samples=578 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_NEW_MATERIALS count=3 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2152 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternPlinth/@MeshInstance3D@2182 mat=, /root/SunbeamMeadow/@Node3D@4645/@Node3D@5784/@Node3D@5811/@MeshInstance3D@5812 mat=
+FRAME_NEW_MESHES count=4 /root/SunbeamMeadow/StarlightLantern/StarlightLanternPlinth/@MeshInstance3D@2183, /root/SunbeamMeadow/@Node3D@4645/@Node3D@5784/@Node3D@5811/@MeshInstance3D@5812, /root/SunbeamMeadow/@Node3D@4645/@Node3D@5784/@Node3D@5811/@MeshInstance3D@5813, /root/SunbeamMeadow/@Node3D@4645/@Node3D@5784/@Node3D@5811/@MeshInstance3D@5814
+RETURN_LANTERN ReturnLantern lit=true at=(-2.0, 0.0, 25.0)
+PAYOFF_SAVE after_payoff_ms=37.3 write_ms=1.76
+LANTERN_AT_DEST: zone=words carrying=false lit=true payoff=true player=(-33.88623, -0.313232, -25.37963) dest=(-38.0, 34.0, -38.0) active=true
+OPENING_LOOP_SIM seconds=65.4 wall=77.6 gap=12.2
+FUN_MARK route_t=77.6 zone=words#1889500411302 n=1 seen=0 total=9
+FRAME_SLOW ms=23.02 process=19.46 draws=108 setup_cpu=0.34 game_clock=71.55 samples=613 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+PITCH_INJECTION current=0.000 want=1.187 mouse=2
+PAYOFF_FRAME max=24.50 over_budget=2 over=[24.5, 23.0] samples=631
+FRAME_SLOW ms=28.34 process=19.46 draws=126 setup_cpu=0.35 game_clock=71.87 samples=632 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+FRAME_NEW_MATERIALS count=10 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2126 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2141 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@MeshInstance3D@2167 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2171 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2172 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2173 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2174 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2175 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2176 mat=, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2177 mat=
+FRAME_NEW_MESHES count=7 /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2171, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2172, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2173, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2174, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2175, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2176, /root/SunbeamMeadow/StarlightLantern/StarlightLanternSky/@Node3D@2170/@MeshInstance3D@2177
+FRAME_SLOW ms=287.15 process=16.14 draws=124 setup_cpu=0.54 game_clock=72.53 samples=664 zone=words lit=true payoff=true caption='The Starlight Lantern is awake! Its light can reach all the way home.'
+ROUTE_RUN reset
+HANDOFF caption='I wonder who lit the other return lanterns. Let's go find them.' voice=opening-lantern-next.ogg playing=true queue=0
+PASS: At payoff +5 s Honey names the next want in words
+PASS: At payoff +5 s the next-want caption is on screen
+PASS: At payoff +5 s both next-want points are on the player camera (2/2)
+FRAME_SLOW ms=24.35 process=15.95 draws=124 setup_cpu=0.30 game_clock=77.55 samples=964 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+PASS: The disk checkpoint, not only memory, contains the lit lantern
+PASS: The disk checkpoint keeps the collected star wick
+FRAME_SLOW ms=298.52 process=15.95 draws=124 setup_cpu=0.32 game_clock=78.21 samples=996 zone=words lit=true payoff=true caption='I wonder who lit the other return lanterns. Let's go find them.'
+FRAME_NEW_MATERIALS count=1 /root/SunbeamMeadow/@Node3D@4645/words-animals/@MeshInstance3D@4893 mat=
+FRAME_NEW_MESHES count=1 /root/SunbeamMeadow/@Node3D@4645/words-animals/@MeshInstance3D@4893
+TRAVEL_VEIL up zone=meadow
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=collected,discoveries,story
+CACHE227 field zone=meadow key=collected before={"grove:20":true,"meadow:9":true} after={"grove:20":true,"meadow:10":true,"meadow:16":true,"meadow:6":true,"meadow:9":true,"words:17":true,"words:8":true}
+CACHE227 field zone=meadow key=discoveries before={"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true} after={"meadow-crate-bell":true,"meadow-starling":true,"meadow-sunbeam-mossy":true,"meadow-sunbeam-root":true,"meadow-sunbeam-trail":true,"meadow-teacup":true}
+CACHE227 field zone=meadow key=story before={"mossy-home":true,"opening-lantern-ask":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true} after={"mossy-home":true,"opening-lantern-ask":true,"star-lantern-lit":true,"star-wick":true,"story-grove-arrive":true,"story-open-told":true,"story-words-arrive":true}
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=440.9
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=351
+CACHE221 miss zone=meadow mem_mb=447.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+VEIL226 done zone=meadow batches=0 hidden_surfaces=0 veil_frames=0 worst_ms=0.0 draws=1 phases=0.00..0.00
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+FRAME_SLOW ms=818.03 process=15.75 draws=101 setup_cpu=0.27 game_clock=89.64 samples=1975 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=313 /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@9 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@10 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@11 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@15 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@18 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@24 mat=, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@33 mat=, /root/SunbeamMeadow/MossySpot/ContactShadow mat=, /root/SunbeamMeadow/@Node3D@78/Ground mat=, /root/SunbeamMeadow/@Node3D@78/@MeshInstance3D@80 mat=, /root/SunbeamMeadow/@Node3D@78/Root Scene/RootNode/Lilypad mat=Green, /root/SunbeamMeadow/@Node3D@78/@Node3D@85/RootNode/Plant_4 mat=Green
+FRAME_NEW_MESHES count=657 /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@9, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@10, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@11, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@12, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@13, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@14, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@15, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@18, /root/SunbeamMeadow/ShapeStation/@Node3D@19/@MeshInstance3D@20, /root/SunbeamMeadow/ShapeStation/@Node3D@19/@MeshInstance3D@21, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@22, /root/SunbeamMeadow/ShapeStation/@MeshInstance3D@23
+RETURN_LANTERN ReturnLantern lit=true at=(-9.0, 0.0, 11.0)
+FRAME_SLOW ms=199.98 process=15.75 draws=807 setup_cpu=0.05 game_clock=89.77 samples=1976 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_NEW_MATERIALS count=24 /root/SunbeamMeadow/@Node3D@78/@Node3D@814/RootNode/WoodLog_Moss mat=Wood, /root/SunbeamMeadow/@Node3D@78/@Node3D@819/RootNode/Bush_1 mat=Green, /root/SunbeamMeadow/@Node3D@78/@Node3D@842/StaticBatch4 mat=, /root/SunbeamMeadow/@Node3D@78/@Node3D@842/StaticBatch5 mat=, /root/SunbeamMeadow/@Node3D@78/MarketFoundDrop/Body/Find/@MeshInstance3D@2228 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/ContactShadow mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/@MeshInstance3D@6163 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/StaticBatch0 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/StaticBatch1 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/StaticBatch2 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/StaticBatch3 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/StaticBatch4 mat=
+FRAME_NEW_MESHES count=62 /root/SunbeamMeadow/@Node3D@78/@Node3D@159/RootNode/CommonTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@165/RootNode/BirchTree_3, /root/SunbeamMeadow/@Node3D@78/@Node3D@216/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@219/RootNode/CommonTree_2, /root/SunbeamMeadow/@Node3D@78/@Node3D@261/RootNode/Willow_2, /root/SunbeamMeadow/@Node3D@78/@Node3D@279/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@78/@Node3D@282/RootNode/Willow_3, /root/SunbeamMeadow/@Node3D@78/@Node3D@814/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@815/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@816/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@817/RootNode/WoodLog_Moss, /root/SunbeamMeadow/@Node3D@78/@Node3D@818/RootNode/WoodLog_Moss
+FRAME_SLOW ms=170.61 process=852.37 draws=706 setup_cpu=0.62 game_clock=89.90 samples=1977 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=166.61 process=852.37 draws=688 setup_cpu=0.57 game_clock=90.04 samples=1978 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=170.16 process=852.37 draws=674 setup_cpu=0.46 game_clock=90.17 samples=1979 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+TRAVEL_VEIL down zone=meadow frames=7
+FRAME_SLOW ms=158.95 process=164.63 draws=646 setup_cpu=0.47 game_clock=90.68 samples=1995 zone=meadow lit=true payoff=true caption='Choose a glowing arch. Each one leads somewhere new.'
+FRAME_SLOW ms=23.28 process=154.79 draws=486 setup_cpu=0.62 game_clock=91.99 samples=2073 zone=meadow lit=true payoff=true caption='A Snuggle Nest! Someone left a warm little egg here. I will keep it safe on the shelf.'
+FRAME_NEW_MATERIALS count=2 /root/SunbeamMeadow/@Node3D@1236/@Node3D@1267/@MeshInstance3D@1277 mat=, /root/SunbeamMeadow/@Node3D@6137/meadow-color/@MeshInstance3D@6713 mat=
+FRAME_NEW_MESHES count=2 /root/SunbeamMeadow/@Node3D@1236/@Node3D@1267/@MeshInstance3D@1277, /root/SunbeamMeadow/@Node3D@6137/meadow-color/@MeshInstance3D@6713
+ROUTE_RUN reset
+PASS: The measure walks to the little lantern
+PASS: Approaching the little lantern triggers the second ask
+PASS: The second ask is visible in words on screen (caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.' expect='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.')
+FRAME_SLOW ms=23.50 process=15.81 draws=233 setup_cpu=0.52 game_clock=94.81 samples=2241 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+FRAME_SLOW ms=258.01 process=15.98 draws=233 setup_cpu=0.46 game_clock=95.46 samples=2273 zone=meadow lit=true payoff=true caption='This little lantern is dark too. Point at it and hold, and its light will climb up to the sleeping one.'
+PASS: Standing at the lantern escalates to a hint without a second action
+PASS: The hint escalates rather than repeating the ask (caption='Point at the little lantern and hold E. Keep your hand there until it catches.' expect='Point at the little lantern and hold E. Keep your hand there until it catches.')
+PASS: The hint wording follows the device (pad='Point at the little lantern and hold X. Keep your hand there until it catches.' touch='Point at the little lantern and hold ✦. Keep your hand there until it catches.' keyboard='Point at the little lantern and hold E. Keep your hand there until it catches.' on screen='Point at the little lantern and hold E. Keep your hand there until it catches.')
+FRAME_SLOW ms=260.20 process=15.96 draws=228 setup_cpu=0.39 game_clock=105.93 samples=2893 zone=meadow lit=true payoff=true caption='Point at the little lantern and hold E. Keep your hand there until it catches.'
+ROUTE_RUN reset
+SPEECH388 drop clip=meadow-return-lit playing=meadow-return-hint why=owed_prompt
+CHAPTER2_SAVE after_payoff_ms=33.5 write_ms=2.81
+SPEECH388 drop clip=honey-this-meadow-is-suspiciously-well-6ae6e8411951 playing=meadow-return-hint why=owed_prompt
+PASS: A real hold pays off the second ask
+PASS: The payoff lights the first sleeping return lantern in the sky
+PASS: The second payoff wakes exactly one of the sleeping return lanterns (awake 1 of 2)
+PASS: The second payoff is written to its own story flag
+PASS: The second payoff reaches the disk checkpoint
+PASS: A reload keeps the second payoff instead of losing it
+PASS: A lit chapter 2 lantern has no live zap target, so it cannot pay twice
+PASS: The cold-start route reaches the payoff inside twelve minutes (77.6 s)
+PASS: The destination is projected on screen at spawn
+PASS: The destination is projected on screen at the first third
+PASS: The destination is projected on screen at the second third
+PASS: The permanent payoff is saved on the star-lantern-lit flag
+PASS: The route contains real interactions (15)
+OPENING_LOOP: seconds=77.6 fun=10 story=5 interactions=15 per_minute=11.6 destination={"one-third Grove":true,"spawn":true,"two-thirds Words":true}
+CHAPTER2: seconds=115.2 ask=true ask_visible=true hint=true hint_visible=true payoff=true
+PASS: The route makes no teleport-sized movement (max step 0.11 m, 0 fall rescues)
+PASS: The route never forces the explorer active (inactive frames 0)
+OPENING_LOOP_ROUTE: spawn=0% grove=33% words=66% payoff=100% teleports=0 forced_control=0 max_step=0.11
+QA_TURN_INJECTIONS=38 PITCH_INJECTIONS=5 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=343.3
+QA qa_opening_loop: 37 check(s), 1 failure(s), 128 s

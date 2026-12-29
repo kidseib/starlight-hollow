@@ -1,0 +1,22 @@
+WORDS664 words-1 exit=1 sec=132 stderr=342 PAYOFF_FRAME max=24.50 over_budget=2 over=[24.5, 23.0] samples=631 QA qa_opening_loop: 37 check(s), 1 failure(s), 128 s 
+WORDS_ARRIVAL_STALL ms=4000 clip=opening-lantern-words voice_playing=false stream=opening-lantern-words ct=5.69
+STORY_INTRO zone=words line=chapter93-story-guide voice_playing=false stream=opening-lantern-words ct=5.69 card=true queue=0 parked=[] hold=false owed_arrival=true
+WORDS664 words-1 HOLD: WORDS_ARRIVAL t=0.001 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.67 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=3802
+WORDS664 words-1 GUIDE: WORDS_ARRIVAL t=5.341 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.36 voice_playing=true voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=4074
+WORDS664 words-1 FAILS: 
+WORDS664 words-2 exit=1 sec=145 stderr=342 PAYOFF_FRAME max=39.49 over_budget=17 over=[39.5, 30.1, 32.6, 29.3, 29.9, 31.5, 30.3, 29.8, 31.2, 30.2, 31.4, 27.7, 30.3, 29.2, 30.8, 31.1, 32.1] samples=482 QA qa_opening_loop: 37 check(s), 1 failure(s), 138 s 
+WORDS_ARRIVAL_STALL ms=4000 clip=opening-lantern-words voice_playing=false stream=opening-lantern-words ct=5.69
+STORY_INTRO zone=words line=chapter93-story-guide voice_playing=false stream=opening-lantern-words ct=5.69 card=true queue=0 parked=[] hold=false owed_arrival=true
+WORDS664 words-2 HOLD: WORDS_ARRIVAL t=0.000 caption='The Words glade is full of songs. The dark lantern is waiting past the animals.' card=true caption_time=5.67 voice_playing=false voice_clip=opening-lantern-words queue=1 hold=true owed=false parked=[] story_flag=true captions_enabled=true frame=2843
+WORDS664 words-2 GUIDE: WORDS_ARRIVAL t=5.891 caption='Find the three missing pages. Put the sun first, then the dog, then the hat.' card=true caption_time=5.35 voice_playing=true voice_clip=chapter93-story-guide queue=0 hold=false owed=false parked=[] story_flag=true captions_enabled=true frame=3053
+WORDS664 words-2 FAILS: 
+headless probe_hold_659 exit=0 sec=3 stderr=399 :: HOLD659 done fails=0
+headless qa_third_person exit=0 sec=34 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+windowed qa_third_person exit=0 sec=49 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s
+boot-headless exit=0 sec=28 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-windowed exit=0 sec=53 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/664-smoke/boot-w
+headless qa_492_hit_miss_guard exit=0 sec=7 stderr=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+headless probe_661_ending_stall exit=0 sec=82 stderr=0 :: QA probe_661_ending_stall: 23 check(s), 0 failure(s), 78 s
+headless finale_smoke exit=0 sec=2 stderr=0 :: QA finale: 63 check(s), 0 failure(s)
+windowed qa_643_ending exit=0 sec=85 stderr=0 :: QA qa_643_ending: 69 check(s), 0 failure(s), 78 s
+SMOKE_DONE
