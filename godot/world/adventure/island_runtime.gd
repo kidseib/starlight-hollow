@@ -307,6 +307,8 @@ var shard: Node3D
 var shard_spec: Dictionary
 var honey: Honey
 var honey_idle := 0.0
+## 680: the small life of the early islands (Grove, Falls); scenery only.
+var ambient_life: AmbientLife
 var landmark: Node3D
 var landmark_beam: MeshInstance3D
 var landmark_water: Node3D
@@ -498,6 +500,7 @@ func _ready() -> void:
 		else:
 			_add_discovery(spec)
 	_add_sparkles()
+	_add_ambient_life()
 	_timed_build("fun_pass", Callable(self, "_add_fun_pass"))
 	_qa_hide_group()
 	_qa_reveal_all()
@@ -992,6 +995,8 @@ func tick(delta: float, explorer: Explorer) -> void:
 		pad.tick(delta, explorer.reduced_motion)
 	if is_instance_valid(wind):
 		wind.tick(delta, explorer.reduced_motion)
+	if is_instance_valid(ambient_life):
+		ambient_life.tick(delta, explorer)
 	if is_instance_valid(hour):
 		# 560 (D35): the Hollow bell-stone card holds the hourglass hint off.
 		if is_instance_valid(wishing_lights) and wishing_lights.hour_hint_hold() > 0.0:
@@ -5659,6 +5664,18 @@ func _qa_reveal_all() -> void:
 			hidden += 1
 			(child as Node3D).visible = true
 	print("REVEAL267 zone=%s hidden_children_shown=%d" % [id, hidden])
+
+
+## 680: ambient life for the first islands only (AmbientLife.ZONES). The node
+## places its own homes beside the arrival path and does nothing per frame for
+## a cluster the child is not near.
+func _add_ambient_life() -> void:
+	if not AmbientLife.ZONES.has(id):
+		return
+	ambient_life = AmbientLife.new()
+	ambient_life.name = "AmbientLife"
+	ambient_life.setup(id, definition, _scenery_exclusions())
+	add_child(ambient_life)
 
 
 ## 266: QA bisect, not a game feature. Hide exactly one reveal group for the

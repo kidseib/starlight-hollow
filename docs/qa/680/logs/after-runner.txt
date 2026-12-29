@@ -1,0 +1,1 @@
+gui life-after exit=0 sec=158 stderr=0 :: QA qa_680_ambient_life: 60 check(s), 0 failure(s), 154 s

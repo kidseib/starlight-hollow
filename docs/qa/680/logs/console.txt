@@ -1,0 +1,23 @@
+gui life-after exit=1 sec=24 stderr=1309 :: QA qa_680_ambient_life: 5 check(s), 2 failure(s), 19 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:SCRIPT ERROR: Invalid access to property or key 'multimesh' on a base object of type 'Nil'.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: the probe reached its own end (no script error aborted it)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: the probe printed no engine SCRIPT ERROR (1 seen; first: res://tools/qa/qa_680_ambient_life.gd:144 Invalid access to property or key 'multimesh' on a base object of type 'Nil'.)
+gui life-after exit=1 sec=22 stderr=1309 :: QA qa_680_ambient_life: 5 check(s), 2 failure(s), 18 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:SCRIPT ERROR: Invalid access to property or key 'multimesh' on a base object of type 'Nil'.
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: the probe reached its own end (no script error aborted it)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: the probe printed no engine SCRIPT ERROR (1 seen; first: res://tools/qa/qa_680_ambient_life.gd:144 Invalid access to property or key 'multimesh' on a base object of type 'Nil'.)
+gui life-after exit=1 sec=150 stderr=1993 :: QA qa_680_ambient_life: 60 check(s), 5 failure(s), 146 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: grove hare MultiMesh draws all 8 instances
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: grove flock MultiMesh draws all 6 instances
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: falls places 6 birds (got 4)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: falls hare MultiMesh draws all 8 instances
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: falls flock MultiMesh draws all 4 instances
+gui life-after exit=0 sec=150 stderr=0 :: QA qa_680_ambient_life: 60 check(s), 0 failure(s), 146 s
+gui life-after exit=1 sec=150 stderr=774 :: QA qa_680_ambient_life: 60 check(s), 2 failure(s), 146 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: grove places 6 birds (got 4)
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: falls places 6 birds (got 3)
+gui life-after exit=1 sec=151 stderr=387 :: QA qa_680_ambient_life: 60 check(s), 1 failure(s), 146 s
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/life-after-stderr.log:ERROR: FAIL: falls places 4 birds (got 3)
+gui life-after exit=0 sec=150 stderr=0 :: QA qa_680_ambient_life: 60 check(s), 0 failure(s), 147 s
+gui life-after exit=0 sec=151 stderr=0 :: QA qa_680_ambient_life: 60 check(s), 0 failure(s), 146 s
+gui life-after exit=0 sec=158 stderr=0 :: QA qa_680_ambient_life: 60 check(s), 0 failure(s), 154 s
