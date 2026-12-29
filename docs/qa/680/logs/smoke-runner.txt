@@ -1,0 +1,17 @@
+gui life-after2 exit=0 sec=158 stderr=0 :: QA qa_680_ambient_life: 60 check(s), 0 failure(s), 154 s
+boot-headless exit=0 sec=29 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-window exit=0 sec=52 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/680-run/boot-win
+headless island_hours exit=0 sec=32 stderr=1171 :: 
+gui stills-guard exit=0 sec=35 stderr=0 :: QA qa_581_hud_legibility: 19 check(s), 0 failure(s), 28 s
+gui look-guard exit=0 sec=65 stderr=0 :: QA qa_489_look_flicker: 15 check(s), 0 failure(s), 58 s
+first_five exit=1 sec=58 stderr=249 report=1 :: ROUTE_REPORT: {"adapter":"AMD Radeon Graphics","beat_frames_over_budget":4,"beat_gate_pass":false,"beat_max_ms":132.404666666668,"beat_p95_ms":16.829,"beat_repe
+ROUTE_REPORT: report written to C:\Users\error\freebuff\build\680-run\first_five\data/first_five.json
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The physical lesson is solved on foot
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The physical lesson writes its save flag
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The solved board wears its gold replay ring
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: Zapping the gold-ringed sign starts practice
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The physical lesson survives a disk reload
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The reloaded board is still solved and still offers its replay ring
+headless third-headless exit=0 sec=35 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+gui third-window exit=0 sec=50 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s
+SMOKE_EXIT=0

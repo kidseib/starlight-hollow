@@ -1,0 +1,2 @@
+gui life-before exit=0 sec=66 stderr=0 :: QA qa_680_ambient_life: 12 check(s), 0 failure(s), 62 s
+gui life-before2 exit=0 sec=81 stderr=0 :: QA qa_680_ambient_life: 12 check(s), 0 failure(s), 75 s

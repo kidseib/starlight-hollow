@@ -1,0 +1,8 @@
+first_five exit=1 sec=54 stderr=0 report=1 :: ROUTE_REPORT: {"adapter":"AMD Radeon Graphics","beat_frames_over_budget":2,"beat_gate_pass":false,"beat_max_ms":139.354333333333,"beat_p95_ms":16.802,"beat_repe
+ROUTE_REPORT: report written to C:\Users\error\freebuff\build\680-run\first_five\data/first_five.json
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The physical lesson is solved on foot
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The physical lesson writes its save flag
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The solved board wears its gold replay ring
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: Zapping the gold-ringed sign starts practice
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The physical lesson survives a disk reload
+/c/Users/error/freebuff/projects/StarlightHollow/docs/qa/680/logs/first_five.log:FAIL: The reloaded board is still solved and still offers its replay ring

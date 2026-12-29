@@ -1,0 +1,2 @@
+first_five exit=1 sec=54 stderr=0 report=1 :: ROUTE_REPORT: {"adapter":"AMD Radeon Graphics","beat_frames_over_budget":2,"beat_gate_pass":false,"beat_max_ms":143.566,"beat_p95_ms":16.832,"beat_repeat_spikes
+ROUTE_REPORT: report written to C:\Users\error\freebuff\build\680-run\first_five\data/first_five.json

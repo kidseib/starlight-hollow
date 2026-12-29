@@ -1484,3 +1484,17 @@ Final tree, all measured: suite PASSED 0 FAIL 2,574; ch2 32/0 (18.55 ms, 0 over,
 Stamp `builds/2026-12-09_0015_11.24-final-dev/`. Next: a human walks the three
 `returns and judges the star at 6 m; then chapter 1's remaining variance is not
 worth chasing.
+
+## 2026-12-29 — 680 ambient life (Grove, Falls)
+
+Two MultiMesh kinds per early zone, scenery only: 6 cream hares that hop 1.25 m
+away inside 3.2 m (rearm 4.3 m) and 4 paper birds that lift 2.3 m and settle
+inside 4.2 m (rearm 5.6 m). 2 draw calls and 10 instances per zone, +~4 000
+prims, ~9 µs tick; frame time vsync-bound at 60 Hz on the test desktop so no ms
+delta shows. Probe `qa_680_ambient_life.gd`: 60/0 with life, 12/0 at HEAD
+runtime, 8 stills; not added to the suite (windowed, ~2.5 min). Smoke: boot
+37/0 and 38/0, island_hours 290/0, third_person 54/0 and 56/0, look 15/0,
+stills guard 19/0. `qa_first_five` route fails "physical lesson solved on
+foot" + 5 dependents: 3/3 with 680, 1/2 with runtime reverted, and no
+AMBIENT680 line in its log — flaky pre-existing Meadow route, open. Record
+`docs/qa/680-ambient-life.md`, code commit `8adfbca`.
