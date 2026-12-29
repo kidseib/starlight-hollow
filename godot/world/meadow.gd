@@ -1396,16 +1396,6 @@ func _speak(clip: AudioStream, caption: String, force := false) -> void:
 	# 261: a wall-clock mark on the narrator's own path, so a stall frame at a
 	# line can be attributed from inside the call instead of guessed at.
 	var mark_started := Time.get_ticks_usec()
-	# 663: the Star Tree ending beat (the ending line, the invite, the thanks and
-	# Honey's after line) is never cut, cleared or replayed by another line,
-	# whether it comes through _record or straight from a station or a Honey
-	# chirp. This returns before the pending-slot clear below, so the invited
-	# line is never dropped and the ending line is never stored to replay.
-	if _ending_speech_holds():
-		var incoming_beat := clip.resource_path.get_file().get_basename() if clip != null else ""
-		if not _is_ending_follow_clip(incoming_beat):
-			_note_speech_drop(incoming_beat if not incoming_beat.is_empty() else "chirp", "ending_owns_channel")
-			return
 	# 404/406: a non-story line never cuts a playing story line anywhere in
 	# play. Most callers pass through _record, which drops it before _speak;
 	# this guards the direct _speak callers (station lesson lines and Mossy's
@@ -1516,17 +1506,6 @@ func _record(line: Array) -> void:
 	var parsed := SpeechPolicy.parse(line)
 	last_record_parse_ms = float(Time.get_ticks_usec() - parse_started) / 1000.0
 	if parsed == null:
-		return
-	# 663: while the Star Tree ending beat (its ending line, the invite, the
-	# thanks or Honey's after line) plays or waits, another line never cuts it,
-	# never clears the pending slot and never leaves it to be replayed: a
-	# WAIT/FORCE line waits in line_queue behind the beat, a CUT line (Max's
-	# Probe E) is dropped.
-	if _ending_speech_holds() and not _is_ending_follow_clip(parsed.clip):
-		if parsed.policy == SpeechPolicy.Mode.WAIT or parsed.policy == SpeechPolicy.Mode.FORCE:
-			line_queue.append([parsed.clip, parsed.caption])
-		else:
-			_note_speech_drop(parsed.clip, "ending_owns_channel")
 		return
 	# 637: the owed prompt rules (same as _queue_or_record): a prompt takes the
 	# channel over a scenery line and waits only behind a story line; scenery is
@@ -1897,44 +1876,6 @@ func _parked_story_waits() -> bool:
 ## the general one.
 func _parked_story_waits_reason() -> String:
 	return "leafwhisk_story_waits" if _is_leafwhisk_clip(_voice_stream_id()) else "parked_story_waits"
-
-
-## 663: the clips of the Star Tree ending beat that are not `story-*` clips:
-## the ending line itself, the invite, the thanks and Honey's after line. The
-## finale (`story-tree-finale`) and Moss's answer (`moss-ending`) are story
-## clips and are already protected by the story rules.
-var _ending_follow_cache: Dictionary = {}
-
-func _ending_follow_ids() -> Dictionary:
-	if _ending_follow_cache.is_empty():
-		var ids := {}
-		var beat: Array = [catalog.lines.ending, catalog.lines.get("finale", []), catalog.finale.lines.invite, catalog.lines.thanks]
-		for line in beat:
-			if line is Array and not line.is_empty() and not str(line[0]).is_empty():
-				ids[str(line[0])] = true
-		var honey := HoneyLines.new()
-		var pool: Array = honey.script("key_after")
-		if not pool.is_empty() and pool[0] is Array and not (pool[0] as Array).is_empty():
-			ids[str(honey.clip_id(str(pool[0][0])))] = true
-		_ending_follow_cache = ids
-	return _ending_follow_cache
-
-
-func _is_ending_follow_clip(clip_id: String) -> bool:
-	return not clip_id.is_empty() and _ending_follow_ids().has(clip_id)
-
-
-## 663: true while one of the ending beat's clips plays, is parked in the one
-## pending slot, or waits in line_queue.
-func _ending_speech_holds() -> bool:
-	if voice.playing and _is_ending_follow_clip(_voice_stream_id()):
-		return true
-	if queued_recording is Array and not queued_recording.is_empty() and _is_ending_follow_clip(str(queued_recording[0])):
-		return true
-	for queued in line_queue:
-		if queued is Array and not queued.is_empty() and _is_ending_follow_clip(str(queued[0])):
-			return true
-	return false
 
 
 ## 382: park one opening line to play as soon as the speaking line finishes.
@@ -5370,19 +5311,6 @@ func _story_ending_wait_voice(max_seconds: float) -> void:
 		await get_tree().process_frame
 
 
-## 663: waits for the speech channel to be empty (no clip, nothing parked, no
-## line waiting), not just for the clip that is playing, up to a cap. The
-## ending's travel runs `_cancel_narration`; it must not cut the last lantern's
-## line or drop the line that queued behind it.
-func _story_ending_wait_channel(max_seconds: float) -> void:
-	var until := Time.get_ticks_msec() + int(round(max_seconds * 1000.0))
-	while Time.get_ticks_msec() < until:
-		if not voice.playing and (queued_recording is Array and queued_recording.is_empty()) \
-				and line_queue.is_empty() and cut_line.is_empty():
-			return
-		await get_tree().process_frame
-
-
 ## The child stands south of the Star Tree, facing it, on the real meadow
 ## ground. `spawn` follows, so an out-of-bounds reset cannot undo this.
 func _place_at_story_tree() -> void:
@@ -5443,11 +5371,6 @@ func _run_story_ending() -> void:
 		story_ending_active = false
 		return
 	if island.id != "meadow":
-		# 663: the 4.5 s wait above follows one clip, so it can end while the
-		# last lantern's line is still speaking or while a line it queued
-		# behind itself has just started. Travel cancels narration; let the
-		# channel finish first (one more bounded wait) instead of cutting it.
-		await _story_ending_wait_channel(7.0)
 		_raise_travel_veil()
 		if travel_veil != null:
 			await get_tree().process_frame
