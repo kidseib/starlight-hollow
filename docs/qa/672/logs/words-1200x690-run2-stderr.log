@@ -1,0 +1,6 @@
+ERROR: FAIL: The lit payoff has no frame over budget (max 33.9 ms)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (C:/Users/error/freebuff/build/672-run/win/words-1200x690-run2/qa_base.gd:640)
+       [1] _scenario (C:/Users/error/freebuff/build/672-run/win/words-1200x690-run2/qa_opening_loop.gd:442)
+       [2] _seconds (C:/Users/error/freebuff/build/672-run/win/words-1200x690-run2/qa_base.gd:301)

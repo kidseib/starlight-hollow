@@ -1,0 +1,38 @@
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe pack=/c/Users/error/freebuff/build/StarlightHollow-11.119-2026-12-29/StarlightHollow.exe pack_sha256=19b9d7cedb47ec2371182683698702a48894c0aa6c59f6f0e9e5f4fa40ee3d68
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+HOLD659 boot hud_ready=true active=true captions=true
+HOLD659 CHECK PASS: normal finish (caption_time 0.40) does not arm the hold
+HOLD659 CHECK PASS: drawn caption with 5.67 s left and a queued line arms the hold
+HOLD659 CHECK PASS: caption_hold_pending is set
+HOLD659 CHECK PASS: caption_time 0.50 (tail + margin) does not arm
+HOLD659 CHECK PASS: caption_time 0.51 arms
+HOLD659 CHECK PASS: no queued line -> no hold
+HOLD659 CHECK PASS: cut_line alone arms the hold
+HOLD659 CHECK PASS: captions off: hidden card never arms the hold
+HOLD659 CHECK PASS: hold armed for release test
+HOLD659 after_release              card=true ct=0.34 hold=false owed=false active=true queue=0 rec=0 captions=true modal=false
+HOLD659 CHECK PASS: release at 0.34 clears the hold
+HOLD659 CHECK PASS: release popped the queued line once
+HOLD659 CHECK PASS: hold armed for hidden-card release test
+HOLD659 hidden_card_release        card=false ct=5.00 hold=false owed=false active=true queue=0 rec=0 captions=true modal=false
+HOLD659 CHECK PASS: hidden-card release does not re-arm in the same call
+HOLD659 CHECK PASS: hidden-card release popped the queued line
+HOLD659 CHECK PASS: hold armed before pause
+HOLD659 paused                     card=false ct=5.00 hold=false owed=true active=false queue=0 rec=1 captions=true modal=false
+HOLD659 CHECK PASS: pause clears the hold to owed
+HOLD659 CHECK PASS: pause does not pop the queued line
+HOLD659 CHECK PASS: owed hold stays clear while inactive
+HOLD659 resumed_rearmed            card=true ct=4.99 hold=true owed=false active=true queue=0 rec=1 captions=true modal=false
+HOLD659 CHECK PASS: resume re-arms the hold while the caption still has its time
+HOLD659 resumed_release            card=true ct=0.30 hold=false owed=false active=true queue=0 rec=0 captions=true modal=false
+HOLD659 CHECK PASS: release after resume pops the queued line at the tail
+HOLD659 resume_at_tail             card=true ct=0.19 hold=false owed=false active=true queue=0 rec=0 captions=true modal=false
+HOLD659 CHECK PASS: resume with the caption already at its tail releases at once
+HOLD659 modal                      card=true ct=4.99 hold=false owed=true active=true queue=0 rec=1 captions=true modal=true
+HOLD659 CHECK PASS: modal open clears the hold to owed and does not pop
+HOLD659 modal_closed               card=true ct=4.98 hold=true owed=false active=true queue=0 rec=1 captions=true modal=false
+HOLD659 CHECK PASS: closing the modal re-arms the hold
+HOLD659 CHECK PASS: modal-close hold releases at the tail
+HOLD659 done fails=0
+ERROR: 1 RID allocations of type 'P11GodotBody3D' were leaked at exit.
