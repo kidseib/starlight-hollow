@@ -1,0 +1,1011 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.119 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=36
+GROUP265 build=curios zone=meadow ms=21
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=114
+CACHE221 miss zone=meadow mem_mb=187.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@2727 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3234 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@2470 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@2470 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@2470 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=118
+CACHE221 miss zone=meadow mem_mb=201.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PROBE671 boot audio_driver=Dummy island=meadow ending=line-e236523d invite=chapter94-invite after=honey-it-s-warm-it-was-always-warm-i-j-25c5358a5bae finale=story-tree-finale thanks=line-08178097 moss_clip=moss-ending boat1_clip=boat-ending-one boat2_clip=boat-ending-two
+PROBE671 ==== G1: wake beat and story ending asked on the same frame
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@5120 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5627 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@4863 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@4863 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@4863 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=114
+CACHE221 miss zone=meadow mem_mb=201.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+ROUTE_RUN reset
+END643 start plays=1 source=probe_same_frame lit=0 zone=meadow
+END643 mark=start at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=false card=false active=true
+END643 mark=tree at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=false card=false active=true
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+END643 mark=star at=1.52 shot=1.51 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000585 ambient=0.605 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+SPEECH388 drop clip=honey-i-am-not-a-thief-i-am-a-temporar-2d35c09f942c playing=moss-ending why=ending_owns_channel
+END643 mark=moss_line at=2.32 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=5.32 shot=3.00 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=9.21 shot=3.89 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 mark=card at=12.81 shot=3.59 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G1 played=["line-e236523d.ogg", "chapter94-invite.ogg", "honey-it-s-warm-it-was-always-warm-i-j-25c5358a5bae.ogg", "moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"]
+PASS: G1 wake beat: the ending line plays once (1)
+PASS: G1 wake beat: the invite plays once (1)
+PASS: G1 wake beat: Honey's after line plays once (1)
+PASS: G1 wake beat: order ending, invite, after (idx 0, 1, 2)
+PASS: G1 wake beat: the caption hold never arms while the beat owns the channel
+PASS: G1 story ending: starts once with moss/one/two 1/1/1 (plays=1, 1/1/1)
+PASS: G1 story ending: order moss, boat one, boat two (idx 3, 4, 5)
+PASS: G1 no story shot plays before Honey's after line (moss 3, after 2)
+PASS: G1 the closing card shows and the title returns (card true, title true)
+PASS: G1 the channel and queues are empty at the end
+PROBE671 ==== G2: the key of starlight zapped during the story ending
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@7521 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8028 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@7264 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@7264 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@7264 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=109
+CACHE221 miss zone=meadow mem_mb=212.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+END643 start plays=1 source=probe_key lit=0 zone=meadow
+END643 mark=start at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=tree at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=star at=1.51 shot=1.50 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000585 ambient=0.605 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+END643 mark=moss_line at=2.31 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=5.24 shot=2.93 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=9.14 shot=3.90 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 mark=card at=12.74 shot=3.60 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G2 played=["moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"] stage_after=3 title=true
+PASS: G2 turn() on a locked key leaves stage 3, takes no prompt and plays no turn line (stage 3, prompt '', locked true)
+PASS: G2 the story shots play once in order (moss/one/two 1/1/1, idx 0, 1, 2)
+PASS: G2 the wake beat's three lines do not play during the story ending (ending 0, invite 0, after 0)
+PASS: G2 after the title the key is live again in the meadow (zone meadow, stage 3, layer 2)
+PROBE671 ==== G3: the portal is touched during the tree beat
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@9920 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10427 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@9663 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@9663 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@9663 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=104
+CACHE221 miss zone=meadow mem_mb=212.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+ROUTE_RUN reset
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=226.1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=77
+GROUP265 build=curios zone=grove ms=42
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=93
+StaticGeometryBatch: @Node3D@12975 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13072 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13077 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13082 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13087 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@13162 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13163 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13173 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@13238 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13241 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13253 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13279 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13280 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13325 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=261.0
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+TRAVEL_VEIL down zone=grove frames=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+PROBE671 G3 played=["line-e236523d.ogg", "chapter94-invite.ogg", "honey-it-s-warm-it-was-always-warm-i-j-25c5358a5bae.ogg", "opening-lantern-grove.ogg", "chapter95-return.ogg"] cancels=0 travelled=true
+PASS: G3 the portal is refused while the beat owns the channel (stayed in the meadow, no travel queued)
+PASS: G3 ending, invite and after play once in order (idx 0, 1, 2)
+PASS: G3 no clip is cut or cancelled during the beat (cut_line empty true, cancels 0)
+PASS: G3 after the beat the portal's next tick travels to the grove
+PROBE671 ==== G4: pause during the last lantern line with the story ending active
+CACHE234 drop cached=1 mem_mb=269.0
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@13901 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@14408 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@13644 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@13644 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@13644 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=110
+CACHE221 miss zone=meadow mem_mb=217.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=230.4
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=48
+GROUP265 build=curios zone=hollow ms=56
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=272.1
+STORY_NIGHT zone=hollow hour=night lit=6 fog=0.000547 ambient=0.422
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@16789 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@16808 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+STORY_NIGHT zone=hollow hour=night lit=7 fog=0.000496 ambient=0.435
+FEEL331 RELIGHT zone=hollow opened=[] hold=false sound=relight beat=0.00
+END643 start plays=1 source=relit lit=7 zone=hollow
+END643 mark=start at=0.00 shot=0.00 plays=1 zone=hollow star=false hum_stopped=false card=false active=true
+PERF control total=0 veil=-1 started=99166
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=stars,story
+CACHE227 field zone=meadow key=stars before={} after={"cove":true,"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE227 field zone=meadow key=story before={} after={"lantern-cove":true,"lantern-falls":true,"lantern-grove":true,"lantern-hollow":true,"lantern-meadow":true,"lantern-peaks":true,"lantern-words":true,"leave-meadow":true,"story-ending":true}
+CACHE221 free zone=hollow why=unproved
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=6
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=117
+CACHE221 miss zone=meadow mem_mb=328.7
+STORY_NIGHT zone=meadow hour=dawn lit=7 fog=0.000306 ambient=0.759 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+SPEECH388 drop clip=tree-all playing=moss-light-hollow why=ending_owns_channel
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+END643 mark=tree at=5.36 shot=5.36 plays=1 zone=meadow star=false hum_stopped=false card=false active=true
+END643 mark=star at=6.87 shot=1.51 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000306 ambient=0.759 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+END643 mark=moss_line at=7.67 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=10.67 shot=3.00 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=14.55 shot=3.88 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 mark=card at=18.15 shot=3.59 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G4 played=["moss-light-hollow.ogg", "moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"] travel={ "travelled": true, "cut": false, "was_playing": false, "clip": "moss-light-hollow", "pos": 3.54133343696594, "len": 3.61466670036316 } paused_ok=true resumed_ok=true
+PASS: G4 pause holds the voice and the travel (no travel while paused, stream_paused stayed true)
+PASS: G4 after resume the lantern line plays whole to its end (pos 3.54/3.61 at travel, clip moss-light-hollow, played 1)
+PASS: G4 the story shots play once in order (moss/one/two 1/1/1)
+PASS: G4 the travel lands, the card shows and the title returns (zone meadow)
+PROBE671 ==== G5: a line recorded behind the last lantern line (windowed real audio proof)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@17886 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@18393 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@17629 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@17629 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@17629 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=110
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=7 fog=0.000306 ambient=0.759 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=232.6
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=2
+GROUP265 build=friends zone=hollow ms=4
+GROUP265 build=curios zone=hollow ms=23
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=274.1
+STORY_NIGHT zone=hollow hour=night lit=6 fog=0.000547 ambient=0.422
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@20774 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@20793 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+STORY_NIGHT zone=hollow hour=night lit=7 fog=0.000496 ambient=0.435
+FEEL331 RELIGHT zone=hollow opened=[] hold=false sound=relight beat=0.00
+END643 start plays=1 source=relit lit=7 zone=hollow
+END643 mark=start at=0.00 shot=0.00 plays=1 zone=hollow star=false hum_stopped=true card=false active=true
+SPEECH388 drop clip=call-site-73fe2768 playing=moss-light-hollow why=ending_owns_channel
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=stars
+CACHE227 field zone=meadow key=stars before={} after={"cove":true,"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE221 free zone=hollow why=unproved
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=1
+GROUP265 build=curios zone=meadow ms=6
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=105
+CACHE221 miss zone=meadow mem_mb=328.8
+STORY_NIGHT zone=meadow hour=dawn lit=7 fog=0.000306 ambient=0.759 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+SPEECH388 drop clip=tree-all playing=moss-light-hollow why=ending_owns_channel
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+END643 mark=tree at=3.83 shot=3.82 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=star at=5.33 shot=1.50 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000306 ambient=0.759 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+END643 mark=moss_line at=6.13 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=9.13 shot=3.00 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=13.04 shot=3.90 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 mark=card at=16.64 shot=3.60 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G5 played=["moss-light-hollow.ogg", "moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"] travel={ "travelled": true, "cut": false, "was_playing": true, "clip": "moss-light-hollow", "pos": 3.53066658973694, "len": 3.61466670036316 } audio_driver=Dummy
+PASS: G5 the ending travel cuts no line (at travel was_playing=true pos 3.53/3.61)
+PASS: G5 the line queued behind the lantern line is dropped by rule, not queued (bolt 0, ending_pending empty true)
+PASS: G5 the lantern line plays whole once (played 1, pos 3.53/3.61 at travel)
+PASS: G5 the story shots play once in order, the card shows and the title returns (moss/one/two 1/1/1, zone meadow)
+PROBE671 ==== G6: a Honey chirp during moss-ending
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@21871 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@22378 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@21614 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@21614 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@21614 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=108
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=7 fog=0.000306 ambient=0.759 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PROBE671 probe_chirp starts the story ending in the meadow
+END643 start plays=1 source=probe_chirp lit=0 zone=meadow
+END643 mark=start at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=tree at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=star at=1.51 shot=1.51 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000306 ambient=0.759 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+SPEECH388 drop clip=chirp playing=moss-ending why=ending_owns_channel
+END643 mark=moss_line at=2.31 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=5.26 shot=2.94 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=9.16 shot=3.91 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 mark=card at=12.75 shot=3.59 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G6 played=["moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"]
+PASS: G6 the chirp is dropped, not played or captioned (played false, caption false)
+PASS: G6 the story shots play once in order (moss/one/two 1/1/1)
+PASS: G6 no cut is stored and the queues are empty at the end (cut empty true, title true)
+PROBE671 ==== G7: a direct _speak and a _cut_line_for during the story shots
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@24270 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@24777 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@24013 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@24013 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@24013 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=108
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PROBE671 probe_direct starts the story ending in the meadow
+END643 start plays=1 source=probe_direct lit=0 zone=meadow
+END643 mark=start at=0.00 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=tree at=0.00 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=star at=1.51 shot=1.50 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000585 ambient=0.605 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+SPEECH388 drop clip=call-site-73fe2768 playing=moss-ending why=ending_owns_channel
+SPEECH388 drop clip=opening-lantern-lit playing=moss-ending why=ending_owns_channel
+END643 mark=moss_line at=2.31 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=5.26 shot=2.95 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=9.16 shot=3.90 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 mark=card at=12.75 shot=3.59 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G7 played=["moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"]
+PASS: G7 the direct _speak line is dropped (0)
+PASS: G7 _cut_line_for is dropped and does not stop moss-ending (still playing true, moss 1, lit line 0)
+PASS: G7 the next shots play once in order, the queues are empty and the title returns (idx 0, 1, 2)
+PROBE671 ==== G8: story cues during the story ending (WAIT during moss, CUT during boat one)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@26669 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@27176 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@26412 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@26412 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@26412 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=0
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=7
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=107
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PROBE671 probe_pending starts the story ending in the meadow
+END643 start plays=1 source=probe_pending lit=0 zone=meadow
+END643 mark=start at=0.00 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=tree at=0.00 shot=0.00 plays=1 zone=meadow star=false hum_stopped=true card=false active=true
+END643 mark=star at=1.51 shot=1.51 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000585 ambient=0.605 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+END643 mark=moss_line at=2.31 shot=0.80 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=5.29 shot=2.98 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=9.19 shot=3.90 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+SPEECH388 drop clip=honey-that-sun-clock-has-one-job-and-i-bb9a2c3c2f4c playing=story-festival why=ending_owns_channel
+END643 mark=card at=23.66 shot=14.47 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PROBE671 G8 played=["moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg", "story-festival.ogg", "story-festival-thanks.ogg"] first_queued=true second_queued=true both_before_card=true
+PASS: G8 the story cue during moss-ending is queued and not played during the shot (queue 1, still moss-ending)
+PASS: G8 the second story cue during boat-ending-one is queued and not played during the shot (queue 2, still boat-ending-one)
+PASS: G8 both story cues play once each after boat-ending-two (festival 1 idx 3, thanks 1 idx 4, boat two idx 2)
+PASS: G8 arrival order is kept (festival 3 before thanks 4)
+PASS: G8 the closing card opens after both story cues and the title returns (card true, before true, title true)
+PROBE671 ==== G9: a CUT line and a story line already queued before the wake beat
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@29068 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@29575 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@28811 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@28811 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@28811 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=7
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=113
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+SPEECH388 drop clip=call-site-73fe2768 playing= why=ending_owns_channel
+ROUTE_RUN reset
+SPEECH388 drop clip=honey-did-you-hear-that-no-great-me-ne-5f8a13c3fbec playing=story-festival why=ending_owns_channel
+ROUTE_RUN reset
+PROBE671 G9 played=["line-e236523d.ogg", "chapter94-invite.ogg", "honey-it-s-warm-it-was-always-warm-i-j-25c5358a5bae.ogg", "story-festival.ogg", "story-festival-thanks.ogg"]
+PASS: G9 the non-story CUT line already queued is dropped (0)
+PASS: G9 the story line already queued plays once after the ending's own lines (festival 1 idx 3, after idx 2)
+PASS: G9 the second story cue plays after it in original order (thanks 1 idx 4 > festival idx 3)
+PASS: G9 ending, invite and after play once in order (idx 0, 1, 2)
+PROBE671 ==== G10: a clip is playing when the wake beat takes the channel
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@31463 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@31970 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@31206 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@31206 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@31206 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=125
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+SPEECH388 drop clip=call-site-73fe2768 playing=call-site-73fe2768 why=ending_owns_channel
+ROUTE_RUN reset
+PROBE671 G10 played=["call-site-73fe2768.ogg", "line-e236523d.ogg", "chapter94-invite.ogg", "honey-it-s-warm-it-was-always-warm-i-j-25c5358a5bae.ogg"]
+PASS: G10 the clip playing at entry is heard once before the ending and never replayed (bolt 1 idx 0, ending idx 1)
+PASS: G10 ending, invite and after line play once each (1/1/1: 1/1/1)
+PASS: G10 the cut line is empty at the end ([])
+PASS: G10 order ending, invite, after (idx 1, 2, 3)
+PROBE671 ==== G11: a story line recorded while the closing card is open
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@33858 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@34365 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@33601 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@33601 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@33601 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=112
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PROBE671 probe_card starts the story ending in the meadow
+END643 start plays=1 source=probe_card lit=0 zone=meadow
+END643 mark=start at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=false card=false active=true
+END643 mark=tree at=0.01 shot=0.00 plays=1 zone=meadow star=false hum_stopped=false card=false active=true
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+END643 mark=star at=1.51 shot=1.51 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000585 ambient=0.605 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+END643 mark=moss_line at=2.32 shot=0.81 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=5.26 shot=2.94 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=9.15 shot=3.90 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+SPEECH388 drop clip=story-festival playing=boat-ending-two why=ending_owns_channel
+END643 mark=card at=12.75 shot=3.60 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+END643 mark=title at=18.76 shot=6.01 plays=1 zone=meadow star=true hum_stopped=true card=false active=false
+PROBE671 G11 played=["moss-ending.ogg", "boat-ending-one.ogg", "boat-ending-two.ogg"] dropped_while_card=true
+PASS: G11 the story line sent while the card is open is dropped by rule, not queued (pending empty, festival 0, queue closed)
+PASS: G11 the line does not play under the title (festival 0, voice false)
+PASS: G11 after the card closes the title holds the child (title true, entered false, active false)
+PROBE671 ==== G12: _begin_ending with a CUT line injected during story-tree-finale
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@36257 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@36764 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@36000 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@36000 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@36000 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=112
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+SPEECH388 drop clip=call-site-73fe2768 playing=story-tree-finale why=ending_owns_channel
+PROBE671 G12 played=["story-tree-finale.ogg", "line-08178097.ogg"]
+PASS: G12 the finale line plays once (1)
+PASS: G12 the thanks line plays once after the finale (thanks 1 idx 1, finale idx 0)
+PASS: G12 the injected CUT line is dropped (0)
+PROBE671 ==== G13: a CUT line over a normal clip still cuts and replays (no ending)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@38650 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@39157 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@38393 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@38393 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@38393 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=129
+CACHE221 miss zone=meadow mem_mb=218.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000585 ambient=0.605 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PROBE671 G13 played=["call-site-73fe2768.ogg", "call-site-648cb2db.ogg", "call-site-73fe2768.ogg"]
+PASS: G13 the normal clip is cut by the later line (playing true, cut stored true)
+PASS: G13 the cut clip is replayed once after the cutting line (bolt 2, idx 0, 1, 2)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA probe_ending_gate: 53 check(s), 0 failure(s), 310 s
