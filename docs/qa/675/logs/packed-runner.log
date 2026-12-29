@@ -1,0 +1,22 @@
+=== STEP boots 19:35:36 UTC
+headless exit=0 sec=27 stderr_bytes=0 version=version=godot-alpha.11.120 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:\Users\error\freebuff\build\675-run\boot\headless\stills
+window exit=0 sec=46 stderr_bytes=0 version=version=godot-alpha.11.120 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:\\Users\\error\\freebuff\\build\\675-run\\boot\\window-stills/170-01-meadow-pads-sign.png", "C
+gl-fallback exit=0 sec=73 stderr_bytes=0 version= :: START294 summary tag=gl first_frame_ms=58645 enter_ms=59198 control_ms=66419 veil_ms=3425 frames=588 mean_dt_ms=102.12 worst_dt_ms=47962.15 lum_frames
+=== STEP hold659 19:38:05 UTC
+packed-headless hold659 exit=0 sec=3 stderr=399 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: HOLD659 done fails=0
+=== STEP words 19:38:09 UTC
+packed 1200x690 words-1200x690-run1 exit=1 sec=135 stderr=483 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: QA qa_opening_loop: 37 check(s), 1 failure(s), 130 s :: PAYOFF_FRAME max=24.08 over_budget=3 over=[24.1, 22.3, 22.8] samples=630  :: 
+packed 1200x690 words-1200x690-run2 exit=1 sec=143 stderr=483 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: QA qa_opening_loop: 37 check(s), 1 failure(s), 136 s :: PAYOFF_FRAME max=32.47 over_budget=18 over=[27.3, 24.4, 31.0, 28.7, 31.2, 29.7, 29.6, 30.7, 28.7, 32.4, 29.1, 30.5, 26.1, 27.2, 29.7, 29.6, 32.5, 23.8] samples=475  :: 
+=== STEP arrival 19:43:09 UTC
+packed 1200x690 arrival-1200x690 exit=0 sec=46 stderr=0 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: QA qa_665_words_arrival: 13 check(s), 0 failure(s), 42 s ::  :: 
+=== STEP ending 19:43:56 UTC
+packed 1200x690 ending-1200x690 exit=0 sec=75 stderr=0 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: QA qa_643_ending: 69 check(s), 0 failure(s), 71 s ::  :: 
+=== STEP jetty 19:45:13 UTC
+packed 1200x690 jetty-exe exit=0 sec=44 stderr=0 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: QA qa_652_jetty_walk: 18 check(s), 0 failure(s), 40 s ::  :: 
+=== STEP plinth 19:45:59 UTC
+packed 1200x690 plinth-1200x690 exit=0 sec=41 stderr=0 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 :: QA qa_665_plinth_pair: 6 check(s), 0 failure(s), 37 s ::  :: 
+=== STEP probe671 19:46:42 UTC
+packed-headless probe671-exe exit=0 sec=310 stderr=0 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 PASS=53 FAIL=0 :: QA probe_ending_gate: 53 check(s), 0 failure(s), 306 s
+=== STEP probe674 19:51:53 UTC
+packed-headless probe674-exe exit=0 sec=358 stderr=0 pack_sha256=f1335193fe4b6c989b63207444cae83e74a127703b146ad1a341b8ab2e583d53 PASS=39 FAIL=0 :: QA probe_ending_overlap: 39 check(s), 0 failure(s), 354 s
+PACKED_CHAIN_DONE 19:57:52 UTC
