@@ -1,8 +1,14 @@
 # 652 - Cove jetty walk collider
 
-Piece 652 on `godot-development` at `4939fb1` (build 11.116 docs). Fixes the last
-suite red a player can feel: `qa_356_cove_check` read 90 checks / 1 failure on
-every build since the coast pass because the Cove jetty had no walk collider.
+Piece 652 on `godot-development` at `4939fb1` (build 11.116 docs). Fixes
+the Cove jetty, which had no walk collider. `qa_356_cove_check` is not a gate
+entry: it is a windowed probe in `scripts/probes.sh`. It read 90 checks / 1
+failure on every build since the coast pass, but that red was not the missing
+walk collider: it was `CoveJetty adds no collision body` failing on the
+pre-existing `CameraOccluder` body (layer 128), so the probe would have stayed
+red with no walk body, and it did not assert the walk collider. The probe's
+`CoveJetty` check is now a strict whitelist (one `CoveJettyDeck` box on layer 1
+plus the camera occluder); see the probe edit section.
 VERSION is not bumped; nothing is exported; the change is in the dev project
 only.
 
@@ -67,12 +73,18 @@ guard is built and cuts the ribbon over that same free corridor:
 
 - The corridor is measured from the sea guard's own shapes: from the deck box's
   x edges outward, the child's centre must clear every guard box grown by the
-  child's radius 0.33 m. Result: free centres x [2.82, 6.13] -> the ribbon is
-  cut for x **[2.77, 6.46]** over the deck's z span [-55.94, -44.06].
+  child's radius 0.33 m. Result: free centres about x **[3.16, 6.40]** (2.82 is
+  the scan start `last := from_x`, not a free centre; guard box 12's grown end
+  is x 3.16) -> the ribbon is cut for x **[2.77, 6.46]** over the deck's z span
+  [-55.94, -44.06] (left edge deck x 2.82 minus 0.05, right edge 6.13 plus the
+  child radius 0.33).
 - `_rim_clip()` clips each ribbon segment to that rectangle; the ribbon is
   rebuilt (same 96 lip points, 1 body). Left of 2.77 and right of 6.46 the
   ribbon is unchanged. In the Cove only; the words and falls ribbons never see an
   opening (default empty rect).
+- Known nit: the rebuilt ribbon mesh keeps 192 unused duplicate vertices per
+  zone from the old pre-span vertex buffer. They are not in any collision
+  triangle, so they have no collision effect.
 - Side effect, stated plainly: the strip beside the deck on its +x side
   (x 5.18..6.46 at the rim) is now passable, which is the strip the sea guard
   already leaves free; the walk uses it to come back out of the water. This is a
@@ -169,16 +181,33 @@ took a far-end reading on the deck.
 
 `stills/jetty-land-end.png` (child at the land end, camera behind her on the
 shore, the deck running out to the sea) and `stills/jetty-far-end.png` (child at
-the far end, looking back along the deck to the land), both 1200x690 (the real
-drawing viewport 1152x662 inside the 1200x690 window), HUD hidden, captured by
-the walk probe at the two stances. The before-tree captures of the same two
-names are in `logs/before-1200-shot/` (child not on the deck).
+the far end, looking out to sea: the deck ends about 1 m ahead of her and the
+pale headland fills the background; no shore, deck length or jetty post is in
+view), both 1200x690 (the real drawing viewport 1152x662 inside the 1200x690
+window), HUD hidden, captured by the walk probe at the two stances. The walk
+script's turn to the land before the far-end capture did not take effect; the
+walk log's next debug line after the capture reads `yaw=0.010 want=3.140`. The
+before-tree captures of the same two names are in `logs/before-1200-shot/`
+(child not on the deck).
+
+## Water below the jetty and the way back
+
+The general out-of-bounds reset (`y < -18` or radius > 56.956 m for the Cove)
+returns the child to the Cove spawn in about 1 s, so walking off the jetty is
+always recoverable; the seabed below z -52 is 56 deg, steeper than her 52 deg
+climb.
 
 ## What is not proven
 
-- Not run on an exported EXE (no export in this piece) - dev project only.
-- The other 123 gate entries were not re-run. `qa_359_scene`, the route probes
-  that walk the Cove, and `qa_541_cam_occluders` were read but not run.
+- Not run on an exported EXE in 652 (no export in this piece) - dev project
+  only.
+- The other 120 gate entries were not re-run in 652 or 652b. The full gate has
+  125 entries; 5 of them were re-run in 652b (`qa_327_reach` reachability,
+  `qa_493_zone_flow` zone_flow, `tests/zone_lift_smoke.gd` zone_lift,
+  `qa_445_look_cuts_3` look_cuts_3, `qa_238_secrets` finds); the other 120 were
+  not. `qa_541_cam_occluders`, `qa_359_scene` and `qa_356_cove_check` are not
+  gate entries: they are in `scripts/probes.sh` only. All three were run in 652
+  or 652b (see the 652b table).
 - The walk proves the route it took: the land end, the full length, the far end,
   the jump, the step off the +x side and the walk back up the corridor. Other
   step-off points, other headings into the guard corridor, and the strip beside
@@ -242,7 +271,8 @@ with the same two endpoints, the same 96 lip points and the same flat triangles.
 ### Corridor proof (`scripts/qa_652b_corridor.gd`, `logs/p2-corridor.log`)
 
 Window 1200x690, viewport 1152x662. Opening x [2.77, 6.46], z [-55.94, -44.06];
-capsule radius 0.33 -> **passable centres x [3.10, 6.13]**.
+capsule radius 0.33 -> **passable centres x [3.10, 6.13]** (conservative at both
+ends; the free corridor is about [3.16, 6.40], see the 652 section).
 
 Rim lip outline points near the jetty (island XZ): #72 (0.00, -47.00) kept,
 #73 (3.14, -47.90) **CUT**, #74 (6.00, -45.61) **CUT**, #75 (9.36, -47.08)
