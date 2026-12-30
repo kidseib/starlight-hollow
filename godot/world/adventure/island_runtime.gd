@@ -282,6 +282,10 @@ var zone_light_off := false
 var zone_hour_ambient := Color.WHITE
 var zone_lantern: ZoneLantern
 var meadow_answer
+## 686: the Grove glide gap (take-off ledge, 10 m gap, landing terrace, wind
+## lantern). Preloaded: a new class_name needs an editor rescan to register.
+const GlideGapScript := preload("res://world/glide_gap.gd")
+var glide_gap: Node3D = null
 var friends: Array[Node3D] = []
 var friends_by_id: Dictionary = {}
 var friend_hops: Array[float] = []
@@ -441,6 +445,7 @@ func _ready() -> void:
 	_add_zone_lantern()
 	if id == "grove":
 		_add_meadow_answer()
+		_add_glide_gap()
 	if OPENING_LAMP_SPOTS.has(id):
 		_add_opening_lamp()
 	if id == "falls":
@@ -4714,6 +4719,21 @@ func _add_zone_lantern() -> void:
 		keeper.rotation.y = atan2(face.x, face.z)
 		zone_lantern.moss_keeper = keeper
 		zone_lantern.moss_home = keeper.position
+
+
+## 686: the Grove glide gap. Site chosen from the clearance scan in
+## docs/qa/686/logs/site_scan.log and site_scan2.log: the strip x in [-42,-10],
+## z in [-11,-9] holds nothing but flat ground (the nearest trunk is at
+## (-4, -10), 3.4 m behind the last step). It does not move any Grove content.
+func _add_glide_gap() -> void:
+	if not OS.get_environment("STARLIGHT_QA_NO_GLIDE_GAP").is_empty():
+		return
+	var at := Vector3(-18.0, 0.0, -10.0)
+	glide_gap = GlideGapScript.new()
+	add_child(glide_gap)
+	glide_gap.setup(at, _ground_at(at.x, at.z), Vector3(-1.0, 0.0, 0.0))
+	glide_gap.rewarded.connect(func() -> void:
+		narrated.emit(["", "The wind lantern is lit! The leaf carried you across."]))
 
 
 func _add_meadow_answer() -> void:

@@ -276,6 +276,14 @@ var spring_air := false
 ## straight-up pad, so only an aimed pad changes how the air treats her.
 var pad_carry := Vector3.ZERO
 var glide_time := 0.0
+## 686: seconds of glide used since the last landing or pad launch, and true
+## once the leaf is closed for this air time (release, the limit, or a beat).
+var glide_held := 0.0
+var glide_spent := false
+## 686: the flat leaf under her feet and the one-MultiMesh mote trail.
+var glide_leaf: Node3D
+var glide_motes: MultiMeshInstance3D
+var _glide_leaf_t := 0.0
 ## 287: the puff. One button, one gust in front of her, and — only in the air
 ## and only once per air time — one short lift. `puff_air_used` is cleared by
 ## the floor and by nothing else, so a jump buys exactly one lift.
@@ -338,6 +346,15 @@ const GLIDE_STEER := 66.0
 ## airborne, before the one-time hint is worth showing.
 const GLIDE_HINT_AIR := 0.30
 const GLIDE_HINT_ROOM := 0.90
+## 686: the Wind Glide holds a gentle sink and a forward carry for at most
+## GLIDE_MAX_TIME seconds of glide per air time. 2.4 s x 7.8 m/s = 18.7 m of
+## carry from the apex at most; the arc is measured by tools/qa/qa_glide.gd.
+## Release, the limit and landing all close the leaf for the rest of that air
+## time. After the limit the ordinary fall takes over.
+const GLIDE_MAX_TIME := 2.4
+## 686: the leaf under her feet and its leaf motes (one MultiMesh, one draw
+## call). Both hidden under reduced motion except the leaf itself.
+const GLIDE_MOTES := 12
 const CAMERA_CLEARANCE := 0.17
 ## The chase camera: 4 m behind, 1.8 m up, 0.85 m to the side (about 12 deg).
 ## The side offset is what lets the stride read past the cape and keeps the
@@ -386,6 +403,7 @@ func _ready() -> void:
 	aim.add_exception(self)
 	_build_held_blaster()
 	_build_sail()
+	_build_glide_leaf()
 	wind = WindPuff.new()
 	wind.name = "WindPuff"
 	add_child(wind)
@@ -529,13 +547,16 @@ func _set_glide_look(delta: float) -> void:
 			# Turned a third of a right angle off her own heading so the chase camera,
 			# which sits behind her, sees the paper and not only its edge.
 			sail.global_basis = Basis(Vector3.UP, rotation.y + 0.55) * Basis(Vector3.RIGHT, -0.20)
+	_update_glide_leaf(on, delta)
 	if not is_instance_valid(body):
 		return
 	# The fall pose is the clip; this is the shape it is held in. The lean is
 	# small enough that the chase camera's aim does not change, and the bank is
 	# read from the sideways speed so a turn curves the whole child.
-	var lean := -0.24 if on else 0.0
-	var bank := clampf(-velocity.dot(basis.x) * 0.055, -0.42, 0.42) if on else 0.0
+	# 686: reduced motion keeps the glide (same sink, same carry) with no lean
+	# and no bank, so the body and the camera stay level.
+	var lean := -0.24 if on and not reduced_motion else 0.0
+	var bank := clampf(-velocity.dot(basis.x) * 0.055, -0.42, 0.42) if on and not reduced_motion else 0.0
 	var k := 1.0 - exp(-delta * (7.0 if on else 12.0))
 	body.rotation.x = lerp_angle(body.rotation.x, lean, k)
 	body.rotation.z = lerp_angle(body.rotation.z, bank, k)
@@ -705,6 +726,7 @@ func set_active(value: bool) -> void:
 	gliding = false
 	if is_instance_valid(sail):
 		sail.visible = false
+	_hide_glide_leaf()
 	_apply_view()
 
 	var force_visible := OS.get_environment("STARLIGHT_QA_FORCE_VISIBLE_MOUSE") == "1"
@@ -1043,6 +1065,12 @@ func _physics_process(delta: float) -> void:
 		if glide_blocked:
 			gliding = false
 		var holding_jump := jump_hold or Input.is_action_pressed("jump")
+		# 686: letting go of jump ends the glide, and so does a spent one; the
+		# leaf stays closed until she lands (or a pad launches her again).
+		if not holding_jump or glide_spent:
+			if gliding:
+				glide_spent = true
+			gliding = false
 		var column: Node3D = _wind_at(global_position)
 		if column != null and holding_jump and not glide_blocked and velocity.y < column.LIFT_SPEED:
 			# The wind outranks the sink while she holds the glide inside it: the
@@ -1066,10 +1094,15 @@ func _physics_process(delta: float) -> void:
 			# The cut is the sharper gravity: 1 / JUMP_CUT = 1.82x.
 			var cut_apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
 			velocity.y -= GRAVITY * cut_apex / JUMP_CUT * delta
-		elif velocity.y <= 0.0 and holding_jump and not spring_air and not glide_blocked and glide_time >= GLIDE_MIN_AIR:
+		elif velocity.y <= 0.0 and holding_jump and not spring_air and not glide_blocked and glide_time >= GLIDE_MIN_AIR and not glide_spent:
 			gliding = true
 			velocity.y = move_toward(velocity.y, GLIDE_FALL, GLIDE_GRAVITY * delta)
 			_glide_carry(direction, delta)
+			# 686: the time limit. Once GLIDE_MAX_TIME is used the leaf folds and
+			# the ordinary fall takes over for this air time.
+			glide_held += delta
+			if glide_held >= GLIDE_MAX_TIME:
+				glide_spent = true
 		else:
 			var apex := APEX_GRAVITY if absf(velocity.y) < APEX_WINDOW else 1.0
 			velocity.y -= GRAVITY * apex * delta
@@ -1131,6 +1164,8 @@ func _physics_process(delta: float) -> void:
 	if was_grounded:
 		gliding = false
 		glide_time = 0.0
+		glide_held = 0.0
+		glide_spent = false
 		puff_air_used = false
 	if was_grounded and not was_floor and (fall_speed < -2.0 or glide_touchdown):
 		landing_dip = -0.085 if fall_speed < -7.0 else -0.05
@@ -1488,6 +1523,8 @@ func _bounce(pad: Node3D) -> void:
 	velocity.y = float(pad.LAUNCH_SPEED)
 	gliding = false
 	glide_time = 0.0
+	glide_held = 0.0
+	glide_spent = false
 	jumped_since_land = true
 	jump_buffer = 0.0
 	pending_jump = false
@@ -2293,3 +2330,83 @@ func _glide_carry(direction: Vector3, delta: float) -> void:
 	var carry := dir.normalized() * GLIDE_CARRY
 	velocity.x = move_toward(velocity.x, carry.x, AIR_ACCEL * 0.55 * delta)
 	velocity.z = move_toward(velocity.z, carry.z, AIR_ACCEL * 0.55 * delta)
+
+
+## 686: the Wind Glide's leaf and its motes. The leaf is a flat leaf pad built
+## from one squashed sphere, one rib and one stem, under her feet as a child of
+## the body so it leans with her. The motes are one MultiMesh (12 small orbs,
+## one draw call) trailing behind the leaf. Reduced motion keeps the leaf and
+## the glide but draws no motes and no flutter.
+func _build_glide_leaf() -> void:
+	glide_leaf = Node3D.new()
+	glide_leaf.name = "GlideLeaf"
+	glide_leaf.visible = false
+	if is_instance_valid(body):
+		body.add_child(glide_leaf)
+	else:
+		add_child(glide_leaf)
+	var blade := SphereMesh.new()
+	blade.radius = 0.5
+	blade.height = 1.0
+	blade.radial_segments = 12
+	blade.rings = 6
+	var leaf_mat := Scenery.material(Color("#6cbf5a"), 0.20)
+	var pad := Scenery.place(glide_leaf, blade, Vector3(0.0, 0.085, 0.0), leaf_mat)
+	pad.scale = Vector3(0.74, 0.075, 0.46)
+	pad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var rib_mat := Scenery.material(Color("#2f6b3a"), 0.0)
+	var rib := Scenery.box(glide_leaf, Vector3(0.045, 0.03, 0.78), Vector3(0.0, 0.118, 0.0), rib_mat)
+	rib.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var stem := Scenery.box(glide_leaf, Vector3(0.03, 0.025, 0.22), Vector3(0.0, 0.114, 0.50), rib_mat)
+	stem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	glide_motes = MultiMeshInstance3D.new()
+	glide_motes.name = "GlideMotes"
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var mote := SphereMesh.new()
+	mote.radius = 0.045
+	mote.height = 0.09
+	mote.radial_segments = 5
+	mote.rings = 3
+	mote.material = Scenery.material(Color("#fff0a8"), 1.6)
+	mm.mesh = mote
+	mm.instance_count = GLIDE_MOTES
+	for i in GLIDE_MOTES:
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(0.0, -100.0, 0.0)))
+	glide_motes.multimesh = mm
+	glide_motes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	glide_motes.visible = false
+	add_child(glide_motes)
+
+
+func _hide_glide_leaf() -> void:
+	if is_instance_valid(glide_leaf):
+		glide_leaf.visible = false
+		glide_leaf.rotation = Vector3.ZERO
+	if is_instance_valid(glide_motes):
+		glide_motes.visible = false
+
+
+func _update_glide_leaf(on: bool, delta: float) -> void:
+	if is_instance_valid(glide_leaf):
+		glide_leaf.visible = on and third_person
+		if glide_leaf.visible and not reduced_motion:
+			_glide_leaf_t += delta
+			glide_leaf.rotation.z = sin(_glide_leaf_t * 9.0) * 0.07
+			glide_leaf.rotation.x = sin(_glide_leaf_t * 7.0 + 0.6) * 0.05
+		else:
+			glide_leaf.rotation = Vector3.ZERO
+	if is_instance_valid(glide_motes):
+		var trail := on and third_person and not reduced_motion and is_instance_valid(glide_leaf)
+		glide_motes.visible = trail
+		if trail:
+			var mm := glide_motes.multimesh
+			var origin := glide_leaf.global_position + Vector3(0.0, 0.30, 0.0)
+			var flat := Vector3(velocity.x, 0.0, velocity.z)
+			var back := -flat.normalized() if flat.length() > 0.1 else basis.z
+			var side := back.cross(Vector3.UP).normalized()
+			for i in GLIDE_MOTES:
+				var phase := fmod(_glide_leaf_t * 1.15 + float(i) / float(GLIDE_MOTES), 1.0)
+				var at := origin + back * (0.35 + phase * 3.0) + side * sin(phase * 6.283 + float(i) * 1.7) * (0.22 + 0.32 * phase) + Vector3.UP * ((1.0 - phase) * 0.26 - phase * 0.34)
+				var size := maxf((1.0 - phase) * 0.9, 0.05)
+				mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * size), at))

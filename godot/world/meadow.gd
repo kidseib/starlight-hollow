@@ -344,7 +344,7 @@ func _ready() -> void:
 	explorer.glide_ended.connect(func() -> void: sound.glide_wind(false))
 	# The first glide is taught once, in the HUD's own badge, on the first fall
 	# that has room for it. Seven words a seven-year-old already reads.
-	explorer.glide_hint.connect(func() -> void: hud.show_hint("↑  Hold to float down on your sail"))
+	explorer.glide_hint.connect(func() -> void: hud.show_hint("↑  Hold jump to glide on a leaf"))
 	explorer.landed.connect(func() -> void:
 		sound.effect("land")
 		_landing_dust()
@@ -3880,6 +3880,12 @@ func _mystery_clue() -> void:
 func _glide_blocked() -> bool:
 	if is_instance_valid(star_lantern) and star_lantern.carrying:
 		return true
+	# 686: a carry-lesson stone in her hand is never flown over a drop: the
+	# glide is not offered while a loose stone is carried.
+	if is_instance_valid(island):
+		for lesson: LessonStation in island.lessons:
+			if lesson.carrying >= 0:
+				return true
 	return is_instance_valid(entry_beat)
 
 
