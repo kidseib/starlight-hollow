@@ -5,6 +5,18 @@
 # Exits non-zero if any script fails or prints a non-zero failure count.
 set -uo pipefail
 
+# 689a: parity with tools/qa/windows/qa.ps1 (line 51), which sets this for every
+# entry. The marker tells the game a QA runner owns the window, so
+# hud._start_window() (piece 259) keeps the project's 1280x720 window (scale
+# window_scale 1.1111 on this 1920 px desktop) instead of growing it to the
+# display's usable area (1920x1044, window_scale 1.6121), and _snap uses the
+# engine grab instead of waiting for an external grabber. Without it a windowed
+# entry in the gate ran in a 1920x1044 window: audit594_look and audit606_look
+# read 0.1919 deg/px instead of 0.2785 (bar 0.25) and roll_stand missed its
+# frame bars (p95 31.5 ms against 22.2 ms) while all three passed in the
+# 1280x720 window. Set it to 1 in the environment to keep an external grabber.
+export STARLIGHT_QA_GRABBER="${STARLIGHT_QA_GRABBER:-0}"
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ENGINE="${GODOT:-/workspace/tools/Godot_v4.7.2-stable_linux.x86_64}"
 LOG_DIR="${QA_LOG_DIR:-$ROOT/build/qa}"
