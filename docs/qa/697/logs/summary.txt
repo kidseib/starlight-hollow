@@ -1,0 +1,42 @@
+probe697_hl exit=0 PASS=8 FAIL=0
+AUDIT697 capsule nodes=1 capsules=1 radius=0.330 height=1.500 node=/root/SunbeamMeadow/Explorer/Body
+AUDIT697 model local_aabb=(-0.34,0.00,-0.89)-(0.34,1.84,0.31) half_x=0.344 half_z=0.889 (mesh incl. held item)
+AUDIT697 model radial_at_hoop_height(0.14..0.40)=0.246 m over 3000 face points
+AUDIT697 ring=unlit samples=32400 scale=1.000 surf_outer_rho=0.6800 surf_inner_rho=0.5000 surf_low_y=0.1801 surf_high_y=0.3599 low_over_rail=999.0000 rail_top=0.140 (clear 998.8600) low_over_far_stop=0.1801 stop_top=0.200 | torus inner_r=0.500 outer_r=0.680 mesh_pos_y=0.270
+AUDIT697 push lit_ms=3596 first_move_ms=249 s=9.000 homed=true lit=true
+AUDIT697 state=after_seat child=(34.00,-3.78) capsule_node=(34.00,1.083,-3.78) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=1.220 flat_ring=1.220 capsule_clear=0.0611 capsule_r=0.330
+AUDIT697 ring=lit samples=32400 scale=1.220 surf_outer_rho=0.8296 surf_inner_rho=0.6100 surf_low_y=0.1603 surf_high_y=0.3797 low_over_rail=0.1656 rail_top=0.140 (clear 0.0256) low_over_far_stop=0.1603 stop_top=0.200 | torus inner_r=0.500 outer_r=0.680 mesh_pos_y=0.270
+AUDIT697 trace side=back frames=40 flat_min=1.116 flat_max=3.497 capsule_clear_min=-0.0440 frames_with_overlap=7 first16=[1.116 1.121 1.127 1.134 1.142 1.150 1.159 1.169 1.179 1.190 1.200 1.211 1.233 1.264 1.304 1.353 ]
+AUDIT697 side=back during_W flat_ball=1.111 flat_ring=1.111 cap_clear=-0.0486 | after_release flat_ball=3.646 flat_ring=3.646 cap_clear=2.4862
+AUDIT697 state=held_back child=(32.89,-8.47) capsule_node=(32.89,0.953,-8.47) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=3.646 flat_ring=3.646 capsule_clear=2.4862 capsule_r=0.330
+AUDIT697 side=front during_W flat_ball=1.139 flat_ring=1.139 cap_clear=-0.0201 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 side=left during_W flat_ball=1.110 flat_ring=1.110 cap_clear=-0.0499 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 side=right during_W flat_ball=1.131 flat_ring=1.131 cap_clear=-0.0286 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 side=back during_W flat_ball=1.111 flat_ring=1.111 cap_clear=-0.0486 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 glow parent=Ring energy=0.300 range=5.00 atten=1.60 shadow=false pos=(0.0, 0.45, 0.0) color=efdfb4
+AUDIT697 lit scale=1.220 emission=true energy=1.38 albedo=ffd997
+AUDIT697 stand draws=8 tris=1308
+QA probe_697_audit: 8 check(s), 0 failure(s), 23 s
+probe697_win exit=0 PASS=8 FAIL=0
+AUDIT697 capsule nodes=1 capsules=1 radius=0.330 height=1.500 node=/root/SunbeamMeadow/Explorer/Body
+AUDIT697 model local_aabb=(-0.34,0.00,-0.88)-(0.34,1.84,0.31) half_x=0.344 half_z=0.882 (mesh incl. held item)
+AUDIT697 model radial_at_hoop_height(0.14..0.40)=0.246 m over 3000 face points
+AUDIT697 ring=unlit samples=32400 scale=1.000 surf_outer_rho=0.6800 surf_inner_rho=0.5000 surf_low_y=0.1801 surf_high_y=0.3599 low_over_rail=999.0000 rail_top=0.140 (clear 998.8600) low_over_far_stop=0.1801 stop_top=0.200 | torus inner_r=0.500 outer_r=0.680 mesh_pos_y=0.270
+AUDIT697 push lit_ms=3604 first_move_ms=251 s=9.000 homed=true lit=true
+AUDIT697 state=after_seat child=(34.00,-3.78) capsule_node=(34.00,1.083,-3.78) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=1.220 flat_ring=1.220 capsule_clear=0.0611 capsule_r=0.330
+AUDIT697 ring=lit samples=32400 scale=1.220 surf_outer_rho=0.8296 surf_inner_rho=0.6100 surf_low_y=0.1603 surf_high_y=0.3797 low_over_rail=0.1656 rail_top=0.140 (clear 0.0256) low_over_far_stop=0.1603 stop_top=0.200 | torus inner_r=0.500 outer_r=0.680 mesh_pos_y=0.270
+AUDIT697 trace side=back frames=40 flat_min=1.116 flat_max=3.497 capsule_clear_min=-0.0440 frames_with_overlap=7 first16=[1.116 1.121 1.127 1.134 1.142 1.150 1.159 1.169 1.179 1.190 1.200 1.211 1.233 1.264 1.304 1.353 ]
+AUDIT697 side=back during_W flat_ball=1.111 flat_ring=1.111 cap_clear=-0.0486 | after_release flat_ball=3.646 flat_ring=3.646 cap_clear=2.4862
+AUDIT697 state=held_back child=(32.89,-8.47) capsule_node=(32.89,0.953,-8.47) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=3.646 flat_ring=3.646 capsule_clear=2.4862 capsule_r=0.330
+AUDIT697 side=front during_W flat_ball=1.139 flat_ring=1.139 cap_clear=-0.0201 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 side=left during_W flat_ball=1.110 flat_ring=1.110 cap_clear=-0.0499 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 side=right during_W flat_ball=1.131 flat_ring=1.131 cap_clear=-0.0286 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 side=back during_W flat_ball=1.111 flat_ring=1.111 cap_clear=-0.0486 | after_release flat_ball=1.200 flat_ring=1.200 cap_clear=0.0404
+AUDIT697 glow parent=Ring energy=0.300 range=5.00 atten=1.60 shadow=false pos=(0.0, 0.45, 0.0) color=efdfb4
+AUDIT697 lit scale=1.220 emission=true energy=1.38 albedo=ffd997
+AUDIT697 stand draws=8 tris=1308
+AUDIT697 state=still_green-noon child=(33.77,-3.82) capsule_node=(33.77,1.077,-3.82) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=1.200 flat_ring=1.200 capsule_clear=0.0408 capsule_r=0.330
+AUDIT697 state=still_dusk child=(33.77,-3.82) capsule_node=(33.77,1.077,-3.82) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=1.200 flat_ring=1.200 capsule_clear=0.0408 capsule_r=0.330
+AUDIT697 state=still_night child=(33.77,-3.82) capsule_node=(33.77,1.077,-3.82) ball=(34.00,-5.00) ring=(34.00,-5.00) flat_ball=1.200 flat_ring=1.200 capsule_clear=0.0408 capsule_r=0.330
+QA probe_697_audit: 8 check(s), 0 failure(s), 43 s
+PROBE697_DONE
