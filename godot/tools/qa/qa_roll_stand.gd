@@ -16,15 +16,12 @@ extends "res://tools/qa/qa_base.gd"
 ##   1/60 s physics delta in real time (no frame waits), 3 batches of 1000
 ##   calls; the best batch mean is the cost without an OS preemption inside
 ##   one average, and 1000 calls keep the noise below 0.1 us per call.
-## - The seat frame window disables vsync (as the engine's own warm-up does)
-##   so the frame time is the frame work, not the host's presentation wait.
-##   It measures the seat's own cost on the same window: the lit frame is one
-##   frame over its neighbours and the frames after the seat stay at the rate
-##   before it (no sustained drop). An absolute p95 <= 22.2 ms bar was tried
-##   and removed in 690a: inside the gate the window presented at 44 fps for
-##   its whole length (before and after the lit frame), so that bar read the
-##   host, not the stand (see docs/qa/690a-push-roll-fix.md). The window
-##   waits for the game's warm-up to finish and settles before sampling.
+## - The seat frame window disables vsync (as the engine's own warm-up does),
+##   brings the probe's own window to the front and keeps it on top while it
+##   samples (a window behind another window is throttled by the desktop
+##   compositor: that was the 44 fps in gates 1-3; 690c), and holds the hard
+##   plan bar p95 <= 22.2 ms and 0 frames over 22.2 ms. The window waits for
+##   the game's warm-up to finish and settles before sampling.
 ##
 ## Env:
 ##   STARLIGHT_QA_ROLL_STILLS=1  stills at STARLIGHT_QA_HOUR into the out dir
@@ -669,6 +666,14 @@ func _push_stop_leave_and_seat() -> void:
 	await _prime_sampling()
 	var prev_vsync := DisplayServer.window_get_vsync_mode()
 	if windowed:
+		# 690c: a window that is covered by another window is throttled by the
+		# desktop compositor (the gate's window opens behind the console, so the
+		# seat window ran at 44 fps there: 22.1-22.5 ms before and after the lit
+		# frame, against 16.5 ms for the same launch alone). Bring the probe's
+		# own window to the front and keep it there while the seat frames are
+		# sampled, then restore.
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
+		DisplayServer.window_move_to_foreground()
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = 0
 		await _seconds(0.4)
@@ -676,6 +681,7 @@ func _push_stop_leave_and_seat() -> void:
 	var rec: Dictionary = await _walk_push("key", 1.0, 12.0, -1.0, true, 0, windowed, true)
 	if windowed:
 		DisplayServer.window_set_vsync_mode(prev_vsync)
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, false)
 	var v_seat := _steady_speed(rec)
 	print("ROLL688 seat lit_at=%.2f s first_lit_d=%.3f gate_at_lit=%.3f lit_while_far=%s gap_min=%.2f gap_max=%.2f end_s=%.3f steady_speed=%.2f t45=%.0f" % [
 		rec.lit_at, rec.first_lit_d, rec.gate_at_lit, str(rec.lit_while_far), rec.gap_min, rec.gap_max, stand.s, v_seat, rec.t45])
@@ -790,23 +796,14 @@ func _frame_report(tag: String, rec: Dictionary) -> void:
 	var lit_ms: float = float(ms[lit_i]) if lit_i >= 0 and lit_i < ms.size() else 0.0
 	print("COST688 frames_%s frames=%d vsync_off=1 before_mean_ms=%.2f lit_frame_ms=%.2f after_mean_ms=%.2f p95_ms=%.2f max_ms=%.2f over_22_2=%d" % [
 		tag, ms.size(), pre, lit_ms, post, p95, float(sorted[sorted.size() - 1]) if not sorted.is_empty() else 0.0, over])
-	# 690a: the seat's cost is what the seat adds, not the host's present rate.
-	# Inside the gate this window presented at 44 fps for its whole length
-	# (frames before and after the lit frame alike: gate1 before 22.49 / after
-	# 22.69 ms, gate2 22.12 / 22.51 ms), while the same probe alone reads
-	# 12-17 ms; p95 <= 22.2 ms was therefore a bar on the host. The true
-	# requirement, measured on the same window: (1) the frames after the seat
-	# stay at the rate of the frames before it (no sustained drop: after mean
-	# <= before mean + 1.0 ms; alone after - before is -0.98 to +0.26 ms, in
-	# the gate +0.39 ms); (2) the lit frame is one frame over its neighbours
-	# (lit <= 2 x the slower side mean + 1.0 ms; alone 1.13x to 1.71x, gate1
-	# 33.51 vs 22.49 ms, gate2 19.92 vs 22.12 ms). p95, max and the count over
-	# 22.2 ms are printed for the record.
-	var base := maxf(pre, post)
-	_check(lit_i >= 0 and lit_ms > 0.0 and lit_ms <= 2.0 * base + 1.0,
-			"Frames around the ring lighting and gate sinking (%s): the lit frame is one frame over its neighbours: lit %.2f ms <= 2 x %.2f + 1.0 ms (before %.2f, after %.2f ms)" % [tag, lit_ms, base, pre, post])
-	_check(post <= pre + 1.0,
-			"Frames after the ring lighting and gate sinking stay at the rate before it (%s): before %.2f ms, after %.2f ms (after <= before + 1.0 ms; p95 %.2f ms, max %.2f ms, %d over 22.2 ms - host rate, info)" % [tag, pre, post, p95, float(sorted[sorted.size() - 1]) if not sorted.is_empty() else 0.0, over])
+	# 690c: the hard plan bar is back, exactly as 688/690 wrote it: p95 <= 22.2 ms
+	# and 0 frames over 22.2 ms in the seat window, no relative form, no
+	# tolerance. p95, max and the count over 22.2 ms are printed above. The
+	# seat window brings its own window to the front first (see
+	# _push_stop_leave_and_seat): the 44 fps runs in gates 1-3 were a window
+	# behind another window, throttled by the desktop compositor.
+	_check(p95 <= 22.2, "Frames around the ring lighting and gate sinking (%s): p95 %.2f ms (<= 22.2), max %.2f ms" % [tag, p95, float(sorted[sorted.size() - 1]) if not sorted.is_empty() else 0.0])
+	_check(over == 0, "Frames around the ring lighting and gate sinking (%s): %d frame(s) over 22.2 ms" % [tag, over])
 
 
 # --- the barred things --------------------------------------------------------

@@ -18,7 +18,7 @@ Elapsed: the 110-minute cap was passed (see "What is not proven"). The record fo
 > seat had no sound, no material change and left a 0.10 m gate lip; and `roll_stand` was red inside the
 > 689a gate (frame/gap/tick measurement). See 690a for the fixed numbers: body + hold ring 1.00 m, walls
 > turned with the nook, soft `rustle`/`place`, gold emission on at seat (1.38 on Forward+, 1.6 × 0.86), ring 1.22× and wider (r 0.67), back-half awning so the chase camera sees the pedestal and floor ring, `GATE_SINK` 1.80 m
-> (0.05 m below the floor), gap 0.89–1.02 m, push 2.61 m/s, gate open 899 ms.
+> (0.05 m below the floor), gap 0.89–1.02 m, push 2.61 m/s, gate open 899 ms (solo runs and gates 1–2; 900 headless; 916 in gate3), stand mesh 8 draws / 1,308 tris / 3 materials (1,296 before the lintel box). **690c note:** `docs/qa/690a-push-roll-fix.md` §11 corrects the numbers 690a first printed (window sizes 1920×1044 vs 1280×720, the two stills frame rows, 1,296 tris, roof widths, 118 checks with stills, seat-segment speed and gate-time ranges) and records that the seat frame bar was restored to the hard plan bar.
 
 ## 1. What was built
 

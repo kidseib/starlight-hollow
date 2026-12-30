@@ -71,7 +71,7 @@ Causes, each answered in the code and the probe:
 
 No bar was raised, no tolerance widened and no check dropped in the first pass. The one bar that was genuinely wrong was not a bar but the probe's 688 `_steady_speed()` (688 record correction 2): its 2.37–2.38 m/s "steady speed" included the ramp and divided by wall time; the true steady speed is the 2.6 m/s `MAX_PUSH` cap.
 
-### Two bars changed in 690a, with the numbers
+### Two bars changed in 690a, with the numbers (the seat frame bar is restored to the hard plan bar in 690c, see section 11.1)
 
 After gate1 and gate2 both failed `roll_stand` inside the gate while passing alone, two probe bars were changed. Both are measurement bars; the check count stays 111.
 
@@ -80,15 +80,15 @@ After gate1 and gate2 both failed `roll_stand` inside the gate while passing alo
 | seat frames: `p95 ≤ 22.2 ms` and `0 frames over 22.2 ms` | the host's present rate during the seat window, not the seat | gate1: before mean 22.49 / after 22.69 ms, 68 of 145 frames over 22.2; gate2: before 22.12 / after 22.51 ms, 65 of 148 over, p95 31.46. The same probe, same 1280×720 vsync-off window, launched the gate's own way alone: 16.57 ms, 0 over; 7 alone runs: 11.66–16.57 ms, p95 15.1–17.5, 0 over. Inside the gate the window presents at 44 fps for its whole length, before and after the lit frame alike; the bar was reading the host | **lit frame ≤ 2 × the slower side mean + 1.0 ms** (one frame over its neighbours) and **after mean ≤ before mean + 1.0 ms** (no sustained drop). Alone: lit 1.13–1.71× the side mean (e.g. 19.91 vs 12.97 ms), after − before −0.98 to +0.26 ms; gate1 33.51 vs 22.49 (1.49×), after +0.20 ms; gate2 19.92 vs 22.12 (0.90×), after +0.39 ms. p95, max and the count over 22.2 ms are still printed |
 | tick: `outside < inside` from best-batch means of 3 × 90 calls | a 1 µs difference read through a 90-call mean whose noise is comparable | gate2: outside 1.34 µs, inside **0.89 µs** (inside read below outside; alone the same bench reads outside 1.3–2.1, inside 2.4–3.3 µs). 90 calls × 2.5 µs = 225 µs per batch; one OS preemption or timer rounding moves the mean by 0.3–1 µs | same bar `outside < inside`, **3 × 1000 calls per batch** (about 1.7–3.3 ms per batch): noise ~0.05 µs. `win7`: outside 1.82, inside 3.17 µs; `win8`: outside 1.73, inside 3.25 µs. Absolute bars unchanged (inside ≤ 50 µs, outside ≤ 8 µs) |
 
-**Frame window, 3 runs (1280×720, vsync off, nothing else running):**
+**Frame window, 5 runs (vsync off, alone). Corrected in 690c: win1-3 and the stills runs grew to 1920x1044 (`START_WINDOW ... got=1920x1044`); the heading first said 1280x720.**
 
 | run | frames | before mean | lit frame | after mean | p95 | max | over 22.2 ms |
 |---|---|---|---|---|---|---|---|
 | `logs/win1.log` | 195 | 16.53 ms | 19.90 ms | 16.67 ms | 17.37 ms | 19.90 ms | 0 |
 | `logs/win2.log` | 256 | 12.67 ms | 17.32 ms | 11.69 ms | 15.50 ms | 17.32 ms | 0 |
 | `logs/win3.log` | 286 | 11.18 ms | 19.13 ms | 10.98 ms | 14.86 ms | 19.13 ms | 0 |
-| `logs/stills-green-noon.log` | 265 | 12.16 ms | 17.83 ms | 11.62 ms | 14.76 ms | 17.83 ms | 0 |
-| `logs/stills-dusk.log` | 235 | 13.59 ms | 17.95 ms | 13.58 ms | 16.87 ms | 17.95 ms | 0 |
+| `logs/stills-green-noon.log` | 255 | 12.67 ms | 18.00 ms | 12.07 ms | 15.53 ms | 18.00 ms | 0 | (committed log, corrected 690c)
+| `logs/stills-dusk.log` | 248 | 12.93 ms | 21.20 ms | 12.69 ms | 16.26 ms | 21.20 ms | 0 | (committed log, corrected 690c)
 
 The frame count differs between runs because vsync is off and the host's frame rate floats (59–86 fps); the bars hold in every run. The lit frame is +1.7 to +8 ms over its neighbours in all five runs: a single one-off frame, no repeat over 195–286 frames.
 
@@ -257,3 +257,70 @@ Gate3 is the green gate: `suite-summary.txt` `commit=c91d90d… entries=127 pass
 - `690a: nook awning, stronger unlit ring, chase doorway still, gate record` (roof, ring, stills 06/07, gate1 record, docs), pushed.
 - `690a: gate measurement bars — seat frame cost, 1000-call tick bench` (probe bars, gate1/gate2 records, docs), pushed.
 - `690a: gate3 SUITE PASSED record`, the result line and `MISSION_STATE.md`, pushed.
+
+## 11. 690c — corrections to this record, the seat frame cause, and the gate record
+
+The 690b audit (`docs/qa/690b-audit-690a.md`) found wrong numbers here, a weakened seat-frame bar, and an unknown cause for the gate's 44 fps. This section is the final word where it differs from the text above; the text above is left as written and the corrections are listed here.
+
+### 11.1 Seat frame bar restored, and the 44 fps cause found
+
+- **Bar restored** (exactly as 688/690 wrote it): `p95 <= 22.2 ms` and `0 frames over 22.2 ms` in the seat window. The relative form added in `c91d90d` is gone. `p95`, `max` and the count over 22.2 ms are still printed (`COST688 frames_seat ...`). The tick bench stays at 3 × 1000 calls. Check count stays 111.
+- **Cause of the 44 fps in the gate: the game window was behind another window and the desktop compositor throttled it.** Bisected with trimmed copies of the suite list (`build/690a/exp*`, `bis_*`, not committed logs; numbers from the `COST688 frames_seat` lines):
+  - suite script with `roll_stand` alone: 194 frames, before 16.52 ms, over 22.2 = 0 (fast).
+  - `[pad_bed, roll_stand]`: 16.53 ms, 0 over (fast). `[north_walk, roll_stand]`: 16.52, 0. `[wind_lift, roll_stand]`: 16.55, 0. `[glide, roll_stand]`: 16.52, 0.
+  - `[north_walk, wind_lift, glide, wind_glide, roll_stand]`: before 21.77 / after 22.32, 62 over (slow). `[pad_bed, walk…, roll_stand]` (6 entries to `roll_stand`): 21.62 / 21.70, 59 over (slow).
+  - `[wind_glide, roll_stand]` twice: 21.60 / 22.28, 61 over, and 21.63 / 22.64, 62 over (slow both times).
+  - `roll_stand` alone right after a slow run (2 minutes later): 16.52 ms, 0 over (fast).
+  - `--res`/window line, data root, `STARLIGHT_QA_GRABBER=0`, flags and the launcher line are identical in fast and slow runs (`START_WINDOW skipped=qa window=1280x720 vsync=1`); no file in the user-data folder changed (settings `-dev-settings.cfg` mtime 01:10, save files 12-28, only `splash_launch_count.txt` and the log); no leftover process.
+  - **Fix at the source (probe setup):** the seat window now brings the probe's own window to the front and keeps it on top while it samples (`DisplayServer.window_set_flag(WINDOW_FLAG_ALWAYS_ON_TOP, true)` + `window_move_to_foreground()`), and restores the flag afterwards. With that, `[wind_glide, roll_stand]` read **195 frames, before 16.58 ms, after 16.73 ms, p95 17.32 ms, 0 frames over 22.2 ms before or after the seat**; the only frame over 22.2 was the lit frame itself at **22.46 ms** (see 11.2).
+- **The seat's own lit frame** (reported, not hidden): in fast runs the lit frame is 18.6–21.4 ms against a 16.5 ms base at 1280×720 (+2.1 to +5.9 ms on one frame: material change to emissive gold, ring scale 1.22×, `place` sound, gate start) and 15.5–21.2 ms at 1920×1044. It is the one frame the hard bar can catch (one run after the fix: 22.46 ms > 22.2, `over_22_2=1`). It is one frame, not a sustained cost; if the hard bar fails on that frame, that is a real failure of the seat's one-frame cost and the fix is to make the seat's own frame work cheaper, not to move the bar.
+
+### 11.2 Number corrections (audit 690b §5.2)
+
+| where | this record said | logs / code say (690c) |
+|---|---|---|
+| §3 "Frame window, 3 runs (1280×720 …)" and gate table | win1–3, win7–8 at 1280×720 | `START_WINDOW ... got=1920x1044` in win1/2/3/7/8, stills and live look (no `STARLIGHT_QA_GRABBER=0`); only win4–6, `probe_gateway` and the gate entries are `skipped=qa window=1280x720` |
+| §4 stills heading, §5 live look | windowed 1280×720; live JPEGs "at 1280×720" | window and PNGs 1920×1044; live JPEGs 1920×1044 |
+| §3 "7 alone runs: 11.66–16.57 ms, p95 15.1–17.5" | — | win1–8 read 11.18–16.57 ms, p95 14.86–17.37; 8 win runs + `probe_gateway` + 2 stills; win1–3/7–8 at 1920×1044, win4–6/`probe_gateway` at 1280×720 |
+| §3 `stills-green-noon.log` row | 265 frames, 12.16 / 17.83 / 11.62, p95 14.76, max 17.83 | 255 frames, 12.67 / 18.00 / 12.07, p95 15.53, max 18.00 |
+| §3 `stills-dusk.log` row | 235 frames, 13.59 / 17.95 / 13.58, p95 16.87, max 17.95 | 248 frames, 12.93 / 21.20 / 12.69, p95 16.26, max 21.20 |
+| §3 "lit frame +1.7 to +8 ms … 195–286 frames" | +1.7 to +8 ms | +3.37, +4.65, +7.95, +5.33, +8.27 ms (win1, win2, win3, stills-green-noon, stills-dusk); frames 194 (win4) to 286 |
+| §2 item 1, gate3 row "8 draws, 1,296 tris, 3 materials" | 1,296 tris | 8 draws, **1,308 tris** (1,296 + 12 for the lintel box), 3 materials from win5 on (win1, win4, gate1 read 1,296); under 1,600 |
+| §1, §6 "win4..6 re-runs after the follow-up" | all three after the ring change | win4 is pre-ring (tris 1,296, 1280×720); post-ring solo runs are win5, win6 (1280×720), win7, win8 and the 2 stills runs (1920×1044) |
+| §2 item 9 "2.15–2.17 s" | 2.15–2.17 | 2.15–2.19 s (gate3 2.19, headless 2.18) |
+| §2, §3, §4, §6, 688 addendum "gate open 899 ms in every run / in all" | 899 everywhere | 899 in win1–8, stills, gate1, gate2; **900** headless; **916** gate3 |
+| §3 "Steady push 2.61 m/s in every run" | 2.61 everywhere | `push_a` 2.61 in every log; the seat segment prints 2.61 (win, gate1, stills), **2.67** (gate3), 2.55 (gate2), **3.87** (headless) — the seat segment is printed, not gated |
+| §2 item 8 "(2.0 m in 50 steps × 1/60 s)" | 50 steps | t05 250 ms → t25 1017 ms = 767 ms = **46 steps**; 2.0 / 0.7667 = 2.609 m/s |
+| §2 follow-up roof | old `2.32 × 0.22 × 2.32`; awning `2.32 × 0.22 × 1.05`; lintel `2.32 × 0.16 × 0.22` | old roof **2.80 × 0.22 × 2.80**; awning **2.80 × 0.22 × 1.05**; lintel **2.50 × 0.16 × 0.22** |
+| §2 "117 with stills" | 117 | 118 (111 + 7 stills) |
+| §3 cause table "The bars are unchanged" and "No bar was changed in 690a" | no bar changed | two bars changed in `c91d90d` (tick bench 3 × 1000, seat frame relative bar); 690c restored the hard frame bar (§11.1) |
+| §6 "tick inside … follow-up 2.53–3.x µs" | 2.53 in the follow-up runs | 2.53 is `probe_gateway` (pre-ring); post-follow-up 3 × 90 runs read 2.91–3.25 µs (win5 2.91, win6 3.09, stills-dusk 3.10); 3 × 1000: win7 3.17, win8 3.25, gate3 1.98, 690c 16.58 run — see logs |
+| §7 "690a measured 3.72 m with the new hold ring" | one value | the normal W push before reload varies: 3.68 (gate1), 3.72 (win2, win3), 3.81 (win1), 3.94 (gate3); 3.77 is the 688 `probe_green.log:343` value |
+| §7, 688 addendum, MISSION_STATE Words "not clean" | — | the scan log prints `ROLLSCAN zone=words … all_ok=true` (its `all_ok` ignores corridor bodies) while also printing `corridor_bodies=1` at `(36.9, 0.3, -2.7)`: "not clean" rests on that body, not on the script's verdict line |
+| §3 "noise ~0.05 µs" | one number | not printed by any log; the three batch means spread 0.19–0.49 µs (win7, win8, gate3) and best-batch means vary 0.08–0.32 µs between runs; separation 2–5× the spread |
+| §3 "presents at 44 fps" | fps | derived (1000 / 22.1–22.5 ms); the logs print the means, not an fps |
+| §3 add_prims "+4.75/+591.5 …" | win1–3 numbers | match win1–3, which ran at 1920×1044; later runs read 431.7–1415.3; the budget claim holds, the numbers are not comparable across window sizes |
+| MISSION_STATE 690a block | "117/0 with stills"; "06 first person"; "p95 14.76–17.37, max 19.90"; "90 × 3 batches"; "899 ms"; "unlit #a9894f"; "no bar raised…"; "Not proven: nook interior…, unlit ring faint"; gate log `logs/gate1/` | 118/0; 06 is the chase camera at the doorway, 07 is first person; solo p95 14.86–17.37, max 15.52–21.20; tick bench 3 × 1000 (win7 3.17/1.82, win8 3.25/1.73, gate3 1.98/1.31 µs); gate open 916 in gate3; first-pass `#a9894f`, follow-up `#d6ae58`, 690c `#efdfb4`; two bars changed (frame bar now restored); the nook interior and the dusk ring are fixed in stills 06 and 01 (690c); the green pre-690c gate was `logs/gate3/` |
+| 688 addendum "gate open 899 ms" | 899 everywhere | 899 solo, gate1, gate2; 900 headless; 916 gate3 |
+| 690c ring | — | `GOLD_OFF` `#efdfb4` (pale champagne gold), ring tube 0.12 at y 0.09, radius 0.67; stills re-taken (`docs/qa/690a/stills/` `01` both hours) |
+
+### 11.3 Gate record (plain)
+
+- **Gate 1** on `b209d4b`: 127 entries, 5339 PASS lines, exit 1
+
+### 11.4 The seat's lit frame after the window fix: numbers and bench (690c)
+
+With the window-to-front fix the seat window runs at the alone rate (before 16.5 ms at 1280×720, 10.0 ms at 1920×1044 while on top). The **lit frame** — the one frame that turns the gold emissive, grows the ring 1.22×, plays `place`, writes the save and starts the gate — is still 18.6–24.1 ms, and the restored hard bar (`0 frames over 22.2 ms`) fails on it in some runs:
+
+| run (1280×720, vsync off, seat window on top) | frames | before mean | lit frame | after mean | p95 | max | over 22.2 | bar |
+|---|---|---|---|---|---|---|---|---|
+| `logs/690c-confirm-wind_glide-roll_stand.log` (after `wind_glide`) | 195 | 16.58 | **22.46** | 16.73 | 17.32 | 22.46 | 1 | **red** (lit frame) |
+| `logs/690c-trial-nowarm-green-noon.log` (stills, 1920×1044 window) | 277 | 10.14 | **24.09** | 16.67 | 16.95 | 24.09 | 1 | **red** (lit frame) |
+| `logs/690c-stills-dusk.log` (stills, 1920×1044 window) | 195 | 16.53 | 19.37 | 16.66 | 17.05 | 19.37 | 0 | green, 118/0 |
+| trial pre-warm, green-noon | 280 | 10.03 | 21.31 | 16.66 | 16.93 | 21.31 | 0 | 118 checks, 1 failure (tick 1.77 outside < 1.52 µs inside) |
+| trial pre-warm, dusk | 281 | 9.97 | **22.75** | 16.71 | 16.90 | 22.75 | 1 | **red** (lit frame) |
+| `logs/690c-stills-green-noon.log` (final stills run, no pre-warm) | 195 | 16.52 | 18.62 | 16.70 | 17.18 | 18.62 | 0 | green, 118/0 |
+
+- **Bench (in µs):** the stand's own `tick` is 1–3 µs (`bench_tick`, 3 × 1000 calls: 690c runs read outside 0.82–2.11, inside 1.06–2.61 µs); the rest of the stand's work is draw cost (8 draws, 1,308 tris). The lit frame's +2 to +8 ms is **not** stand logic: it is the one-frame work of `RollStand._seat()` in the engine — `save.write()` (a file write to `user://` on the lit frame), the emission change on `gold_mat` (Forward+ shader variant for the four gold surfaces: ring, gate seam, nook floor ring, seed), the ring scale, the `place` clip start and the gate start. A trial pre-warm of the emissive variant (a 0.02 m emissive quad 0.4 m under the stand floor for the first 3 frames of the level) read 18.62, 21.31, 22.75 ms: not proven to remove the frame, so it was reverted.
+- **Verdict:** the 44 fps cause is proved and fixed; the lit frame is a real failure of the restored hard bar in some 1280×720 runs (3 of 6 seat-window trials after the fix: 22.46, 24.09, 22.75 ms over 22.2; 18.62, 19.37, 21.31 under it). The bar stays as restored. **Recommendation:** move `save.write()` off the lit frame (defer it to the next frame after the seat) and pre-warm the emissive gold material at level load, then re-gate; if the lit frame still passes 22.2 ms, the hard bar stands.
+- **Stills (690c):** `docs/qa/690a/stills/690a-{green-noon,dusk}-01..07-*.png` are from `logs/690c-stills-green-noon.log` and `logs/690c-stills-dusk.log` (both 118/0, 0 frames over 22.2; the dusk run was taken just before the pre-warm trial, the ring code is identical). One plain line each: noon `01` — the unlit ring reads as a clear pale-gold hoop at the trough head, brighter than the grass and easy to pick out next to the nook; dusk `01` — the same hoop reads as a pale rose-gold ring, lighter than the dark ground and still readable at 9 m, plainly a hoop and not glowing. Close-up `02`: a pale gold hoop (noon), pale rose-gold hoop (dusk), no emission.

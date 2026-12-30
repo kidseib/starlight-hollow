@@ -64,7 +64,9 @@ const GATE_H := 1.75
 const GATE_SINK := GATE_H + 0.05
 
 const GOLD_COLOR := Color("#ffd489")
-const GOLD_OFF := Color("#d6ae58")
+## 690c: pale champagne gold; at dusk the warm ambient turns a saturated gold
+## into a dim rust arc, a pale, cooler gold still reads as a gold hoop.
+const GOLD_OFF := Color("#efdfb4")
 const GOLD_GLOW := 1.6
 
 ## Two shared surfaces for every push-roll stand: Grove stone and moss. The gold
@@ -315,7 +317,9 @@ func _build() -> void:
 	add_child(ring_node)
 	# 690a: a wider, thicker gold ring (radius 0.67, tube 0.10, raised to y 0.06)
 	# so the unlit ring reads as gold from the trail-side arrival spot ~9 m away.
-	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.12, 0.10, Vector3(0.0, 0.06, 0.0), gold_mat)
+	# 690c: raised rim (tube 0.12, centre y 0.09) so its face catches the light
+	# from afar at both hours; lit is still emission on + 1.22x.
+	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.12, 0.12, Vector3(0.0, 0.09, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
