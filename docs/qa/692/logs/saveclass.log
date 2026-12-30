@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: fresh base: no save file yet (slots 0)
+PASS: 1 delayed(0.5): write_pending() is true right after the call
+PASS: 1 at 0.15 s: file not written yet (rev -1, tmp 0)
+PASS: 1 at 0.70 s: one valid save revision 1 with roll-grove, no tmp (rev 1 flag true valid 1 tmp 0)
+PASS: 2 delayed(0.5) pending at 0.15 s
+PASS: 2 plain write(): pending false at once, revision 2 with roll-grove, both slots valid (rev 2 flag true valid 2)
+PASS: 2 at +0.70 s: the cancelled timer wrote nothing (rev still 2, valid 2, tmp 0)
+PASS: 3 first timer fired at 0.25 s but was superseded: still pending, rev still 2
+PASS: 3 second timer at 0.50 s: one write, revision 3, valid, no tmp (rev 3 valid 2 tmp 0)
+PASS: after 3 writes: both slots valid JSON (2), no tmp (0)
+PASS: fresh AdventureSave on the same base reads roll-grove and checkpoint 3 (checkpoint 3)
+QA692_SAVECLASS checks=11 failures=0

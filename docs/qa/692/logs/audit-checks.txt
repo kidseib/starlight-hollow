@@ -1,0 +1,130 @@
+== 692 audit independent checks 2026-12-30 14:16:09 UTC
+-- EXE sha256 (Desktop, stamp)
+55e6bc018ba369fdedfd4187f1aa350f4707c65fb4d2659739b304aa130849bb *C:/Users/error/Desktop/StarlightHollow-11.122-2026-12-30/StarlightHollow.exe
+55e6bc018ba369fdedfd4187f1aa350f4707c65fb4d2659739b304aa130849bb *C:/Users/error/freebuff/build/StarlightHollow-11.122-2026-12-30/StarlightHollow.exe
+-- stat
+208693728 C:/Users/error/Desktop/StarlightHollow-11.122-2026-12-30/StarlightHollow.exe
+-- seal counts
+25 files, 208951552 bytes, SHA256SUMS 24 lines, 24 OK
+25 files, 208951552 bytes, SHA256SUMS 24 lines, 24 OK
+-- diff -rq
+diff exit=0 lines=0
+-- ally zip
+94723c6957648328c423a303dbe457097114f07ba8f27e9036d8d9f283252676 *C:/Users/error/Desktop/StarlightHollow-ally-11.122.zip
+130793535 bytes
+208951552                     27 files
+No errors detected in compressed data of C:/Users/error/Desktop/StarlightHollow-ally-11.122.zip.
+-- Desktop 11.x entries
+StarlightHollow-11.122-2026-12-30
+StarlightHollow-ally-11.100.zip
+StarlightHollow-ally-11.101.zip
+StarlightHollow-ally-11.102.zip
+StarlightHollow-ally-11.103.zip
+StarlightHollow-ally-11.104.zip
+StarlightHollow-ally-11.105.zip
+StarlightHollow-ally-11.106.zip
+StarlightHollow-ally-11.107.zip
+StarlightHollow-ally-11.108.zip
+StarlightHollow-ally-11.109.zip
+StarlightHollow-ally-11.110.zip
+StarlightHollow-ally-11.111.zip
+StarlightHollow-ally-11.112.zip
+StarlightHollow-ally-11.113.zip
+StarlightHollow-ally-11.114.zip
+StarlightHollow-ally-11.115.zip
+StarlightHollow-ally-11.116.zip
+StarlightHollow-ally-11.117.zip
+StarlightHollow-ally-11.118.zip
+StarlightHollow-ally-11.119.zip
+StarlightHollow-ally-11.120.zip
+StarlightHollow-ally-11.122.zip
+StarlightHollow-ally-11.94.zip
+StarlightHollow-ally-11.95.zip
+StarlightHollow-ally-11.96.zip
+StarlightHollow-ally-11.97.zip
+StarlightHollow-ally-11.98.zip
+StarlightHollow-ally-11.99.zip
+-- old-builds 11.121
+/c/Users/error/freebuff/build/old-builds/StarlightHollow-11.121-2026-12-29
+/c/Users/error/freebuff/build/old-builds/StarlightHollow-11.121-2026-12-29-build-stamp
+/c/Users/error/freebuff/build/old-builds/StarlightHollow-ally-11.121.zip
+-- gate clone
+HEAD aba62ddd166ed5ac8d5dc684cf76ac828e715fff status-lines 0
+logs 127 PASS-lines 5341 FAIL-lines 0 ERROR-FAIL-lines 2 (guard_fixture intentional 2)
+suite run 2026-12-30 13:52:28 UTC
+commit=aba62ddd166ed5ac8d5dc684cf76ac828e715fff
+tree=clean
+entries=127
+pass-lines=5341
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+-- gate ok lines 127
+ok   roll_stand (0 failures)
+-- roll_stand gate log
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.55 lit_frame_ms=16.74 after_mean_ms=16.69 p95_ms=17.16 max_ms=17.64 over_22_2=0
+PASS: Frames around the ring lighting and gate sinking (seat): p95 17.16 ms (<= 22.2), max 17.64 ms
+PASS: Frames around the ring lighting and gate sinking (seat): 0 frame(s) over 22.2 ms
+QA qa_roll_stand: 111 check(s), 0 failure(s), 97 s
+-- sealed log copies identical
+roll_stand-gate.log identical
+suite-summary identical
+-- allowlist
+2262
+sorted
+2184:world/glide_gap.gd.remap
+2185:world/glide_gap.gdc
+2238:world/roll_stand.gd.remap
+2239:world/roll_stand.gdc
+-- diff a64b594..aba62dd godot
+ godot/VERSION                             | 2 +-
+ godot/project.godot                       | 2 +-
+ godot/tools/qa/windows/pack_allowlist.txt | 4 ++++
+ 3 files changed, 6 insertions(+), 2 deletions(-)
+-- diff aba62dd..HEAD godot
+-- version
+godot-alpha.11.122
+1
+      1 godot-alpha.11.122
+-- packed scripts
+      2 world/glide_gap.gdc
+      3 world/roll_stand.gdc
+-- boot logs
+headless PASS=37 FAIL=0 BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:\Users\er
+window PASS=38 FAIL=0 BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:\\Users\\error
+gl START294 summary tag=gl first_frame_ms=59883 enter_ms=60453 control_ms=67601 veil_ms=3357 frames=590 mean_dt_ms=103.72 w
+gl version lines: 0
+headless exit=0 sec=27 stderr_bytes=0 pack_sha256=55e6bc018ba369fdedfd4187f1aa350f4707c65fb4d2659739b304aa130849bb version=version=godot-alpha.11.122 
+window exit=0 sec=46 stderr_bytes=0 pack_sha256=55e6bc018ba369fdedfd4187f1aa350f4707c65fb4d2659739b304aa130849bb version=version=godot-alpha.11.122 ::
+gl-fallback exit=0 sec=75 stderr_bytes=0 pack_sha256=55e6bc018ba369fdedfd4187f1aa350f4707c65fb4d2659739b304aa130849bb version= :: START294 summary tag
+-- 690d trials
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=16.76 after_mean_ms=16.68 p95_ms=17.05 max_ms=17.31 over_22_2=0
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=16.47 after_mean_ms=16.69 p95_ms=17.06 max_ms=17.48 over_22_2=0
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.70 after_mean_ms=16.68 p95_ms=17.02 max_ms=17.15 over_22_2=0
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.63 after_mean_ms=16.69 p95_ms=17.12 max_ms=18.00 over_22_2=0
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=16.80 after_mean_ms=16.69 p95_ms=17.07 max_ms=17.57 over_22_2=0
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.61 after_mean_ms=16.68 p95_ms=17.25 max_ms=17.87 over_22_2=0
+-- gate4/5
+suite run 2026-12-30 11:18:47 UTC
+commit=19660b33f3d2ea2a073bc2306f1d10eef196d4e9
+tree=dirty
+entries=127
+pass-lines=5341
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+suite run 2026-12-30 12:40:28 UTC
+commit=a64b5940233a79d3304a0df605f95d81253dd4f3
+tree=dirty
+entries=127
+pass-lines=5341
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+-- 691 record vs shipped copy diff
+157,178c157
+< `reseal-691.sh` after this record was written (copies the final `BUILD-NOTES.md`, `CREDITS.md`
+< and this record into the stamp and Desktop folders, remakes and verifies `SHA256SUMS` in both,
+< rebuilds the ally zip):
+< 
+< - stamp `build/StarlightHollow-11.122-2026-12-30` and Desktop

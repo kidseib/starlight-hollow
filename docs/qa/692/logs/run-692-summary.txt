@@ -1,0 +1,9 @@
+saveclass exit=0 QA692_SAVECLASS checks=11 failures=0 FAIL=0
+warm exit=0 QA probe_692_warm: 14 check(s), 0 failure(s), 7 s FAIL=0
+save_delayed exit=0 on_disk_flag=yes tmp=0 revs: save-0.json="revision":2 save-1.json="revision":3 FAIL=0 :: QA692_SAVE case=delayed after_timer rev=3 flag=true valid=2 tmp=0 pending=false 
+save_zone exit=0 on_disk_flag=yes tmp=0 revs: save-0.json="revision":4 save-1.json="revision":5 FAIL=0 :: QA692_SAVE case=zone 2.5s_after_travel rev=4 flag=true valid=2 tmp=0 pending=false rev_changed_after_ms=91 pending=false
+save_zone_control exit=0 on_disk_flag=no tmp=0 revs: save-0.json="revision":4 save-1.json="revision":5 FAIL=0 :: QA692_SAVE case=zone_control 2.5s_after_travel rev=4 flag=false valid=2 tmp=0 pending=false 
+save_plain exit=0 on_disk_flag=yes tmp=0 revs: save-0.json="revision":2 save-1.json="revision":3 FAIL=0 :: QA692_SAVE case=plain 1.8s_after_plain rev=3 flag=true valid=2 tmp=0 pending=false rev_unchanged=true
+save_second exit=0 on_disk_flag=yes tmp=0 revs: save-0.json="revision":2 save-1.json="revision":3 FAIL=0 :: QA692_SAVE case=second after_timer rev=3 flag=true valid=2 tmp=0 pending=false 
+save_quit_early exit=0 on_disk_flag=no tmp=0 revs: save-0.json="revision":2 save-1.json="revision":1 FAIL=0 :: QA692_SAVE case=quit_early sending NOTIFICATION_WM_CLOSE_REQUEST 0.2 s after the seat
+save_quit_late exit=0 on_disk_flag=yes tmp=0 revs: save-0.json="revision":2 save-1.json="revision":3 FAIL=0 :: QA692_SAVE case=quit_late sending NOTIFICATION_WM_CLOSE_REQUEST 1.8 s after the seat

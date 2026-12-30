@@ -1,0 +1,75 @@
+-- delayed
+PASS: Grove roll stand found
+PASS: before the seat: stand not homed, no pending write
+QA692_SAVE case=delayed before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=delayed after_seat rev=2 flag=false valid=2 tmp=0 pending=true memory_flag=true lit_count=1
+PASS: seat: flag in memory, stand homed, lit_count 1
+PASS: seat: a delayed write is pending right after _seat()
+QA692_SAVE case=delayed at_030s rev=2 flag=false valid=2 tmp=0 pending=true 
+QA692_SAVE case=delayed after_timer rev=3 flag=true valid=2 tmp=0 pending=false 
+PASS: delayed: timer landed the flag on disk, no tmp
+QA probe_692_saves: 6 check(s), 0 failure(s), 8 s
+-- zone
+PASS: Grove roll stand found
+PASS: before the seat: stand not homed, no pending write
+QA692_SAVE case=zone before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=zone after_seat rev=2 flag=false valid=2 tmp=0 pending=true memory_flag=true lit_count=1
+PASS: seat: flag in memory, stand homed, lit_count 1
+PASS: seat: a delayed write is pending right after _seat()
+QA692_SAVE case=zone at_030s rev=2 flag=false valid=2 tmp=0 pending=true 
+QA692_SAVE case=zone after_travel rev=3 flag=true valid=2 tmp=0 pending=false travel_ms=188 zone=meadow
+PASS: zone: travel's own write put the flag on disk and cancelled the pending timer
+QA692_SAVE case=zone later_write_seen rev=4 flag=true valid=2 tmp=0 pending=false ms_after_travel=91
+QA692_SAVE case=zone 2.5s_after_travel rev=4 flag=true valid=2 tmp=0 pending=false rev_changed_after_ms=91 pending=false
+PASS: zone: flag on disk after the travel and 2.5 s later, no tmp (rev 4)
+QA probe_692_saves: 7 check(s), 0 failure(s), 8 s
+-- zone_control
+PASS: Grove roll stand found
+QA692_SAVE case=zone_control before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=zone_control after_travel rev=3 flag=false valid=2 tmp=0 pending=false travel_ms=198
+QA692_SAVE case=zone_control later_write_seen rev=4 flag=false valid=2 tmp=0 pending=false ms_after_travel=92
+QA692_SAVE case=zone_control 2.5s_after_travel rev=4 flag=false valid=2 tmp=0 pending=false 
+PASS: zone_control (no seat): no roll-grove flag anywhere, travel writes happen anyway (rev 4)
+QA probe_692_saves: 3 check(s), 0 failure(s), 8 s
+-- plain
+PASS: Grove roll stand found
+PASS: before the seat: stand not homed, no pending write
+QA692_SAVE case=plain before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=plain after_seat rev=2 flag=false valid=2 tmp=0 pending=true memory_flag=true lit_count=1
+PASS: seat: flag in memory, stand homed, lit_count 1
+PASS: seat: a delayed write is pending right after _seat()
+QA692_SAVE case=plain after_plain_write rev=3 flag=true valid=2 tmp=0 pending=false 
+PASS: plain: a later plain write() stored the flag and cancelled the timer
+QA692_SAVE case=plain 1.8s_after_plain rev=3 flag=true valid=2 tmp=0 pending=false rev_unchanged=true
+PASS: plain: cancelled timer did not write a second time (rev still 3)
+QA probe_692_saves: 7 check(s), 0 failure(s), 7 s
+-- second
+PASS: Grove roll stand found
+PASS: before the seat: stand not homed, no pending write
+QA692_SAVE case=second before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=second after_seat rev=2 flag=false valid=2 tmp=0 pending=true memory_flag=true lit_count=1
+PASS: seat: flag in memory, stand homed, lit_count 1
+PASS: seat: a delayed write is pending right after _seat()
+QA692_SAVE case=second after_two_more_seats rev=2 flag=false valid=2 tmp=0 pending=true 
+PASS: second: a second and third _seat() do nothing (lit_count 1)
+QA692_SAVE case=second after_timer rev=3 flag=true valid=2 tmp=0 pending=false 
+PASS: second: one delayed write landed the flag, no tmp
+QA probe_692_saves: 7 check(s), 0 failure(s), 7 s
+-- quit_early
+PASS: Grove roll stand found
+PASS: before the seat: stand not homed, no pending write
+QA692_SAVE case=quit_early before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=quit_early after_seat rev=2 flag=false valid=2 tmp=0 pending=true memory_flag=true lit_count=1
+PASS: seat: flag in memory, stand homed, lit_count 1
+PASS: seat: a delayed write is pending right after _seat()
+QA692_SAVE case=quit_early before_close rev=2 flag=false valid=2 tmp=0 pending=true 
+QA692_SAVE case=quit_early sending NOTIFICATION_WM_CLOSE_REQUEST 0.2 s after the seat
+-- quit_late
+PASS: Grove roll stand found
+PASS: before the seat: stand not homed, no pending write
+QA692_SAVE case=quit_late before rev=2 flag=false valid=2 tmp=0 pending=false 
+QA692_SAVE case=quit_late after_seat rev=2 flag=false valid=2 tmp=0 pending=true memory_flag=true lit_count=1
+PASS: seat: flag in memory, stand homed, lit_count 1
+PASS: seat: a delayed write is pending right after _seat()
+QA692_SAVE case=quit_late before_close rev=3 flag=true valid=2 tmp=0 pending=false 
+QA692_SAVE case=quit_late sending NOTIFICATION_WM_CLOSE_REQUEST 1.8 s after the seat
