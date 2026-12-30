@@ -15,8 +15,8 @@ Game code: `godot/world/roll_stand.gd` only.
   `BALL_R + CHILD_R + PUSH_EXTRA + HOLD_EXTRA` = 0.55 + 0.33 + 0.04 + 0.28 = 1.20 m; touch radius
   `hold + TOUCH_BAND` = 1.26 m). The child's capsule radius is 0.33 m, so her nearest surface is
   at 1.20 - 0.33 = 0.87 m from the ball centre. The brief said "about 1.15 m"; 1.20 m is 0.05 m
-  more. It lifts the lit capsule gap to 0.040 m while the hoop outer stays at the old 0.67-0.68
-  m width. (A 1.15 m hold alone cannot clear a 1.098 m lit hoop: 1.15 - 0.33 = 0.82 m. The
+  more. It lifts the lit capsule gap at rest and at the held ring to 0.040 m while the hoop
+  outer stays at the old 0.67-0.68 m width (it does not hold while W is held: see section 3). (A 1.15 m hold alone cannot clear a 1.098 m lit hoop: 1.15 - 0.33 = 0.82 m. The
   capsule gap at 1.15 m would need a lit hoop outer below about 0.79 m for margin.)
 - **Ring brought back to a modest radius and raised off the rails.** `RING_R` 0.90 -> 0.68,
   `RING_TUBE` 0.26 -> 0.18 (tube diameter; tube radius 0.090), `RING_Y` 0.18 -> 0.27.
@@ -82,7 +82,7 @@ trough ground y is 0.368 at both the head and the ring, dy = 0.000).
 | lit outer radius (x 1.22) | 0.8174 | 1.0980 | **0.8296** |
 | capsule inner surface at hold | 0.670 | 0.670 | **0.870** |
 | capsule gap, unlit (all 4 sides) | 0.000 (touching) | -0.230 (overlap) | **+0.190** |
-| capsule gap, lit (all 4 sides) | -0.147 | -0.428 (overlap) | **+0.040** |
+| capsule gap, lit (all 4 sides, at rest / held ring) | -0.147 | -0.428 (overlap) | **+0.040** |
 | tube lowest point, unlit | 0.030 | 0.050 | **0.180** |
 | tube lowest point, lit | 0.017 | 0.021 | **0.160** |
 | rail top | 0.140 | 0.140 | 0.140 |
@@ -92,24 +92,32 @@ trough ground y is 0.368 at both the head and the ring, dy = 0.000).
   `hold=1.200 capsule_inner=0.870 hoop_outer=0.830 gap=0.040`. The live placement after the
   real push and `stand._seat()` also puts the child at `flat=1.200` on all four sides with
   `capsule_gap=0.040` (`CLEAR695B live side=...`). The 695 overlap of 0.428 m lit is gone.
+  These gaps are at rest and at the held ring only. While W is held against the seated lit
+  stone they do not hold: 697 measured frame-end flat 1.110-1.139 m and capsule clearance
+  -0.020 to -0.050 m on the dense surface (the 698 baseline probe measured flat 1.087 m and
+  -0.073 m); see `docs/qa/698-stand-notice-2.md`.
 - **Rails:** the unlit outer 0.680 is inside the rails' inner faces (0.75), so the unlit hoop
   does not touch them. The lit outer 0.8296 reaches over the inner face, but the tube's lowest
-  point over the whole hoop is 0.160 m, 0.020 m above the 0.14 m rail top; the unlit low is
-  0.180 m, 0.040 m above. At the rail centre x = 0.83 the lit tube (major 0.720, tube 0.110)
-  does not reach (distance 0.110 > 0.110, so no tube there). Probe check: `rail_clear` 0.040
-  unlit, 0.020 lit, both pass. The 695 dip (0.075 m unlit / 0.035 m lit at the rail centre) is
-  gone.
+  point over the whole hoop is 0.160 m (at radius 0.720, inside the rails), 0.020 m above the
+  0.14 m rail top; the unlit low is 0.180 m, 0.040 m above. The lit outer 0.8296 does reach
+  over the rail footprint (x = 0.83 at its outer equator, y 0.27). The clearance holds because
+  the lowest tube point over the rail footprint (|lat| 0.75..0.91) is 0.1656 m, 0.0256 m
+  above the 0.14 m rail top (697 dense sample); the whole-hoop low of 0.160 m gives the
+  printed conservative 0.020 m clear. Probe check: `rail_clear` 0.040 unlit, 0.0256 lit, both
+  pass. The 695 dip (0.075 m unlit / 0.035 m lit at the rail centre) is gone.
 - **Seated stone clearance** (kept clear; the seated ball has r 0.55 at y 0.55; at ring y 0.27
   its radius is 0.473): unlit tube-circle distance 0.653 vs need 0.640, clear 0.013 m; hole
   0.500 vs stone 0.473, clear 0.027 m. Lit: distance 0.772 vs need 0.660, clear 0.113 m; hole
   0.610 vs 0.473, clear 0.137 m. Positive in both states. (The far end stop top at 0.20 is
-  still crossed by the lit hoop, as the 690a/690c ring already was; the 696 audit marked it
-  not new and not blocking, and must-fix 2 named the rail tops 0.14.)
+  still crossed by the unlit hoop too: unlit low 0.180 m crosses it by 0.020 m, lit low
+  0.160 m crosses it by 0.040 m. The 696 audit marked it not new and not blocking, and
+  must-fix 2 named the rail tops 0.14. Fixed in 698.)
 - **Push feel (real W, touch, pad, reduced motion; smoke `roll_win`):** walk-in touch at 0.05 s,
   first move at 0.07 s; steady speed 2.61 m/s (cap 2.6, same as the 693/695 logs); seat at
   2.15 s, first lit distance 0.000 m, gate open 899 ms, drop 1.800 m; push/first-touch sound
   count once; touch push s=3.94, pad partial s=1.040 speed 0.95, reduced-motion travel
-  3.722/3.765 m (same as before). Child gap on push 1.13-1.22 m (hold 1.20), side contact held
+  3.722/3.765 m (693 and 695 logged 3.722/3.722; the 0.043 m calm difference in this run is run
+  variation, 0.00 m in 697's rerun). Child gap on push 1.13-1.22 m (hold 1.20), side contact held
   at 1.20 m, push-back held 1.09-1.16 m, wrong side held at 1.09 m. All `qa_roll_stand` checks
   pass (116/0 windowed, 108/0 headless). No bar moved.
 
@@ -167,8 +175,10 @@ frames=194 vsync_off=1 before_mean_ms=16.56 lit_frame_ms=16.81 after_mean_ms=16.
 ```
 
 Bar unchanged: p95 <= 22.2 ms and 0 frames over 22.2 ms. This run's window is 194 rendered
-frames (693 and 695 logged 195; the probe stops after the gate has fully sunk plus 10 frames,
-so a run can be one frame shorter; the values are the same measurement). Baselines: 693 gate
+frames. The count depends on the frame rate: the probe stops after the gate has fully sunk
+plus 10 rendered frames, so a faster run logs more frames. 697's rerun on a faster host state
+logged 350 frames at an 8.92 ms baseline; 695b, 693 and 695 at about 16.5 ms baseline logged
+194-195 frames. 194 vs 195 is one frame of run length, not a lost frame. Baselines: 693 gate
 lit 17.11 / p95 17.11 / max 17.37 / over 0; 695 lit 17.19 / p95 17.10 / max 17.59 / over 0.
 695b: lit 16.81, p95 17.09, max 17.74, over 0. No effect needed to be cut.
 
@@ -251,8 +261,9 @@ No reseal; the 695 record is docs only.
   changed here.
 - Dummy audio, no physical hardware input; the touch/pad probes drive injected events. The
   lit hold side stills use a temporary review camera, not the gameplay chase camera.
-- The far end stop (top 0.20 m) is still crossed by the lit hoop, as in 690a/690c; 696 marked
-  it not new and not blocking, and the brief's must-fix 2 named the rail tops (0.14 m).
+- The far end stop (top 0.20 m) is still crossed by the unlit hoop (0.020 m) and the lit hoop
+  (0.040 m), as in 690a/690c; 696 marked it not new and not blocking, and the brief's must-fix
+  2 named the rail tops (0.14 m). Fixed in 698.
 - The station point (18, 12) was not measured; the probe still stops 2.5 m earlier as in 690a.
 
 ## Commits

@@ -77,15 +77,22 @@ const GOLD_GLOW := 1.6
 ## 1920 frame, eye level 38 x 5 px). 695b: 695's wider hoop (outer 0.90, lit
 ## 1.098) passed through the child capsule (nearest surface 0.67 m at the old
 ## 1.00 m hold ring) and the tube dipped 0.075 m into the rail tops (0.14 m).
-## 695b keeps the same pale champagne torus (1 draw, 384 tris, same material),
-## with outer radius 0.68, tube 0.18 and centre y 0.27: the lowest tube point
-## is 0.18 m unlit and 0.160 m lit, above the 0.14 m rail top; the inner hole
-## 0.50 m clears the seated stone (r 0.55, radius 0.473 m at y 0.27); the lit
-## outer 0.83 m stays 0.04 m clear of the capsule at the new 1.20 m hold ring.
-## The lit scale 1.22 is unchanged.
-const RING_R := 0.68
-const RING_TUBE := 0.18
-const RING_Y := 0.27
+## 695b shrank the hoop to outer 0.68 / tube 0.18 at centre y 0.27 so it cleared
+## the capsule at the 1.20 m hold ring, but that cancelled 695's enlargement
+## (33 x 7 px at 21.8 m) and the held-W frame-end drift still overlapped the
+## lit hoop (697 audit: -0.020 to -0.050 m).
+## 698: the hoop is raised above the child capsule and made wide again. The
+## real Explorer capsule is 1.500 m high at node y 0.730, so its top is 1.48 m
+## above her feet. With centre y 1.74 and the lit tube radius 0.14 * 1.22 =
+## 0.1708, the lowest lit tube point is 1.569 m above the ring origin, clear of
+## her capsule on all four sides at rest and while W is held (no child can
+## stand in the hoop; the stone rolls under it). Outer 0.92 / tube 0.28 gives
+## the old wide hoop (unlit outer 0.92, lit 1.122) and clears the 0.14 m rails
+## and the 0.20 m far end stop by more than 1.3 m. The hole clears the seated
+## stone. Same torus mesh, 1 draw, 384 tris, same gold material, lit scale 1.22.
+const RING_R := 0.92
+const RING_TUBE := 0.28
+const RING_Y := 1.74
 ## 695: one short soft pale-champagne glow at the ring so the stand reads from
 ## the path (no shadow, no mesh, no extra draw). Quiet: small energy and short
 ## range, and it is the same absolute light at every hour.
@@ -367,8 +374,10 @@ func _build() -> void:
 	# 690c: raised rim so its face catches the light from afar at both hours;
 	# lit is still emission on + 1.22x. 695: wider rim (0.90) and thicker,
 	# raised tube (0.26, centre y 0.18) so the hoop reads at 21 m on the path.
-	# 695b: 0.68 outer, 0.18 tube, centre y 0.27: the lit hoop clears the child
-	# capsule at the 1.20 m hold ring and the tube clears the 0.14 m rail tops.
+	# 695b: 0.68 outer, 0.18 tube, centre y 0.27 (clear of the capsule, but small).
+	# 698: wide rim again (0.92 outer, 0.28 tube) lifted to centre y 1.74, above
+	# the 1.48 m capsule top, so it clears the child at rest and while W is held
+	# and clears the rails and far end stop.
 	ring_mesh = Scenery.ring(ring_node, RING_R, RING_TUBE, Vector3(0.0, RING_Y, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# 695: the short soft glow (light and colour only, never a marker or UI).

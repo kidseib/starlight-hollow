@@ -1675,11 +1675,16 @@ record. Code commit `f6cef80`.
   sampler/windows relative to hold (+0.02 / +0.05), lower 0.82 unchanged. No bar moved, no
   check dropped.
 - Geometry (clear probe, 26 checks 0 failures windowed + headless): unlit outer 0.68, lit 0.830;
-  hold 1.20, capsule inner 0.870; capsule gap **0.190 unlit / 0.040 lit** on all four sides
-  (live placement flat 1.200, gap 0.040 on all four); 695 was overlap 0.230 / 0.428. Tube low
-  **0.180 unlit / 0.160 lit** vs rail top 0.14 (clear 0.040 / 0.020; 695 overlapped 0.075 /
-  0.035 at the rail centre). Seated stone clear 0.013 unlit / 0.113 lit (hole 0.027 / 0.137).
-  Rings: real W push seats (steady 2.61 m/s, seat 2.15 s, gate 899 ms, drop 1.800).
+  hold 1.20, capsule inner 0.870; capsule gap **0.190 unlit / 0.040 lit** on all four sides at
+  rest and at the held ring (live placement flat 1.200, gap 0.040 on all four; not while W is
+  held: 697 measured frame-end flat 1.110-1.139 and clearance -0.020 to -0.050, 698 baseline
+  -0.073 at flat 1.087); 695 was overlap 0.230 / 0.428. Tube low over the whole hoop **0.180
+  unlit / 0.160 lit** vs rail top 0.14; over the rail footprint the lit low is 0.1656 (clear
+  0.0256), so the lit outer does reach x = 0.83 at its equator. 695 overlapped the rails 0.075 /
+  0.035 at the rail centre. Seated stone clear 0.013 unlit / 0.113 lit (hole 0.027 / 0.137).
+  Far end stop crossed by the unlit hoop (0.020) and lit hoop (0.040). Rings: real W push seats
+  (steady 2.61 m/s, seat 2.15 s, gate 899 ms, drop 1.800). Reduced motion travel 3.722/3.765
+  (693/695/697 logged 3.722/3.722; 0.043 m run variation).
 - Re-proved views (notice probe, windowed 1920x1044 at 150% DPI): at 21.8 m (elbow_look chase)
   ring **33.0 x 7.4 px** (before 695 32.9 x 6.1; 695 43.5 x 10.4; 1280x720 logical 22.0 x 4.9),
   visible ring px 396 (403 / 673); elbow_eye 38.0 x 6.5 (38.0 x 5.0 / 50.2 x 9.4); trail_spot
@@ -1692,8 +1697,10 @@ record. Code commit `f6cef80`.
   `GLOW_ENERGY` is the one knob.
 - Lit frame line (`roll_win`, `COST688 frames_seat`): `frames=194 vsync_off=1
   before_mean_ms=16.56 lit_frame_ms=16.81 after_mean_ms=16.68 p95_ms=17.09 max_ms=17.74
-  over_22_2=0` (693/695 logged 195 frames; bar unchanged p95 <= 22.2, 0 over). View pairs
-  4.75 / 514.0 (inside +<=10.5 / +<=2000; again pair-sampling variation, stand mesh 8 / 1308).
+  over_22_2=0` (the count depends on frame rate: probe stops after gate sunk + 10 rendered
+  frames; 697 rerun at 8.92 ms baseline logged 350, 693/695 logged 195; bar unchanged p95 <=
+  22.2, 0 over). View pairs 4.75 / 514.0 (inside +<=10.5 / +<=2000; again pair-sampling
+  variation, stand mesh 8 / 1308).
 - Smoke on the 695b tree (`docs/qa/695b/scripts/smoke-695b.sh`, logs `docs/qa/695b/logs/`):
   `qa_roll_stand` windowed 116/0, headless 108/0; `qa_third_person` headless 54/0, windowed
   56/0; boot `--qa-build-170` headless 37/0, windowed 38/0 (BUILD170_EXPORT ok=true); `hit_miss`
@@ -1704,5 +1711,49 @@ record. Code commit `f6cef80`.
 - 695 record slips fixed: stone radius 0.51 at y 0.34, elbow ring bbox 858..901 x 514..525,
   695 `COST688 view pairs` line quoted (4.83 / 674.2) with the pair-sampling explanation.
 - Not proven: no human/child, one host/DPI/renderer, no export/DX12/full gate, dummy audio,
-  injected input, lit 21.8 m not photographed, station point (18, 12) not measured, far end
-  stop (top 0.20) still crossed as before.
+  injected input, lit 21.8 m not photographed (fixed and photographed in 698), station point
+  (18, 12) not measured, far end stop (top 0.20) crossed by the unlit hoop (0.020) and lit hoop
+  (0.040) (fixed in 698).
+
+### 698 wide raised hoop above the child: clear and visible from the path (2026-12-30)
+- Change (`godot/world/roll_stand.gd` only): `RING_R` 0.68 -> 0.92, `RING_TUBE` 0.18 ->
+  0.28, `RING_Y` 0.27 -> 1.74; hold ring 1.20 / touch 1.26 unchanged; `_press_back` /
+  `_hold_radial` not edited (raising fixed the W-held transient). One torus, one draw,
+  `gold_mat`; stand cost 8 draws / 1,308 tris / 3 materials / 1 light. `GLOW_ENERGY` 0.30.
+- Real Explorer capsule: radius 0.330, height 1.500, node y 0.730, top 1.480 above feet
+  (world 1.771-1.844 at the ring site). Lit tube local y 1.569..1.911 (low world 1.9372).
+- Probe 42/0 windowed (`docs/qa/698/logs/probe-after-windowed.log`; baseline 695b log is
+  `probe-before-windowed.log`, 20 expected failures): unlit outer 0.920 inner 0.640 low 1.600
+  high 1.880; lit outer 1.122 inner 0.781 low 1.569 high 1.911. Lit gaps at rest 0.1537
+  back / 0.1986 front / 0.2110 left / 0.1433 right (flat 1.200 all). W held 90 frames:
+  clear_min 0.1204 / 0.1636 / 0.1752 / 0.1121, 0 frames below 0.02 (695b 78 frames,
+  -0.073). Unlit rest gaps 0.2670 / 0.3062 / 0.2755 / 0.2577 (left flat 1.1204, closed gate).
+  Stop clear +1.4001 unlit / +1.3743 lit (was -0.020 / -0.040, stop unchanged 0.20); rail
+  clear 1.4601 / 1.4293; stone clear 0.733 / 0.803.
+- Path views (dense bbox; visible px; sizes same all hours): 21.8 m from child eye unlit
+  63.0 x 10.2, 733 (before 46.5 x 8.4, 596); lit 76.9 x 12.6, 1085 (before 56.7 x 10.1,
+  862; 695 43.5 x 10.4, 673). 17.1 m unlit 80.3 x 14.6, 1316 (before 59.3 x 10.4, 857); lit
+  98.0 x 18.1, 1882 (before 72.4 x 12.6, 1301). Legacy elbow_look chase (child 21.8 m) unlit
+  47.6 x 8.9, 460 (before 35.0 x 7.4, 369); lit 58.1 x 10.9, 660 (before 42.7 x 9.0, 604).
+  trail_spot chase lit 102.4 x 26.3, 2367 (camera 16.8 m to ring now, was 17.1).
+- Night: unlit approach peak 207.7 -> 114.6 at elbow_look (21.8 m eye 114.1; 17.1 m 123.5)
+  with GLOW_ENERGY unchanged 0.30 (raised ring is farther from the glow at y 0.45). Lit
+  emissive core peak 249.6 (695b 250.7), pale gold not white in the night still; 21.8 m lit
+  mean RGB noon (184,174,132), night (147,147,118), night mean +58.3 over bg.
+- Arrival: still 0 visible ring px, all hours both states (bbox 46.3 x 6.1 unlit, 57.4 x 8.0
+  lit), hidden by instance 7 of `ScatterTrees_CommonTree_1` at (8.80, 26.00), scale 1.55.
+  No stand-only fix; hiding only that instance or shifting it +/-2..6 m sideways gives 325
+  px. Smallest scenery option: move that one frame tree 2 m sideways or drop it; scenery
+  not changed in 698.
+- Smoke (`docs/qa/698/logs/smoke-summary.txt`): `qa_roll_stand` win 116/0, hl 108/0;
+  `qa_third_person` hl 54/0, win 56/0; boot `--qa-build-170` hl 37/0, win 38/0 (ok=true);
+  `hit_miss` 36/0; `qa_feel` 13/0. `COST688 frames_seat frames=307 vsync_off=1
+  before_mean_ms=8.95 lit_frame_ms=16.24 after_mean_ms=16.66 p95_ms=16.91 max_ms=18.59
+  over_22_2=0` (bar p95 <= 22.2, 0 over); view pairs add_draws=4.58 add_prims=512.5.
+- Stills `docs/qa/698/stills/` (27 PNG): arrival / path21_8_eye / path17_1_eye at noon,
+  dusk, night, both states; lit hold-chase / hold-side / elbow_look. Record
+  `docs/qa/698-stand-notice-2.md`; 695b wording slips fixed in the 695b record and above.
+- Not proven: no human/child (unlit hoop dimmer at dusk/night though wider; lit hoop at eye
+  level reads as a wide oval, not an open ring); arrival needs the one-tree scenery move;
+  lit core 249.6 above 190 judged not white from one still; one host/DPI/renderer, no
+  export/full gate, dummy audio, injected input.
