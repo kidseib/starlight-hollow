@@ -1003,18 +1003,25 @@ func _stills_homed() -> void:
 	_aim_shot_at(stand.ring_at + Vector3(0.0, 0.25, 0.0))
 	await _frames(20)
 	await _snap("690a-%s-05-ring-lit" % hour)
-	# 06: the open nook through its doorway, first person from 1.7 m in front of
-	# it (the chase camera sits above the doorway and the roof hides the inside).
+	# 06 (690a): the open nook from the doorway with the normal chase camera
+	# behind the child, aimed at the pedestal: pedestal, gold seed and floor
+	# ring in view (the back-half awning leaves the front open to the camera).
 	var nk: Vector3 = stand.nook_centre()
 	var nr: Vector3 = stand.nook_to_ring()
-	var at := nk + nr * 1.7
+	var at := nk + nr * 1.15
 	await _place_at(at.x, at.z, 0.0)
+	_aim_shot_at(Vector3(nk.x, nk.y + 0.30, nk.z))
+	await _frames(24)
+	await _snap("690a-%s-06-chase-doorway" % hour)
+	# 07: the same open nook first person from 1.7 m in front of it.
+	var at1 := nk + nr * 1.7
+	await _place_at(at1.x, at1.z, 0.0)
 	explorer.toggle_view()
 	_aim_shot_at(Vector3(nk.x, nk.y + 0.45, nk.z))
 	await _frames(20)
 	_aim_shot_at(Vector3(nk.x, nk.y + 0.45, nk.z))
 	await _frames(4)
-	await _snap("690a-%s-06-nook-open" % hour)
+	await _snap("690a-%s-07-nook-open" % hour)
 	explorer.toggle_view()
 	await _frames(6)
 

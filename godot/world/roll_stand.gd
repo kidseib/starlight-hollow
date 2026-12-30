@@ -64,7 +64,7 @@ const GATE_H := 1.75
 const GATE_SINK := GATE_H + 0.05
 
 const GOLD_COLOR := Color("#ffd489")
-const GOLD_OFF := Color("#a9894f")
+const GOLD_OFF := Color("#d6ae58")
 const GOLD_GLOW := 1.6
 
 ## Two shared surfaces for every push-roll stand: Grove stone and moss. The gold
@@ -229,7 +229,11 @@ func _build() -> void:
 	for side in [-1.0, 1.0]:
 		stone_boxes.append([Vector3(WALL_T, NOOK_H, 2.0 + WALL_T), nook.position + (nb * Vector3(side * span, NOOK_H * 0.5, 0.0)), _yaw_nook])
 		stone_boxes.append([Vector3(0.26, 1.95, 0.34), nook.position + (nb * Vector3(side * (OPEN_HALF + 0.13), 0.975, -NOOK_HALF - 0.06)), _yaw_nook])
-	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0 + 0.3, 0.22, 2.0 + WALL_T * 2.0 + 0.3), nook.position + (nb * Vector3(0.0, NOOK_H + 0.11, 0.0))])
+	# 690a: the roof covers the back half only (an awning), so the chase camera
+	# behind the child looks down into the open nook at the pedestal and floor
+	# ring; a slim lintel across the doorway keeps the doorway frame.
+	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0 + 0.3, 0.22, 1.05), nook.position + (nb * Vector3(0.0, NOOK_H + 0.11, 0.55)), _yaw_nook])
+	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0, 0.16, 0.22), nook.position + (nb * Vector3(0.0, NOOK_H + 0.06, -NOOK_HALF - 0.06)), _yaw_nook])
 	# A pedestal in the nook's middle, so the opened nook is never an empty box.
 	stone_boxes.append([Vector3(0.42, 0.52, 0.42), nook.position + Vector3(0.0, 0.26, 0.0)])
 	moss_boxes.append([Vector3(2.0, 0.04, 2.0), nook.position + Vector3(0.0, 0.02, 0.0)])
@@ -309,7 +313,9 @@ func _build() -> void:
 	ring_node.name = "Ring"
 	ring_node.position = Vector3(ring_at.x - from_at.x, ring_at.y - from_at.y, ring_at.z - from_at.z)
 	add_child(ring_node)
-	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.07, 0.075, Vector3(0.0, 0.05, 0.0), gold_mat)
+	# 690a: a wider, thicker gold ring (radius 0.67, tube 0.10, raised to y 0.06)
+	# so the unlit ring reads as gold from the trail-side arrival spot ~9 m away.
+	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.12, 0.10, Vector3(0.0, 0.06, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
