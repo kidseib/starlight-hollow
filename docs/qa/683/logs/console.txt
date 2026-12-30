@@ -1,0 +1,7 @@
+boot-headless exit=0 sec=29 stderr=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=
+boot-window exit=0 sec=42 stderr=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/683-run/boot-win
+first_five exit=1 sec=60 stderr=0 report=1 :: ROUTE_REPORT: {"adapter":"AMD Radeon Graphics","beat_frames_over_budget":4,"beat_gate_pass":false,"beat_max_ms":139.845666666665,"beat_p95_ms":16.835,"beat_repe
+ROUTE_REPORT: report written to C:\Users\error\freebuff\build\683-run\first_five\data/first_five.json
+headless third-headless exit=0 sec=35 stderr=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+gui third-window exit=0 sec=50 stderr=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s
+headless island_hours exit=0 sec=33 stderr=1171 :: 

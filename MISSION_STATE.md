@@ -1529,3 +1529,22 @@ Carries 677 (Hollow arch plate), 678 (Grove/Peaks/Words seven hours), 680
 touch on real hardware, real audio, motion of 680 seen live, payoff frame
 budget. (`qa_first_five` route flake cause: found in 682, stop tolerance vs
 1.35 m deposit; 683 changes the reach after this build, audit 684.)
+
+## 2026-12-30 — 683 Meadow lesson reach (after the 11.121 build, not inside it)
+
+Cause of the 682/680 `qa_first_five` flake: the carry-lesson deposit reach was 1.35 m from the
+child's body centre, only 0.26 m beyond touching the 0.76 m hollow rim with a 0.33 m body (less
+than one 0.45 m step). Reproduced at `4e16ba1` (HEAD + `ROUTE_HOLLOW` print): 6 runs, 4 pass /
+2 fail; both failing runs stopped at 1.386 m from the hollow with the right stone in hand 0.54 m
+from the hollow's centre (over the rim), six checks failing. Fix (game side, commit `ea3b7db`):
+reach = rim + child body + one step → `DEPOSIT_REACH` 1.35 → 1.54 m, `PICKUP_REACH` 0.95 → 1.12 m
+in `LessonStation._tick_carry`, one rule for all 27 carry lessons; nearest loose stone 2.80 m >
+1.12 + 1.54 = 2.66 m (no one-step pickup+delivery). `physical_lessons_smoke` 24/0 (threshold now
+the sum of the two constants). Probe path unchanged. Fixed tree (`7edb804`): 6/6 runs 0 route
+failures, run 3 at the same 1.386 m stand solved; stills at dawn and green-noon at 1.386 m
+(`docs/qa/683/stills-before|after/`): before carrying solved=false, after "You did it! First sign
+solved"; smoke boot 37/0, window boot 38/0, `qa_first_five` FAIL=0, third person 54/0 and 56/0,
+island_hours 290/0. Step (13) and echo (2) pad lessons use a different rule (0.78 m), unchanged.
+Record `docs/qa/683-lesson-reach.md`. Not proven: no human walked it, one screen, probe stands
+only, other 26 carry stands by shared code not by a run each. 11.121 build untouched; Max's
+682/684 audit files not touched.
