@@ -1,6 +1,6 @@
 #!/bin/bash
 # 681: re-seal after the record is written: copy the final BUILD-NOTES.md, CREDITS.md
-# and the record docs/qa/675-build-11.120.md into the stamp folder and the Desktop
+# and the record docs/qa/681-build-11.121.md into the stamp folder and the Desktop
 # copy, remake SHA256SUMS in both from the files actually there, verify, diff, seal
 # check, and rebuild the ally zip from the corrected Desktop folder.
 set -u
@@ -16,7 +16,7 @@ EV="$MAIN/docs/qa/681/logs"
 for D in "$STAMP" "$DESK/$NAME"; do
   cp "$MAIN/docs/qa/681/BUILD-NOTES.md" "$D/BUILD-NOTES.md"
   cp "$MAIN/docs/qa/681/CREDITS.md" "$D/CREDITS.md"
-  cp "$MAIN/docs/qa/675-build-11.120.md" "$D/logs/build-11.120-record.md"
+  cp "$MAIN/docs/qa/681-build-11.121.md" "$D/logs/build-11.121-record.md"
   ( cd "$D" || exit 1
     rm -f SHA256SUMS
     find . -type f ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort | while read -r rel; do

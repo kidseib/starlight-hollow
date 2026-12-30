@@ -1504,3 +1504,23 @@ foot" + 5 dependents: 680 logs 4/4 on the 680 tree and 1/2 runtime-reverted
 AMBIENT680 line in its log — flaky pre-existing Meadow route (route stop
 tolerance vs 1.35 m deposit radius), 680 cannot cause it, open. Record
 `docs/qa/680-ambient-life.md`, code commit `8adfbca`.
+
+## 2026-12-29 — 681 build godot-alpha.11.121
+
+`godot-alpha.11.121` built, sealed and on the Desktop: bump `3c1b6e3`, gate
+head `0b42c8b` (fresh clone `build/starlight-build-11.121`, clean tree): gate
+125 entries / 5158 pass / 0 fail / exit 0 / SUITE PASSED;
+`qa_first_five` repeats with the 680 flags: build commit 3/3 route pass,
+`b8a5ca3` 2/3 (same 6 Meadow lesson checks flake, not from 680), beat gate red
+on both. Export PACK OK 2258/2258 (allowlist +2 rows for
+`world/ambient_life.gd`), EXE 208,664,392 bytes sha256 `88a4a493...9ebf`.
+Packed EXE: headless boot 37/0, windowed 38/0, GL boot exit 0, island_hours
+290/0, Words forced stall pair 37/1 each (non-gate payoff frame only), arrival
+13/0, jetty 18/0, ending 69/0, 680 probe 60/0 with 8 stills. Seal: 39 files
+each side, 38 OK, diff 0 lines, seal_check exit 0; Desktop 11.120 moved to
+`build/old-builds/`; ally zip 42 entries, 138,410,269 bytes, sha256
+`853af25e...64cb`, unzip -t OK. Record `docs/qa/681-build-11.121.md`.
+Carries 677 (Hollow arch plate), 678 (Grove/Peaks/Words seven hours), 680
+(Grove/Falls hares and paper birds). Not proven: human play, handheld, pad or
+touch on real hardware, real audio, motion of 680 seen live, payoff frame
+budget, `qa_first_five` flake cause.

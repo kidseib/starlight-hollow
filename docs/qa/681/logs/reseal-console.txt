@@ -1,0 +1,9 @@
+stamp sha exit=0 38 OK
+desktop sha exit=0 38 OK
+diff exit=0 lines=0
+seal_check exit=0
+ZIP C:\Users\error\Desktop\StarlightHollow-ally-11.121.zip entries=42 bytes=138410269
+sha256=853af25ec9084ef7b15a2c38b87ce286c0d35d798ea6729916f02267b6c864cb
+files stamp=39 desktop=39 sums=38
+exe 88a4a493c5601f937c7ed96f8d72711fe70db1c899cea2f2821981395f8d9ebf 208664392 bytes
+desktop: StarlightHollow-11.121-2026-12-29 StarlightHollow-ally-11.100.zip StarlightHollow-ally-11.101.zip StarlightHollow-ally-11.102.zip StarlightHollow-ally-11.103.zip StarlightHollow-ally-11.104.zip StarlightHollow-ally-11.105.zip StarlightHollow-ally-11.106.zip StarlightHollow-ally-11.107.zip StarlightHollow-ally-11.108.zip StarlightHollow-ally-11.109.zip StarlightHollow-ally-11.110.zip StarlightHollow-ally-11.111.zip StarlightHollow-ally-11.112.zip StarlightHollow-ally-11.113.zip StarlightHollow-ally-11.114.zip StarlightHollow-ally-11.115.zip StarlightHollow-ally-11.116.zip StarlightHollow-ally-11.117.zip StarlightHollow-ally-11.118.zip StarlightHollow-ally-11.119.zip StarlightHollow-ally-11.120.zip StarlightHollow-ally-11.121.zip StarlightHollow-ally-11.94.zip StarlightHollow-ally-11.95.zip StarlightHollow-ally-11.96.zip StarlightHollow-ally-11.97.zip StarlightHollow-ally-11.98.zip StarlightHollow-ally-11.99.zip 

@@ -1,0 +1,354 @@
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe pack=/c/Users/error/freebuff/build/StarlightHollow-11.121-2026-12-29/StarlightHollow.exe pack_sha256=88a4a493c5601f937c7ed96f8d72711fe70db1c899cea2f2821981395f8d9ebf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=C:\Users\error\freebuff\build\StarlightHollow-11.121-2026-12-29\StarlightHollow.exe pack_sha256=88a4a493c5601f937c7ed96f8d72711fe70db1c899cea2f2821981395f8d9ebf version=godot-alpha.11.121 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@335 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@842 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@78 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@78 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@78 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=4
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=344
+CACHE221 miss zone=meadow mem_mb=177.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1200x690 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=39
+PERF warm unhidden=47 of 1412 radius=8
+PERF warm unhide=8
+PERF warm turn_pose yaw=-0.61 ms=20.9 draws=141 prims=559316 variants=2 meshes_facing=9 keys=[[7, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=15.3 draws=148 prims=566773 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=41
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=395
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=152 ms=12.3
+PERF warm sprites=0
+PERF warm sprites=18
+PERF warm hud=139
+PERF warm previews=79
+PERF warmup total=728
+PERF control total=4521 veil=728 started=9294
+PASS: control arrives before the zone run
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=294.3
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=6
+GROUP265 build=curios zone=grove ms=37
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=325
+StaticGeometryBatch: @Node3D@3462 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3559 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3564 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3569 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3574 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3649 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3650 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3660 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3725 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3728 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3740 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3766 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3767 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3812 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=330.0
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: grove is the loaded island for its run
+PASS: grove places 6 hares (got 6)
+PASS: grove places 4 birds (got 4)
+PASS: grove hare MultiMesh draws all 6 instances
+PASS: grove flock MultiMesh draws all 4 instances
+PASS: grove AmbientLife holds two MultiMesh nodes (got 2)
+QA680_HOME zone=grove kind=hare i=0 at=(-3.60, -0.10, 25.60) along=6.40 side=3.60
+QA680_HOME zone=grove kind=hare i=1 at=(-3.60, -0.10, 24.40) along=7.60 side=3.60
+QA680_HOME zone=grove kind=hare i=2 at=(-3.60, -0.10, 23.20) along=8.80 side=3.60
+QA680_HOME zone=grove kind=hare i=3 at=(-4.05, -0.10, 22.30) along=9.70 side=4.05
+QA680_HOME zone=grove kind=hare i=4 at=(-4.40, -0.10, 26.20) along=5.80 side=4.40
+QA680_HOME zone=grove kind=hare i=5 at=(-4.40, -0.11, 25.00) along=7.00 side=4.40
+QA680_HOME zone=grove kind=bird i=0 at=(-2.80, 0.04, 24.40) along=7.60 side=2.80
+QA680_HOME zone=grove kind=bird i=1 at=(-2.50, 0.04, 22.90) along=9.10 side=2.50
+QA680_HOME zone=grove kind=bird i=2 at=(-2.45, 0.04, 23.70) along=8.30 side=2.45
+QA680_HOME zone=grove kind=bird i=3 at=(-2.45, 0.04, 25.10) along=6.90 side=2.45
+PASS: grove keeps all life at least 2.1 m off the walk line (got 0 on it)
+PASS: grove keeps all life outside every scenery bubble (got 0 in)
+PASS: grove keeps all life outside every solid prop (got 0 in)
+QA680_LIFE zone=grove node=1 hares=6 birds=4 draw_nodes=2 hare_radius=3.20 hare_rearm=4.30 flock_radius=4.20 path_margin=2.10
+PASS: grove arrival spot stays calm (nearest hare 7.28 m, flock centre 8.37 m, reacting=false)
+PASS: grove arrival spot: nothing displaced (hare 0.000 m, bird 0.000 m)
+QA680_FAR zone=grove view=arrival nearest_hare=7.28 hare_radius=3.20 flock_dist=8.37 flock_radius=4.20 reacting=false
+SPEECH388 park clip=story-grove-arrive playing=opening-lantern-grove
+PASS: grove walk spot sits outside both radii (hare 4.56 > 3.2, flock 5.06 > 4.2)
+PASS: grove walk spot stays calm (reacting=false hare 0.000 bird 0.000)
+QA680_FAR zone=grove view=walk nearest_hare=4.56 hare_radius=3.20 flock_dist=5.06 flock_radius=4.20 reacting=false
+GROVE_ANSWER reached at=(-1.0, 0.0, 25.0)
+PASS: grove near spot sits inside both radii (hare 2.81 < 3.2, flock 2.23 < 4.2)
+PASS: grove reaction fires inside the radius (hare=true flock=true)
+PASS: grove hares are mid-hop after 0.30 s (moved 0.49 m, lifted 0.13 m)
+PASS: grove flock is airborne after 0.30 s (lifted 1.94 m)
+QA680_REACT zone=grove near_hare=2.81 near_flock=2.23 hare_react=true flock_react=true hop_move=0.49 hop_lift=0.13 bird_lift=1.94
+PASS: grove burst ends after 2.0 s
+PASS: grove hares hopped 1.25 m away (min 1.25, max leave 1.25 m, over 0)
+PASS: grove every hare lands farther from the child than it started (6/6)
+PASS: grove flock settles back on its perch (worst 0.000 m)
+QA680_SETTLE zone=grove waited=2.0 hare_moved_max=1.25 hare_moved_min=1.25 over_leave=0 away=6 bird_back=0.000
+PASS: grove stays calm while the child stands inside the radius (moved 0.0000 m after 1.2 s)
+PASS: grove is calm at the arrival spot again
+PASS: grove fires again after the child left and returned
+PASS: grove reduced motion holds hares and flock still inside the radius (moved 0.0000 m)
+QA680_STILL zone=grove view=far-arrival child=(0.00, -0.08, 32.00) life=1 reacting=false hare_move=1.25 hare_lift=0.01 bird_lift=0.00
+PASS: Saved grove-far-arrival.png
+ROUTE_RUN reset
+QA680_STILL zone=grove view=far-walk child=(0.00, -0.08, 28.40) life=1 reacting=false hare_move=1.25 hare_lift=0.01 bird_lift=0.00
+PASS: Saved grove-far-walk.png
+QA680_STILL zone=grove view=near-arrival child=(-0.80, -0.08, 25.40) life=1 reacting=true hare_move=1.25 hare_lift=0.01 bird_lift=1.65
+PASS: Saved grove-near-arrival.png
+QA680_STILL zone=grove view=near-walk child=(-0.80, -0.08, 25.40) life=1 reacting=true hare_move=1.25 hare_lift=0.01 bird_lift=1.79
+PASS: Saved grove-near-walk.png
+QA680_TICK zone=grove calls=360 far_mean_us=8.19 far_worst_us=34 near_mean_us=9.57 near_worst_us=237
+ROUTE_RUN reset
+QA680_PERF zone=grove view=arrival life=on pair=0 frames=240 ms_mean=16.64 ms_p50=16.68 ms_p95=17.13 ms_max=17.80 draws=535 prims=637369
+QA680_PERF zone=grove view=arrival life=off pair=0 frames=240 ms_mean=16.62 ms_p50=16.68 ms_p95=16.96 ms_max=17.48 draws=533 prims=633307
+ROUTE_RUN reset
+QA680_PERF zone=grove view=arrival life=on pair=1 frames=240 ms_mean=17.50 ms_p50=16.67 ms_p95=17.06 ms_max=232.47 draws=535 prims=637365
+QA680_PERF zone=grove view=arrival life=off pair=1 frames=240 ms_mean=16.61 ms_p50=16.68 ms_p95=17.03 ms_max=17.64 draws=533 prims=633281
+QA680_PERF zone=grove view=walk life=on pair=0 frames=240 ms_mean=16.63 ms_p50=16.69 ms_p95=17.00 ms_max=17.35 draws=509 prims=627190
+QA680_PERF zone=grove view=walk life=off pair=0 frames=240 ms_mean=16.65 ms_p50=16.72 ms_p95=17.11 ms_max=17.73 draws=507 prims=623173
+ROUTE_RUN reset
+QA680_PERF zone=grove view=walk life=on pair=1 frames=240 ms_mean=16.62 ms_p50=16.70 ms_p95=17.01 ms_max=17.40 draws=509 prims=627184
+QA680_PERF zone=grove view=walk life=off pair=1 frames=240 ms_mean=16.63 ms_p50=16.68 ms_p95=16.96 ms_max=17.89 draws=507 prims=623161
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=356.2
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=4
+GROUP265 build=friends zone=falls ms=5
+GROUP265 build=curios zone=falls ms=21
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=418.9
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=falls t=7.0 lat=-3.6 why=bubble at=(-3.6, 25.0)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.6 why=bubble at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-3.6 why=bubble at=(-3.6, 23.8)
+AMBIENT680_SKIP zone=falls t=7.0 lat=-4.4 why=bubble at=(-4.4, 25.0)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-4.4 why=bubble at=(-4.4, 23.8)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-2.0 why=bubble at=(-2.0, 24.4)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.5 why=bubble at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=falls t=8.3 lat=-3.1 why=bubble at=(-3.1, 23.7)
+AMBIENT680_SKIP zone=falls t=6.9 lat=-3.1 why=bubble at=(-3.1, 25.1)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-1.9 why=bubble at=(-1.9, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-3.7 why=bubble at=(-3.7, 25.3)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-3.7 why=bubble at=(-3.7, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-1.9 why=taken at=(-1.9, 25.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-2.5 why=bubble at=(-2.5, 23.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-3.1 why=bubble at=(-3.1, 23.3)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-2.0 why=bubble at=(-2.0, 24.0)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-3.5 why=bubble at=(-3.5, 24.0)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-2.6 why=bubble at=(-2.6, 22.9)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-3.0 why=bubble at=(-3.0, 22.9)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-1.8 why=bubble at=(-1.8, 23.6)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-3.8 why=bubble at=(-3.8, 23.6)
+AMBIENT680 zone=falls hares=6 birds=4 draw_nodes=2
+PASS: falls is the loaded island for its run
+PASS: falls places 6 hares (got 6)
+PASS: falls places 4 birds (got 4)
+PASS: falls hare MultiMesh draws all 6 instances
+PASS: falls flock MultiMesh draws all 4 instances
+PASS: falls AmbientLife holds two MultiMesh nodes (got 2)
+QA680_HOME zone=falls kind=hare i=0 at=(-3.60, 0.35, 25.60) along=6.40 side=3.60
+QA680_HOME zone=falls kind=hare i=1 at=(-3.60, 0.33, 24.40) along=7.60 side=3.60
+QA680_HOME zone=falls kind=hare i=2 at=(-4.40, 0.35, 26.20) along=5.80 side=4.40
+QA680_HOME zone=falls kind=hare i=3 at=(-4.40, 0.34, 25.00) along=7.00 side=4.40
+QA680_HOME zone=falls kind=hare i=4 at=(-4.85, 0.32, 24.10) along=7.90 side=4.85
+QA680_HOME zone=falls kind=hare i=5 at=(-5.20, 0.35, 26.20) along=5.80 side=5.20
+QA680_HOME zone=falls kind=bird i=0 at=(-2.80, 0.47, 24.40) along=7.60 side=2.80
+QA680_HOME zone=falls kind=bird i=1 at=(-2.45, 0.45, 23.70) along=8.30 side=2.45
+QA680_HOME zone=falls kind=bird i=2 at=(-2.45, 0.48, 25.10) along=6.90 side=2.45
+QA680_HOME zone=falls kind=bird i=3 at=(-3.20, 0.48, 25.00) along=7.00 side=3.20
+PASS: falls keeps all life at least 2.1 m off the walk line (got 0 on it)
+PASS: falls keeps all life outside every scenery bubble (got 0 in)
+PASS: falls keeps all life outside every solid prop (got 0 in)
+QA680_LIFE zone=falls node=1 hares=6 birds=4 draw_nodes=2 hare_radius=3.20 hare_rearm=4.30 flock_radius=4.20 path_margin=2.10
+PASS: falls arrival spot stays calm (nearest hare 7.28 m, flock centre 7.93 m, reacting=false)
+PASS: falls arrival spot: nothing displaced (hare 0.000 m, bird 0.000 m)
+QA680_FAR zone=falls view=arrival nearest_hare=7.28 hare_radius=3.20 flock_dist=7.93 flock_radius=4.20 reacting=false
+ROUTE_RUN reset
+PASS: falls walk spot sits outside both radii (hare 4.56 > 3.2, flock 4.72 > 4.2)
+PASS: falls walk spot stays calm (reacting=false hare 0.000 bird 0.000)
+QA680_FAR zone=falls view=walk nearest_hare=4.56 hare_radius=3.20 flock_dist=4.72 flock_radius=4.20 reacting=false
+PASS: falls near spot sits inside both radii (hare 2.81 < 3.2, flock 2.10 < 4.2)
+PASS: falls reaction fires inside the radius (hare=true flock=true)
+PASS: falls hares are mid-hop after 0.30 s (moved 0.49 m, lifted 0.13 m)
+PASS: falls flock is airborne after 0.30 s (lifted 1.86 m)
+QA680_REACT zone=falls near_hare=2.81 near_flock=2.10 hare_react=true flock_react=true hop_move=0.49 hop_lift=0.13 bird_lift=1.86
+PASS: falls burst ends after 2.0 s
+PASS: falls hares hopped 1.25 m away (min 1.25, max leave 1.25 m, over 0)
+PASS: falls every hare lands farther from the child than it started (6/6)
+PASS: falls flock settles back on its perch (worst 0.000 m)
+QA680_SETTLE zone=falls waited=2.0 hare_moved_max=1.25 hare_moved_min=1.25 over_leave=0 away=6 bird_back=0.000
+PASS: falls stays calm while the child stands inside the radius (moved 0.0000 m after 1.2 s)
+PASS: falls is calm at the arrival spot again
+PASS: falls fires again after the child left and returned
+PASS: falls reduced motion holds hares and flock still inside the radius (moved 0.0000 m)
+QA680_STILL zone=falls view=far-arrival child=(0.00, 0.38, 32.00) life=1 reacting=false hare_move=1.25 hare_lift=0.01 bird_lift=0.00
+PASS: Saved falls-far-arrival.png
+ROUTE_RUN reset
+QA680_STILL zone=falls view=far-walk child=(0.00, 0.38, 28.40) life=1 reacting=false hare_move=1.25 hare_lift=0.02 bird_lift=0.00
+PASS: Saved falls-far-walk.png
+QA680_STILL zone=falls view=near-arrival child=(-0.80, 0.72, 25.40) life=1 reacting=true hare_move=1.25 hare_lift=0.02 bird_lift=1.70
+PASS: Saved falls-near-arrival.png
+QA680_STILL zone=falls view=near-walk child=(-0.80, 0.72, 25.40) life=1 reacting=true hare_move=1.25 hare_lift=0.01 bird_lift=1.75
+PASS: Saved falls-near-walk.png
+QA680_TICK zone=falls calls=360 far_mean_us=8.11 far_worst_us=40 near_mean_us=7.69 near_worst_us=54
+ROUTE_RUN reset
+QA680_PERF zone=falls view=arrival life=on pair=0 frames=240 ms_mean=16.61 ms_p50=16.68 ms_p95=17.10 ms_max=17.35 draws=552 prims=620662
+QA680_PERF zone=falls view=arrival life=off pair=0 frames=240 ms_mean=16.62 ms_p50=16.65 ms_p95=17.08 ms_max=17.79 draws=550 prims=616646
+ROUTE_RUN reset
+QA680_PERF zone=falls view=arrival life=on pair=1 frames=240 ms_mean=16.61 ms_p50=16.67 ms_p95=17.03 ms_max=17.25 draws=552 prims=620707
+QA680_PERF zone=falls view=arrival life=off pair=1 frames=240 ms_mean=16.62 ms_p50=16.67 ms_p95=17.06 ms_max=17.60 draws=550 prims=616691
+QA680_PERF zone=falls view=walk life=on pair=0 frames=240 ms_mean=16.62 ms_p50=16.66 ms_p95=17.05 ms_max=17.49 draws=528 prims=611556
+QA680_PERF zone=falls view=walk life=off pair=0 frames=240 ms_mean=16.61 ms_p50=16.67 ms_p95=17.02 ms_max=17.81 draws=526 prims=606776
+ROUTE_RUN reset
+QA680_PERF zone=falls view=walk life=on pair=1 frames=240 ms_mean=16.61 ms_p50=16.67 ms_p95=17.08 ms_max=17.51 draws=528 prims=610824
+QA680_PERF zone=falls view=walk life=off pair=1 frames=240 ms_mean=16.61 ms_p50=16.65 ms_p95=17.06 ms_max=17.79 draws=526 prims=606772
+QA680_DONE zones=["grove", "falls"] stills=8
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=391.9
+QA qa_680_ambient_life: 60 check(s), 0 failure(s), 153 s

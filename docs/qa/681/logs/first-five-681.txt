@@ -1,0 +1,9 @@
+build commit for repeats: 0b42c8bdb26dd6493e900d30530bfd221399646d (gate head 0b42c8bdb26dd6493e900d30530bfd221399646d)
+ff build run=1 exit=1 sec=55 stderr=0 FAIL=0 reached=1 solved=1 "beat_gate_pass":false  :: 
+ff build run=2 exit=1 sec=60 stderr=0 FAIL=0 reached=1 solved=1 "beat_gate_pass":false  :: 
+ff build run=3 exit=1 sec=60 stderr=0 FAIL=0 reached=1 solved=1 "beat_gate_pass":false  :: 
+control commit for repeats: b8a5ca3c2b8c23b09b3bceb3d19d17e7fdd10d2c
+ff base run=1 exit=1 sec=56 stderr=0 FAIL=0 reached=1 solved=1 "beat_gate_pass":false  :: 
+ff base run=2 exit=1 sec=59 stderr=0 FAIL=6 reached=1 solved=0 "beat_gate_pass":false  :: FAIL: The physical lesson is solved on foot|FAIL: The physical lesson writes its save flag|
+ff base run=3 exit=1 sec=58 stderr=0 FAIL=0 reached=1 solved=1 "beat_gate_pass":false  :: 
+clone back at 0b42c8bdb26dd6493e900d30530bfd221399646d
