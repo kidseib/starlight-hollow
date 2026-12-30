@@ -98,6 +98,28 @@ const RING_Y := 1.74
 ## range, and it is the same absolute light at every hour.
 const GLOW_ENERGY := 0.30
 const GLOW_RANGE := 5.0
+## 703: the lit gold gets a deeper warm emission colour (was the cream #ffe1ad
+## on Forward+), which clipped to a flat near-white slab at night (hoop core
+## 249/255; the nook gold bars and gate seam also went white). Energy stays
+## 1.376. The hoop gets its own material with this colour and a tube-UV gradient
+## (bright top ridge, softer outer and inner, dim underside), so it reads as a
+## shaped glowing ring with a visible edge. Unlit, the hoop still shares
+## gold_mat with the nook gold and nothing changes when off.
+const LIT_GOLD_COLOR := Color("#ab8d59")
+const RING_SHADE_RIDGE := 1.0
+const RING_SHADE_OUTER := 0.70
+const RING_SHADE_INNER := 0.62
+const RING_SHADE_UNDER := 0.34
+## 703: dim stone contact for the raised hoop: a low base ring resting on the
+## trough end and two slim posts from it up into the hoop rim (visual only, no
+## collider, no light). Outer 0.84 keeps 0.03 m clear of the child's capsule at
+## the 1.20 m hold ring (nearest capsule surface 0.87 m from the ring centre).
+const BASE_RING_INNER := 0.68
+const BASE_RING_OUTER := 0.84
+const BASE_RING_Y := 0.22
+const POST_R := 0.78
+const POST_TOP := 1.70
+const POST_W := 0.06
 
 ## Two shared surfaces for every push-roll stand: Grove stone and moss. The gold
 ## is per stand, so one stand's lit state never lights another stand's gold.
@@ -129,6 +151,7 @@ var gate_seam: MeshInstance3D
 var nook_gold: MultiMeshInstance3D
 var walls_body: StaticBody3D
 var gold_mat: StandardMaterial3D
+var ring_lit_mat: StandardMaterial3D
 var lit_count := 0
 var lit_msec := -1
 var gate_start_msec := -1
@@ -168,6 +191,7 @@ func setup(owner_save, what: Dictionary) -> void:
 func _ready() -> void:
 	_surfaces()
 	gold_mat = Scenery.material(GOLD_OFF, 0.0)
+	ring_lit_mat = _ring_lit_material()
 	add_to_group("roll_stands")
 	ground_at_points()
 	# The stand node sits at the trough head; everything below is local to it.
@@ -191,16 +215,17 @@ func _ready() -> void:
 ## level's first frames, before the seat window samples: a 0.02 m quad in the
 ## stand's own lit gold, 0.4 m under the ground, drawn for three frames and then
 ## freed. The first lit frame then pays no shader or material setup.
+## 703: the quad wears the hoop's own lit material (a gold_mat duplicate with the
+## emission gradient texture), so the texture and the emission shader are both
+## warm before the seat frame swaps it onto the hoop.
 func _warm_lit_gold() -> void:
-	if lit or gold_mat == null:
+	if lit or ring_lit_mat == null:
 		return
-	var m: StandardMaterial3D = gold_mat.duplicate()
-	_lit_gold_with(m)
 	var q := QuadMesh.new()
 	q.size = Vector2(0.02, 0.02)
 	var w := MeshInstance3D.new()
 	w.mesh = q
-	w.material_override = m
+	w.material_override = ring_lit_mat
 	w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	w.position = Vector3(0.0, -0.4, 0.0)
 	add_child(w)
@@ -293,6 +318,12 @@ func _build() -> void:
 	# A pedestal in the nook's middle, so the opened nook is never an empty box.
 	stone_boxes.append([Vector3(0.42, 0.52, 0.42), nook.position + Vector3(0.0, 0.26, 0.0)])
 	moss_boxes.append([Vector3(2.0, 0.04, 2.0), nook.position + Vector3(0.0, 0.02, 0.0)])
+	# 703: two slim stone posts from the base ring up into the hoop rim, so the
+	# raised hoop reads as held by the stand from the side (same multimesh, same
+	# stone surface, 2 boxes = 24 tris, no collider).
+	var ring_local := Vector3(ring_at.x - from_at.x, ring_at.y - from_at.y, ring_at.z - from_at.z)
+	for side in [-1.0, 1.0]:
+		stone_boxes.append([Vector3(POST_W, POST_TOP - BASE_RING_Y, POST_W), ring_local + Vector3(side * POST_R, (POST_TOP + BASE_RING_Y) * 0.5, 0.0)])
 	_multimesh(self, _stone, stone_boxes, "StandStone")
 	_multimesh(self, _moss, moss_boxes, "StandMoss")
 	# The nook wears a warm floor ring (four gold bars turned to make a ring) and
@@ -367,7 +398,7 @@ func _build() -> void:
 	# The ring the ball seats in, at the far end of the trough.
 	ring_node = Node3D.new()
 	ring_node.name = "Ring"
-	ring_node.position = Vector3(ring_at.x - from_at.x, ring_at.y - from_at.y, ring_at.z - from_at.z)
+	ring_node.position = ring_local
 	add_child(ring_node)
 	# 690a: a wider, thicker gold ring (radius 0.67, tube 0.10, raised to y 0.06)
 	# so the unlit ring reads as gold from the trail-side arrival spot ~9 m away.
@@ -380,6 +411,20 @@ func _build() -> void:
 	# and clears the rails and far end stop.
 	ring_mesh = Scenery.ring(ring_node, RING_R, RING_TUBE, Vector3(0.0, RING_Y, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# 703: a dim stone base ring on the trough end carries the two posts (shared
+	# stone surface, 1 draw, 16 x 4 torus = 128 tris, no collider, no light).
+	var base_ring := MeshInstance3D.new()
+	base_ring.name = "BaseRing"
+	var base_mesh := TorusMesh.new()
+	base_mesh.inner_radius = BASE_RING_INNER
+	base_mesh.outer_radius = BASE_RING_OUTER
+	base_mesh.rings = 16
+	base_mesh.ring_segments = 4
+	base_ring.mesh = base_mesh
+	base_ring.material_override = _stone
+	base_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	base_ring.position = Vector3(0.0, BASE_RING_Y, 0.0)
+	ring_node.add_child(base_ring)
 	# 695: the short soft glow (light and colour only, never a marker or UI).
 	var glow := OmniLight3D.new()
 	glow.name = "RingGlow"
@@ -463,6 +508,7 @@ func _apply_gate() -> void:
 func _apply_lit_look() -> void:
 	if is_instance_valid(ring_mesh):
 		ring_mesh.scale = Vector3.ONE * (1.22 if lit else 1.0)
+		ring_mesh.material_override = ring_lit_mat if lit else gold_mat
 	if gold_mat == null:
 		return
 	if lit:
@@ -472,14 +518,51 @@ func _apply_lit_look() -> void:
 		gold_mat.emission_enabled = false
 
 
+## 703: the hoop's own lit material: the lit gold albedo and the same energy as
+## before, a deeper warm emission colour, and the tube-UV shade gradient.
+func _ring_lit_material() -> StandardMaterial3D:
+	var m: StandardMaterial3D = gold_mat.duplicate()
+	m.albedo_color = GOLD_COLOR.lightened(0.12)
+	m.emission_enabled = true
+	m.emission = LIT_GOLD_COLOR
+	if RenderStyle.is_forward_plus() and GOLD_COLOR.r >= GOLD_COLOR.b:
+		m.emission_energy_multiplier = GOLD_GLOW * RenderStyle.FP_LAMP_ENERGY
+	else:
+		m.emission_energy_multiplier = GOLD_GLOW
+	m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	m.emission_texture = _ring_shade()
+	return m
+
+
+## 703: grey gradient across TorusMesh tube UV.y (layout checked by
+## docs/qa/703/scripts/check_torus_uv.gd: 0.0 inner, 0.25 top ridge, 0.50
+## outer, 0.75 underside, 1.0 inner). It multiplies the hoop's emission.
+func _ring_shade() -> GradientTexture2D:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+	g.colors = PackedColorArray([
+		Color(RING_SHADE_INNER, RING_SHADE_INNER, RING_SHADE_INNER),
+		Color(RING_SHADE_RIDGE, RING_SHADE_RIDGE, RING_SHADE_RIDGE),
+		Color(RING_SHADE_OUTER, RING_SHADE_OUTER, RING_SHADE_OUTER),
+		Color(RING_SHADE_UNDER, RING_SHADE_UNDER, RING_SHADE_UNDER),
+		Color(RING_SHADE_INNER, RING_SHADE_INNER, RING_SHADE_INNER)])
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.width = 1
+	t.height = 64
+	t.fill = GradientTexture2D.FILL_LINEAR
+	t.fill_from = Vector2(0.0, 0.0)
+	t.fill_to = Vector2(0.0, 1.0)
+	return t
+
+
 func _lit_gold_with(m: StandardMaterial3D) -> void:
 	m.albedo_color = GOLD_COLOR.lightened(0.12)
 	m.emission_enabled = true
+	m.emission = LIT_GOLD_COLOR
 	if RenderStyle.is_forward_plus() and GOLD_COLOR.r >= GOLD_COLOR.b:
-		m.emission = GOLD_COLOR.lerp(RenderStyle.FP_LAMP_CREAM, RenderStyle.FP_LAMP_CREAM_MIX)
 		m.emission_energy_multiplier = GOLD_GLOW * RenderStyle.FP_LAMP_ENERGY
 	else:
-		m.emission = GOLD_COLOR
 		m.emission_energy_multiplier = GOLD_GLOW
 
 

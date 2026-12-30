@@ -1,0 +1,24 @@
+probe_703_before exit=0
+PASS: Play button leaves the title screen
+QA703 window tag=before image=3095x1682 logical_visible_rect=1191x648 display=Windows
+QA703 fresh_arrival child=(0.000,-0.080,32.000) yaw=0.0000 pitch=0.0000 cam=(0.850,3.170,36.000) cam_dist_ring=52.74
+QA703 tag=before view=arrival state=unlit hour=green-noon img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1596,472)-(1642,478) px=46.3x6.1 visible_px=188 max_lum=227.2 p90_lum=212.6 mean_lum=181.2 max_ch=255 clip_px=13 rgb=(206,181,118)
+QA703 tag=before view=arrival state=unlit hour=night img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1596,472)-(1642,478) px=46.3x6.1 visible_px=188 max_lum=103.7 p90_lum=94.3 mean_lum=74.0 max_ch=106 clip_px=0 rgb=(71,75,75)
+QA703 tag=before view=path21_8 state=unlit hour=green-noon img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(928,517)-(992,527) px=63.0x10.3 visible_px=374 max_lum=225.8 p90_lum=200.3 mean_lum=163.5 max_ch=255 clip_px=9 rgb=(188,163,99)
+QA703 tag=before view=side state=unlit hour=green-noon img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(821,273)-(1453,402) px=631.8x128.3 visible_px=73861 max_lum=195.1 p90_lum=153.6 mean_lum=107.8 max_ch=225 clip_px=0 rgb=(113,111,75)
+QA703 tag=before view=path21_8 state=unlit hour=night img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(928,517)-(992,527) px=63.0x10.3 visible_px=376 max_lum=250.1 p90_lum=105.3 mean_lum=67.1 max_ch=255 clip_px=4 rgb=(65,69,65)
+QA703 tag=before view=side state=unlit hour=night img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(821,273)-(1453,402) px=631.8x128.3 visible_px=73464 max_lum=245.0 p90_lum=113.5 mean_lum=85.7 max_ch=255 clip_px=5 rgb=(85,86,85)
+QA703 restore_arrival cam=(0.850,3.170,36.000) cam_delta=0.0001
+PASS: Restored arrival camera matches the fresh arrival camera (delta 0.0001 m)
+PASS: Stone seated and ring lit while the child stays at arrival
+QA703 facts lit=true scale=1.220 mat_class=StandardMaterial3D emission=ffe1ad energy=1.376 albedo=ffd997 em_tex=no draws=8 tris=1308 materials=3 lights=1 base_ring=absent
+QA703 tag=before view=arrival state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1591,471)-(1647,479) px=56.5x7.4 visible_px=272 max_lum=251.0 p90_lum=250.7 mean_lum=249.9 max_ch=255 clip_px=272 rgb=(255,255,210)
+QA703 tag=before view=arrival state=lit hour=night img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1591,471)-(1647,479) px=56.5x7.4 visible_px=272 max_lum=249.0 p90_lum=248.7 mean_lum=245.4 max_ch=255 clip_px=272 rgb=(255,250,195)
+QA703 tag=before view=path21_8 state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(922,515)-(998,528) px=76.9x12.6 visible_px=548 max_lum=251.0 p90_lum=250.2 mean_lum=249.7 max_ch=255 clip_px=548 rgb=(255,255,208)
+QA703 tag=before view=side state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(751,249)-(1537,410) px=786.0x161.3 visible_px=114566 max_lum=250.4 p90_lum=249.5 mean_lum=243.2 max_ch=255 clip_px=110897 rgb=(249,249,198)
+QA703 tag=before view=chase state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(35.28,6.05,-3.31) fov=70.0 cam_dist_ring=4.48 bbox=(770,284)-(1150,627) px=379.1x343.1 visible_px=58150 max_lum=251.2 p90_lum=250.0 mean_lum=238.7 max_ch=255 clip_px=53634 rgb=(245,244,197)
+QA703 tag=before view=path21_8 state=lit hour=night img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(922,515)-(998,528) px=76.9x12.6 visible_px=550 max_lum=249.6 p90_lum=249.0 mean_lum=248.6 max_ch=255 clip_px=550 rgb=(255,255,199)
+QA703 tag=before view=side state=lit hour=night img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(751,249)-(1537,410) px=786.0x161.3 visible_px=114670 max_lum=251.5 p90_lum=250.1 mean_lum=243.1 max_ch=255 clip_px=110843 rgb=(249,249,200)
+QA703 tag=before view=chase state=lit hour=night img=1920x1044 pscale=1.61 cam=(35.28,6.05,-3.31) fov=70.0 cam_dist_ring=4.48 bbox=(770,284)-(1150,627) px=379.1x343.1 visible_px=57342 max_lum=251.5 p90_lum=249.8 mean_lum=235.6 max_ch=255 clip_px=53631 rgb=(241,241,193)
+QA703 facts lit=true scale=1.220 mat_class=StandardMaterial3D emission=ffe1ad energy=1.376 albedo=ffd997 em_tex=no draws=8 tris=1308 materials=3 lights=1 base_ring=absent
+QA probe_703: 3 check(s), 0 failure(s), 39 s

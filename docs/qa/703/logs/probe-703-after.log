@@ -1,0 +1,199 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.123 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=352
+CACHE221 miss zone=meadow mem_mb=186.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044) mode=0 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=7
+PERF warm unhidden=49 of 1414 radius=8
+PERF warm unhide=11
+PERF warm turn_pose yaw=-0.61 ms=56.0 draws=139 prims=563754 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=9.8 draws=19 prims=538484 variants=1 meshes_facing=4 keys=[[4, "std:shade1,trans0,cull0,depth0:fmt34896613383"]]
+PERF warm turn=69
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=371
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=31 ms=9.0
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=72
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=284.4
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=39
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=301
+StaticGeometryBatch: @Node3D@3521 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3618 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3623 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3628 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3633 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3708 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3709 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3719 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3784 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3787 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3799 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3825 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3826 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3871 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=321.2
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PERF warm previews=3624
+PERF warmup total=4271
+PERF control total=4347 veil=4271 started=9467
+QA703 window tag=after image=3095x1682 logical_visible_rect=1191x648 display=Windows
+QA703 fresh_arrival child=(0.000,-0.080,32.000) yaw=0.0000 pitch=0.0000 cam=(0.850,3.170,36.000) cam_dist_ring=52.74
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+QA703 tag=after view=arrival state=unlit hour=green-noon img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1596,472)-(1642,478) px=46.3x6.1 visible_px=188 max_lum=227.2 p90_lum=212.6 mean_lum=181.2 max_ch=255 clip_px=13 rgb=(206,181,118) top=[255:(1602,472)=255,225,142 255:(1603,472)=255,225,143 255:(1604,472)=255,227,144 255:(1605,472)=255,228,145 255:(1629,472)=255,219,139 255:(1630,472)=255,220,140 ]
+QA703 core tag=after view=arrival state=unlit hour=green-noon px=155 max_lum=216.6 p90_lum=208.5 mean_lum=173.8 max_ch=250 clip_px=1 rgb=(197,174,114)
+STORY_NIGHT zone=grove hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=grove hour=night fog=556b85 fog_density=0.000983 ambient=304367 ambient_e=0.187 sky_top=182f4a sky_horizon=3c5c7c sun=acc3ff sun_e=0.32 sun_rot=(-24, 150)
+ZONE_LIGHT zone=grove ambient=0.187 warmth=0.20 key=0
+QA703 tag=after view=arrival state=unlit hour=night img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1596,472)-(1642,478) px=46.3x6.1 visible_px=188 max_lum=103.7 p90_lum=94.3 mean_lum=74.0 max_ch=106 clip_px=0 rgb=(71,75,75) top=[106:(1634,472)=99,106,104 105:(1602,472)=99,105,104 105:(1603,472)=99,105,103 105:(1604,472)=99,105,104 105:(1605,472)=99,105,104 105:(1633,472)=100,105,104 ]
+QA703 core tag=after view=arrival state=unlit hour=night px=155 max_lum=94.9 p90_lum=86.3 mean_lum=69.3 max_ch=100 clip_px=0 rgb=(66,71,70)
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+QA703 tag=after view=path21_8 state=unlit hour=green-noon img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(928,517)-(992,527) px=63.0x10.3 visible_px=374 max_lum=225.8 p90_lum=200.3 mean_lum=163.5 max_ch=255 clip_px=9 rgb=(188,163,99) top=[255:(983,517)=255,218,131 255:(984,517)=255,222,135 255:(985,517)=255,223,135 255:(986,517)=255,228,138 255:(989,518)=255,225,135 253:(982,517)=253,214,129 ]
+QA703 core tag=after view=path21_8 state=unlit hour=green-noon px=374 max_lum=225.8 p90_lum=200.3 mean_lum=163.5 max_ch=255 clip_px=9 rgb=(188,163,99)
+QA703 tag=after view=side state=unlit hour=green-noon img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(821,273)-(1453,402) px=631.8x128.3 visible_px=73905 max_lum=239.9 p90_lum=156.2 mean_lum=108.7 max_ch=255 clip_px=6 rgb=(114,112,76) top=[255:(1052,271)=255,222,151 255:(1069,272)=255,223,150 255:(1193,272)=255,246,169 255:(1074,274)=255,228,148 255:(1073,275)=255,223,143 255:(1042,276)=255,221,150 ]
+QA703 core tag=after view=side state=unlit hour=green-noon px=72659 max_lum=227.0 p90_lum=156.7 mean_lum=109.3 max_ch=255 clip_px=3 rgb=(115,113,76)
+STORY_NIGHT zone=grove hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=grove hour=night fog=556b85 fog_density=0.000983 ambient=304367 ambient_e=0.187 sky_top=182f4a sky_horizon=3c5c7c sun=acc3ff sun_e=0.32 sun_rot=(-24, 150)
+ZONE_LIGHT zone=grove ambient=0.187 warmth=0.20 key=0
+QA703 tag=after view=path21_8 state=unlit hour=night img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(928,517)-(992,527) px=63.0x10.3 visible_px=373 max_lum=250.0 p90_lum=96.8 mean_lum=66.3 max_ch=255 clip_px=2 rgb=(64,68,64) top=[255:(961,518)=255,255,211 255:(962,518)=255,255,210 124:(986,526)=124,114,89 122:(985,526)=122,111,87 120:(984,526)=120,110,87 119:(982,526)=119,109,86 ]
+QA703 core tag=after view=path21_8 state=unlit hour=night px=373 max_lum=250.0 p90_lum=96.8 mean_lum=66.3 max_ch=255 clip_px=2 rgb=(64,68,64)
+QA703 tag=after view=side state=unlit hour=night img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(821,273)-(1453,402) px=631.8x128.3 visible_px=73287 max_lum=221.3 p90_lum=115.1 mean_lum=86.3 max_ch=243 clip_px=0 rgb=(86,87,85) top=[243:(1062,272)=243,216,192 240:(1062,274)=240,211,186 236:(1062,273)=236,209,185 236:(1043,274)=236,197,137 229:(1044,273)=229,197,159 214:(1177,271)=214,191,126 ]
+QA703 core tag=after view=side state=unlit hour=night px=72019 max_lum=216.8 p90_lum=115.1 mean_lum=86.7 max_ch=240 clip_px=0 rgb=(86,87,85)
+QA703 restore_arrival cam=(0.850,3.170,36.000) cam_delta=0.0001
+PASS: Restored arrival camera matches the fresh arrival camera (delta 0.0001 m)
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PASS: Stone seated and ring lit while the child stays at arrival
+QA703 ring_shade tex=1x64 stops=[0.0, 0.25, 0.5, 0.75, 1.0] inner=0.62 ridge=1.00 outer=0.70 under=0.34
+QA703 facts lit=true scale=1.220 mat_class=StandardMaterial3D emission=ab8d59 energy=1.376 albedo=ffd997 em_tex=yes draws=9 tris=1460 materials=4 lights=1 base_ring=pos=(0.0, 0.22, 0.0) inner=0.680 outer=0.840 rings=16 seg=4 faces=128 mat=shared_stone
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+ROUTE_RUN reset
+QA703 tag=after view=arrival state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1591,471)-(1647,479) px=56.5x7.4 visible_px=272 max_lum=243.5 p90_lum=239.9 mean_lum=199.7 max_ch=255 clip_px=128 rgb=(230,199,122) top=[255:(1597,471)=255,255,154 255:(1598,471)=255,255,154 255:(1599,471)=255,255,154 255:(1600,471)=255,255,153 255:(1601,471)=255,255,153 255:(1602,471)=255,255,154 ]
+QA703 core tag=after view=arrival state=lit hour=green-noon px=259 max_lum=243.3 p90_lum=235.5 mean_lum=197.5 max_ch=255 clip_px=115 rgb=(229,197,120)
+STORY_NIGHT zone=grove hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=grove hour=night fog=556b85 fog_density=0.000983 ambient=304367 ambient_e=0.187 sky_top=182f4a sky_horizon=3c5c7c sun=acc3ff sun_e=0.32 sun_rot=(-24, 150)
+ZONE_LIGHT zone=grove ambient=0.187 warmth=0.20 key=0
+QA703 tag=after view=arrival state=lit hour=night img=1920x1044 pscale=1.61 cam=(0.85,3.17,36.00) fov=70.0 cam_dist_ring=52.74 bbox=(1591,471)-(1647,479) px=56.5x7.4 visible_px=272 max_lum=179.9 p90_lum=174.1 mean_lum=130.3 max_ch=206 clip_px=0 rgb=(150,128,92) top=[206:(1597,471)=206,177,126 206:(1608,471)=206,176,126 205:(1598,471)=205,177,127 205:(1599,471)=205,176,126 205:(1600,471)=205,176,126 205:(1601,471)=205,176,126 ]
+QA703 core tag=after view=arrival state=lit hour=night px=259 max_lum=176.1 p90_lum=171.2 mean_lum=127.9 max_ch=202 clip_px=0 rgb=(147,126,90)
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+QA703 tag=after view=path21_8 state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(922,515)-(998,528) px=76.9x12.6 visible_px=548 max_lum=242.9 p90_lum=226.8 mean_lum=188.5 max_ch=255 clip_px=228 rgb=(223,187,105) top=[255:(953,515)=255,255,149 255:(954,515)=255,255,148 255:(955,515)=255,255,148 255:(956,515)=255,255,149 255:(957,515)=255,255,149 255:(958,515)=255,255,149 ]
+QA703 core tag=after view=path21_8 state=lit hour=green-noon px=529 max_lum=242.7 p90_lum=222.1 mean_lum=186.5 max_ch=255 clip_px=209 rgb=(222,184,104)
+QA703 tag=after view=side state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(751,249)-(1537,410) px=786.0x161.3 visible_px=114220 max_lum=231.2 p90_lum=185.4 mean_lum=145.9 max_ch=255 clip_px=6231 rgb=(169,145,89) top=[255:(1120,250)=255,231,137 255:(1121,250)=255,231,137 255:(1122,250)=255,231,137 255:(1123,250)=255,231,136 255:(1124,250)=255,231,137 255:(1125,250)=255,231,137 ]
+QA703 core tag=after view=side state=lit hour=green-noon px=113061 max_lum=231.2 p90_lum=185.9 mean_lum=146.7 max_ch=255 clip_px=6231 rgb=(170,146,89)
+QA703 tag=after view=chase state=lit hour=green-noon img=1920x1044 pscale=1.61 cam=(35.28,6.05,-3.31) fov=70.0 cam_dist_ring=4.48 bbox=(770,284)-(1150,627) px=379.1x343.1 visible_px=58170 max_lum=241.5 p90_lum=218.2 mean_lum=195.4 max_ch=255 clip_px=31296 rgb=(232,193,113) top=[255:(934,285)=255,207,120 255:(935,285)=255,207,120 255:(936,285)=255,206,120 255:(937,285)=255,207,120 255:(938,285)=255,206,120 255:(939,285)=255,206,119 ]
+QA703 core tag=after view=chase state=lit hour=green-noon px=57941 max_lum=241.5 p90_lum=218.2 mean_lum=196.0 max_ch=255 clip_px=31296 rgb=(232,194,113)
+STORY_NIGHT zone=grove hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=grove hour=night fog=556b85 fog_density=0.000983 ambient=304367 ambient_e=0.187 sky_top=182f4a sky_horizon=3c5c7c sun=acc3ff sun_e=0.32 sun_rot=(-24, 150)
+ZONE_LIGHT zone=grove ambient=0.187 warmth=0.20 key=0
+QA703 tag=after view=path21_8 state=lit hour=night img=1920x1044 pscale=1.61 cam=(19.06,1.82,10.87) fov=70.0 cam_dist_ring=21.80 bbox=(922,515)-(998,528) px=76.9x12.6 visible_px=554 max_lum=250.0 p90_lum=163.0 mean_lum=126.8 max_ch=255 clip_px=6 rgb=(147,125,86) top=[255:(938,513)=255,255,210 255:(939,513)=255,255,209 255:(982,513)=255,255,211 255:(985,513)=255,255,209 255:(983,514)=255,255,208 255:(984,514)=255,255,209 ]
+QA703 core tag=after view=path21_8 state=lit hour=night px=529 max_lum=178.6 p90_lum=148.5 mean_lum=123.3 max_ch=205 clip_px=0 rgb=(143,121,83)
+QA703 tag=after view=side state=lit hour=night img=1920x1044 pscale=1.61 cam=(37.40,1.92,-5.80) fov=50.0 cam_dist_ring=3.50 bbox=(751,249)-(1537,410) px=786.0x161.3 visible_px=114568 max_lum=195.6 p90_lum=165.3 mean_lum=131.8 max_ch=224 clip_px=0 rgb=(151,129,94) top=[224:(1032,254)=224,192,139 224:(1035,254)=224,192,140 224:(990,257)=224,192,139 224:(965,259)=224,192,139 224:(951,260)=224,192,140 224:(937,261)=224,192,140 ]
+QA703 core tag=after view=side state=lit hour=night px=113263 max_lum=195.6 p90_lum=165.6 mean_lum=132.6 max_ch=224 clip_px=0 rgb=(152,130,95)
+QA703 tag=after view=chase state=lit hour=night img=1920x1044 pscale=1.61 cam=(35.28,6.05,-3.31) fov=70.0 cam_dist_ring=4.48 bbox=(770,284)-(1150,627) px=379.0x343.1 visible_px=57067 max_lum=179.5 p90_lum=175.0 mean_lum=150.3 max_ch=208 clip_px=0 rgb=(173,148,104) top=[208:(788,365)=208,176,123 207:(985,295)=207,176,122 207:(1020,303)=207,175,123 207:(1033,309)=207,175,122 207:(1075,335)=207,176,123 206:(937,294)=206,175,122 ]
+QA703 core tag=after view=chase state=lit hour=night px=56816 max_lum=179.5 p90_lum=175.0 mean_lum=150.8 max_ch=208 clip_px=0 rgb=(174,148,104)
+QA703 ring_shade tex=1x64 stops=[0.0, 0.25, 0.5, 0.75, 1.0] inner=0.62 ridge=1.00 outer=0.70 under=0.34
+QA703 facts lit=true scale=1.220 mat_class=StandardMaterial3D emission=ab8d59 energy=1.376 albedo=ffd997 em_tex=yes draws=9 tris=1460 materials=4 lights=1 base_ring=pos=(0.0, 0.22, 0.0) inner=0.680 outer=0.840 rings=16 seg=4 faces=128 mat=shared_stone
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=334.1
+QA probe_703: 3 check(s), 0 failure(s), 37 s
