@@ -1,0 +1,54 @@
+== audit run 2026-12-30 20:00:50 UTC
+== exe hash stamp
+deafc6260c175bc156318f840727044106be62ad274d58c1b423020fe0299af6 */c/Users/error/freebuff/build/StarlightHollow-11.123-2026-12-30/StarlightHollow.exe
+== exe hash desktop
+deafc6260c175bc156318f840727044106be62ad274d58c1b423020fe0299af6 */c/Users/error/Desktop/StarlightHollow-11.123-2026-12-30/StarlightHollow.exe
+== sha -c stamp
+logs/roll_stand-gate.log: OK
+logs/suite-summary.txt: OK
+logs/window.log: OK
+exit=0
+0
+== sha -c desktop
+exit=0 ok=22
+== files stamp/desktop
+stamp files=23 sums=22 desktop files=23
+== diff -rq
+exit=0
+== seal_check stamp
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+exit=0
+== seal_check desktop
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+exit=0
+== sealed logs vs repo logs
+headless.log identical
+window.log identical
+gl-fallback.log identical
+suite-summary identical to repo
+suite-summary identical to gate folder
+roll_stand-gate identical repo
+roll_stand-gate identical gate folder
+build.log identical export.log
+== gate folder counts
+logs=127 PASS=5346 FAIL=0
+== version in EXE
+      1 godot-alpha.11.123
+== allowlist
+sorted 2262 lines
+== zip
+019a75cc2f821240ed644f027d2d2d62f5494493f0e4131d81d085a77fc3c2b1 */c/Users/error/Desktop/StarlightHollow-ally-11.123.zip
+130786698 bytes
+208935355                     25 files
+No errors detected in compressed data of /c/Users/error/Desktop/StarlightHollow-ally-11.123.zip.
+== desktop build folders
+/c/Users/error/Desktop/StarlightHollow-11.123-2026-12-30
+== old-builds
+StarlightHollow-11.122-2026-12-30
+StarlightHollow-11.122-2026-12-30-build-stamp
+StarlightHollow-ally-11.122.zip
+== clone tree
+501d263e73fa5abfccf29190960418776add04c7
+0

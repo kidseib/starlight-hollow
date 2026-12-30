@@ -1,0 +1,19 @@
+sha check exit=0 22 OK
+files=23 bytes=208935355 sums=22
+seal  C:\Users\error\freebuff\build\StarlightHollow-11.123-2026-12-30
+present  logs/headless.log         14,353 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           16,453 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,809 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,115 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check exit=0
+desktop sha exit=0 22 OK
+diff stamp vs desktop exit=0 lines=0
+desktop files=23 bytes=208935355
+moved /c/Users/error/Desktop/StarlightHollow-11.122-2026-12-30 to /c/Users/error/freebuff/build/old-builds/StarlightHollow-11.122-2026-12-30
+moved /c/Users/error/Desktop/StarlightHollow-ally-11.122.zip to /c/Users/error/freebuff/build/old-builds/StarlightHollow-ally-11.122.zip
+moved /c/Users/error/freebuff/build/StarlightHollow-11.122-2026-12-30 to /c/Users/error/freebuff/build/old-builds/StarlightHollow-11.122-2026-12-30-build-stamp
+desktop: StarlightHollow-11.123-2026-12-30 StarlightHollow-ally-11.100.zip StarlightHollow-ally-11.101.zip StarlightHollow-ally-11.102.zip StarlightHollow-ally-11.103.zip StarlightHollow-ally-11.104.zip StarlightHollow-ally-11.105.zip StarlightHollow-ally-11.106.zip StarlightHollow-ally-11.107.zip StarlightHollow-ally-11.108.zip StarlightHollow-ally-11.109.zip StarlightHollow-ally-11.110.zip StarlightHollow-ally-11.111.zip StarlightHollow-ally-11.112.zip StarlightHollow-ally-11.113.zip StarlightHollow-ally-11.114.zip StarlightHollow-ally-11.115.zip StarlightHollow-ally-11.116.zip StarlightHollow-ally-11.117.zip StarlightHollow-ally-11.118.zip StarlightHollow-ally-11.119.zip StarlightHollow-ally-11.120.zip StarlightHollow-ally-11.123.zip StarlightHollow-ally-11.94.zip StarlightHollow-ally-11.95.zip StarlightHollow-ally-11.96.zip StarlightHollow-ally-11.97.zip StarlightHollow-ally-11.98.zip StarlightHollow-ally-11.99.zip 

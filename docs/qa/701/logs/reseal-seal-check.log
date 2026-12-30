@@ -1,0 +1,9 @@
+seal  C:\Users\error\freebuff\build\StarlightHollow-11.123-2026-12-30
+present  logs/headless.log         14,353 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           16,453 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,809 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,115 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present

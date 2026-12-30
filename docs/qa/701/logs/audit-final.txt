@@ -1,0 +1,22 @@
+== final audit 2026-12-30 20:04:03 UTC (after reseal)
+exe stamp: deafc6260c175bc156318f840727044106be62ad274d58c1b423020fe0299af6 208694720
+exe desktop: deafc6260c175bc156318f840727044106be62ad274d58c1b423020fe0299af6 208694720
+stamp sha exit=0 ok=24
+desktop sha exit=0 ok=24
+stamp files=25 sums=24 desktop files=25 bytes=208964160
+diff exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check stamp exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check desktop exit=0
+headless.log identical repo
+window.log identical repo
+gl-fallback.log identical repo
+suite-summary.txt identical repo
+roll_stand-gate identical repo
+suite-summary identical gate folder
+build.log identical export.log
+zip: 0e4993dcf6ccfa12f2afa753eea0a8771d622936fe36c52874cdb61d0f992e09 130799141 bytes entries=27
+No errors detected in compressed data of /c/Users/error/Desktop/StarlightHollow-ally-11.123.zip.
+sealed record lines=247 repo=272
+desktop build folders: StarlightHollow-11.123-2026-12-30 

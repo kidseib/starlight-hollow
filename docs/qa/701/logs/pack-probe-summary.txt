@@ -1,0 +1,66 @@
+pack_probe_headless exit=0 pack_sha256=deafc6260c175bc156318f840727044106be62ad274d58c1b423020fe0299af6
+PASS: Play button leaves the title screen
+PACK701 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.123 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.123 (godot-alpha.11.123)
+PACK701 stand site ring_at=(34.000,0.3679,-5.000) constants RING_R=0.92 RING_TUBE=0.28 RING_Y=1.74 HOLD_EXTRA=0.28 torus inner=0.640 outer=0.920 rings=24 segments=8 mesh_pos=(0.0, 1.74, 0.0) mesh_world=(34.000,2.1079,-5.000) faces=384
+PASS: Pack stand constants RING_R 0.92 / RING_TUBE 0.28 / RING_Y 1.74
+PASS: Pack torus inner 0.640 / outer 0.920
+PASS: Pack ring mesh sits at local y 1.74 with 384 faces
+PASS: Grove tree node ScatterTrees_CommonTree_1 present in the pack
+PACK701 tree node=ScatterTrees_CommonTree_1 instances=16 idx=7 raw_origin=(0.000,0.0000,0.000) world_origin=(0.000,0.0000,0.000) world_scale=1.000 node_scale=1.000 expected=(10.355,27.257)
+PACK701 tree headless multimesh instance buffer empty (raw identity); render transform checked in the windowed run
+PACK701 tree colliders new_origin=1 old_origin=0
+PASS: Pack tree collider moved with the tree (new 1, old 0)
+PACK701 window image=3x3 visible_rect=1152x1152 display=headless child=(0.000,-0.080,32.000) yaw=0.0000 pitch=0.0000 cam=(0.850,3.170,36.000) third_person=true
+PACK701 view arrival state=unlit hour=green-noon fresh=true child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PACK701 view path21_8_eye state=unlit hour=green-noon child=(19.06,10.87) cam=(19.06,1.82,10.87) cam_dist_ring=21.80 fov=70.0
+PACK701 view arrival state=unlit hour=night fresh=false child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PACK701 view path21_8_eye state=unlit hour=night child=(19.06,10.87) cam=(19.06,1.82,10.87) cam_dist_ring=21.80 fov=70.0
+PASS: Real W push seats the stone in the pack and lights the ring (3602 ms)
+PACK701 push lit_ms=3602 s=9.000 homed=true lit=true ring_scale=1.220 emission=true energy=1.38
+PACK701 view arrival state=lit hour=green-noon fresh=false child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PACK701 view path21_8_eye state=lit hour=green-noon child=(19.06,10.87) cam=(19.06,1.80,10.87) cam_dist_ring=21.80 fov=70.0
+PACK701 view hold_chase state=lit hour=green-noon child=(34.00,0.35,-3.80) flat=1.200 cam=(35.30,6.05,-3.37) cam_dist_ring=4.46 ring_scale=1.22
+PACK701 view arrival state=lit hour=night fresh=false child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PACK701 view path21_8_eye state=lit hour=night child=(19.06,10.87) cam=(19.06,1.80,10.87) cam_dist_ring=21.80 fov=70.0
+PACK701 view hold_chase state=lit hour=night child=(34.00,0.35,-3.80) flat=1.200 cam=(35.30,6.05,-3.37) cam_dist_ring=4.46 ring_scale=1.22
+QA probe_701_pack: 9 check(s), 0 failure(s), 22 s
+pack_probe_windowed exit=0 pack_sha256=deafc6260c175bc156318f840727044106be62ad274d58c1b423020fe0299af6
+PASS: Play button leaves the title screen
+PACK701 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.123 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.123 (godot-alpha.11.123)
+PACK701 stand site ring_at=(34.000,0.3679,-5.000) constants RING_R=0.92 RING_TUBE=0.28 RING_Y=1.74 HOLD_EXTRA=0.28 torus inner=0.640 outer=0.920 rings=24 segments=8 mesh_pos=(0.0, 1.74, 0.0) mesh_world=(34.000,2.1079,-5.000) faces=384
+PASS: Pack stand constants RING_R 0.92 / RING_TUBE 0.28 / RING_Y 1.74
+PASS: Pack torus inner 0.640 / outer 0.920
+PASS: Pack ring mesh sits at local y 1.74 with 384 faces
+PASS: Grove tree node ScatterTrees_CommonTree_1 present in the pack
+PACK701 tree node=ScatterTrees_CommonTree_1 instances=16 idx=7 raw_origin=(10.355,-0.0592,27.257) world_origin=(10.355,-0.0592,27.257) world_scale=155.000 node_scale=1.000 expected=(10.355,27.257)
+PASS: Pack moved Grove tree idx 7 at (10.355, 27.257), world instance scale 155.0 (node scale 1.000)
+PACK701 tree colliders new_origin=1 old_origin=0
+PASS: Pack tree collider moved with the tree (new 1, old 0)
+PACK701 window image=1422x800 visible_rect=1152x648 display=Windows child=(0.000,-0.080,32.000) yaw=0.0000 pitch=0.0000 cam=(0.850,3.170,36.000) third_person=true
+PACK701 view arrival state=unlit hour=green-noon fresh=true child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PASS: Still saved 701-build-arrival-unlit-noon.png (1280x720)
+PACK701 view path21_8_eye state=unlit hour=green-noon child=(19.06,10.87) cam=(19.06,1.82,10.87) cam_dist_ring=21.80 fov=70.0
+PASS: Still saved 701-build-path21_8-unlit-noon.png (1280x720)
+PACK701 view arrival state=unlit hour=night fresh=false child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PASS: Still saved 701-build-arrival-unlit-night.png (1280x720)
+PACK701 view path21_8_eye state=unlit hour=night child=(19.06,10.87) cam=(19.06,1.82,10.87) cam_dist_ring=21.80 fov=70.0
+PASS: Still saved 701-build-path21_8-unlit-night.png (1280x720)
+PASS: Real W push seats the stone in the pack and lights the ring (3620 ms)
+PACK701 push lit_ms=3620 s=9.000 homed=true lit=true ring_scale=1.220 emission=true energy=1.38
+PACK701 view arrival state=lit hour=green-noon fresh=false child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PASS: Still saved 701-build-arrival-lit-noon.png (1280x720)
+PACK701 view path21_8_eye state=lit hour=green-noon child=(19.06,10.87) cam=(19.06,1.80,10.87) cam_dist_ring=21.80 fov=70.0
+PASS: Still saved 701-build-path21_8-lit-noon.png (1280x720)
+PACK701 view hold_chase state=lit hour=green-noon child=(34.00,0.35,-3.80) flat=1.200 cam=(35.30,6.05,-3.37) cam_dist_ring=4.46 ring_scale=1.22
+PASS: Still saved 701-build-hold-chase-lit-noon.png (1280x720)
+PACK701 view arrival state=lit hour=night fresh=false child=(0.00,-0.08,32.00) yaw=0.000 pitch=0.000 cam=(0.850,3.170,36.000) cam_dist_ring=52.7 third_person=true
+PASS: Still saved 701-build-arrival-lit-night.png (1280x720)
+PACK701 view path21_8_eye state=lit hour=night child=(19.06,10.87) cam=(19.06,1.80,10.87) cam_dist_ring=21.80 fov=70.0
+PASS: Still saved 701-build-path21_8-lit-night.png (1280x720)
+PACK701 view hold_chase state=lit hour=night child=(34.00,0.35,-3.80) flat=1.200 cam=(35.30,6.05,-3.37) cam_dist_ring=4.46 ring_scale=1.22
+PASS: Still saved 701-build-hold-chase-lit-night.png (1280x720)
+QA probe_701_pack: 20 check(s), 0 failure(s), 32 s
