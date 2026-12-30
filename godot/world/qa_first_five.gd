@@ -1778,7 +1778,11 @@ func _report_hollow(tag: String, lesson: LessonStation, index: int) -> void:
 	if index >= 0 and index < lesson.item_nodes.size():
 		stone = lesson.item_nodes[index].global_position
 	var gap := Vector2(stone.x - hollow.x, stone.z - hollow.z).length()
-	print("ROUTE_HOLLOW step=%s dist=%.3f dy=%.2f reach=1.35 answer=%d carrying=%d solved=%s practice=%s child=(%.2f, %.2f) hollow=(%.2f, %.2f) stone=(%.2f, %.2f) hollow_to_stone=%.2f lesson=%s" % [tag, flat, absf(at.y - hollow.y), index, lesson.carrying, str(lesson.solved), str(lesson.practice), at.x, at.z, hollow.x, hollow.z, stone.x, stone.z, gap, lesson_id])
+	var reach := "1.35"
+	var consts: Dictionary = (LessonStation as Script).get_script_constant_map()
+	if consts.has("DEPOSIT_REACH"):
+		reach = "%.2f" % float(consts["DEPOSIT_REACH"])
+	print("ROUTE_HOLLOW step=%s dist=%.3f dy=%.2f reach=%s answer=%d carrying=%d solved=%s practice=%s child=(%.2f, %.2f) hollow=(%.2f, %.2f) stone=(%.2f, %.2f) hollow_to_stone=%.2f lesson=%s" % [tag, flat, absf(at.y - hollow.y), reach, index, lesson.carrying, str(lesson.solved), str(lesson.practice), at.x, at.z, hollow.x, hollow.z, stone.x, stone.z, gap, lesson_id])
 
 
 func _walk_checked(target: Vector3, tolerance: float, max_seconds: float, label: String) -> bool:
