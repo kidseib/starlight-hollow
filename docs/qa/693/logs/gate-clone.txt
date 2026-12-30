@@ -1,0 +1,5 @@
+before: 11a5e72aca3bcfb73c241e84a9ea75309b9ebb44 branch=godot-development
+Reset branch 'godot-development'
+Your branch is up to date with 'origin/godot-development'.
+after: 11a5e72aca3bcfb73c241e84a9ea75309b9ebb44 branch=godot-development
+version: godot-alpha.11.122
