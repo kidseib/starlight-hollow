@@ -2181,6 +2181,8 @@ world/first_draw_warm.gd.remap
 world/first_draw_warm.gdc
 world/fun_pass.gd.remap
 world/fun_pass.gdc
+world/glide_gap.gd.remap
+world/glide_gap.gdc
 world/ground_probe.gd.remap
 world/ground_probe.gdc
 world/grove_answer.gd.remap
@@ -2233,6 +2235,8 @@ world/render_style.gd.remap
 world/render_style.gdc
 world/return_lantern.gd.remap
 world/return_lantern.gdc
+world/roll_stand.gd.remap
+world/roll_stand.gdc
 world/route_lure.gd.remap
 world/route_lure.gdc
 world/scenery.gd.remap
