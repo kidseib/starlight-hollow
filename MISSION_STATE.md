@@ -1573,3 +1573,24 @@ island_hours 290/0, qa_237_glide 53/0, movement and movement_feel 0 failures, pa
 16/0, wind_lift 25/0. Record `docs/qa/686-wind-glide.md`, stills `docs/qa/686/stills/`. Not proven: no
 human hand or thumb, one screen, feel from numbers and frames only, frame cost of leaf/motes not
 measured, hint not spoken, leaf hidden behind the child in the stills, jump chain not climbed by the probe.
+
+## 2026-12-30 — 689a Wind Glide fix after Max's 689 audit of 686 (after the 11.121 build, not inside it)
+
+Max's audit (`docs/qa/689-audit-686.md`, `1a1ad2e`) is NO-GO on 686; 689a fixes it, 688 (`798d54e`)
+untouched. `glide_gap.gd`: climb rebuilt as four 0.8 / 1.6 / 2.4 / 3.2 m steps on 7.0 m touching
+treads on the ledge's north side (lane world x -17.6..-15.2, clear of the grove-b and grove-cat
+stone rings), ledge 2.8 x 4.2 m from the take-off edge (deepened and shifted east), moss kerb on its
+south side; the gap stays 10.0 m. Lantern moved to 1.35 m to the side and 6.0 m behind the terrace
+edge (1.35 m off the landing line, 2.01 m behind the 3.99 m landing) and its post is a solid
+`_solid_cyl`. `explorer.gd`: leaf carried 0.62 m ahead of her feet (`GLIDE_LEAF_FORWARD`); new
+`glide_blocked_hint` signal with a 6.0 s cooldown, `meadow.gd` shows `Hands full — put it down to
+glide` without spending the glide hint. Old sail wording fixed in `qa_429_hint_prompt.gd`,
+`qa_386_flow.gd`, `loading_splash.gd`. `qa_glide.gd` climbs from the ground with real W + Space
+(tap and held, 5/5 each) before the glide checks; new check for the lantern clear of the landing and
+for the leaf forward offset. Measured (final probe `docs/qa/689a/logs/probe_g9.log`): 71 checks,
+0 failures, 51 s; windowed stills green-noon 76/0 and dusk 76/0; climb tap inside 2.37/1.95/1.97/
+2.00/0.77 m, held 2.95/2.53/2.10/1.79/0.99 m; glide 13.99 m, 1.41 s, total 1.94 s, sink 1.35, carry
+7.80. Stills `docs/qa/689a/` (five per hour, `00-climb`..`04-reward`). `docs/qa/686-wind-glide.md`
+corrected on all 14 audit points. Record `docs/qa/689a-glide-fix.md`. Not proven: no human input,
+one screen, leaf reads from a crop only, climb not red-run on the old chain, gate result in the
+record. Code commit `f6cef80`.
