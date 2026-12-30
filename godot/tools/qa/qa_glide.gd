@@ -7,12 +7,23 @@ extends "res://tools/qa/qa_base.gd"
 ##   GLIDE_FALL  -1.35 m/s sink      GLIDE_CARRY 7.8 m/s forward
 ##   GLIDE_MAX_TIME 2.4 s of glide per air time (2.4 x 7.8 = 18.7 m from apex)
 ##   GLIDE_MIN_AIR 0.18 s airborne before the leaf can open
-## The probe references no new constant or new variable by name, so it also
-## runs on a tree without the piece (the "before" run: it fails for the right
-## reasons).
+## 689a (audit of 686, point 9): the probe DOES name items of the piece it
+## tests: gap.TOP, gap.take_edge_z, gap.land_edge_z, gap.LAND_D, gap.LAND_W,
+## gap.LAMP_BACK, gap.lantern_point(), gap.lit, gap.chain_c, gap.chain_point,
+## gap.climb_yaw, gap.climb_marks, gap.climb_bands, gap.climb_tops,
+## explorer.glide_motes. It calls lesson._pick_up(idx) directly and sets
+## gliding, glide_hinted, reduced_motion and carrying directly in a few
+## checks. Every glide input (Space, pad A, touch) and the whole climb (W and
+## Space from the ground) are real input events. On a tree without the piece
+## it stops at "The Grove glide gap is in the world" (red run: 18 checks).
 ##
-## Env: STARLIGHT_QA_GLIDE_STILLS=1 takes four stills at STARLIGHT_QA_HOUR
-## (green-noon | dusk) into the out dir.
+## 689a: the climb checks run first, from the ground: a tap climb (2-frame
+## Space presses at gap.climb_marks("tap")) and a held climb (Space held to
+## the apex at gap.climb_marks("held")), both with W held throughout.
+##
+## Env: STARLIGHT_QA_GLIDE_STILLS=1 takes five stills at STARLIGHT_QA_HOUR
+## (green-noon | dusk) into the out dir: 00-climb, 01-takeoff, 02-glide,
+## 03-landed, 04-reward.
 
 const SINK_MIN := 1.15
 const SINK_MAX := 1.55
@@ -43,6 +54,7 @@ func _scenario() -> void:
 	if gap == null:
 		_complete()
 		return
+	await _climb_checks()
 	await _gap_checks()
 	_complete()
 
@@ -290,13 +302,23 @@ func _meadow_checks() -> void:
 	print("GLIDE686 carry_probe idx=%d solved=%s visible=%s placed=%s carrying=%d" % [idx, str(lesson.solved), str(lesson.item_nodes[idx].visible if idx >= 0 else false), str(lesson.item_placed[idx] if idx >= 0 else false), lesson.carrying])
 	_check(lesson.carrying >= 0, "A loose stone is in her hand")
 	var starts_carry: int = explorer.glide_starts
+	# 689a: the hands-full hint. The one-time glide hint is reset to false so
+	# the test can see that the blocked fall does not spend it.
+	explorer.glide_hinted = false
+	game.hud.clear_hint()
 	_press_jump("keyboard")
 	var glided_while_carrying := false
+	var blocked_hint := ""
 	for i in 120:
 		await physics_frame
 		if explorer.gliding:
 			glided_while_carrying = true
+		if blocked_hint.is_empty() and str(game.hud.hint_text).contains("Hands full"):
+			blocked_hint = str(game.hud.hint_text)
 	_check(not glided_while_carrying and explorer.glide_starts == starts_carry, "No glide while a carry-lesson stone is in her hand")
+	print("GLIDE689 carry_hint='%s' glide_hinted=%s glide_blocked=%s" % [blocked_hint, str(explorer.glide_hinted), str(explorer.glide_blocked)])
+	_check(not blocked_hint.is_empty(), "Carrying a stone: one short hint line says why the leaf stays shut ('%s')" % blocked_hint)
+	_check(not explorer.glide_hinted, "Carrying a stone: the hands-full hint does not spend the one-time glide hint")
 	_release_jump("keyboard")
 	await _stand_still()
 	lesson.carrying = -1
@@ -348,6 +370,7 @@ func _run_case(hold_w: bool, hold_jump: bool, release_on_apex: bool, max_frames 
 		_release_jump("keyboard")
 	else:
 		_release_jump("keyboard")
+	print("RUN689 blocked=%s spent=%s hinted=%s rose_glide=%s" % [str(explorer.glide_blocked), str(explorer.glide_spent), str(explorer.glide_hinted), str(open_t >= 0.0)])
 	var land_local := _local(landed_at)
 	var sink_sum := 0.0
 	var carry_sum := 0.0
@@ -373,6 +396,94 @@ func _run_case(hold_w: bool, hold_jump: bool, release_on_apex: bool, max_frames 
 	}
 
 
+## --- C: the climb from the ground (689a) ------------------------------------
+
+
+func _climb(kind: String) -> Array:
+	## Drives W and Space only: stands on the ground by the approach point,
+	## holds W up the chain and presses Space at each of the gap's five marks.
+	## "tap": a 2-frame press. "held": Space held until the arc starts to fall
+	## (the apex), then let go. Records each landing.
+	var marks: Array = gap.climb_marks(kind)
+	var bands: Array = gap.climb_bands()
+	var tops: Array = gap.climb_tops()
+	_force_play()
+	explorer.velocity = Vector3.ZERO
+	explorer.gliding = false
+	explorer.glide_hinted = true
+	explorer.global_position = gap.chain_point(gap.chain_c(marks[0]) + 1.0, 1.0)
+	explorer.rotation.y = gap.climb_yaw()
+	explorer.look_pitch = -0.10
+	explorer._chase_started = false
+	for i in 60:
+		await physics_frame
+		if i > 12 and explorer.is_on_floor() and explorer.velocity.length() < 0.6:
+			break
+	_force_play()
+	var out: Array = []
+	_key(KEY_W, true)
+	for i in marks.size():
+		var mark_c: float = gap.chain_c(marks[i])
+		var pressed := false
+		var released := false
+		var opened := false
+		var air := 0
+		var held_frames := 0
+		var rose := false
+		for f in 300:
+			await physics_frame
+			if explorer.gliding:
+				opened = true
+			if not pressed:
+				if explorer.is_on_floor() and gap.chain_c(explorer.global_position) <= mark_c:
+					pressed = true
+					_press_jump("keyboard")
+					continue
+				continue
+			if explorer.is_on_floor():
+				if air > 3:
+					break
+				continue
+			air += 1
+			held_frames += 1
+			if not released and kind == "tap" and held_frames >= 2:
+				released = true
+				_release_jump("keyboard")
+			if explorer.velocity.y > 1.0:
+				rose = true
+			if not released and kind == "held" and rose and explorer.velocity.y <= 0.0:
+				released = true
+				_release_jump("keyboard")
+		if not released:
+			_release_jump("keyboard")
+		var v: Vector3 = explorer.global_position
+		out.append({"landed": explorer.is_on_floor(), "y": v.y, "want": float(tops[i]), "c": gap.chain_c(v), "lo": bands[i].x, "hi": bands[i].y, "leaf": opened})
+		for f in 3:
+			await physics_frame
+	_key(KEY_W, false)
+	await _stand_still()
+	return out
+
+
+func _climb_checks() -> void:
+	_force_play()
+	game.island.hour.apply_hour(hour, false)
+	await _seconds(0.3)
+	for kind in ["tap", "held"]:
+		var res: Array = await _climb(kind)
+		var clean := 0
+		for i in res.size():
+			var r: Dictionary = res[i]
+			var inside: float = minf(r.c - float(r.lo), float(r.hi) - r.c)
+			var ok: bool = r.landed and absf(r.y - float(r.want)) < 0.12 and inside >= 0.1
+			print("CLIMB689 kind=%s jump=%d landed=%s y=%.2f want=%.2f c=%.2f band=%.1f..%.1f inside=%.2f leaf=%s" % [kind, i + 1, str(r.landed), r.y, r.want, r.c, r.lo, r.hi, inside, str(r.leaf)])
+			_check(ok, "%s climb: jump %d lands on tread %d, %.2f m inside its near edge (y %.2f, wanted %.2f)" % [kind, i + 1, i + 1, inside, r.y, r.want])
+			_check(not r.leaf, "%s climb: jump %d needs no leaf" % [kind, i + 1])
+			if ok:
+				clean += 1
+		_check(clean == res.size() and clean == 5, "%s climb: all %d jumps from the ground land cleanly and she stands on the take-off ledge" % [kind, clean])
+
+
 func _on_terrace(c: Dictionary) -> bool:
 	var ll: Vector3 = c.land_local
 	return c.ok and absf(ll.y - gap.TOP) < 0.18 and ll.z <= gap.land_edge_z + 0.05 and ll.z >= gap.land_edge_z - gap.LAND_D - 0.05 \
@@ -392,14 +503,37 @@ func _print_arc(label: String, c: Dictionary) -> void:
 
 func _gap_checks() -> void:
 	_force_play()
+	var why := ""
+	if is_instance_valid(game.star_lantern) and game.star_lantern.carrying:
+		why += "lantern "
+	for item: LessonStation in game.island.lessons:
+		if item.carrying >= 0:
+			why += "lesson:%s at %s " % [str(item.definition.get("id", "?")), str(item.global_position)]
+	if is_instance_valid(game.entry_beat):
+		why += "entry "
+	if why != "":
+		print("GLIDE689 carrying at gap start: %s" % why)
 	game.island.hour.apply_hour(hour, false)
 	await _seconds(0.5)
+	# --- still 0: the climb chain from the ground (689a)
+	if stills:
+		_force_play()
+		explorer.velocity = Vector3.ZERO
+		explorer.gliding = false
+		explorer.global_position = gap.approach_point()
+		explorer.rotation.y = gap.climb_yaw()
+		explorer.look_pitch = 0.06
+		explorer._chase_started = false
+		for i in 40:
+			await physics_frame
+		await _frames(10)
+		await _snap("689a-%s-00-climb" % hour)
 	# --- still 1: the take-off point
 	await _place(gap.to_world(Vector3(0.0, gap.TOP + 0.06, gap.take_edge_z + 0.6)), gap.rotation.y)
 	explorer.look_pitch = -0.16
 	await _frames(30)
 	if stills:
-		await _snap("686-%s-01-takeoff" % hour)
+		await _snap("689a-%s-01-takeoff" % hour)
 
 	# --- plain jump: the maximum ordinary jump (held to the apex, then let go)
 	var plain := await _run_case(true, false, true)
@@ -420,11 +554,15 @@ func _gap_checks() -> void:
 	_check(glide.sink > SINK_MIN and glide.sink < SINK_MAX, "Glide: sink %.2f m/s inside %.2f-%.2f" % [glide.sink, SINK_MIN, SINK_MAX])
 	_check(glide.carry > CARRY_MIN and glide.carry < CARRY_MAX, "Glide: forward %.2f m/s inside %.2f-%.2f" % [glide.carry, CARRY_MIN, CARRY_MAX])
 	_check(glide.glide_time > 0.0 and glide.glide_time <= LIMIT + 0.08, "Glide: the glide lasted %.2f s, inside the %.1f s limit" % [glide.glide_time, LIMIT])
+	# 689a: the lantern stands clear of the landing line, and the leaf reads.
+	var lp: Vector3 = _local(gap.lantern_point())
+	_check(absf(lp.x) >= 1.0 and lp.z <= gap.land_edge_z - 3.99 - 1.0, "The lantern stands clear of the landing line (%.2f m to the side, %.2f m behind the 3.99 m landing)" % [absf(lp.x), absf(lp.z - (gap.land_edge_z - 3.99))])
+	_check(explorer.GLIDE_LEAF_FORWARD <= -0.5, "The leaf is carried %.2f m ahead of her feet so it shows in the glide" % absf(explorer.GLIDE_LEAF_FORWARD))
 	var motes = explorer.get("glide_motes")
 	if stills:
 		# --- still 4: the reward on the far side (lantern zap through the real key)
 		var lamp: Vector3 = gap.lantern_point()
-		var face_local := Vector3(0.0, gap.TOP + 0.06, gap.land_edge_z - gap.LAMP_BACK + 2.6)
+		var face_local := Vector3(gap.LAMP_SIDE, gap.TOP + 0.06, gap.land_edge_z - gap.LAMP_BACK + 2.6)
 		await _place(gap.to_world(face_local), gap.rotation.y + PI)
 		game.hud.clear_hint()
 		await _seconds(0.3)
@@ -434,12 +572,12 @@ func _gap_checks() -> void:
 		await _frames(5)
 		_key(KEY_E, false)
 		await _frames(30)
-		await _snap("686-%s-04-reward" % hour)
+		await _snap("689a-%s-04-reward" % hour)
 		_check(bool(gap.lit), "Reward: the wind lantern lights on a real zap (%s)" % hour)
 	else:
 		# Real zap: stand 2.6 m in front of the lantern, aim the shot, press E.
 		var lamp: Vector3 = gap.lantern_point()
-		var face_local := Vector3(0.0, gap.TOP + 0.06, gap.land_edge_z - gap.LAMP_BACK + 2.6)
+		var face_local := Vector3(gap.LAMP_SIDE, gap.TOP + 0.06, gap.land_edge_z - gap.LAMP_BACK + 2.6)
 		await _place(gap.to_world(face_local), gap.rotation.y + PI)
 		game.hud.clear_hint()
 		await _seconds(0.3)
@@ -592,7 +730,7 @@ func _gap_checks() -> void:
 			if explorer.gliding and not mid_done and _local(explorer.global_position).z < gap.take_edge_z - 4.2:
 				mid_done = true
 				explorer.camera_push = Vector3.ZERO
-				await _snap("686-%s-02-glide" % hour)
+				await _snap("689a-%s-02-glide" % hour)
 			if not explorer.is_on_floor():
 				continue
 			if mid_done and i > 30:
@@ -601,5 +739,5 @@ func _gap_checks() -> void:
 		_key(KEY_W, false)
 		_release_jump("keyboard")
 		await _frames(4)
-		await _snap("686-%s-03-landed" % hour)
+		await _snap("689a-%s-03-landed" % hour)
 		print("GLIDE686 stills hour=%s takeoff=1 mid=%s landed=%s report=%s" % [hour, str(mid_done), str(land_done), str(_on_terrace({"ok": true, "land_local": _local(explorer.global_position)}))])

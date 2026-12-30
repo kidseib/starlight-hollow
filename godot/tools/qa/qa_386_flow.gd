@@ -896,6 +896,6 @@ func _scenario() -> void:
 	])
 	print("MEASURE386 dead_max_s=%.2f dead_stretches=%d captions=%d glide_hint_drawn_ms=%d puff_hint_drawn_ms=%d" % [
 		float(watch.dead_max), watch.dead_list.size(), watch.last_captions.size(),
-		_hint_ms("↑  Hold to float down on your sail"), _hint_ms("✧  Puff the wind here"),
+		_hint_ms("↑  Hold jump to glide on a leaf"), _hint_ms("✧  Puff the wind here"),
 	])
 	_complete()

@@ -28,6 +28,10 @@ signal glide_ended
 ## The first time she is in the air with room to glide and has not used it yet.
 ## The HUD answers with one short line, once; the world never asks twice.
 signal glide_hint
+## 689a: a fall with room while the hands are full (a carried lesson stone, the
+## carried lantern or a beat). One short line, on a cooldown; it never spends
+## the one-time glide hint, which is not saved.
+signal glide_blocked_hint
 ## 287: the leaf gun's second action left it, a wind puff. `lifted` is true when
 ## the puff also gave the child her one lift for this air time. 316 adds `found`,
 ## how many things the puff moved, so the world can answer a hit and a miss with
@@ -254,6 +258,8 @@ var glide_starts := 0
 var glide_blocked := false
 ## The one-time hint has been given. Once a session, not once a fall.
 var glide_hinted := false
+## 689a: cooldown of the hands-full hint, seconds.
+var glide_blocked_hint_cool := 0.0
 var was_gliding := false
 ## The wind: one force on top of the glide, never a retune of it.
 var in_wind := false
@@ -346,6 +352,8 @@ const GLIDE_STEER := 66.0
 ## airborne, before the one-time hint is worth showing.
 const GLIDE_HINT_AIR := 0.30
 const GLIDE_HINT_ROOM := 0.90
+## 689a: seconds before the hands-full hint may show again.
+const GLIDE_BLOCKED_HINT_COOL := 6.0
 ## 686: the Wind Glide holds a gentle sink and a forward carry for at most
 ## GLIDE_MAX_TIME seconds of glide per air time. 2.4 s x 7.8 m/s = 18.7 m of
 ## carry from the apex at most; the arc is measured by tools/qa/qa_glide.gd.
@@ -354,6 +362,9 @@ const GLIDE_HINT_ROOM := 0.90
 const GLIDE_MAX_TIME := 2.4
 ## 686: the leaf under her feet and its leaf motes (one MultiMesh, one draw
 ## call). Both hidden under reduced motion except the leaf itself.
+## 689a: the leaf sits this far ahead of her feet (body local -Z) so the chase
+## camera sees it past her body; measured in docs/qa/689a-glide-fix.md.
+const GLIDE_LEAF_FORWARD := -0.62
 const GLIDE_MOTES := 12
 const CAMERA_CLEARANCE := 0.17
 ## The chase camera: 4 m behind, 1.8 m up, 0.85 m to the side (about 12 deg).
@@ -1060,6 +1071,7 @@ func _physics_process(delta: float) -> void:
 	jump_buffer = JUMP_BUFFER_TIME if pending_jump else maxf(0.0, jump_buffer - delta)
 	if not grounded:
 		glide_time += delta
+		glide_blocked_hint_cool = maxf(0.0, glide_blocked_hint_cool - delta)
 		# A beat that takes her hands mid-glide closes the sail there and then; a
 		# sail held open over a fall is the one thing this move must never show.
 		if glide_blocked:
@@ -1114,6 +1126,14 @@ func _physics_process(delta: float) -> void:
 			if below > -1.0e8 and global_position.y - below > GLIDE_HINT_ROOM:
 				glide_hinted = true
 				glide_hint.emit()
+		# 689a: the same fall with room while the hands are full gets one short
+		# line that says why the leaf stays shut. It does not touch glide_hinted.
+		if not gliding and glide_blocked and holding_jump and not spring_air and velocity.y < 0.0 \
+				and glide_time > GLIDE_HINT_AIR and glide_blocked_hint_cool <= 0.0:
+			var below_blocked := _ground_below(global_position)
+			if below_blocked > -1.0e8 and global_position.y - below_blocked > GLIDE_HINT_ROOM:
+				glide_blocked_hint_cool = GLIDE_BLOCKED_HINT_COOL
+				glide_blocked_hint.emit()
 		_wind_state(column != null and gliding and not grounded)
 	if grounded:
 		_wind_state(false)
@@ -2341,6 +2361,7 @@ func _build_glide_leaf() -> void:
 	glide_leaf = Node3D.new()
 	glide_leaf.name = "GlideLeaf"
 	glide_leaf.visible = false
+	glide_leaf.position = Vector3(0.0, 0.0, GLIDE_LEAF_FORWARD)
 	if is_instance_valid(body):
 		body.add_child(glide_leaf)
 	else:

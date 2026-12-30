@@ -1,0 +1,305 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.121 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=145
+CACHE221 miss zone=meadow mem_mb=188.7
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=6959
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: The child is in control
+GLIDE686 walk=6.80 m/s
+PASS: Walk speed on the ground is unchanged at 6.80 m/s
+PASS: A held jump from standing jumps and opens the leaf once she falls
+PASS: No glide while her feet are on the ground
+PASS: No glide while she still rises
+PASS: On landing with the button held the leaf is shut
+PASS: Holding jump on the ground after a landing does not glide
+GLIDE686 hint device=pad shown=true text='A  Hold jump to glide on a leaf' touch_mode=false
+PASS: pad: the first fall shows the glide prompt (on screen)
+PASS: pad: the prompt badge is up
+PASS: pad: the prompt is marked as taught
+GLIDE686 hint device=touch shown=true text='↑  Hold jump to glide on a leaf' touch_mode=false
+PASS: touch: the first fall shows the glide prompt (on screen)
+PASS: touch: the prompt badge is up
+PASS: touch: the prompt is marked as taught
+PERF opening_found total=0.5 tree=0.1 nav=0.0 line=0.1 status=0.3
+SPEECH388 drop clip=opening-one-21bd69ea playing=story-open-four why=story_waits
+PERF opening_found total=1.5 tree=0.1 nav=0.0 line=1.1 status=0.4
+SPEECH388 drop clip=opening-two-8bf026f4 playing=story-open-four why=story_waits
+PERF opening_found total=2.0 tree=0.1 nav=0.0 line=1.3 status=0.6
+SPEECH388 drop clip=opening-three-addf58c5 playing=story-open-four why=story_waits
+PERF opening_complete total=2.5 tree=0.0 cheer=0.4 line=1.1 visibility=1.0 bloom=0.0
+SPEECH388 drop clip=hour-hint playing=story-open-four why=non_story_cuts_story
+SPEECH388 park clip=opening-one-21bd69ea playing=story-open-four
+SPEECH388 park clip=opening-two-8bf026f4 playing=story-open-four
+SPEECH388 park clip=opening-three-addf58c5 playing=story-open-four
+SPEECH388 park clip=opening-grove-c5a4a514 playing=story-open-four
+GLIDE686 carry_probe idx=1 solved=false visible=true placed=false carrying=1
+PASS: A loose stone is in her hand
+PASS: No glide while a carry-lesson stone is in her hand
+GLIDE689 carry_hint='Hands full — put it down to glide' glide_hinted=false glide_blocked=true
+PASS: Carrying a stone: one short hint line says why the leaf stays shut ('Hands full — put it down to glide')
+PASS: Carrying a stone: the hands-full hint does not spend the one-time glide hint
+GLIDE686 carry_blocked=true carrying=-1
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=221.3
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=26
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=133
+StaticGeometryBatch: @Node3D@3445 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3542 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3547 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3552 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3557 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3632 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3633 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3643 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3708 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3711 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3723 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3749 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3750 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3795 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=256.4
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Letterleaf Grove is loaded for the gap run
+PASS: The Grove glide gap is in the world
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+ROUTE_RUN reset
+CLIMB689 kind=tap jump=1 landed=true y=0.47 want=0.45 c=15.42 band=13.2..17.6 inside=2.18 leaf=false
+PASS: tap climb: jump 1 lands on tread 1, 2.18 m inside its near edge (y 0.47, wanted 0.45)
+PASS: tap climb: jump 1 needs no leaf
+CLIMB689 kind=tap jump=2 landed=true y=1.27 want=1.25 c=11.22 band=8.8..13.2 inside=1.98 leaf=false
+PASS: tap climb: jump 2 lands on tread 2, 1.98 m inside its near edge (y 1.27, wanted 1.25)
+PASS: tap climb: jump 2 needs no leaf
+CLIMB689 kind=tap jump=3 landed=true y=2.07 want=2.05 c=6.80 band=4.4..8.8 inside=2.00 leaf=false
+PASS: tap climb: jump 3 lands on tread 3, 2.00 m inside its near edge (y 2.07, wanted 2.05)
+PASS: tap climb: jump 3 needs no leaf
+CLIMB689 kind=tap jump=4 landed=true y=2.87 want=2.85 c=2.38 band=0.0..4.4 inside=2.02 leaf=false
+PASS: tap climb: jump 4 lands on tread 4, 2.02 m inside its near edge (y 2.87, wanted 2.85)
+PASS: tap climb: jump 4 needs no leaf
+CLIMB689 kind=tap jump=5 landed=true y=3.67 want=3.65 c=-1.92 band=-2.8..0.0 inside=0.88 leaf=false
+PASS: tap climb: jump 5 lands on tread 5, 0.88 m inside its near edge (y 3.67, wanted 3.65)
+PASS: tap climb: jump 5 needs no leaf
+PASS: tap climb: all 5 jumps from the ground land cleanly and she stands on the take-off ledge
+CLIMB689 kind=held jump=1 landed=true y=0.47 want=0.45 c=14.61 band=13.2..17.6 inside=1.41 leaf=false
+PASS: held climb: jump 1 lands on tread 1, 1.41 m inside its near edge (y 0.47, wanted 0.45)
+PASS: held climb: jump 1 needs no leaf
+CLIMB689 kind=held jump=2 landed=true y=1.27 want=1.25 c=9.13 band=8.8..13.2 inside=0.33 leaf=false
+PASS: held climb: jump 2 lands on tread 2, 0.33 m inside its near edge (y 1.27, wanted 1.25)
+PASS: held climb: jump 2 needs no leaf
+CLIMB689 kind=held jump=3 landed=true y=2.07 want=2.05 c=4.73 band=4.4..8.8 inside=0.33 leaf=false
+PASS: held climb: jump 3 lands on tread 3, 0.33 m inside its near edge (y 2.07, wanted 2.05)
+PASS: held climb: jump 3 needs no leaf
+CLIMB689 kind=held jump=4 landed=true y=2.87 want=2.85 c=0.33 band=0.0..4.4 inside=0.33 leaf=false
+PASS: held climb: jump 4 lands on tread 4, 0.33 m inside its near edge (y 2.87, wanted 2.85)
+PASS: held climb: jump 4 needs no leaf
+CLIMB689 kind=held jump=5 landed=true y=-0.20 want=3.65 c=-7.57 band=-2.8..0.0 inside=-4.77 leaf=false
+ERROR: FAIL: held climb: jump 5 lands on tread 5, -4.77 m inside its near edge (y -0.20, wanted 3.65)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _climb_checks (res://tools/qa/qa_glide.gd:476)
+       [2] _climb (res://tools/qa/qa_glide.gd:461)
+       [3] _stand_still (res://tools/qa/qa_glide.gd:92)
+PASS: held climb: jump 5 needs no leaf
+ERROR: FAIL: held climb: all 4 jumps from the ground land cleanly and she stands on the take-off ledge
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _climb_checks (res://tools/qa/qa_glide.gd:480)
+       [2] _climb (res://tools/qa/qa_glide.gd:461)
+       [3] _stand_still (res://tools/qa/qa_glide.gd:92)
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+ARC686 case=plain t:y:vy:vh 0.01:4.14:7.40:6.80 0.12:4.79:5.75:6.80 0.21:5.27:4.10:6.80 0.32:5.58:2.45:6.80 0.41:5.73:0.92:6.80 0.52:5.77:-0.04:6.80 0.61:5.71:-1.00:6.80 0.72:5.53:-2.42:6.80 0.81:5.19:-4.07:6.80 0.92:4.69:-5.72:6.80 1.01:4.02:-7.37:6.80 1.12:3.19:-9.02:6.80 1.21:2.19:-10.67:6.80 1.32:1.03:-12.32:6.80
+GLIDE686 case=plain land_from_edge=8.96 m land_above_ground=-0.04 m glide_time=-1.00 s total_time=1.40 s sink=0.00 m/s carry=0.00 m/s glided=false
+PASS: Plain jump: no leaf opens when the button is let go at the apex
+PASS: Plain jump: the gap is not clearable (lands 8.96 m past the edge, 4.04 m below the terrace top)
+PASS: Plain jump: the fall below the gap ends safely on the ground (y -0.04)
+ARC686 case=glide t:y:vy:vh 0.01:4.14:7.40:6.80 0.12:4.79:5.75:6.80 0.21:5.27:4.10:6.80 0.32:5.58:2.45:6.80 0.41:5.73:0.92:6.80 0.52:5.77:-0.04:6.80 0.61:5.71:-1.00:6.80 0.72:5.53:-2.42:6.80 0.81:5.19:-4.07:6.80 0.92:4.69:-5.72:6.80 1.01:4.02:-7.37:6.80 1.12:3.19:-9.02:6.80 1.21:2.19:-10.67:6.80 1.32:1.03:-12.32:6.80
+GLIDE686 case=glide land_from_edge=8.96 m land_above_ground=-0.04 m glide_time=-1.00 s total_time=1.40 s sink=0.00 m/s carry=0.00 m/s glided=false
+ERROR: FAIL: Glide: a held jump over the gap opens the leaf
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:538)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: Glide: the gap is cleared and she lands on the terrace (8.96 m from the take-off edge)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:539)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: Glide: sink 0.00 m/s inside 1.15-1.55
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:540)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: Glide: forward 0.00 m/s inside 7.00-8.60
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:541)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: Glide: the glide lasted -1.00 s, inside the 2.4 s limit
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:542)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+PASS: Reward: the wind lantern lights on a real zap
+ROUTE_RUN reset
+GLIDE686 limit glide_s=0.00 ended_in_air=true floor_at_end=false
+ERROR: FAIL: Time limit: the leaf opens and closes while she is still in the air
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:597)
+ERROR: FAIL: Time limit: the glide ends after 0.00 s (chosen 2.4 s)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:598)
+PASS: Time limit: a spent leaf does not open again in the same air time
+PASS: Landing ends the glide and closes the leaf
+ERROR: FAIL: Release: the leaf is open before letting go
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:618)
+PASS: Release: letting go of jump ends the glide at once (gliding=false sail=false)
+PASS: Release: pressing jump again in the same fall does not reopen the leaf
+ARC686 case=calm t:y:vy:vh 0.02:4.14:7.40:6.80 0.12:4.79:5.75:6.80 0.22:5.27:4.10:6.80 0.32:5.58:2.45:6.80 0.42:5.73:0.92:6.80 0.52:5.77:-0.04:6.80 0.62:5.71:-1.00:6.80 0.72:5.53:-2.42:6.80 0.82:5.19:-4.07:6.80 0.92:4.69:-5.72:6.80 1.02:4.02:-7.37:6.80 1.12:3.19:-9.02:6.80 1.22:2.19:-10.67:6.80 1.32:1.03:-12.32:6.80
+GLIDE686 case=calm land_from_edge=8.96 m land_above_ground=-0.04 m glide_time=-1.00 s total_time=1.40 s sink=0.00 m/s carry=0.00 m/s glided=false
+ERROR: FAIL: Reduced motion: the glide still crosses the gap (8.96 m)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:642)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: Reduced motion: sink 0.00 m/s against 0.00 m/s
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:643)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: Reduced motion: forward 0.00 m/s against 0.00 m/s
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:644)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+PASS: Reduced motion: no lean on the body (0.000 rad)
+PASS: Reduced motion: no motes are drawn
+ROUTE_RUN reset
+ERROR: FAIL: The leaf motes are drawn while gliding with motion on
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:678)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: The body leans while gliding with motion on (0.000 rad)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:679)
+       [2] _stand_still (res://tools/qa/qa_glide.gd:92)
+ERROR: FAIL: pad: a held jump opens the glide and the leaf
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:695)
+PASS: pad: releasing ends the glide
+ERROR: FAIL: touch: a held jump opens the glide and the leaf
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _gap_checks (res://tools/qa/qa_glide.gd:695)
+PASS: touch: releasing ends the glide
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=273.9
+QA qa_glide: 69 check(s), 17 failure(s), 60 s

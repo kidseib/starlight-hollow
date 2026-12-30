@@ -26,7 +26,7 @@ extends "res://tools/qa/qa_base.gd"
 
 const ENTRY_BEAT := preload("res://world/entry_beat.gd")
 const WIND_HINT := "Puff the wind here"
-const SAIL_HINT := "float down on your sail"
+const SAIL_HINT := "Hold jump to glide on a leaf"
 const CROUCH_HINT := "Duck under"
 
 var moved_kinds: Array[String] = []

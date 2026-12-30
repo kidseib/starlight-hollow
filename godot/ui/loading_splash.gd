@@ -49,7 +49,7 @@ const TITLE_TEXT := "Starlight Hollow: A Learning Adventure"
 const LEAD_TEXT := "Light the lanterns, help the creatures, and find your way home."
 const HINT_TEXT := "Gathering starlight"
 const TIPS := [
-	"Tip: hold the sail to float down gently.",
+	"Tip: hold jump to glide on a leaf.",
 	"Tip: press Q to switch what you carry.",
 	"Tip: look up — some lights wait above the path.",
 	"Tip: a lit lantern opens the way to other lands.",

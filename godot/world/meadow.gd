@@ -345,6 +345,9 @@ func _ready() -> void:
 	# The first glide is taught once, in the HUD's own badge, on the first fall
 	# that has room for it. Seven words a seven-year-old already reads.
 	explorer.glide_hint.connect(func() -> void: hud.show_hint("↑  Hold jump to glide on a leaf"))
+	# 689a: hands full (a carried lesson stone, the carried lantern or a beat): one
+	# short line that says why the leaf stays shut; the glide hint is not spent.
+	explorer.glide_blocked_hint.connect(func() -> void: hud.show_hint("Hands full — put it down to glide"))
 	explorer.landed.connect(func() -> void:
 		sound.effect("land")
 		_landing_dust()
