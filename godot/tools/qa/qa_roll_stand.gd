@@ -33,9 +33,14 @@ extends "res://tools/qa/qa_base.gd"
 const FLAG := "roll-grove"
 const BALL_GAP := 0.88
 const GAP_SLACK := 0.06
-## The stand's touch radius: r_sum 0.88 + 0.04 press margin + 0.08 hold extra
-## + 0.06 touch band = 1.06 m.
-const TOUCH_GAP := 1.06
+## 695b: the hold ring and touch radius are read from the stand in _scenario
+## (hold = BALL_R + CHILD_R + PUSH_EXTRA + HOLD_EXTRA, touch = hold + TOUCH_BAND;
+## 1.20 / 1.26 m now, 1.00 / 1.06 m until 695b). The push anchors (start spots
+## hold + 0.15) and gap windows move with the hold ring; the tolerances stay the
+## same: push gap max hold + 0.05, side contact closest hold + 0.02, lower
+## BALL_GAP - GAP_SLACK.
+var hold_gap := 1.20
+var touch_gap := 1.26
 const GATE_SINK := 1.80
 const GATE_SLAB_HALF := 0.875
 ## The trail elbow (18, 12) carries the trail arch and its sign, which hides the
@@ -73,6 +78,9 @@ func _scenario() -> void:
 	if stand == null:
 		_complete()
 		return
+	hold_gap = float(stand.BALL_R) + float(stand.CHILD_R) + float(stand.PUSH_EXTRA) + float(stand.HOLD_EXTRA)
+	touch_gap = hold_gap + float(stand.TOUCH_BAND)
+	print("ROLL688 hold_gap=%.2f touch_gap=%.2f" % [hold_gap, touch_gap])
 	# --- the stand as built
 	_check(stand.get_node_or_null("Ball") != null and stand.get_node_or_null("Ring") != null \
 			and stand.get_node_or_null("Nook/Gate") != null and stand.get_node_or_null("Nook") != null,
@@ -328,10 +336,10 @@ func _sample_gap_step() -> void:
 		return
 	_gap_rec.steps = int(_gap_rec.steps) + 1
 	var gap := _flat(explorer.global_position, stand.ball_pos())
-	if gap < 1.02:
+	if gap < hold_gap + 0.02:
 		_gap_rec.gap_min = minf(float(_gap_rec.gap_min), gap)
 		_gap_rec.gap_max = maxf(float(_gap_rec.gap_max), gap)
-	if float(_gap_rec.first_touch_at) < 0.0 and gap <= TOUCH_GAP and _gap_t0 > 0:
+	if float(_gap_rec.first_touch_at) < 0.0 and gap <= touch_gap and _gap_t0 > 0:
 		_gap_rec.first_touch_at = float(Time.get_ticks_msec() - _gap_t0) / 1000.0
 		_gap_rec.first_touch_sim = float(_gap_rec.steps) * _step_dt()
 
@@ -547,7 +555,7 @@ func _check_nook_walls() -> void:
 
 
 func _bad_gap(rec: Dictionary) -> bool:
-	return not (float(rec.gap_min) >= BALL_GAP - GAP_SLACK and float(rec.gap_max) <= 1.05)
+	return not (float(rec.gap_min) >= BALL_GAP - GAP_SLACK and float(rec.gap_max) <= hold_gap + 0.05)
 
 
 func _check_dark_gold(tag: String) -> void:
@@ -585,18 +593,21 @@ func _side_and_diagonal_and_push_back() -> void:
 	# (a) Pure side contact: walk straight at the stone's side (no push along the trough).
 	var ball0: Vector3 = stand.ball_pos()
 	var rustles0: int = stand.sound_events.count("rustle")
-	await _place_at(ball0.x + 1.15, ball0.z, PI * 0.5)
+	await _place_at(ball0.x + hold_gap + 0.15, ball0.z, PI * 0.5)
 	await _seconds(0.2)
 	var side_rec: Dictionary = await _walk_push("key", 1.0, 1.4, -1.0, false)
 	await _seconds(0.2)
 	print("ROLL688 side_contact s=%.3f gap_min=%.2f gap_max=%.2f max_line=%.4f end_gap=%.2f" % [stand.s, side_rec.gap_min, side_rec.gap_max, side_rec.max_line, _flat(explorer.global_position, stand.ball_pos())])
 	_check(absf(stand.s) < 0.001 and not stand.lit, "Side contact: the stone does not move (s %.3f)" % stand.s)
-	_check(float(side_rec.gap_min) >= BALL_GAP - GAP_SLACK and float(side_rec.gap_min) < 1.02, "Side contact: the child is blocked at the stone's surface, not through it (closest %.2f m)" % side_rec.gap_min)
+	_check(float(side_rec.gap_min) >= BALL_GAP - GAP_SLACK and float(side_rec.gap_min) < hold_gap + 0.02, "Side contact: the child is held at the hold ring, not through the stone (closest %.2f m)" % side_rec.gap_min)
 	_check(_flat(explorer.global_position, stand.ball_pos()) >= BALL_GAP - GAP_SLACK, "Side contact: she ends outside the stone (gap %.2f m)" % _flat(explorer.global_position, stand.ball_pos()))
 	_check(stand.sound_events.count("rustle") >= rustles0 + 1, "Side contact: the soft touch sound plays once from the sound bank (%d rustle)" % stand.sound_events.count("rustle"))
 	# (b) Diagonal from behind-right: pushes the stone and holds her outside it.
+	# 695b: same diagonal direction and the same 0.28 m past the hold ring
+	# (the old start was 1.28 m from the stone at the 1.00 m hold ring).
 	var ball1: Vector3 = stand.ball_pos()
-	var diag_from := Vector3(ball1.x + 0.8, 0.0, ball1.z + 1.0)
+	var diag_off := Vector3(0.8, 0.0, 1.0).normalized() * (hold_gap + 0.28)
+	var diag_from := Vector3(ball1.x + diag_off.x, 0.0, ball1.z + diag_off.z)
 	await _place_at(diag_from.x, diag_from.z, _yaw_from(diag_from, ball1))
 	await _seconds(0.2)
 	var diag: Dictionary = await _walk_push("key", 1.0, 1.1, -1.0, false)
@@ -608,14 +619,14 @@ func _side_and_diagonal_and_push_back() -> void:
 	# (c) Push-back from the ring side with s > 0: the stone rolls back to the head.
 	var s_before: float = stand.s
 	var ball2: Vector3 = stand.ball_pos()
-	await _place_at(ball2.x, ball2.z - 1.15, PI)
+	await _place_at(ball2.x, ball2.z - (hold_gap + 0.15), PI)
 	await _seconds(0.2)
 	var back: Dictionary = await _walk_push("key", 1.0, 1.8, -1.0, false)
 	await _seconds(0.3)
 	print("ROLL688 push_back from_s=%.2f end_s=%.3f min_s=%.3f gap_min=%.2f gap_max=%.2f max_line=%.4f" % [s_before, stand.s, back.min_s, back.gap_min, back.gap_max, back.max_line])
 	_check(float(back.min_s) <= s_before - 0.8, "Push-back: the stone rolls back toward the head (from %.2f to min %.2f)" % [s_before, back.min_s])
 	_check(float(back.min_s) >= -0.001 and absf(stand.s) < 0.001, "Push-back: the stone stops at the trough head clamp (min s %.3f, end s %.3f)" % [back.min_s, stand.s])
-	_check(float(back.gap_min) >= BALL_GAP - GAP_SLACK and float(back.gap_max) <= 1.05, "Push-back: the child stays on the stone's front face (gap %.2f-%.2f m)" % [back.gap_min, back.gap_max])
+	_check(float(back.gap_min) >= BALL_GAP - GAP_SLACK and float(back.gap_max) <= hold_gap + 0.05, "Push-back: the child stays on the stone's front face (gap %.2f-%.2f m)" % [back.gap_min, back.gap_max])
 	_check(float(back.max_line) < 0.01 and not stand.lit, "Push-back: the stone stays on the line and the ring stays dark")
 
 
@@ -626,13 +637,13 @@ func _wrong_side_and_nook_closed() -> void:
 	# Walk into the stone from the ring side at s = 0: it must not go past the
 	# trough head nor leave the line.
 	var ball0: Vector3 = stand.ball_pos()
-	await _place_at(ball0.x, ball0.z - 1.15, PI)
+	await _place_at(ball0.x, ball0.z - (hold_gap + 0.15), PI)
 	var rec: Dictionary = await _walk_push("key", 1.0, 1.4, -1.0, false)
 	await _seconds(0.4)
 	print("ROLL688 wrong_side min_s=%.3f end_s=%.3f max_line=%.4f gap_min=%.2f" % [rec.min_s, stand.s, rec.max_line, rec.gap_min])
 	_check(float(rec.min_s) >= -0.001 and absf(stand.s) < 0.001, "Wrong-side push at the head: the stone stays at the trough head (min s %.3f, end s %.3f)" % [rec.min_s, stand.s])
 	_check(float(rec.max_line) < 0.01, "Wrong-side push: the stone stays on the trough line (max %.4f m off)" % rec.max_line)
-	_check(float(rec.gap_min) >= BALL_GAP - GAP_SLACK and float(rec.gap_min) < 1.02, "Wrong-side push: the child is held at the stone's face, not through it (closest %.2f m)" % rec.gap_min)
+	_check(float(rec.gap_min) >= BALL_GAP - GAP_SLACK and float(rec.gap_min) < hold_gap + 0.02, "Wrong-side push: the child is held at the hold ring, not through the stone (closest %.2f m)" % rec.gap_min)
 	_check(not stand.lit and stand.gate_fraction() == 0.0, "Wrong-side push: the ring stays dark and the gate stays shut")
 	# The closed gate: walk straight at the nook from the ring side.
 	var nk: Vector3 = stand.nook_centre()
@@ -655,7 +666,7 @@ func _wrong_side_and_nook_closed() -> void:
 
 func _push_stop_leave_and_seat() -> void:
 	# Push from behind, stop at about 3 m.
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	await _seconds(0.2)
 	var rustles_before: int = stand.sound_events.count("rustle")
 	var first: Dictionary = await _walk_push("key", 1.0, 6.0, 3.0, false)
@@ -668,7 +679,7 @@ func _push_stop_leave_and_seat() -> void:
 	_check(v_first > 1.5 and v_first <= 2.66, "Push speed between 0.5 m and 2.5 m: %.2f m/s (cap 2.6)" % v_first)
 	_check(float(first.max_line) < 0.01, "The stone follows the trough line (max %.4f m off)" % first.max_line)
 	_check(float(first.spin) > 0.3, "The stone rolls (turn %.2f rad while it travels)" % first.spin)
-	_check(float(first.gap_min) >= BALL_GAP - GAP_SLACK and float(first.gap_max) <= 1.05, "While pushing, the child stays on the stone's back face (gap %.2f-%.2f m)" % [first.gap_min, first.gap_max])
+	_check(float(first.gap_min) >= BALL_GAP - GAP_SLACK and float(first.gap_max) <= hold_gap + 0.05, "While pushing, the child stays on the stone's back face (gap %.2f-%.2f m)" % [first.gap_min, first.gap_max])
 	_check(stand.sound_events.count("rustle") == rustles_before + 1, "First touch of the push plays the soft creak (rustle) once from the sound bank")
 	_check(float(first.lit_at) < 0.0 and not stand.lit and stand.gate_fraction() == 0.0, "Mid-trough: the ring is still dark and the gate still shut")
 	# Stop: it stops and stays.
@@ -682,7 +693,7 @@ func _push_stop_leave_and_seat() -> void:
 	await _seconds(1.0)
 	_check(absf(stand.s - stop_b) < 0.01, "She leaves the stone: it stays where it stopped (s %.3f)" % stand.s)
 	# Back behind it and push to the ring.
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	var windowed := DisplayServer.get_name() != "headless"
 	await _prime_sampling()
 	var prev_vsync := DisplayServer.window_get_vsync_mode()
@@ -706,7 +717,7 @@ func _push_stop_leave_and_seat() -> void:
 	var v_seat := _steady_speed(rec)
 	print("ROLL688 seat lit_at=%.2f s first_lit_d=%.3f gate_at_lit=%.3f lit_while_far=%s gap_min=%.2f gap_max=%.2f end_s=%.3f steady_speed=%.2f t45=%.0f" % [
 		rec.lit_at, rec.first_lit_d, rec.gate_at_lit, str(rec.lit_while_far), rec.gap_min, rec.gap_max, stand.s, v_seat, rec.t45])
-	_check(float(rec.gap_min) >= BALL_GAP - GAP_SLACK and float(rec.gap_max) <= 1.05, "While pushing to the ring, the child stays on the stone's back face (gap %.2f-%.2f m)" % [rec.gap_min, rec.gap_max])
+	_check(float(rec.gap_min) >= BALL_GAP - GAP_SLACK and float(rec.gap_max) <= hold_gap + 0.05, "While pushing to the ring, the child stays on the stone's back face (gap %.2f-%.2f m)" % [rec.gap_min, rec.gap_max])
 	_check(float(rec.lit_at) >= 0.0 and stand.homed and stand.lit, "At the ring: the stone seats and the ring lights (at %.2f s)" % rec.lit_at)
 	_check(not bool(rec.lit_while_far), "The ring lights only when the stone is seated")
 	_check(float(rec.first_lit_d) <= 0.25, "Measured by distance: %.3f m from the ring centre when it lights (<= 0.25)" % rec.first_lit_d)
@@ -895,7 +906,7 @@ func _input_and_reduced_motion() -> void:
 	_check(stand != null and not stand.homed and absf(stand.s) < 0.001 and not stand.lit and stand.gate_fraction() == 0.0,
 			"Reload with no flag: the stand is fresh again (stone at the head, ring dark, gate shut)")
 	explorer.reduced_motion = false
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	await _seconds(0.2)
 	var touch_rec: Dictionary = await _walk_push("touch", 1.0, 1.5, -1.0, false)
 	await _seconds(0.3)
@@ -905,7 +916,7 @@ func _input_and_reduced_motion() -> void:
 	_check(stand.s > 2.0 and float(touch_rec.spin) > 0.3, "Touch push: the thumb pad rolls the stone (s %.2f, spin %.2f rad)" % [stand.s, touch_rec.spin])
 	_check(not _bad_gap(touch_rec) and float(touch_rec.max_line) < 0.01, "Touch push: the child stays on the stone's face, stone on the line (gap %.2f-%.2f m)" % [touch_rec.gap_min, touch_rec.gap_max])
 	var s_touch: float = stand.s
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z - 1.15, PI)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z - (hold_gap + 0.15), PI)
 	await _seconds(0.2)
 	var touch_back: Dictionary = await _walk_push("touch", 1.0, 2.0, -1.0, false)
 	await _seconds(0.3)
@@ -914,7 +925,7 @@ func _input_and_reduced_motion() -> void:
 	_check(float(touch_back.gap_min) >= BALL_GAP - GAP_SLACK, "Touch push-back: the child stays on its face (closest %.2f m)" % touch_back.gap_min)
 	# Pad-equivalent partial stick: the forward action at 0.35 (the pad stick
 	# feeds the same move vector; 0.35 is inside a partial deflection, 13% travel).
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	await _seconds(0.2)
 	var pad_rec: Dictionary = await _walk_push("action", 0.35, 1.2, -1.0, false)
 	await _seconds(0.3)
@@ -927,7 +938,7 @@ func _input_and_reduced_motion() -> void:
 	# the stone's resting spot is not kept.
 	await _reload_fresh()
 	explorer.reduced_motion = false
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	var norm: Dictionary = await _walk_push("key", 1.0, 1.4, -1.0, false)
 	await _seconds(0.5)
 	var s_norm: float = stand.s
@@ -936,7 +947,7 @@ func _input_and_reduced_motion() -> void:
 			"Reload before the seat: the stone returns to the trough head (was s %.2f); the save does not keep its resting spot" % s_norm)
 	# Reduced motion (W): same travel, the roll is a slide (no spin).
 	explorer.reduced_motion = true
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	var calm: Dictionary = await _walk_push("key", 1.0, 1.4, -1.0, false)
 	await _seconds(0.5)
 	var s_calm: float = stand.s
@@ -946,7 +957,7 @@ func _input_and_reduced_motion() -> void:
 	var v_calm := _steady_speed(calm)
 	_check(v_calm > 1.5 and v_calm <= 2.66, "Reduced motion: push speed is still %.2f m/s, capped at 2.6" % v_calm)
 	# Reduced motion: seat from here -> the ring lights and the gate opens in one step.
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	var rec: Dictionary = await _walk_push("key", 1.0, 9.0, -1.0, true, 0)
 	_check(stand.homed and stand.lit and float(rec.first_lit_d) <= 0.25 and absf(stand.s - 9.0) < 0.001,
 			"Reduced motion: the stone seats and the ring lights (%.3f m from the ring at lighting)" % rec.first_lit_d)
@@ -964,7 +975,7 @@ func _input_and_reduced_motion() -> void:
 	# ring lights and the gate opens in one step.
 	await _reload_fresh()
 	explorer.reduced_motion = true
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	var touch_calm: Dictionary = await _walk_push("touch", 1.0, 12.0, -1.0, true, 0)
 	await _seconds(0.2)
 	print("ROLL688 reduced_touch s=%.2f lit_at=%.2f spin=%.3f gap_min=%.2f gate=%.2f drop=%.3f layer=%d" % [
@@ -977,7 +988,7 @@ func _input_and_reduced_motion() -> void:
 	# stone to the seat, the ring lights and the gate opens in one step.
 	await _reload_fresh()
 	explorer.reduced_motion = true
-	await _place_at(stand.ball_pos().x, stand.ball_pos().z + 1.15, 0.0)
+	await _place_at(stand.ball_pos().x, stand.ball_pos().z + hold_gap + 0.15, 0.0)
 	var pad_calm: Dictionary = await _walk_push("action", 1.0, 12.0, -1.0, true, 0)
 	await _seconds(0.2)
 	print("ROLL688 reduced_pad s=%.2f lit_at=%.2f spin=%.3f gap_min=%.2f gate=%.2f drop=%.3f layer=%d" % [

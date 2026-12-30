@@ -1,0 +1,11 @@
+roll_win exit=0 sec=196 PASS=116 FAIL=0 :: QA qa_roll_stand: 116 check(s), 0 failure(s), 191 s
+COST688 view pairs=12 add_draws=4.75 add_prims=514.0 (stand on minus off, same camera)
+COST688 frames_seat frames=194 vsync_off=1 before_mean_ms=16.56 lit_frame_ms=16.81 after_mean_ms=16.68 p95_ms=17.09 max_ms=17.74 over_22_2=0
+roll_hl exit=0 sec=116 PASS=108 FAIL=0 :: QA qa_roll_stand: 108 check(s), 0 failure(s), 112 s
+tp_hl exit=0 sec=35 PASS=54 FAIL=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+tp_win exit=0 sec=42 PASS=56 FAIL=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 38 s
+boot_hl exit=0 sec=29 PASS=37 FAIL=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:/Users/error/freebuff/build/695b-smoke/out_boot_hl
+boot_win exit=0 sec=45 PASS=38 FAIL=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/695b-smoke/out_boot_win/170-01-meadow-pads-sign.png", "C:/Users/er
+hit_miss exit=0 sec=7 PASS=0 FAIL=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+feel_win exit=0 sec=42 PASS=13 FAIL=0 :: QA qa_feel: 13 check(s), 0 failure(s), 38 s
+SMOKEDONE

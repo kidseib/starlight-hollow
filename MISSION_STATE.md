@@ -1659,3 +1659,50 @@ record. Code commit `f6cef80`.
   ring reads at 21 m to a player); one host/DPI, engine on the tree, no export pack, no
   hardware input, dummy audio; lit ring was not re-photographed (lit checks pass, clearance is
   arithmetic). Night ring peak pixel 172/255 left as is; lower `GLOW_ENERGY` if a human asks.
+
+### 695b stand clearance fix: capsule gap + rails (2026-12-30)
+
+- Scope: fix the two defects in `docs/qa/696-audit-695.md` on `godot-development` above `a64ce97`,
+  plus the audit wording slips in `docs/qa/695-stand-notice.md`. No VERSION bump, no export, no
+  build, no full gate, no reseal, no Desktop touch. Smoke probes only. Record
+  `docs/qa/695b-stand-clear.md`.
+- Changed: `godot/world/roll_stand.gd`: `HOLD_EXTRA` 0.08 -> 0.28 (hold ring 1.00 -> 1.20 m,
+  touch 1.06 -> 1.26 m); `RING_R` 0.90 -> 0.68, `RING_TUBE` 0.26 -> 0.18, `RING_Y` 0.18 ->
+  0.27. Same torus (1 draw, 384 tris), same `gold_mat` `GOLD_OFF #efdfb4`, lit emission + scale
+  1.22 unchanged, `RingGlow` unchanged (0.30 / 5 m / 1.6 / no shadow), cost 8 draws / 1308 tris
+  / 3 materials / 1 light. `godot/tools/qa/qa_roll_stand.gd`: hold/touch gap read from the
+  stand constants; push starts hold+0.15 (1.15 -> 1.35), diagonal hold+0.28 (1.28 -> 1.48), gap
+  sampler/windows relative to hold (+0.02 / +0.05), lower 0.82 unchanged. No bar moved, no
+  check dropped.
+- Geometry (clear probe, 26 checks 0 failures windowed + headless): unlit outer 0.68, lit 0.830;
+  hold 1.20, capsule inner 0.870; capsule gap **0.190 unlit / 0.040 lit** on all four sides
+  (live placement flat 1.200, gap 0.040 on all four); 695 was overlap 0.230 / 0.428. Tube low
+  **0.180 unlit / 0.160 lit** vs rail top 0.14 (clear 0.040 / 0.020; 695 overlapped 0.075 /
+  0.035 at the rail centre). Seated stone clear 0.013 unlit / 0.113 lit (hole 0.027 / 0.137).
+  Rings: real W push seats (steady 2.61 m/s, seat 2.15 s, gate 899 ms, drop 1.800).
+- Re-proved views (notice probe, windowed 1920x1044 at 150% DPI): at 21.8 m (elbow_look chase)
+  ring **33.0 x 7.4 px** (before 695 32.9 x 6.1; 695 43.5 x 10.4; 1280x720 logical 22.0 x 4.9),
+  visible ring px 396 (403 / 673); elbow_eye 38.0 x 6.5 (38.0 x 5.0 / 50.2 x 9.4); trail_spot
+  17.1 m 59.4 x 18.5 (58.7 x 16.8 / 78.4 x 25.5); spawn_look 17.5 x 3.2 (17.6 x 2.5 / 23.1 x
+  4.6); arrival 32.0 x 4.8, ring still 0 visible (right tree; stand_px 360/223/189).
+- Brightness at the elbow (visible ring px, mean/max 0..255): noon 147.7/244.3 (before 110.8/
+  215.5; 695 136.1/234.6), dusk 110.0/209.4 (75.1/120.1; 95.9/180.2), night 83.5/**207.7**
+  (46.1/100.5; 65.4/172.3). Night peak rose with the unchanged glow because the raised lit
+  hoop top (0.380 m) sits closer to the light at y 0.45; if a human finds it too bright,
+  `GLOW_ENERGY` is the one knob.
+- Lit frame line (`roll_win`, `COST688 frames_seat`): `frames=194 vsync_off=1
+  before_mean_ms=16.56 lit_frame_ms=16.81 after_mean_ms=16.68 p95_ms=17.09 max_ms=17.74
+  over_22_2=0` (693/695 logged 195 frames; bar unchanged p95 <= 22.2, 0 over). View pairs
+  4.75 / 514.0 (inside +<=10.5 / +<=2000; again pair-sampling variation, stand mesh 8 / 1308).
+- Smoke on the 695b tree (`docs/qa/695b/scripts/smoke-695b.sh`, logs `docs/qa/695b/logs/`):
+  `qa_roll_stand` windowed 116/0, headless 108/0; `qa_third_person` headless 54/0, windowed
+  56/0; boot `--qa-build-170` headless 37/0, windowed 38/0 (BUILD170_EXPORT ok=true); `hit_miss`
+  36/0; `qa_feel` 13/0; clear probe 26/0 both modes; notice probe PASS=1 FAIL=0.
+- Stills `docs/qa/695b/stills/`: arrival / elbow_look / elbow_eye (noon, dusk, night),
+  trail_spot (noon, dusk), and lit hold-back + hold-side profiles (noon, dusk, night) with the
+  child on the hold ring so the 4 cm gap is visible.
+- 695 record slips fixed: stone radius 0.51 at y 0.34, elbow ring bbox 858..901 x 514..525,
+  695 `COST688 view pairs` line quoted (4.83 / 674.2) with the pair-sampling explanation.
+- Not proven: no human/child, one host/DPI/renderer, no export/DX12/full gate, dummy audio,
+  injected input, lit 21.8 m not photographed, station point (18, 12) not measured, far end
+  stop (top 0.20) still crossed as before.

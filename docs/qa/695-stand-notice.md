@@ -4,6 +4,11 @@ Date: 2026-12-30. Branch `godot-development`; base HEAD `930d1dd`.
 No `VERSION` bump, no export, no build, no full gate, no reseal, no Desktop copy touched.
 Smoke probes only.
 
+Note (695b): the 696 audit found that the 695 ring width crossed the child capsule and dipped
+into the rail tops. Piece 695b (`docs/qa/695b-stand-clear.md`) fixes both: the hold ring is now
+1.20 m and the ring is 0.68 outer / 0.18 tube / centre y 0.27. This file stays as the 695
+record, with the wording slips below corrected.
+
 ## 1. What changed
 
 One game file: `godot/world/roll_stand.gd`.
@@ -16,7 +21,7 @@ One game file: `godot/world/roll_stand.gd`.
   rail tops. Same `TorusMesh` (384 tris, 1 draw), same `gold_mat`, same colour `GOLD_OFF #efdfb4`
   (`GOLD_OFF` unchanged). The lit look is unchanged: emission on, scale 1.22 (`_apply_lit_look`).
   At 1.22 the lit ring reaches outer 1.10 m, inner 0.78 m; the seated stone (radius 0.55 at
-  centre y 0.55) has radius about 0.41 at y 0.18 and 0.47 at y 0.34, so the lit ring clears the
+  centre y 0.55) has radius about 0.41 at y 0.18 and 0.51 at y 0.34, so the lit ring clears the
   stone (computed, not photographed in 695).
 - **Glow (item 1).** One `OmniLight3D` named `RingGlow` as a child of `ring_node`: colour
   `GOLD_OFF #efdfb4`, energy 0.30, range 5.0 m, attenuation 1.6, no shadow, at local (0, 0.45, 0)
@@ -99,7 +104,7 @@ Night is the dimmest hour after the change (mean 65.4 vs 136.1 at noon at the el
 night ring is no longer near-black (before rgb 44,47,46) and its peak pixel rose to 172 of 255
 (white specks are not present in the night still; the hoop is a pale dim line). The glow pool on
 the ground is small: `stand_px` at the elbow rises only about 1-5% (the ring and the trough bed
-under it carry most of the change).
+under it carry most of the change; one view falls, `elbow_eye` dusk 12904 -> 12339, -4.4%).
 
 ### Frame cost (lit-frame bar, unchanged: p95 <= 22.2 ms, 0 frames over)
 
@@ -114,6 +119,21 @@ lit_frame_ms=17.11 after_mean_ms=16.69 p95_ms=17.11 max_ms=17.37 over_22_2=0`. T
 17.19 ms vs 17.11 ms (noise), p95 17.10 ms, 0 frames over 22.2 ms. Bar kept, no effect needed
 to be cut for cost. The light was cut once for the night look (0.55 -> 0.30, see section 1).
 
+The same 695 windowed run also printed (the scene draw/primitives difference of the stand on
+minus off, same camera):
+
+```
+COST688 view pairs=12 add_draws=4.83 add_prims=674.2 (stand on minus off, same camera)
+```
+
+That is lower than the 691/692/693 readings (`7.67 / 1274.3`, `8.00 / 1411.0`, `8.08 / 1419.3`),
+but it is not a cost change from 695: the stand's own mesh cost is unchanged at 8 draws / 1,308
+tris (the ring is still 1 draw / 384 tris and the glow adds no draw), the pair check stayed
+inside its bars (+<= 10.5 draws, +<= 2,000 primitives), and the same low readings occurred in
+690a before this piece (gate2 `4.83 / 667.0`, trial3 `4.83 / 686.0`). It is pair-sampling
+variation of the on/off scene draw count on this host; the next full gate should confirm the
+number on the pushed tree.
+
 ## 4. Item 1 verdict: can a new player spot it from the path?
 
 What the numbers and stills show:
@@ -126,8 +146,8 @@ What the numbers and stills show:
   px, 17.6 x 2.5 -> 23.1 x 4.6 px, mean lum 115.4 -> 135.0 (noon). It is not fully hidden.
 - From the trail at the stand distance (elbow, child 21.8 m from the stand middle; 690a live
   look stop (18.1, 14.5)): the stand is **not** behind the sign here. The station sign is at the
-  left of the frame and the stand shows 9409-10675 changed pixels with the ring at 862..897 x
-  514..524. The ring went from a thin pale sliver (32.9 x 6.1 px, 403 px visible) to a clearly
+  left of the frame and the stand shows 9409-10675 changed pixels with the ring at 858..901 x
+  514..525. The ring went from a thin pale sliver (32.9 x 6.1 px, 403 px visible) to a clearly
   thicker, raised pale-champagne hoop (43.5 x 10.4 px, 673 px visible, mean luminance +23% noon,
   +28% dusk, +42% night), and the trough bed around it is softly brighter.
 - At the 9 m trail arrival spot (17.1 m to the ring, green-noon still

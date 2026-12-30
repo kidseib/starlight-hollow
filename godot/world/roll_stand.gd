@@ -33,20 +33,25 @@ signal touched
 const BALL_R := 0.55
 ## The stone's body sphere is the visible ball (r 0.55, shape margin 0), so the
 ## child's capsule (r 0.33) touches it at 0.88 m. The stand's hold ring sits at
-## 1.00 m (below): the child runs at 6.8 m/s (0.113 m per physics step), so from
-## the 1.00 m ring her step ends at 0.887 m, still outside the 0.88 m contact.
+## 1.20 m (below): the child runs at 6.8 m/s (0.113 m per physics step), so from
+## the 1.20 m ring her step ends at 1.087 m, still outside the 0.88 m contact.
 ## She never clips the body while pushing, so her speed is not zeroed by it and
 ## the stone rolls at the 2.6 m/s cap. (With the ring at 0.95 m the body capped
-## the step and the stone rolled at only 2.31 m/s: see 690a record.)
+## the step and the stone rolled at only 2.31 m/s: see 690a record.) 695b: the
+## hold ring moved from 1.00 m to 1.20 m so the seated, lit hoop clears her
+## capsule: her nearest surface is 1.20 - 0.33 = 0.87 m from the ball centre,
+## and the lit hoop outer is 0.68 * 1.22 = 0.83 m, so 0.04 m clear on every
+## side. At 1.00 m the 695 lit hoop (outer 1.098 m) crossed the capsule by
+## 0.428 m.
 const BODY_R := BALL_R
 const CHILD_R := 0.33
 const PUSH_EXTRA := 0.04
-## Hold radius: r_sum + PUSH_EXTRA + HOLD_EXTRA = 1.00 m (see BODY_R). Touch
-## radius: hold radius plus TOUCH_BAND = 1.06 m, so a walk into the stone, a
-## diagonal or a side approach are caught while touching stays true (no
-## flicker) and the child is pressed onto the 1.00 m ring.
+## Hold radius: r_sum + PUSH_EXTRA + HOLD_EXTRA = 1.20 m (0.88 + 0.04 + 0.28).
+## Touch radius: hold radius plus TOUCH_BAND = 1.26 m, so a walk into the stone,
+## a diagonal or a side approach are caught while touching stays true (no
+## flicker) and the child is pressed onto the 1.20 m ring.
 const TOUCH_BAND := 0.06
-const HOLD_EXTRA := 0.08
+const HOLD_EXTRA := 0.28
 const MAX_PUSH := 2.6
 const COAST := 12.0
 const SIDE_MIN := 0.30
@@ -69,13 +74,18 @@ const GOLD_COLOR := Color("#ffd489")
 const GOLD_OFF := Color("#efdfb4")
 const GOLD_GLOW := 1.6
 ## 695: the unlit ring read as a thin sliver at 21 m (about 33 x 6 px on a
-## 1920 frame, eye level 38 x 5 px). Outer radius stays inside the trough rails
-## (outer faces at 0.91 m); the rim is thicker and raised above the moss bed so
-## the hoop reads as a pale champagne ring around the trough end from the
-## trail. Same mesh, same 384 triangles, same one draw and the same material.
-const RING_R := 0.90
-const RING_TUBE := 0.26
-const RING_Y := 0.18
+## 1920 frame, eye level 38 x 5 px). 695b: 695's wider hoop (outer 0.90, lit
+## 1.098) passed through the child capsule (nearest surface 0.67 m at the old
+## 1.00 m hold ring) and the tube dipped 0.075 m into the rail tops (0.14 m).
+## 695b keeps the same pale champagne torus (1 draw, 384 tris, same material),
+## with outer radius 0.68, tube 0.18 and centre y 0.27: the lowest tube point
+## is 0.18 m unlit and 0.160 m lit, above the 0.14 m rail top; the inner hole
+## 0.50 m clears the seated stone (r 0.55, radius 0.473 m at y 0.27); the lit
+## outer 0.83 m stays 0.04 m clear of the capsule at the new 1.20 m hold ring.
+## The lit scale 1.22 is unchanged.
+const RING_R := 0.68
+const RING_TUBE := 0.18
+const RING_Y := 0.27
 ## 695: one short soft pale-champagne glow at the ring so the stand reads from
 ## the path (no shadow, no mesh, no extra draw). Quiet: small energy and short
 ## range, and it is the same absolute light at every hour.
@@ -355,9 +365,10 @@ func _build() -> void:
 	# 690a: a wider, thicker gold ring (radius 0.67, tube 0.10, raised to y 0.06)
 	# so the unlit ring reads as gold from the trail-side arrival spot ~9 m away.
 	# 690c: raised rim so its face catches the light from afar at both hours;
-	# lit is still emission on + 1.22x. 695: wider rim (0.90, as wide as the
-	# rails' outer faces) and thicker, raised tube (0.26, centre y 0.18) so the
-	# hoop reads at 21 m on the path.
+	# lit is still emission on + 1.22x. 695: wider rim (0.90) and thicker,
+	# raised tube (0.26, centre y 0.18) so the hoop reads at 21 m on the path.
+	# 695b: 0.68 outer, 0.18 tube, centre y 0.27: the lit hoop clears the child
+	# capsule at the 1.20 m hold ring and the tube clears the 0.14 m rail tops.
 	ring_mesh = Scenery.ring(ring_node, RING_R, RING_TUBE, Vector3(0.0, RING_Y, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# 695: the short soft glow (light and colour only, never a marker or UI).
@@ -575,7 +586,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 ## she pushes it back (sign +1). Her sideways motion stays free: she slides off
 ## the face and walks round the stone.
 func _press_back(child: Vector3, lat: float, r_sum: float, sign: float) -> Vector3:
-	# Hold her on the 1.00 m ring: a slow walk-in (pad stick) or a diagonal
+	# Hold her on the 1.20 m ring: a slow walk-in (pad stick) or a diagonal
 	# approach that enters the touch band is set on the ring at most 0.06 m
 	# away, so the gap stays on the ring for the whole push.
 	r_sum += PUSH_EXTRA + HOLD_EXTRA

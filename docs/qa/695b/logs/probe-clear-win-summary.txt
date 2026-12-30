@@ -1,0 +1,20 @@
+probe_clear_win exit=0 PASS=26 FAIL=0
+CLEAR695B stand draws=8 tris=1308 materials=3 lights=1
+CLEAR695B ring inner_r=0.500 outer_r=0.680 rings=24 segs=8 ring_y_local=0.270 scale=1.00
+CLEAR695B glow name=RingGlow parent=Ring color=efdfb4 energy=0.300 range=5.00 atten=1.60 shadow=false pos=(0.0, 0.45, 0.0)
+CLEAR695B ground from_at_y=0.368 ring_at_y=0.368 dy=0.000 hold=1.200 touch=1.260 capsule_r=0.33
+CLEAR695B geom=unlit scale=1.00 ring_y_local=0.270 major=0.590 tube_r=0.090 outer=0.680 hole=0.500 low_local=0.180 low_world=0.180 rail_top=0.140 rail_clear=0.040 | stone: d=0.653 need=0.640 clear=0.013 stone_r_at_y=0.473 hole_clear=0.027 | capsule: hold=1.200 cap_inner=0.870 outer=0.680 gap=0.190
+CLEAR695B side=back state=unlit hold=1.200 capsule_inner=0.870 hoop_outer=0.680 gap=0.190
+CLEAR695B side=front state=unlit hold=1.200 capsule_inner=0.870 hoop_outer=0.680 gap=0.190
+CLEAR695B side=left state=unlit hold=1.200 capsule_inner=0.870 hoop_outer=0.680 gap=0.190
+CLEAR695B side=right state=unlit hold=1.200 capsule_inner=0.870 hoop_outer=0.680 gap=0.190
+CLEAR695B geom=lit scale=1.22 ring_y_local=0.270 major=0.720 tube_r=0.110 outer=0.830 hole=0.610 low_local=0.160 low_world=0.160 rail_top=0.140 rail_clear=0.020 | stone: d=0.772 need=0.660 clear=0.113 stone_r_at_y=0.473 hole_clear=0.137 | capsule: hold=1.200 cap_inner=0.870 outer=0.830 gap=0.040
+CLEAR695B side=back state=lit hold=1.200 capsule_inner=0.870 hoop_outer=0.830 gap=0.040
+CLEAR695B side=front state=lit hold=1.200 capsule_inner=0.870 hoop_outer=0.830 gap=0.040
+CLEAR695B side=left state=lit hold=1.200 capsule_inner=0.870 hoop_outer=0.830 gap=0.040
+CLEAR695B side=right state=lit hold=1.200 capsule_inner=0.870 hoop_outer=0.830 gap=0.040
+CLEAR695B live side=back lit=true flat=1.200 ring_dist=1.200 capsule_gap=0.040 hold=1.200 outer=0.830
+CLEAR695B live side=front lit=true flat=1.200 ring_dist=1.200 capsule_gap=0.040 hold=1.200 outer=0.830
+CLEAR695B live side=left lit=true flat=1.200 ring_dist=1.200 capsule_gap=0.040 hold=1.200 outer=0.830
+CLEAR695B live side=right lit=true flat=1.200 ring_dist=1.200 capsule_gap=0.040 hold=1.200 outer=0.830
+QA probe_695b_clear: 26 check(s), 0 failure(s), 33 s
