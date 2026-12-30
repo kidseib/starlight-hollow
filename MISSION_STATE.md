@@ -1594,3 +1594,25 @@ for the leaf forward offset. Measured (final probe `docs/qa/689a/logs/probe_g9.l
 corrected on all 14 audit points. Record `docs/qa/689a-glide-fix.md`. Not proven: no human input,
 one screen, leaf reads from a crop only, climb not red-run on the old chain, gate result in the
 record. Code commit `f6cef80`.
+
+### 689a close-out: gate status (2026-12-30)
+
+- Code commits: `f6cef80` (climb rebuild, lantern, leaf, hands-full hint, wording, probe), `3d5bf5e`
+  (record, 686 corrections on all 14 audit points, checkpoint), `39961f3` (`qa_448_child_model.gd`
+  names the 3 glide-leaf meshes; it was red since 686), `67268d2` (`run_suite.sh` sets
+  `STARLIGHT_QA_GRABBER=0` like `qa.ps1`; gate 1 and gate 2 logs added).
+- 689a entries inside the gates: `wind_glide` 71/0 (gates 1, 2, 4, 5), `glide` 53/0 (gates 1, 2, 4,
+  5), `hint_prompt` 19/0 (gates 1, 2), `child_model` 34/0 (gate 2).
+- Gate 1 (`f6cef80`, 127 entries, 0 FAIL lines, exit 1): SUITE FAILED 4 scripts: `child_model`
+  (fixed, `39961f3`); `audit594_look` and `audit606_look` (root cause: `run_suite.sh` did not set
+  `STARLIGHT_QA_GRABBER`, so `hud._start_window()` grew the window to 1920x1044, canvas scale 1.6121,
+  0.1919 deg/px against 0.25; fixed in `67268d2`, proven by solo runs 10/0 and pass at 1.1111);
+  `roll_stand` (piece 688's probe): **still red in the gate**.
+- `roll_stand`: passes alone 5 of 6 runs (65/0, frames 16.6 ms = 60 fps, gap 0.82-1.02 m) and fails
+  in gates 4 and 5 (frames 21.8 ms = 46 fps presented, p95 31.5-31.9 ms, 59-60 of 142 frames over
+  22.2 ms, gap 0.04-0.38 m); one solo run failed the tick mean bar from a single 450 us sample.
+  Bars not changed, probe not loosened. See `docs/qa/689a-glide-fix.md` §5.
+- Known red: `roll_stand` only. Handoff: belongs to the 688/690 work (stand tick at physics rate;
+  frame bars without vsync quantization or at a defined host load) or to a quiet host; rerun
+  `GODOT=.toolchain/Godot_v4.7.2-stable_win64_console.exe QA_LOG_DIR=<fresh> bash godot/tools/qa/run_suite.sh`
+  to see the current state. 690 is NO-GO on 688; 689a does not claim 688 passes.

@@ -86,4 +86,69 @@ lantern; the probe checks the real E zap lights it). Dusk: `02-glide` and `03-la
 - The climb lane clearance from the rings is from a collider scan (`scan_climb.log`) and the probe
   path; a child hugging the west edge of the treads (world x -17.6) passes 1.3 m from grove-b's
   stone and 1.6 m from the grove-cat ring, not walked by a human.
-- Full gate result: see `docs/qa/689a/logs/gate-summary.txt` (run on `f6cef80`).
+- **The full gate is not green yet**: `roll_stand` (piece 688's probe) is red inside the gate
+  on this host; see §5. The 689a entries are green inside the gates: `wind_glide` 71/0 (gate 1, 2,
+  4, 5), `glide` 53/0 (gate 1, 2, 4, 5), `hint_prompt` 19/0 (gate 1, 2), `child_model` 34/0 (gate 2).
+
+## 5. The full gate: five runs, four reds, what each was
+
+The suite is `bash godot/tools/qa/run_suite.sh` (127 entries in the full mode) with
+`GODOT=.toolchain/Godot_v4.7.2-stable_win64_console.exe` and a fresh `QA_LOG_DIR`. Logs of the
+red entries and the reruns are under `docs/qa/689a/logs/gate*` and `logs/rerun`.
+
+| run | tree | outcome |
+|---|---|---|
+| gate 1 | `f6cef80` | completed: 127 entries, 5288 PASS lines, 0 FAIL lines, exit 1, **SUITE FAILED: 4 scripts** (`roll_stand`, `child_model`, `audit594_look`, `audit606_look`); summary in `logs/gate1/suite-summary.txt` |
+| gate 2 | `39961f3` | interrupted by the turn limit at 91 of 127 entries (no summary); `roll_stand` red, the rest of the 90 entries green (`logs/gate2/`) |
+| gate 3 | `67268d2` | killed after `roll_stand` went red; it ran at the same time as the still-alive gate 2 (two gates at once), so its numbers are not used |
+| gate 4 | `67268d2` | killed after `roll_stand` went red at entry 23 of 127 (`logs/gate4/`) |
+| gate 5 | `67268d2` | killed after `roll_stand` went red at entry 23 of 127 (`logs/gate5/`) |
+
+**Red 1: `child_model` (`qa_448_child_model.gd`) - a real red left by 686, fixed.** The probe checks
+"the body has no extra mesh pieces besides the held tools (4)". The 3 glide-leaf meshes that 686
+added under `GlideLeaf` (pad, rib, stem) were counted as extra body pieces. 686 never ran the gate.
+Fix in the probe (commit `39961f3`): it now finds the leaf meshes by `explorer.glide_leaf` and
+checks they are exactly 3, and keeps `extra == 1` for every other mesh, so a new stray mesh still
+fails. 34 checks / 0 failures headless (`logs/rerun/448.log`), 34/0 inside gate 2.
+
+**Reds 2 and 3: `audit594_look` and `audit606_look` - gate harness setup, fixed.** Root cause: the
+game's `hud._start_window()` (piece 259) grows the window to the display's usable area unless the
+runner sets the `STARLIGHT_QA_GRABBER` marker. `tools/qa/windows/qa.ps1:51` sets it to `0` for every
+entry; `run_suite.sh` did not. Gate 1 log proof:
+`START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044)`.
+In a 1920x1044 window the canvas scale `look_window_scale()` is 1.6121 instead of 1.1111, so a real
+injected mouse pixel turns 0.1919 deg instead of 0.2785 (bar 0.25, unchanged). Fix at the source in
+`run_suite.sh`: `export STARLIGHT_QA_GRABBER="${STARLIGHT_QA_GRABBER:-0}"` (commit `67268d2`). Proof:
+without the marker 594 reads 0.1919 and fails (`logs/rerun/594_without_grabber_marker.log`); with it
+594 10/0 and 606 pass at window_scale 1.1111 (`logs/rerun/594.log`, `606.log`); in gates 4 and 5
+every windowed entry logs `START_WINDOW skipped=qa window=1280x720`. No bar or tolerance changed.
+The two probes were not reached again in a completed gate after the fix (the gates stopped at entry
+23); the fix is proven by the solo runs and by the `START_WINDOW skipped=qa` line in the gate logs.
+
+**Red 4: `roll_stand` (`qa_roll_stand.gd`, piece 688's probe) - open, not fixed, bars not changed.**
+- In gate 1 (1920x1044 window) and gate 2 it missed the frame bars. With the 1280x720 window in the
+  gate it still fails: gate 4 (ALONE: gate 2 and 3 were killed before it started) tick outside mean
+  8.38 us (bar 8.0), back-face gap 0.04-1.02 m (bar 0.77-1.05), frames before_mean 21.87 ms, p95
+  31.51 ms, 60 of 142 frames over 22.2 ms; gate 5: tick 4.24 us passes, gap 0.27-1.02 m fails,
+  frames 21.80 ms mean, p95 31.90 ms, 59 of 142 over.
+- Alone on the same tree, same command, same 1280x720 window, same marker: **5 of 6 runs pass 65/0**
+  with frames 16.55-16.59 ms mean, p95 17.1 ms, 0 frames over, gap 0.82-1.02 m (r1, r3, r4 run 1 and
+  2, r5). The sixth (r4 run 3) failed only the tick bar: outside mean 9.50 us because one of the 90
+  samples took 450 us (the other runs: 4.2-5.8 us) - an OS preemption inside the mean of a ~5 us
+  call. `logs/rerun/roll_stand_*.log`.
+- What differs is the render rate: in the gate the game presented a frame every 21.8 ms (~46 fps) in
+  all three 1280x720 gate runs; alone it presented every 16.6 ms (60 fps). The probe's own timing
+  assumptions turn that into all three failures: its frame bars read vsynced presented frames
+  (`await process_frame` deltas, so one missed vsync is 33.3 ms > 22.2), and the back-face gap is
+  sampled on rendered frames while the stand tick that holds the child back also runs per rendered
+  frame (`island.tick` from the frame), so at 46 fps the child overshoots to 0.04-0.38 m.
+- What I ruled out as the harness cause of the 46 fps: window size (1280x720, `skipped=qa` in the
+  log), env marker (set), a competing Godot/timeout/suite process (checked with `ps`: none), the
+  shared user-data folder (settings `quality="low"`; r5 alone right after gate 5 gave 16.57 ms),
+  background vs foreground launch (r5 was launched as a background command: 16.57 ms). What did
+  differ: the game's own boot warm-up was slower in the gate (`PERF warm audio=177` against 5 in
+  r1), and Freebuff (33% + 19% CPU) and the Radeon overlay (11%) run on this host all the time.
+- Handoff: `roll_stand` belongs to 688, and `docs/qa/690-audit-688.md` is NO-GO on 688. The fix
+  belongs to the 688/690 work (stand tick at physics rate; frame bars measured without vsync
+  quantization or at a defined load) or to the host (quiet machine, power plan). 689a did not
+  loosen, skip or delete this probe and did not change its bars. This record does not say 688 passes.
