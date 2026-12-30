@@ -191,11 +191,13 @@ func _meadow_checks() -> void:
 	await _stand_still()
 	# Walk speed without gliding.
 	_key(KEY_W, true)
-	await _seconds(0.35)
-	var p0 := explorer.global_position
-	var t0 := Time.get_ticks_usec()
-	await _seconds(0.40)
-	var walked := _flat(explorer.global_position, p0) / maxf((Time.get_ticks_usec() - t0) / 1000000.0, 0.0001)
+	await _seconds(0.50)
+	# Steady horizontal speed in the engine own m/s over ten physics frames.
+	var walked := 0.0
+	for i in 10:
+		await physics_frame
+		walked += Vector2(explorer.velocity.x, explorer.velocity.z).length()
+	walked /= 10.0
 	_key(KEY_W, false)
 	await _stand_still()
 	print("GLIDE686 walk=%.2f m/s" % walked)

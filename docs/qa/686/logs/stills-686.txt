@@ -1,0 +1,1 @@
+stills dusk exit=0 sec=53 stderr=0 :: GLIDE686 stills hour=dusk takeoff=1 mid=true landed=true report=true|QA qa_glide: 49 check(s), 0 failure(s), 49 s|

@@ -1550,3 +1550,22 @@ island_hours 290/0. Step (13) and echo (2) pad lessons use a different rule (0.7
 Record `docs/qa/683-lesson-reach.md`. Not proven: no human walked it, one screen, probe stands
 only, other 26 carry stands by shared code not by a run each. 11.121 build untouched; Max's
 682/684 audit files not touched.
+
+## 2026-12-30 — 686 Wind Glide and the Grove glide gap (after the 11.121 build, not inside it)
+
+The glide existed since 237 (held jump, sink -1.35, carry 7.8, paper sail, hint, keyboard/pad/touch,
+wind columns). 686 extends it: `GLIDE_MAX_TIME` 2.4 s per air time (release, the limit and landing spend
+the leaf until she lands; release now really ends `gliding`, a bug before); a flat leaf under her feet
+(4 hidden meshes) and 12 leaf motes in one MultiMesh; reduced motion keeps sink and carry with no
+lean, no flutter and no motes; the glide is not offered while a carry-lesson stone is in hand; the
+hint reads "Hold jump to glide on a leaf" (on screen only: no baked clip exists for it); new
+`world/glide_gap.gd` in Grove at (-18, -10) heading west: 4.0 m take-off ledge behind three 1.0 m jumps,
+10.0 m level gap, 7.0 m landing terrace with a wind lantern that lights on a real E zap (caption-only
+line). Measured: plain jump 8.96 m past the edge (short), glide 13.99 m (on the terrace), glide 1.40 s,
+sink 1.35, carry 7.80, limit ends the leaf in the air at 2.41-2.43 s. Probe `tools/qa/qa_glide.gd` in
+run_suite.sh as `wind_glide`: red at 69180c0 18 checks / 2 failures, green 45/0 headless and 49/0 windowed
+at green-noon and dusk. Smoke: boot 37/0, window 38/0, qa_first_five FAIL=0, third_person 54/0 and 56/0,
+island_hours 290/0, qa_237_glide 53/0, movement and movement_feel 0 failures, pad_arc 30/0, touch_arc
+16/0, wind_lift 25/0. Record `docs/qa/686-wind-glide.md`, stills `docs/qa/686/stills/`. Not proven: no
+human hand or thumb, one screen, feel from numbers and frames only, frame cost of leaf/motes not
+measured, hint not spoken, leaf hidden behind the child in the stills, jump chain not climbed by the probe.

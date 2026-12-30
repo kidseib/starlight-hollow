@@ -1,0 +1,8 @@
+GREEN_DONE=0
+smoke glide237 exit=0 :: QA qa_237_glide: 53 check(s), 0 failure(s), 20 s
+smoke movement exit=0 :: Movement smoke: 0 failure(s)
+smoke movement_feel exit=0 :: Movement feel smoke: 0 failure(s)
+smoke pad_arc exit=0 :: QA qa_pad_arc: 30 check(s), 0 failure(s), 7 s
+smoke touch_arc exit=0 :: QA qa_touch_arc: 16 check(s), 0 failure(s), 4 s
+smoke wind_lift exit=0 :: QA qa_wind_lift: 25 check(s), 0 failure(s), 13 s
+MORE_DONE
