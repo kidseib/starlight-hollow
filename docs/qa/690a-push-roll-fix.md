@@ -15,7 +15,7 @@ Date: 2026-12-30. Branch `godot-development`, start HEAD `ae5c189` (689a glide f
 | probe | **111 checks / 0 failures** windowed without stills (`logs/win1..3.log` and the 3 re-runs after the 690a follow-up `logs/win4..6.log`), **118 / 0** windowed with stills (`logs/stills-green-noon.log`, `stills-dusk.log`), 103 / 0 headless (`logs/probe_hl8.log`) |
 | smoke on this tree | boot headless 37/0, boot windowed 38/0, first_five 48 PASS / 0 FAIL, exit 1 (`beat_gate_pass: false`) — see §7 |
 | Peaks / Words scan | done (`docs/qa/690a/scripts/scan_peaks_words.gd`, `logs/scan_peaks_words.log`): both rows stay `placed: false`; both sites have problems (see §7) |
-| full gate | **gate1 red on `roll_stand` only** (2 seat frame checks, host presented at 22.5 ms); gate2 on the committed follow-up tree: see §9 |
+| full gate | **gate3 SUITE PASSED** on commit `c91d90d`: 127 entries, 5341 PASS lines, 0 FAIL lines, exit 0, `roll_stand` 111/0, `child_model`, `audit594_look`, `audit606_look` ok. Before it: gate1 red on `roll_stand` only (2 seat frame checks, host presented at 22.5 ms), gate2 `roll_stand` 3 failures (seat frames + 90-call tick noise) — see §9 and §3 |
 
 ## 2. What changed in the code
 
@@ -247,11 +247,13 @@ Source runs, `run_suite.sh` with `GODOT=.toolchain/Godot_v4.7.2-stable_win64_con
 |---|---|---|---|---|---|---|---|
 | gate1 (`logs/gate1/`, `logs/gate1-run.txt`) | commit `b209d4b`, untracked files present (`tree=dirty`) | 127 | 5339 | 0 | 1 | SUITE FAILED: 1 script(s) | `roll_stand`: 111 checks, **2 failures** — seat frame window: p95 31.23 ms (≤ 22.2), 68 of 145 frames over 22.2 ms; before mean 22.49 ms, after 22.69 ms (see §3, gate1 and what it showed). All other entries ok, including `child_model` 34/0, `audit594_look`, `audit606_look` |
 | gate2 (`logs/gate2-roll_stand.log`; run stopped after its `roll_stand` entry) | commit `2c76074` | stopped at entry 24 | — | — | — | not finished (stopped to make the bar fix in turn) | `roll_stand`: 111 checks, **3 failures** — seat frames: p95 31.46 ms, 65 of 148 over 22.2 ms; and the tick bar: outside 1.34 µs, inside 0.89 µs (see §3, two bars changed) |
-| gate3 (`logs/gate3/`, `logs/gate3-run.txt`) | GATE3_TREE | GATE3_ENTRIES | GATE3_PASS | GATE3_FAIL | GATE3_EXIT | GATE3_VERDICT | GATE3_RED |
+| gate3 (`logs/gate3/`, `logs/gate3-run.txt`) | commit `c91d90d`, untracked files present (`tree=dirty`) | 127 | 5341 | 0 | 0 | **SUITE PASSED** | none. `roll_stand` ok, 111 checks / 0 failures (100 s): gaps 0.89–1.02 m, push 2.61 m/s, gate 899–916 ms, drop 1.800 m, walk-in 0.03 m, touch, pad-equivalent, reduced motion, save; inside the gate the seat window again presented at 44 fps (before 22.11 / lit 22.20 / after 21.59 ms, p95 31.54, max 33.42, 62 of 151 over 22.2 — printed, not a bar): lit 22.20 ≤ 2 × 22.11 + 1 ms and after 21.59 ≤ 22.11 + 1 ms; tick outside 1.31 µs < inside 1.98 µs; `child_model`, `audit594_look`, `audit606_look` all ok |
+
+Gate3 is the green gate: `suite-summary.txt` `commit=c91d90d… entries=127 pass-lines=5341 fail-lines=0 exit=0 verdict=SUITE PASSED`.
 
 ## 10. Commit
 
 - `b209d4b` `690a: push-roll fix — 690 blockers closed, roll_stand honest in the gate` (code, probe, docs, scripts, logs, stills), pushed to `origin godot-development`.
 - `690a: nook awning, stronger unlit ring, chase doorway still, gate record` (roof, ring, stills 06/07, gate1 record, docs), pushed.
 - `690a: gate measurement bars — seat frame cost, 1000-call tick bench` (probe bars, gate1/gate2 records, docs), pushed.
-- The gate3 result line is in the commit after the gate3 run.
+- `690a: gate3 SUITE PASSED record`, the result line and `MISSION_STATE.md`, pushed.
