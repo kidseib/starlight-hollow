@@ -2993,30 +2993,25 @@ func _add_peaks_dress() -> void:
 		# value of the same hue and the still stays a one-colour field.
 		var snow_material := Scenery.material(Color("#eef3ff"), 0.62)
 		_dress_multimesh("PeaksDressSnow", snow_mesh, snow, snow_material, [], false, peaks_dress)
-	# 2. Ice shards. Five to eight spikes a cluster, the zone's own crystal pink,
-	#    leaning a little so a cluster reads as grown and not as a fence.
+	# 2. Ice shards. 706: five outer clusters of four, not six clusters along the
+	#    arrival lane. Each spike is taller and a little thicker, so the crystal
+	#    pink reads as a landmark at the zone's edges instead of lane clutter.
 	var shards: Array[Transform3D] = []
-	var shard_i := 0
 	for cluster: Array in [
-		[-4.2, 28.0, 6], [4.6, 31.8, 6], [-7.4, 31.0, 5], [7.0, 23.4, 6], [10.8, 32.0, 5], [-12.4, 31.4, 5],
-		[14.6, 26.2, 6], [-16.0, 24.0, 5], [-20.0, 12.0, 6], [20.0, 8.0, 6],
-		[-10.0, -20.0, 6], [12.0, -26.0, 5],
+		[-19.0, 20.0, 4], [20.0, 16.0, 4], [-17.0, -14.0, 4], [15.0, -20.0, 4], [-17.0, 2.0, 4],
 	]:
-		shard_i += 1
-		if shard_i % 2 == 0:
-			continue
 		var cx: float = float(cluster[0])
 		var cz: float = float(cluster[1])
 		if not free_spot.call(cx, cz):
 			continue
 		for i in int(cluster[2]):
-			var sx := cx + rng.randf_range(-0.8, 0.8)
-			var sz := cz + rng.randf_range(-0.8, 0.8)
+			var sx := cx + rng.randf_range(-0.9, 0.9)
+			var sz := cz + rng.randf_range(-0.9, 0.9)
 			if not free_spot.call(sx, sz):
 				continue
-			var tall := rng.randf_range(0.9, 2.1)
+			var tall := rng.randf_range(1.3, 2.5)
 			var lean := Basis.from_euler(Vector3(rng.randf_range(-0.16, 0.16), rng.randf() * TAU, rng.randf_range(-0.16, 0.16)))
-			var basis := lean.scaled(Vector3(rng.randf_range(0.30, 0.46), tall, rng.randf_range(0.30, 0.46)))
+			var basis := lean.scaled(Vector3(rng.randf_range(0.38, 0.56), tall, rng.randf_range(0.38, 0.56)))
 			shards.append(Transform3D(basis, Vector3(sx, _dress_ground(sx, sz) + tall * 0.42, sz)))
 	if not shards.is_empty():
 		var shard_mesh := CylinderMesh.new()
@@ -3035,17 +3030,12 @@ func _add_peaks_dress() -> void:
 		_dress_multimesh("PeaksDressShards", shard_mesh, shards, shard_material, [], false, peaks_dress)
 	# 3. Boulders, in the stone tone the zone's own edge and trunk make between
 	#    them. Dark against the sand and against the snow: the far band needs some.
+	#    706: eight boulders on the outer flanks instead of rocks at |x| 4.5.
 	var boulders: Array[Transform3D] = []
-	var boulder_i := 0
 	for rock: Array in [
-		[-4.4, 27.0, 0.85], [4.6, 28.8, 0.75], [8.6, 31.6, 0.95], [-9.2, 22.0, 1.05],
-		[-13.8, 27.2, 1.15], [12.4, 24.2, 0.90], [-11.0, 17.4, 1.30], [10.6, 18.6, 1.20],
-		[-17.0, 30.0, 1.00], [17.0, 29.0, 1.10], [-22.0, 20.0, 1.5], [22.0, 14.0, 1.4],
-		[-9.0, 34.0, 0.90], [9.0, 34.4, 0.85], [-28.0, 2.0, 1.8], [26.0, -6.0, 1.7],
+		[-10.6, 28.0, 0.95], [15.8, 27.0, 0.90], [-15.5, 23.5, 1.30], [15.5, 20.5, 1.20],
+		[-10.5, 2.0, 1.45], [10.5, -3.0, 1.35], [-20.0, 30.0, 1.60], [19.0, 32.2, 1.45],
 	]:
-		boulder_i += 1
-		if boulder_i % 2 == 0:
-			continue
 		var cx: float = float(rock[0])
 		var cz: float = float(rock[1])
 		if not free_spot.call(cx, cz):
@@ -3063,11 +3053,12 @@ func _add_peaks_dress() -> void:
 	clump_material.roughness = 1.0
 	var clumps: Array[Transform3D] = []
 	var clump_colors: Array[Color] = []
+	# 706: the arrival drift moved outward from |x| 6 to |x| 11 and the flanks
+	# spread wider, so the lane edge is open and the field is thinner overall.
 	for drift: Array in [
-		[-6.2, 28.4, 2.6, 56], [6.6, 29.2, 2.4, 52], [-11.4, 24.0, 2.4, 44],
-		[11.6, 29.6, 2.2, 40], [-14.6, 32.0, 2.6, 44], [14.2, 22.6, 2.2, 38],
-		[-13.0, 14.0, 2.6, 44], [14.0, 13.0, 2.6, 42], [-5.0, 37.0, 2.8, 46],
-		[5.0, 37.4, 2.6, 42], [-24.0, 10.0, 3.2, 48], [22.0, 4.0, 3.0, 44],
+		[-11.0, 30.0, 2.6, 48], [11.0, 30.0, 2.6, 46], [-13.0, 23.0, 2.8, 48], [13.0, 22.5, 2.8, 44],
+		[-17.0, 34.0, 2.8, 40], [17.0, 34.0, 2.8, 40], [-15.0, 12.0, 3.0, 46], [15.0, 11.0, 3.0, 42],
+		[-8.0, 37.5, 2.6, 38], [8.0, 38.0, 2.6, 36], [-25.0, 10.0, 3.4, 52], [23.0, 4.0, 3.2, 46],
 	]:
 		var centre := Vector2(float(drift[0]), float(drift[1]))
 		var radius: float = float(drift[2])
@@ -3106,15 +3097,10 @@ func _add_peaks_dress() -> void:
 	var pink := AdventureContent.color(int(definition.palette.get("leafAlt", 0xFFB3D9)))
 	var cream := AdventureContent.color(int(definition.palette.get("sun", 0xFFE9F6)))
 	var gold := Color("#efd27a")
-	var bloom_i := 0
 	for bloom: Array in [
-		[-4.8, 31.2, 1.2, 10, pink], [4.2, 28.6, 1.1, 9, cream],
-		[-9.8, 31.4, 1.3, 10, cream], [8.8, 33.0, 1.1, 9, pink],
-		[-4.0, 26.8, 1.0, 8, gold], [4.8, 32.6, 1.0, 8, gold],
+		[-11.0, 29.5, 1.2, 8, pink], [11.2, 29.2, 1.2, 8, cream],
+		[-13.0, 21.5, 1.2, 7, cream], [13.0, 21.0, 1.2, 7, gold],
 	]:
-		bloom_i += 1
-		if bloom_i % 2 == 0:
-			continue
 		var centre := Vector2(float(bloom[0]), float(bloom[1]))
 		var radius: float = float(bloom[2])
 		var tint: Color = bloom[4]
@@ -3151,7 +3137,8 @@ func _add_peaks_dress() -> void:
 		var post_mesh := BoxMesh.new()
 		post_mesh.size = Vector3(1.0, 1.0, 1.0)
 		_dress_multimesh("PeaksDressPosts", post_mesh, posts, stone, [], true, peaks_dress)
-	# 444: dress 605 -> about 282 pieces; every kept family is a subset of the old cleared spots.
+	# 706: shards 6 clusters -> 5 outer clusters, boulders/blooms/grass pulled off the
+	# lane edge; dress stays inside the 444 bar 260..300 pieces and 6 families.
 	print("PEAKS_DRESS clumps=%d snow=%d shards=%d boulders=%d kerb=0 kerb_removed=%d blooms=%d posts=%d" % [
 		clumps.size(), snow.size(), shards.size(), boulders.size(), kerb.size(), blooms.size(), posts.size(),
 	])
@@ -3197,10 +3184,12 @@ func _add_peaks_read_364() -> void:
 	rng.seed = 0x3641
 	# (x, z, scale). Every spot is clear of the pads, pattern board, stations,
 	# friends, find, portal and worn way, and off the crown's corridor.
-	# 444: 8 of the 16 cleared spots stay (near arrival flanks, mid flanks, camp sides, far side).
+	# 444: 8 of the 16 cleared spots stay. 706: the two spots at |x| 4.2 beside
+	# the spawn move out to the mid flanks, and all 8 clusters grow to 1.30..1.60
+	# so they read as landmark crystals instead of small lane-edge props.
 	for spot: Array in [
-		[-4.2, 31.2, 1.10], [4.4, 31.0, 1.15], [-12.8, 29.0, 1.00], [12.0, 27.0, 0.95],
-		[-12.6, 5.6, 0.95], [12.8, 0.4, 0.90], [-8.6, -13.2, 0.90], [7.6, -19.5, 0.90],
+		[-11.5, 20.5, 1.55], [11.3, 20.2, 1.60], [-12.8, 29.0, 1.45], [12.0, 27.0, 1.40],
+		[-12.6, 5.6, 1.35], [12.8, 0.4, 1.35], [-8.6, -13.2, 1.35], [7.6, -19.5, 1.30],
 	]:
 		var cx: float = float(spot[0])
 		var cz: float = float(spot[1])

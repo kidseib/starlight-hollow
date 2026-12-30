@@ -1,0 +1,26 @@
+probe_706_before exit=0
+PASS: Play button leaves the title screen
+PASS: 706 loaded Pattern Peaks
+QA706 window tag=before image=1422x800 logical=1152x648 display=Windows
+QA706 dress tag=before peaks_dress=281 crystals=8 scatter=10779 all=11068 scatter_solids=28 parts={ "PeaksDressSnow": 6, "PeaksDressShards": 34, "PeaksDressBoulders": 7, "PeaksDressGrass": 208, "PeaksDressBlooms": 24, "PeaksDressPosts": 2 } scatter_parts={ "ScatterGrass": 9364, "ScatterFlowerStems": 634, "ScatterFlowerHeads": 634, "ScatterShrubs": 14, "ScatterRocks": 17, "ScatterMushroomStems": 8, "ScatterMushroomCaps": 8, "ScatterPetals": 79, "ScatterBlossoms": 5, "ScatterFireflies": 16 }
+PASS: 706 PeaksDress stays in the 444 bar 260..300 (281)
+PASS: 706 PeaksStarCrystals is 8 (8)
+PASS: 706 Peaks shared scatter keeps at least 24 solid trees/rocks (28)
+QA706 targets tag=before crown=false spire=true spire_at=(0.00,14.00) crystals=8 cscale=0.90..1.15 dress=281 hearth=(-22.20,23.10) axis=22.20 wonder=true
+PASS: 436 target: crown retired, spire is the one hero
+PASS: 436 target: spire keeps ray target and spoken wonder
+PASS: 436 target: hearth is off the lane (x -22.20, axis 22.20)
+QA706 ground tag=before checked=289 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.01 at=PeaksDressBlooms@(-4.0,32.0) lowest_gap=-0.80
+PASS: 706 no Peaks dress/crystal prop floats (worst bottom gap 0.01 m at PeaksDressBlooms@(-4.0,32.0))
+QA706 overlap tag=before blocks=17 overlaps=0 min_gap=0.27 pair=PeaksDressBoulders@(-13.8,27.2) / Crystals@(-12.8,29.0)
+PASS: 706 no drawn crystal/boulder/post overlaps (min gap 0.27 m: PeaksDressBoulders@(-13.8,27.2) / Crystals@(-12.8,29.0))
+QA706 stats tag=before view=arrival hour=golden nodes=331 surfaces=341 instances=11678 tris=570952 materials=226 material_keys=164 frame_draws=326.0 frame_prims=516328.0
+QA706 stats tag=before view=mid hour=golden nodes=345 surfaces=355 instances=11692 tris=583284 materials=240 material_keys=166 frame_draws=124.0 frame_prims=470344.0
+QA706 stats tag=before view=edge hour=golden nodes=323 surfaces=333 instances=11670 tris=562688 materials=217 material_keys=165 frame_draws=323.0 frame_prims=508740.0
+QA706 stats tag=before view=side hour=golden nodes=315 surfaces=325 instances=11662 tris=559004 materials=212 material_keys=163 frame_draws=310.0 frame_prims=516092.0
+QA706 walk tag=before frames=105 start=(0.00,-0.97,31.20) end=(-0.11,-0.67,19.39) walked=11.81 end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall=0 blocked_at= floor=true
+PASS: 706 injected W walks the arrival lane from z 31.2 to 19.4 (11.8 m)
+PASS: 706 lane has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 706 lane has no snag (max stall 0 frames)
+PASS: 706 child ends on the lane floor (clearance 0.02)
+QA probe_706: 14 check(s), 0 failure(s), 24 s
