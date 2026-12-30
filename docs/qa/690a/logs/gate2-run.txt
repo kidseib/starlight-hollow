@@ -1,0 +1,1 @@
+p11-kit: 'a' is not a valid command. See 'trust --help'
