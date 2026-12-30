@@ -53,6 +53,13 @@ var _gap_t0 := 0
 
 
 func _scenario() -> void:
+	# 693: child mode for the close-path checks: seat (or not), close through the
+	# real close path, exit. The parent reads the save back from disk.
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--qa-roll-close-child="):
+			await _close_child(arg.get_slice("=", 1))
+			_complete()
+			return
 	stills = OS.get_environment("STARLIGHT_QA_ROLL_STILLS") == "1"
 	hour = OS.get_environment("STARLIGHT_QA_HOUR")
 	if hour.is_empty():
@@ -116,6 +123,7 @@ func _scenario() -> void:
 	_barred_checks()
 	await _input_and_reduced_motion()
 	await _final_reload_and_stills()
+	await _close_path_checks()
 	_complete()
 
 
@@ -991,6 +999,126 @@ func _final_reload_and_stills() -> void:
 	_check(bool(loaded.story.get(FLAG, false)), "The flag is in the save on disk at the end")
 	if stills:
 		await _stills_homed()
+
+
+# --- 693: close-path save checks ------------------------------------------------
+
+
+## 693: read the newest valid save slot for a base path (no game objects).
+func _read_save_disk(base_path: String) -> Dictionary:
+	var best_rev := -1
+	var best: Variant = null
+	var valid := 0
+	var tmp := 0
+	for slot in 2:
+		var p := "%s-%d.json" % [base_path, slot]
+		if FileAccess.file_exists(p + ".tmp"):
+			tmp += 1
+		var raw := FileAccess.get_file_as_string(p)
+		if raw.is_empty():
+			continue
+		var parser := JSON.new()
+		if parser.parse(raw) == OK and parser.data is Dictionary:
+			valid += 1
+			if int(parser.data.get("revision", -1)) > best_rev:
+				best_rev = int(parser.data.revision)
+				best = parser.data
+	var flag := false
+	if best != null:
+		var story: Variant = best.get("story", [])
+		flag = story is Array and FLAG in story
+	return {"rev": best_rev, "flag": flag, "valid": valid, "tmp": tmp}
+
+
+## 693: child process. Modes: early (close 0.2 s after the seat, inside the
+## 1.5 s delay), late (close 1.8 s after the seat), idle (close with nothing
+## pending), devquit (close through the developer console quit verb 0.2 s after
+## the seat). Writes a sidecar with what it saw just before closing.
+func _close_child(mode: String) -> void:
+	await _settle()
+	await _goto_zone("grove")
+	stand = root.get_tree().get_first_node_in_group("roll_stands")
+	if stand == null:
+		return
+	if mode == "early" or mode == "late" or mode == "devquit":
+		stand._seat()
+		await _seconds(0.2 if mode != "late" else 1.8)
+	else:
+		game.progress.write()
+		await _seconds(0.2)
+	var before := _read_save_disk(str(game.save_base))
+	var f := FileAccess.open(str(game.save_base) + ".child", FileAccess.WRITE)
+	if f != null:
+		f.store_line("mode=%s" % mode)
+		f.store_line("pending_before_close=%s" % str(game.progress.write_pending()))
+		f.store_line("flag_before_close=%s" % str(before.flag))
+		f.store_line("rev_before_close=%d" % int(before.rev))
+		f.store_line("checkpoint=%d" % game.progress.checkpoint)
+		f.store_line("dev_console_present=%s" % str(game.developer_console != null))
+		f.close()
+	print("ROLL693 close_child mode=%s pending=%s flag_disk=%s rev=%d lit_count=%d dev_console=%s" % [
+		mode, str(game.progress.write_pending()), str(before.flag), int(before.rev), stand.lit_count, str(game.developer_console != null)])
+	if mode == "devquit":
+		if game.developer_console != null:
+			# The same method the console `quit` verb runs (developer_console.gd).
+			game.developer_console._quit_after_audio()
+		else:
+			print("ROLL693 close_child mode=devquit no developer console (profile is not dev); quitting without flush")
+			quit()
+	else:
+		game.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	await _seconds(3.0)
+
+
+## 693: run each close child in its own process and read the save from disk.
+func _close_path_checks() -> void:
+	var child_base: String = str(game.save_base) + "-close"
+	for mode in ["early", "late", "idle", "devquit"]:
+		for suffix in ["-0.json", "-1.json", "-0.json.tmp", "-1.json.tmp", ".child"]:
+			DirAccess.remove_absolute("%s%s" % [child_base, suffix])
+		var prev_env := OS.get_environment("STARLIGHT_QA_SAVE_BASE")
+		OS.set_environment("STARLIGHT_QA_SAVE_BASE", child_base)
+		var args: Array = ["--headless"]
+		if mode == "devquit":
+			args.append("--dev")
+		args.append_array(["--audio-driver", "Dummy", "--qa-no-focus-pause",
+			"--path", ProjectSettings.globalize_path("res://"),
+			"--script", "res://tools/qa/qa_roll_stand.gd",
+			"--", "--qa-roll-close-child=%s" % mode])
+		var pid := OS.create_process(OS.get_executable_path(), args)
+		OS.set_environment("STARLIGHT_QA_SAVE_BASE", prev_env)
+		var until := Time.get_ticks_msec() + 90000
+		while pid > 0 and OS.is_process_running(pid) and Time.get_ticks_msec() < until:
+			await _seconds(0.1)
+		var exited := pid > 0 and not OS.is_process_running(pid)
+		var code := OS.get_process_exit_code(pid) if exited else -1
+		if not exited and pid > 0:
+			OS.kill(pid)
+		var side: Dictionary = {}
+		for line in FileAccess.get_file_as_string(child_base + ".child").split("\n", false):
+			var kv := line.split("=", true, 1)
+			if kv.size() == 2:
+				side[kv[0]] = kv[1]
+		var disk := _read_save_disk(child_base)
+		print("ROLL693 close_path mode=%s child_exit=%d side=%s disk_rev=%d disk_flag=%s valid=%d tmp=%d" % [
+			mode, code, str(side), int(disk.rev), str(disk.flag), int(disk.valid), int(disk.tmp)])
+		match mode:
+			"early":
+				_check(code == 0 and String(side.get("pending_before_close", "")) == "true" and String(side.get("flag_before_close", "")) == "false",
+					"Close inside the 1.5 s delay: the child closed with a write pending and the flag not yet on disk (exit %d)" % code)
+				_check(bool(disk.flag) and int(disk.valid) >= 1 and int(disk.tmp) == 0,
+					"Close inside the 1.5 s delay: the pending flag is on disk after the close (fresh process read, rev %d)" % int(disk.rev))
+			"late":
+				_check(code == 0 and String(side.get("flag_before_close", "")) == "true" and bool(disk.flag) and int(disk.tmp) == 0,
+					"Close after the 1.5 s delay: the timer had written the flag and it is on disk (rev %d)" % int(disk.rev))
+			"idle":
+				_check(code == 0 and bool(disk.flag) == false and int(disk.rev) == int(String(side.get("checkpoint", "-1"))),
+					"Close with nothing pending: no extra write (disk rev %d, child checkpoint %s)" % [int(disk.rev), String(side.get("checkpoint", "?"))])
+			"devquit":
+				_check(code == 0 and String(side.get("dev_console_present", "")) == "true" and String(side.get("pending_before_close", "")) == "true" and bool(disk.flag) and int(disk.tmp) == 0,
+					"Developer console quit inside the 1.5 s delay: the pending flag is on disk after the quit (rev %d)" % int(disk.rev))
+		for suffix in ["-0.json", "-1.json", "-0.json.tmp", "-1.json.tmp", ".child"]:
+			DirAccess.remove_absolute("%s%s" % [child_base, suffix])
 
 
 # --- stills -------------------------------------------------------------------

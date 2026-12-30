@@ -224,6 +224,9 @@ func _run(command: String) -> void:
 ## exit does not leak the three beds as `6 ObjectDB instances were leaked`.
 func _quit_after_audio() -> void:
     if is_instance_valid(game):
+        # 693: write a pending delayed save (roll stand seat) before quitting.
+        if game.progress != null and game.progress.write_pending():
+            game.progress.write()
         if is_instance_valid(game.voice):
             game.voice.stop()
         if is_instance_valid(game.sound):

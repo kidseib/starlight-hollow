@@ -624,6 +624,9 @@ func _notification(what: int) -> void:
 	# 234: the window is closing, so the cached zones go now, while the audio and
 	# rendering servers are still up and can take them back.
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		# 693: a seat's delayed save (AdventureSave.write_delayed, 1.5 s) must
+		# land before the window goes.
+		_flush_pending_save()
 		_drop_island_cache()
 		# 605: the closed window is the ordinary way out, so the audio beds are
 		# stopped and one mix step is allowed to pass before the process quits.
@@ -3192,10 +3195,19 @@ func _exit_tree() -> void:
 ## three beds (6 ObjectDB instances) on stderr at exit (piece 604). `stop()`
 ## latches so the per-frame sound tick cannot re-start a bed during the wait.
 ## The wait only runs on the way out, so a player never sees it.
+## 693: write a pending delayed save now (before the window goes or the game
+## quits). The roll stand's seat waits 1.5 s before writing the file; a close
+## inside that window would lose the flag. Nothing pending means no write.
+func _flush_pending_save() -> void:
+	if progress != null and progress.write_pending():
+		progress.write()
+
+
 func _close_game_after_audio() -> void:
 	if closing:
 		return
 	closing = true
+	_flush_pending_save()
 	if is_instance_valid(sound):
 		sound.stop()
 	if is_instance_valid(voice):
