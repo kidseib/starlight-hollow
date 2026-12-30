@@ -1626,3 +1626,36 @@ record. Code commit `f6cef80`.
   frame bars without vsync quantization or at a defined host load) or to a quiet host; rerun
   `GODOT=.toolchain/Godot_v4.7.2-stable_win64_console.exe QA_LOG_DIR=<fresh> bash godot/tools/qa/run_suite.sh`
   to see the current state. 690 is NO-GO on 688; 689a does not claim 688 passes.
+
+### 695 look-and-feel polish: stand notice + ring size (2026-12-30)
+
+- Scope: small look-and-feel polish on `godot-development` above `930d1dd`. No VERSION bump, no
+  export, no build, no full gate, no reseal, no Desktop touch. Smoke probes only.
+- Changed: `godot/world/roll_stand.gd` only. Ring `RING_R` 0.67 -> 0.90, `RING_TUBE` 0.12 ->
+  0.26, `RING_Y` 0.09 -> 0.18 (same torus, 1 draw, 384 tris, same `gold_mat`, `GOLD_OFF #efdfb4`,
+  lit look unchanged). One `OmniLight3D` `RingGlow` under `ring_node` (colour `#efdfb4`, energy
+  0.30, range 5.0 m, attenuation 1.6, no shadow; first trial 0.55 rejected: night ring max
+  luminance 246.8/255). Stand cost stays draws 8 / tris 1308 / materials 3, lights 0 -> 1.
+- Probe `docs/qa/695/scripts/probe_695_notice.gd` (windowed, real frame 1920x1044 at 150% DPI,
+  1191x648 visible): ring at the trail elbow (child 21.8 m, chase cam 29.3 m) 32.9 x 6.1 ->
+  43.5 x 10.4 px (+32% w, +70% h), visible ring px 403 -> 673; first person 25.2 m 38.0 x 5.0
+  -> 50.2 x 9.4 px; 17.1 m trail spot 58.7 x 16.8 -> 78.4 x 25.5 px. Ring mean luminance at the
+  elbow: noon 110.8 -> 136.1, dusk 75.1 -> 95.9, night 46.1 -> 65.4 (night rgb 44,47,46 ->
+  66,67,57). In 1280x720 logical px the ring at 21.8 m is 21.9 x 4.1 -> 29.0 x 6.9.
+- Arrival pose (spawn, facing north): ring visible px 0 before and after (stand at right edge
+  behind the right tree, stand_px 333 -> 347; not the arch sign). Same spot turned to the stand
+  (54.4 m): ring 17.6 x 2.5 -> 23.1 x 4.6 px, 122 -> 190 px visible. Trail elbow: stand
+  9409-10675 changed px visible, not behind the station sign. Exact station point (18,12) not
+  measured (live-look stop is 2.5 m earlier).
+- Frame bar unchanged (`p95 <= 22.2 ms`, 0 frames over): `roll_win` `COST688 frames_seat`
+  frames=195 before_mean_ms=16.53 lit_frame_ms=17.19 after_mean_ms=16.68 p95_ms=17.10
+  max_ms=17.59 over_22_2=0 (693 gate baseline: lit 17.11, p95 17.11, max 17.37, over 0).
+- Smoke on the 695 tree (`docs/qa/695/scripts/smoke-695.sh`, logs `docs/qa/695/logs/`):
+  `qa_roll_stand` windowed 116/0, headless 108/0; `qa_third_person` headless 54/0, windowed
+  56/0; boot `--qa-build-170` headless 37/0, windowed 38/0 (BUILD170_EXPORT ok=true); `hit_miss`
+  36/0; `qa_feel` windowed 13/0. All green.
+- Record `docs/qa/695-stand-notice.md` (stills `docs/qa/695/stills/695-{before,after}-*`).
+- Not proven: no human walk (whether a new player notices the stand from the path, whether the
+  ring reads at 21 m to a player); one host/DPI, engine on the tree, no export pack, no
+  hardware input, dummy audio; lit ring was not re-photographed (lit checks pass, clearance is
+  arithmetic). Night ring peak pixel 172/255 left as is; lower `GLOW_ENERGY` if a human asks.

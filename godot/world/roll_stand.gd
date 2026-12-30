@@ -68,6 +68,19 @@ const GOLD_COLOR := Color("#ffd489")
 ## into a dim rust arc, a pale, cooler gold still reads as a gold hoop.
 const GOLD_OFF := Color("#efdfb4")
 const GOLD_GLOW := 1.6
+## 695: the unlit ring read as a thin sliver at 21 m (about 33 x 6 px on a
+## 1920 frame, eye level 38 x 5 px). Outer radius stays inside the trough rails
+## (outer faces at 0.91 m); the rim is thicker and raised above the moss bed so
+## the hoop reads as a pale champagne ring around the trough end from the
+## trail. Same mesh, same 384 triangles, same one draw and the same material.
+const RING_R := 0.90
+const RING_TUBE := 0.26
+const RING_Y := 0.18
+## 695: one short soft pale-champagne glow at the ring so the stand reads from
+## the path (no shadow, no mesh, no extra draw). Quiet: small energy and short
+## range, and it is the same absolute light at every hour.
+const GLOW_ENERGY := 0.30
+const GLOW_RANGE := 5.0
 
 ## Two shared surfaces for every push-roll stand: Grove stone and moss. The gold
 ## is per stand, so one stand's lit state never lights another stand's gold.
@@ -341,10 +354,22 @@ func _build() -> void:
 	add_child(ring_node)
 	# 690a: a wider, thicker gold ring (radius 0.67, tube 0.10, raised to y 0.06)
 	# so the unlit ring reads as gold from the trail-side arrival spot ~9 m away.
-	# 690c: raised rim (tube 0.12, centre y 0.09) so its face catches the light
-	# from afar at both hours; lit is still emission on + 1.22x.
-	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.12, 0.12, Vector3(0.0, 0.09, 0.0), gold_mat)
+	# 690c: raised rim so its face catches the light from afar at both hours;
+	# lit is still emission on + 1.22x. 695: wider rim (0.90, as wide as the
+	# rails' outer faces) and thicker, raised tube (0.26, centre y 0.18) so the
+	# hoop reads at 21 m on the path.
+	ring_mesh = Scenery.ring(ring_node, RING_R, RING_TUBE, Vector3(0.0, RING_Y, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# 695: the short soft glow (light and colour only, never a marker or UI).
+	var glow := OmniLight3D.new()
+	glow.name = "RingGlow"
+	glow.light_color = GOLD_OFF
+	glow.light_energy = GLOW_ENERGY
+	glow.omni_range = GLOW_RANGE
+	glow.omni_attenuation = 1.6
+	glow.shadow_enabled = false
+	glow.position = Vector3(0.0, 0.45, 0.0)
+	ring_node.add_child(glow)
 
 
 # --- state --------------------------------------------------------------------
