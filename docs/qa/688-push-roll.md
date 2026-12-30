@@ -17,7 +17,7 @@ Elapsed: the 110-minute cap was passed (see "What is not proven"). The record fo
 > body** and could be walked through from the side; the nook walls were **90° out of orientation**; the
 > seat had no sound, no material change and left a 0.10 m gate lip; and `roll_stand` was red inside the
 > 689a gate (frame/gap/tick measurement). See 690a for the fixed numbers: body + hold ring 1.00 m, walls
-> turned with the nook, soft `rustle`/`place`, gold emission 1.6 + ring 1.22×, `GATE_SINK` 1.80 m
+> turned with the nook, soft `rustle`/`place`, gold emission on at seat (1.38 on Forward+, 1.6 × 0.86), ring 1.22× and wider (r 0.67), back-half awning so the chase camera sees the pedestal and floor ring, `GATE_SINK` 1.80 m
 > (0.05 m below the floor), gap 0.89–1.02 m, push 2.61 m/s, gate open 899 ms.
 
 ## 1. What was built
