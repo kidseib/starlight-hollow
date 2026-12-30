@@ -13,9 +13,11 @@ extends "res://tools/qa/qa_base.gd"
 ## - The back-face gap is sampled on physics steps (simulation), not on
 ##   rendered frames, so the host's frame presentation cannot move it.
 ## - The tick cost is measured by calling the stand's own tick at the fixed
-##   1/60 s physics delta in real time (no frame waits), 3 batches of 1000
-##   calls; the best batch mean is the cost without an OS preemption inside
-##   one average, and 1000 calls keep the noise below 0.1 us per call.
+##   1/60 s physics delta in real time (no frame waits), 3 batches of 20000
+##   calls (690d, was 1000); the best batch mean is the cost without an OS
+##   preemption inside one average. The inside tick is 1-3 us, so the two
+##   means are close by nature: the check can only show that the tick work sits
+##   inside 25 m, and the batch means and spread are printed for the record.
 ## - The seat frame window disables vsync (as the engine's own warm-up does),
 ##   brings the probe's own window to the front and keeps it on top while it
 ##   samples (a window behind another window is throttled by the desktop
@@ -99,6 +101,10 @@ func _scenario() -> void:
 	await _push_stop_leave_and_seat()
 	# --- the save
 	_check(bool(game.progress.story.get(FLAG, false)), "Seating writes story[%s] = true" % FLAG)
+	# 690d: the seat writes the save file 1.5 s after the seat (so the frame that
+	# lights the gold does no disk work); wait for that pending write before
+	# reading the disk, so this check proves the seat's save still lands.
+	await _wait_save_written()
 	var loaded: AdventureSave = AdventureSave.new(game.catalog, game.save_base)
 	_check(bool(loaded.story.get(FLAG, false)), "A save read back from disk keeps story[%s]" % FLAG)
 	await _reload_grove()
@@ -196,6 +202,13 @@ func _reload_grove() -> void:
 	await _seconds(0.6)
 	_force_play()
 	stand = root.get_tree().get_first_node_in_group("roll_stands")
+
+
+## 690d: wait (up to 4 s) for a seat's delayed save write to land on disk.
+func _wait_save_written() -> void:
+	var until := Time.get_ticks_msec() + 4000
+	while game.progress.write_pending() and Time.get_ticks_msec() < until:
+		await process_frame
 
 
 func _reload_fresh() -> void:
@@ -973,6 +986,7 @@ func _final_reload_and_stills() -> void:
 	_check(stand != null and stand.homed and stand.lit and stand.s >= 8.999 and stand.gate_fraction() >= 0.999,
 			"Final reload: the flag from the reduced-motion seat brings back the seated stone, lit ring and open gate")
 	_check_lit_gold("Final reload")
+	await _wait_save_written()
 	var loaded: AdventureSave = AdventureSave.new(game.catalog, game.save_base)
 	_check(bool(loaded.story.get(FLAG, false)), "The flag is in the save on disk at the end")
 	if stills:
@@ -1100,21 +1114,22 @@ func _cost_checks() -> void:
 	_check(add_draws <= 10.5, "Same view: the stand adds %.2f draw calls (budget +<= 10)" % add_draws)
 	_check(add_prims <= 2000.0, "Same view: the stand adds %.1f primitives (budget +<= 2,000)" % add_prims)
 	# Tick cost: the stand's own tick at the fixed 1/60 s physics delta, called
-	# in real time with no frame waits between calls; 3 batches of 1000 calls
-	# and the best batch mean is the true cost. 690a: 90 calls per batch was
-	# too short for the 1-3 us tick (gate2 read inside 0.89 us against outside
-	# 1.34 us: the noise of a 90-call mean was as big as the difference); 1000
-	# calls per batch (about 2.5 ms) makes the mean noise ~0.05 us.
+	# in real time with no frame waits between calls; 3 batches and the best
+	# batch mean is the true cost. 690d: 20000 calls per batch (about 40 ms),
+	# because 1000 calls (about 2 ms) read inside 1.52 us against outside 1.77
+	# us in one trial: too close to mean anything. The tick is 1-3 us, so this
+	# check is a range check for stand work outside 25 m; the bench prints the
+	# batch means and the spread so the gap can be judged from the numbers.
 	await _place_at(8.0, 24.0, 0.0)
 	await _frames(6)
-	var out: Dictionary = _bench(3, 1000)
+	var out: Dictionary = _bench(3, 20000)
 	await _place_at(stand.from_at.x, stand.from_at.z + 2.6, 0.0)
 	await _frames(6)
-	var ins: Dictionary = _bench(3, 1000)
+	var ins: Dictionary = _bench(3, 20000)
 	print("COST688 tick outside_batches=[%.2f,%.2f,%.2f] outside_mean_us=%.2f outside_worst_us=%.2f inside_batches=[%.2f,%.2f,%.2f] inside_mean_us=%.2f inside_worst_us=%.2f" % [
 		float(out.means[0]), float(out.means[1]), float(out.means[2]), float(out.best_mean), float(out.best_worst),
 		float(ins.means[0]), float(ins.means[1]), float(ins.means[2]), float(ins.best_mean), float(ins.best_worst)])
-	_check(int(ins.n) == 1000 and float(ins.best_mean) <= 50.0, "Tick inside 25 m: best-batch mean %.2f us, worst %.2f us (budget mean <= 50 us)" % [float(ins.best_mean), float(ins.best_worst)])
-	_check(int(out.n) == 1000 and float(out.best_mean) <= 8.0, "Tick outside 25 m: best-batch mean %.2f us, worst %.2f us (range check only, no stand work)" % [float(out.best_mean), float(out.best_worst)])
+	_check(int(ins.n) == 20000 and float(ins.best_mean) <= 50.0, "Tick inside 25 m: best-batch mean %.2f us, worst %.2f us (budget mean <= 50 us)" % [float(ins.best_mean), float(ins.best_worst)])
+	_check(int(out.n) == 20000 and float(out.best_mean) <= 8.0, "Tick outside 25 m: best-batch mean %.2f us, worst %.2f us (range check only, no stand work)" % [float(out.best_mean), float(out.best_worst)])
 	_check(float(out.best_mean) < float(ins.best_mean), "Tick work happens only within 25 m (outside %.2f us < inside %.2f us)" % [float(out.best_mean), float(ins.best_mean)])
 	game.hud.visible = true

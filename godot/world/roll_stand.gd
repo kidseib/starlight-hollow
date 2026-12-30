@@ -154,6 +154,30 @@ func _ready() -> void:
 	_apply_lit_look()
 	seated.connect(_on_seated)
 	touched.connect(_on_touched)
+	_warm_lit_gold()
+
+
+## 690d: pre-warm the lit gold look (emission on, the lit albedo) during the
+## level's first frames, before the seat window samples: a 0.02 m quad in the
+## stand's own lit gold, 0.4 m under the ground, drawn for three frames and then
+## freed. The first lit frame then pays no shader or material setup.
+func _warm_lit_gold() -> void:
+	if lit or gold_mat == null:
+		return
+	var m: StandardMaterial3D = gold_mat.duplicate()
+	_lit_gold_with(m)
+	var q := QuadMesh.new()
+	q.size = Vector2(0.02, 0.02)
+	var w := MeshInstance3D.new()
+	w.mesh = q
+	w.material_override = m
+	w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	w.position = Vector3(0.0, -0.4, 0.0)
+	add_child(w)
+	for i in 3:
+		await get_tree().process_frame
+	if is_instance_valid(w):
+		w.queue_free()
 
 
 ## Drop the three anchor points onto the ground (the ground the terrain has).
@@ -397,17 +421,21 @@ func _apply_lit_look() -> void:
 	if gold_mat == null:
 		return
 	if lit:
-		gold_mat.albedo_color = GOLD_COLOR.lightened(0.12)
-		gold_mat.emission_enabled = true
-		if RenderStyle.is_forward_plus() and GOLD_COLOR.r >= GOLD_COLOR.b:
-			gold_mat.emission = GOLD_COLOR.lerp(RenderStyle.FP_LAMP_CREAM, RenderStyle.FP_LAMP_CREAM_MIX)
-			gold_mat.emission_energy_multiplier = GOLD_GLOW * RenderStyle.FP_LAMP_ENERGY
-		else:
-			gold_mat.emission = GOLD_COLOR
-			gold_mat.emission_energy_multiplier = GOLD_GLOW
+		_lit_gold_with(gold_mat)
 	else:
 		gold_mat.albedo_color = GOLD_OFF
 		gold_mat.emission_enabled = false
+
+
+func _lit_gold_with(m: StandardMaterial3D) -> void:
+	m.albedo_color = GOLD_COLOR.lightened(0.12)
+	m.emission_enabled = true
+	if RenderStyle.is_forward_plus() and GOLD_COLOR.r >= GOLD_COLOR.b:
+		m.emission = GOLD_COLOR.lerp(RenderStyle.FP_LAMP_CREAM, RenderStyle.FP_LAMP_CREAM_MIX)
+		m.emission_energy_multiplier = GOLD_GLOW * RenderStyle.FP_LAMP_ENERGY
+	else:
+		m.emission = GOLD_COLOR
+		m.emission_energy_multiplier = GOLD_GLOW
 
 
 func _sound(key: String) -> void:
@@ -441,7 +469,13 @@ func _seat() -> void:
 	seat_distance = ring_distance()
 	if is_instance_valid(save):
 		save.story[flag] = true
-		save.write()
+		# 690d: the save file write costs ~5.5 ms (measured on the seat frame);
+		# the flag is in `save.story` now and the file is written 1.5 s later, so
+		# the frame that lights the gold does no disk work.
+		if save.has_method("write_delayed"):
+			save.write_delayed(1.5)
+		else:
+			save.write()
 	_apply_lit_look()
 	_place_ball(0.0, false)
 	seated.emit()

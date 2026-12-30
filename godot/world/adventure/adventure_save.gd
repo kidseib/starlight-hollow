@@ -208,7 +208,38 @@ func _init(catalog: AdventureContent, path: String) -> void:
 				hours[zone_id] = chosen
 
 
+## 690d: write the checkpoint `delay` seconds later on the main loop's timer.
+## The roll stand's seat calls this: the file write costs ~5.5 ms and the frame
+## that lights the gold ring must do no disk work. The story flag is in memory at
+## the seat; the file follows within the delay. A pending write is replaced by
+## any later request, because every write stores the whole checkpoint.
+var _write_serial := 0
+var _write_pending := false
+
+
+func write_delayed(delay: float = 1.5) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		write()
+		return
+	_write_serial += 1
+	_write_pending = true
+	var serial := _write_serial
+	await tree.create_timer(delay).timeout
+	if serial == _write_serial:
+		_write_pending = false
+		write()
+
+
+## True while a delayed write is waiting for its timer (the probe reads this
+## to make sure the seat's save file is on disk before it checks).
+func write_pending() -> bool:
+	return _write_pending
+
+
 func write() -> void:
+	_write_serial += 1
+	_write_pending = false
 	var write_started := Time.get_ticks_usec()
 	var revision := checkpoint + 1
 	var dest := _slot_path(revision % 2)
