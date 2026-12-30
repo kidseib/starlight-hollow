@@ -78,9 +78,14 @@ func _check_surfaces() -> void:
 	var surfaces := shape.get_surface_count()
 	_check(surfaces == 1, "the body is one surface (%d)" % surfaces)
 	var extra := 0
+	var leaf_meshes := 0
 	for node in ex.body.find_children("*", "MeshInstance3D", true, false):
+		if is_instance_valid(ex.glide_leaf) and ex.glide_leaf.is_ancestor_of(node):
+			leaf_meshes += 1
+			continue
 		if ex.held_blaster_bone == null or not ex.held_blaster_bone.is_ancestor_of(node):
 			extra += 1
+	_check(leaf_meshes == 3, "the glide leaf is 3 meshes under GlideLeaf (%d)" % leaf_meshes)
 	var atlas_count := 0
 	for s in surfaces:
 		var mat: Material = shape.surface_get_material(s)
@@ -94,7 +99,7 @@ func _check_surfaces() -> void:
 				var h := bm.albedo_texture.get_height()
 				print("QA448 atlas=%dx%d" % [w, h])
 				_check(w >= ATLAS_MIN and h >= ATLAS_MIN and w == h, "the atlas is a square image at least %d px (%dx%d)" % [ATLAS_MIN, w, h])
-	_check(extra == 1, "the body has no extra mesh pieces besides the held tools (%d)" % extra)
+	_check(extra == 1, "the body has no extra mesh pieces besides the held tools and the 3 glide-leaf meshes (%d)" % extra)
 	print("QA448 surfaces=%d atlases=%d" % [surfaces, atlas_count])
 
 
