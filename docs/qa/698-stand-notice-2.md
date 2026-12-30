@@ -23,9 +23,10 @@ bars are unchanged.
 
 - The real Explorer capsule (read from `Explorer/Body` in `explorer.tscn` and at run time in
   the probe): `CapsuleShape3D` radius 0.330, height 1.500, node y 0.730, so the **capsule top
-  is 1.480 m above her feet**. (She stays on the ground; her capsule y at the ring site
-  measured 1.771-1.844 m world, below the ring's lit low of 1.937 m world because the site
-  ground there is about 0.06 m below the ring origin y 0.368.)
+  is 1.480 m above her feet**. (She stays on the ground; her capsule **top** at the ring site
+  measured 1.771-1.844 m world (capsule node y 1.021-1.094 m), below the ring's lit low of
+  1.937 m world. Her feet at the hold ring measured 0.291-0.364 m world: 0.004-0.077 m below
+  the ring origin y 0.368 m (-0.004 back, -0.063 front, -0.077 left, -0.004 right).)
 - With the ring at centre y 1.74 the tube spans y 1.600..1.880 unlit and y **1.569..1.911**
   lit (tube radius 0.14 * 1.22 = 0.1708). A child cannot stand in the hoop: its lowest lit
   point is above her capsule on every side, at rest and with W held. The stone rolls under it
@@ -47,9 +48,15 @@ Probe: `docs/qa/698/scripts/probe_698_stand.gd` + `run-698.sh win after`, window
 data root. It reads the real `TorusMesh` through `ring_mesh.global_transform`, samples the
 torus surface 360 x 90 (32,400 points), and reads the real Explorer `CapsuleShape3D` through
 `cap_shape.global_transform`. Log: `docs/qa/698/logs/probe-after-windowed.log`. **42 checks,
-0 failures.** The baseline run on the 695b tree (`probe-before-windowed.log`) is the probe's 46-check revision (before the legacy screen-box
-scale fix) run on the 695b constants; its 20 check failures are the old geometry failing the
-new requirements (it is baseline data, not a pass). The final probe has 42 checks, 0 failures.
+0 failures.** The baseline run on the 695b tree (`probe-before-windowed.log`) is the probe's
+earlier 46-check revision run on the 695b constants; it is baseline data, not a pass. The
+final probe has 42 checks (0 failures). What changed from the 46-check revision: the **4
+`unlit_rest` "held flat at the hold ring" checks were dropped** (one of them failed in
+baseline because the unlit left rest is at flat 1.1204 m at the closed gate; the other 3
+passed), and the **night-peak <= 190 check was narrowed from lit + unlit to the unlit state
+only**. Of the 20 baseline failures, 17 are old geometry (far end stop 2, unlit left flat 1,
+seated lit gap 4, W-held gap 4, lit ring screen box 6) and **3 are the unchanged lit emissive
+core (250.7 / 250.2 / 250.7), not old geometry**.
 
 Torus facts, dense surface sample, metres relative to the ring origin (ring origin y 0.368):
 
@@ -141,24 +148,27 @@ centre on the same path line; first person):
 | `elbow_walk` chase | lit | 42.5 x 8.9, 572 | **57.8 x 10.8, 640** |
 | `spawn_look` chase (arrival spot turned to the stand, 54.4 m) | unlit | 18.7 x 3.2, 146 / 144 / 133 | **25.3 x 4.2, 126** |
 | `spawn_look` chase | lit | 22.8 x 3.9, 213 / 210 / 200 | **31.0 x 5.2, 186** |
-| `arrival` default facing, 52.7-52.8 m | unlit | 34.0 x 4.8, 0 | **46.3 x 6.1, 0** |
-| `arrival` default facing | lit | 42.0 x 6.2, 0 | **57.4 x 8.0, 0** |
+| `arrival` default facing, 52.7-52.8 m, cam y 3.2 fresh | unlit | 34.0 x 4.8, 0 | **46.3 x 6.1, 0** |
+| `arrival` default facing, cam y 3.6 re-placed | lit | 42.0 x 6.2, 0 | **57.4 x 8.0, 0** |
 
-- **Requirement 2 (beat 695)**: 695's logged ring at 21.8 m was **43.5 x 10.4 px** (unlit
-  chase, 16 x 8 sample; 673 visible px). The 698 **lit** ring at 21.8 m is **76.9 x 12.6 px**
-  at the exact 21.8 m eye view (1085 visible px), **58.1 x 10.9 px** in the chase view
-  `elbow_look` (660 visible px) and **66.6 x 11.6 px** in `elbow_eye` (848 visible px): all
-  three beat 43.5 x 10.4 in width and height. At 17.1 m the lit ring is 98.0 x 18.1 px
-  (1882 visible px) vs 72.4 x 12.6 px before. The **unlit approach** ring is also wider
-  everywhere (21.8 m eye 63.0 x 10.2 px vs 46.5 x 8.4 px before and 43.5 x 10.4 px in 695;
-  chase 47.6 x 8.9 px, width > 695's 43.5 px, height < 695's 10.4 px; 17.1 m eye
-  80.3 x 14.6 px vs 59.3 x 10.4 px). At 21.8 m the unlit ring's dense bbox height 10.2 px is
-  0.2 px below 695's 10.4 px; the lit hoop beats it in both dimensions.
+- **Requirement 2 (beat 695)**: 695's logged ring at 21.8 m was **43.5 x 10.4 px** (unlit,
+  **chase** view `elbow_look`, 16 x 8 sample; 673 visible px); it is not a first-person eye
+  value. **The like-for-like chase comparison is 698 `elbow_look` lit 58.1 x 10.9 px (660
+  visible px)**, which beats 43.5 x 10.4 in width and height; the unlit chase value is
+  47.6 x 8.9 px (width above 43.5, height below 10.4). The 698 **first-person 21.8 m eye**
+  view (`path21_8_eye`, child and camera 21.8 m from the ring; different camera) is
+  **76.9 x 12.6 px** lit (1085 visible px) and 63.0 x 10.2 px unlit (733 visible px), and
+  `elbow_eye` first person at 25.1-25.2 m is 66.6 x 11.6 px lit (848). These eye-view
+  numbers are not compared to 695's chase value as if they shared a camera. At 17.1 m first
+  person the lit ring is 98.0 x 18.1 px (1882 visible px) vs 72.4 x 12.6 px before; unlit
+  80.3 x 14.6 px (1316) vs 59.3 x 10.4 px. All ring pixel numbers are physical pixels in the
+  1920x1044 capture (1280x720 request at 150% DPI, visible rect 1191x648, pscale 1.61;
+  divide by 1.61 for the logical 1280x720 width).
 - **Size gain**: at 21.8 m eye view, lit width +36% (56.7 -> 76.9 px), height +25%
   (10.1 -> 12.6 px), visible px +26% (862 -> 1085). Unlit width +35% (46.5 -> 63.0 px),
   height +21% (8.4 -> 10.2 px), visible px +23% (596 -> 733). At 17.1 m eye view, lit width
-  +35%, height +44%, visible px +45%. Before 695 at 21.8 m was 32.9 x 6.1 px; 698 lit is
-  about 2.3x the width and 2.1x the height of that.
+  +35%, height +44%, visible px +45%. In the like-for-like chase view `elbow_look`, pre-695
+  was 32.9 x 6.1 px, 695 was 43.5 x 10.4 px, 698 lit is 58.1 x 10.9 px (unlit 47.6 x 8.9).
 
 **Brightness and contrast** (visible ring pixels; 0..255 luminance; `bg` = the hidden-stand
 frame at the same changed pixels; delta = ring mean minus bg mean):
@@ -198,13 +208,15 @@ eye view, **128.4** at `elbow_eye`, and **123.5** at 17.1 m eye - all at or belo
 `GLOW_ENERGY` left at **0.30** (not changed). The reason is geometric: the ring centre rose
 from y 0.27 to 1.74 while the glow stays at local y 0.45, so the glow now lights the ring
 from 1.29 m below instead of 0.18 m. Pre-695 was 100.5, 695 was 172.3, 695b was 207.7.
+**The 190 bar in the final 42-check probe is applied to the unlit state only** (the earlier
+46-check revision applied it to lit and unlit and failed on the 3 lit cores below).
 
 The **lit** emissive hoop's brightest core pixel is 249.6/255 at night (695b baseline in this
 probe: 250.7); that core comes from the unchanged lit emission (GOLD_GLOW 1.38), not from the
 glow, so `GLOW_ENERGY` does not move it and 698 did not raise it. The night still
 `docs/qa/698/stills/698-lit-night-path21_8_eye.png` (viewed) shows a pale champagne/gold oval
 against the dark sky, with mean RGB 147,147,118, not a blown white shape. The lit peak is
-reported here so the 190 rule is not quietly applied only to the unlit state.
+reported here for honesty; the final probe does not check the lit state against 190.
 
 ## 5. Far end stop (requirement 5)
 
@@ -214,30 +226,45 @@ clear)**. The 695b defect (-0.020 / -0.040 m) is gone.
 
 ## 6. Default arrival facing (requirement 3)
 
-Measured at the real arrival pose (chase camera), all three hours, both states:
-`arrival` ring bbox 46.3 x 6.1 px unlit, 57.4 x 8.0 px lit, **0 visible ring pixels in every
-hour and both states** (695b: 34.0 x 4.8 unlit, 42.0 x 6.2 lit, 0 visible). The raise moved
-the ring up on screen (bbox y 500..505 before -> 472..478 after) but it is still inside the
-right-hand tree's screen box.
+The 698 probe had two arrival camera states and §6 of the first version mixed them. They are
+separated here (1920x1044 physical capture from a 1280x720 request, 150% DPI, visible rect
+1191x648, pscale 1.61):
+
+| state | camera state | 698 probe px | 698 visible px | 699 re-placed probe (cam y 3.6) |
+|---|---|---|---|---|
+| unlit | **fresh arrival, cam y 3.2** at (0.85, 3.17, 36.0), pitch 0.0 (the real default) | 46.3 x 6.1, bbox y 472..478 | **0** all hours | 47.1 x 6.5, 0 |
+| lit | re-placed arrival, cam y 3.6 (pitch -0.10 from `_place_xy`) | 57.4 x 8.0, bbox y 403..411 | **0** all hours | 57.4 x 8.0, 0 |
+
+(695b before: 34.0 x 4.8 unlit, 42.0 x 6.2 lit, 0 visible.) The raise moved the unlit ring up
+on screen (fresh camera bbox y 500..505 before -> 472..478 after) but it stayed inside the
+right-hand tree's box. Piece 700 re-measured both states at the fresh camera (0.85, 3.17,
+36.0): 0 visible px before the tree move.
 
 - The probe identified the blocker with rendered frames: hiding the `CommonTree_1` multimesh
-  node alone reveals **325 ring pixels**; hiding `BirchTree_1` reveals 0. Hiding **only
-  instance 7** of `ScatterTrees_CommonTree_1` (origin 8.80, -0.08, 26.00, scale 1.55, 13.2 m
-  from the camera; screen box 1391..1863 x 403..770) also reveals **325 ring pixels**. This
-  is one of the four 526 frame trees around the Sun Arch aisle.
-- **Plainly: this cannot be fixed by changing the stand alone without moving scenery.** The
-  tree instance's screen box at the arrival camera is 472 x 367 px (1391..1863 x 403..770)
-  and encloses the whole ring position (1596..1642 x 472..478). The probe did not find any stand-only change that opens
-  the arrival line; the existing stand geometry (and this raised ring) stays behind the tree
-  crown.
-- **Smallest scenery option (measured by temporarily moving only that instance in the probe
-  render; no scenery was changed in the commit):** move instance 7 of
-  `ScatterTrees_CommonTree_1` at (8.80, 26.00) **2 m sideways** (either tested sign, on the
-  ground perpendicular to the camera-to-ring line) - at every tested shift of +/-2, 3, 4, 5
-  and 6 m the arrival ring showed **325 visible pixels** instead of 0. Shifts below 2 m were
-  not tested. The alternative is to drop that one frame tree from the 526 list. The tree
-  instance and its trunk collider would move together; no collider change was made or tested
-  in this piece.
+  node alone reveals the full ring; hiding `BirchTree_1` reveals 0. Hiding **only instance 7**
+  of `ScatterTrees_CommonTree_1` (origin 8.80, -0.08, 26.00, scale 1.55, 13.2 m from the
+  fresh arrival camera; projected screen box 1331..2085 x 401..776 at the fresh camera in
+  piece 700) reveals it too. This is one of the four 526 frame trees around the Sun Arch
+  aisle.
+- **"Cannot be fixed without moving scenery" is true only from the default facing and for
+  small facing changes.** Audit 699's yaw scan from the arrival spot read 0 visible px at
+  -2.1, -4.3, -6.4, -8.5, -10.6, -14.9 and -21.3 deg; only the full **-42.6 deg** re-facing
+  to aim at the stand shows the ring, 133 px (`spawn_look` 126 unlit / 185 lit at 54.4 m).
+  So a re-aimed arrival facing (or moving the stand) also reveals it without moving scenery;
+  the default arrival (`yaw 0`) shows 0 without a scenery change. The existing stand geometry
+  (and this raised ring) stays behind the tree crown from the default facing.
+- **698's "2 m sideways ... 325 px" was not the smallest shift.** 698 tested only +/-2..6 m
+  (all full reveal at its camera) and did not test below 2 m. Audit 699's 0.25 m step scan on
+  its re-placed camera (cam y 3.6) gave 0 px at 0.25-0.75 m, 20 px at +1.0 m, 116 / 239 px at
+  -1.25 / +1.25 m, 279 / 341 px at -1.5 / +1.5 m, and the full 341 px at +1.5 m on the +
+  lateral side and both sides at +/-1.75 m and beyond. On the real fresh arrival camera
+  (cam y 3.17) the shift needed is larger: piece 700 measured +1.5 m = 3 px, +1.75 m = 204,
+  +1.875 m = 286, +2.0 m = 325 (full) on the + side, and -1.5 m = 72, -1.75 m = 208,
+  -2.0 m = 325 on the - side; the - side at 1.5-2.0 m also overlaps a 1.35 m box collider at
+  (7.07, 25.63). Piece 700 moved instance 7 **+2.0 m** on the + lateral side and moved its
+  trunk collider with it; see `docs/qa/700-arrival-tree.md`.
+- The alternative remains: drop that one frame tree from the 526 list. No other scenery was
+  changed.
 
 ## 7. Stills
 
@@ -328,15 +355,17 @@ No reseal.
   21.8 m), but from eye level a horizontal hoop is nearly edge-on and reads as a wide pale
   oval, not an open ring; from the chase camera it reads as a ring over the stone. A human
   look is needed.
-- Arrival default facing is still 0 visible ring pixels. The fix needs one scenery change
-  (move instance 7 of the CommonTree_1 node at (8.80, 26.00) 2 m sideways, measured in the
-  probe render, or drop that one frame tree). No scenery was changed, and the shifted tree was
-  only tested by moving its render instance in the probe, not in a real playthrough; shifts
-  below 2 m were not tested.
+- Arrival default facing is 0 visible ring pixels in 698. A full -42.6 deg re-facing shows
+  133 px (turns up to -21.3 deg show 0), and moving one frame tree (instance 7 of
+  `ScatterTrees_CommonTree_1` at (8.80, 26.00)) also reveals it; 698 did not change scenery.
+  The full-reveal shift is +1.5 m at the re-placed camera y 3.6 (699) and +2.0 m at the real
+  fresh arrival camera y 3.17 (700, where +1.5 m shows 3 px and the -1.75 m side overlaps a
+  wall collider). Piece 700 made that scenery move; see `docs/qa/700-arrival-tree.md`.
 - The lit emissive hoop's core peak at night is 249.6/255 (695b lit core 250.7 in the
-  baseline); the <= 190 rule was met for the unlit ring whose 207.7 was named (now 114.6).
-  The lit still looks pale gold, not white, but "not a blown white shape" is one reviewer's
-  reading of one still, not a measurement.
+  baseline); **the final probe's <= 190 check applies to the unlit state only**, where the
+  named 207.7 is now 114.6. The 3 baseline lit cores (250.7 / 250.2 / 250.7) failed the old
+  lit+unlit check and are not old geometry. The lit still looks pale gold, not white, but
+  "not a blown white shape" is one reviewer's reading of one still, not a measurement.
 - One host, one DPI (150%, 1920x1044 for a 1280x720 request), one renderer path (tree engine,
   D3D12 Forward+). No export/DX12 pack, no full gate, no ROG Ally/lower GPU, no 4K/mobile
   frame check. Dummy audio and injected W/touch/pad input only; no physical hardware.
@@ -352,6 +381,19 @@ No reseal.
 - Unlit left rest is at flat 1.1204 m because the closed gate blocks the child 0.08 m inside
   the hold ring; the gap there (+0.2755 m) is still clear. After the seat (gate open) all
   four sides are at flat 1.2000 m.
+
+## 11. Corrections from the 699 audit (piece 700, docs only)
+
+- §2: the 46 -> 42 check change is now stated plainly (4 `unlit_rest` held-flat checks
+  dropped; night-peak <= 190 narrowed from lit + unlit to unlit only; 3 of the 20 baseline
+  failures are the unchanged lit core 250.7 / 250.2 / 250.7).
+- §6: arrival camera states separated (fresh cam y 3.2 vs re-placed cam y 3.6); the partial
+  shift scan and the -42.6 deg re-facing (133 px) added; 2 m is no longer called the smallest
+  shift; piece 700 moved the tree at the real fresh camera (+2.0 m).
+- §1: "capsule y" corrected to capsule **top**; feet are 0.004-0.077 m below the ring origin
+  (not "about 0.06 m" on every side).
+- §3/§4/§10: the 21.8 m eye view is kept separate from 695's chase value; the like-for-like
+  chase number is `elbow_look` lit 58.1 x 10.9 px; the 190 check is stated as unlit only.
 
 ## Commits
 

@@ -1757,3 +1757,60 @@ record. Code commit `f6cef80`.
   level reads as a wide oval, not an open ring); arrival needs the one-tree scenery move;
   lit core 249.6 above 190 judged not white from one still; one host/DPI/renderer, no
   export/full gate, dummy audio, injected input.
+
+### 700 arrival sight of the Grove stand + 698 record corrections (2026-12-30)
+- Part A, docs only in `docs/qa/698-stand-notice-2.md` (699 audit must-fixes 1-2, note 5):
+  the 46 -> 42 probe change is stated plainly (4 `unlit_rest` held-flat checks dropped;
+  night-peak <= 190 narrowed from lit + unlit to unlit only; 3 of the 20 baseline failures
+  are the unchanged lit core 250.7 / 250.2 / 250.7, 17 are old geometry); arrival camera
+  states separated (fresh cam y 3.2/3.17 vs re-placed 3.6); "2 m is smallest" corrected
+  (699: 0 px at <=0.75 m, 20 px at +1.0 m, 116/239 px at -1.25/+1.25, 279/341 at -1.5/+1.5,
+  full +1.5 m at cam y 3.6 and +/-1.75 m beyond; full -42.6 deg re-facing shows 133 px vs 0 px
+  up to -21.3 deg); §1 capsule top vs feet (-0.004 to -0.077 m); §3 like-for-like chase
+  comparison `elbow_look` lit 58.1 x 10.9 px vs 695 43.5 x 10.4 px, eye view 21.8 m kept
+  separate; §4/§10 190 check unlit only.
+- Part B, game code `godot/world/storybook_scenery.gd` only: Grove frame tree
+  `ScatterTrees_CommonTree_1` instance 7 moved from (8.80, 26.00) to (10.355, 27.257),
+  **+2.0 m** along the fresh-arrival lateral axis (0.7776, 0.6287). The same point builds its
+  trunk collider (`0.34 * 1.55 = 0.527 m` radius, `3.4 * 1.55 = 5.27 m` height), so the
+  collider moved with it (old origin 0 colliders, new origin 1). No other scenery moved.
+- Why +2.0 m at the real fresh arrival camera (cam y 3.17 at (0.85, 3.17, 36.0), child
+  (0, -0.08, 32), yaw 0, pitch 0, 52.7 m to ring): +1.5 m gives 3 px, +1.75 m 204 px,
+  +1.875 m 286 px, **+2.0 m 325 px (full unlit)**. Audit 699's +1.5 m full reveal (341 px)
+  used its re-placed camera y 3.6 (pitch -0.10). The - side (-1.5: 72 px; -1.75: 208 px;
+  -2.0: 325 px) has its trunk AABB overlapping a 1.35 m box collider at (7.07, 25.63)
+  (gap 0.00; 2 overlaps each at -1.5/-1.75, 1 at -2.0), so it was not used.
+- Probe 700 (windowed, request 1280x720, capture **1920x1044** at 150% DPI, logical visible
+  rect 1191x648, pscale 1.61; before log with tree at old point, after log **18 checks, 0
+  failures**): default arrival visible ring px before **0 / 0** (unlit / lit, every hour) ->
+  after unlit **325 / 325 / 325**, lit **433 / 433 / 433** (noon / dusk / night). Unlit bbox
+  46.3 x 6.1, lit 56.5 x 7.4. After brightness: lit noon mean 197.0 max 251.0, dusk 186.6 /
+  249.0, night 168.7 / 249.0; unlit night max 103.7. Lit column at the same fresh camera by
+  calling the stand's own `_seat()` with child/camera untouched (camera move 0.0000 m).
+- Collider/counts: `old_origin_colliders=0 new_origin_colliders=1`; counts identical before
+  and after: scatter_nodes=10, scatter_instances=12245, trees_common=16, trees_birch=10,
+  static_bodies=296, island_solid=29, cylinder_colliders=50. New: nearest other tree
+  10.05 m (was 11.00), mesh AABB gap 6.57 m (was 6.46), nearest collider gap 2.13 m (was
+  0.53), 0 tree/collider overlaps; moved tree screen box (1455,385)-(2556,853) (was
+  (1331,401)-(2085,776)).
+- Stills `docs/qa/700/stills/` (4 PNG, 1920x1044): lit and unlit default arrival at noon and
+  night. Viewed lit noon/night + unlit noon and a 4x crop: ring visible right of the fish
+  sign post, moved tree still at right edge. Record `docs/qa/700-arrival-tree.md`.
+- Smoke (`docs/qa/700/logs/smoke-summary.txt`, all exit 0, SMOKEDONE): `qa_roll_stand` win
+  116/0 (191 s), hl 108/0 (112 s); `qa_third_person` hl 54/0, win 56/0; boot `--qa-build-170`
+  hl 37/0, win 38/0 (ok=true); `hit_miss` 36/0; `qa_feel` 13/0. `COST688 frames_seat
+  frames=270 vsync_off=1 before_mean_ms=10.54 lit_frame_ms=17.14 after_mean_ms=16.67
+  p95_ms=16.96 max_ms=18.94 over_22_2=0` (bar p95 <= 22.2, 0 over; 698 lit 16.24 / p95
+  16.91); view pairs add_draws=7.92 add_prims=1303.5 (inside +10.5 / +2000; pair sampling
+  varies run to run).
+- 699 audit LOW defect 3 (jump-through: jump in place clearance -0.3299 m, 109/150 frames;
+  W+Space -0.3268 m, 32 frames) is **ACCEPTED by the owner and not fixed**: nothing is lost,
+  no state breaks, the hoop is a light and gets no collider. LOW item 4 (lit night core /
+  floating hoop) left for a human look; no `roll_stand.gd` change in 700.
+- Not proven: no human/child; +2.0 m was chosen instead of the brief's +1.5 m because +1.5 m
+  shows 3 px at the real fresh camera and the -1.75 m side overlaps a wall collider; lit
+  arrival seated via `_seat()` not a real W push from arrival; collider move verified by
+  StaticBody3D origin/counts, not a live walk-into test; "no treeline hole" judged from
+  stills and neighbour numbers, no coverage metric; one host/DPI/renderer, no export/full
+  gate; early window-size print read 3095x1682 before settle, every measured grab is
+  1920x1044.

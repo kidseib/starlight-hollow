@@ -1,0 +1,37 @@
+probe_700_after exit=0
+PASS: Play button leaves the title screen
+R700 window image=3095x1682 logical_visible_rect=1191x648 display=Windows
+R700 tree tag=fresh node=ScatterTrees_CommonTree_1 idx=7 origin=(10.355,-0.059,27.257) inst_scale=1.550 instances=16 visible_instances=-1
+R700 neighbours tag=fresh at=(10.35,27.26) trunk_r=0.527 nearest_other_tree=10.05 at=(8.44,37.13) mesh_aabb_gap=6.57 tree_aabb_overlaps=0 nearest_collider_gap=2.13 name=@StaticBody3D@3320 shapes=BoxShape3D box_gap=2.13 box_name=@StaticBody3D@3320 box_shapes=BoxShape3D box_at=(7.07,0.31,25.63) box_size=(1.35,1.10,1.35) trunk_collider_overlaps=0
+R700 counts tag=fresh scatter_nodes=10 scatter_instances=12245 trees_common=16 trees_birch=10 static_bodies=296 island_solid=29 cylinder_colliders=50 families=ScatterClouds=56 ScatterFlowerHeads=682 ScatterFlowerStems=682 ScatterGrass=10718 ScatterRidgeFar=24 ScatterRidgeNear=20 ScatterRocks=21 ScatterShrubs=16 ScatterTrees_BirchTree_1=10 ScatterTrees_CommonTree_1=16
+R700 fresh_arrival child=(0.000,-0.080,32.000) yaw=0.0000 pitch=0.0000 cam=(0.850,3.170,36.000) cam_y=3.170 fov=70.0 third_person=true
+R700 arrival state=unlit hour=green-noon img=1920x1044 logical=1191x648 pscale=1.61 child=(0.00,32.00) child_y=-0.080 yaw=0.0000 pitch=0.0000 cam=(0.85,3.17,36.00) cam_y=3.170 fov=70.0 cam_dist_ring=52.7 px=46.3x6.1 px16=46.0x6.1 bbox=(1596,472)-(1642,478) region_px=624 visible_px=325 max_lum=227.2 mean_lum=150.7 rgb=(170,150,102) bg_lum=158.6 delta=-7.9
+R700 tree_screen tag=noon_unlit origin=(10.355,-0.059,27.257) screen=(1455,385)-(2556,853) size=1101x469 img=1920x1044 pscale=1.61
+PASS: Default arrival shows ring pixels (unlit, green-noon): 325
+PASS: Arrival camera y stays 3.2 (unlit, green-noon): 3.170
+R700 arrival state=unlit hour=dusk img=1920x1044 logical=1191x648 pscale=1.61 child=(0.00,32.00) child_y=-0.080 yaw=0.0000 pitch=0.0000 cam=(0.85,3.17,36.00) cam_y=3.170 fov=70.0 cam_dist_ring=52.7 px=46.3x6.1 px16=46.0x6.1 bbox=(1596,472)-(1642,478) region_px=624 visible_px=325 max_lum=127.5 mean_lum=105.0 rgb=(137,92,89) bg_lum=137.4 delta=-32.4
+PASS: Default arrival shows ring pixels (unlit, dusk): 325
+PASS: Arrival camera y stays 3.2 (unlit, dusk): 3.170
+R700 arrival state=unlit hour=night img=1920x1044 logical=1191x648 pscale=1.61 child=(0.00,32.00) child_y=-0.080 yaw=0.0000 pitch=0.0000 cam=(0.85,3.17,36.00) cam_y=3.170 fov=70.0 cam_dist_ring=52.7 px=46.3x6.1 px16=46.0x6.1 bbox=(1596,472)-(1642,478) region_px=624 visible_px=325 max_lum=103.7 mean_lum=59.9 rgb=(57,61,62) bg_lum=72.1 delta=-12.2
+PASS: Default arrival shows ring pixels (unlit, night): 325
+PASS: Arrival camera y stays 3.2 (unlit, night): 3.170
+R700 post_seat lit=true homed=true gate_open=1.000 child=(0.000,-0.080,32.000) cam=(0.850,3.170,36.000) cam_y=3.170 cam_move=0.00000
+PASS: Stone seated and ring lit while the child stays at the arrival pose
+PASS: Fresh arrival camera unchanged after seating: moved 0.0000 m, y 3.170 -> 3.170
+R700 arrival state=lit hour=green-noon img=1920x1044 logical=1191x648 pscale=1.61 child=(0.00,32.00) child_y=-0.080 yaw=0.0000 pitch=0.0000 cam=(0.85,3.17,36.00) cam_y=3.170 fov=70.0 cam_dist_ring=52.7 px=56.5x7.4 px16=56.2x7.4 bbox=(1591,471)-(1647,479) region_px=819 visible_px=433 max_lum=251.0 mean_lum=197.0 rgb=(205,200,161) bg_lum=158.5 delta=38.5
+PASS: Default arrival shows ring pixels (lit, green-noon): 433
+PASS: Arrival camera y stays 3.2 (lit, green-noon): 3.170
+R700 arrival state=lit hour=dusk img=1920x1044 logical=1191x648 pscale=1.61 child=(0.00,32.00) child_y=-0.080 yaw=0.0000 pitch=0.0000 cam=(0.85,3.17,36.00) cam_y=3.170 fov=70.0 cam_dist_ring=52.7 px=56.5x7.4 px16=56.2x7.4 bbox=(1591,471)-(1647,479) region_px=819 visible_px=433 max_lum=249.0 mean_lum=186.6 rgb=(200,186,153) bg_lum=137.4 delta=49.3
+PASS: Default arrival shows ring pixels (lit, dusk): 433
+PASS: Arrival camera y stays 3.2 (lit, dusk): 3.170
+R700 arrival state=lit hour=night img=1920x1044 logical=1191x648 pscale=1.61 child=(0.00,32.00) child_y=-0.080 yaw=0.0000 pitch=0.0000 cam=(0.85,3.17,36.00) cam_y=3.170 fov=70.0 cam_dist_ring=52.7 px=56.5x7.4 px16=56.2x7.4 bbox=(1591,471)-(1647,479) region_px=819 visible_px=433 max_lum=249.0 mean_lum=168.7 rgb=(174,172,139) bg_lum=72.1 delta=96.6
+PASS: Default arrival shows ring pixels (lit, night): 433
+PASS: Arrival camera y stays 3.2 (lit, night): 3.170
+R700 tree tag=end node=ScatterTrees_CommonTree_1 idx=7 origin=(10.355,-0.059,27.257) inst_scale=1.550 instances=16 visible_instances=-1
+R700 neighbours tag=end at=(10.35,27.26) trunk_r=0.527 nearest_other_tree=10.05 at=(8.44,37.13) mesh_aabb_gap=6.57 tree_aabb_overlaps=0 nearest_collider_gap=2.13 name=@StaticBody3D@3320 shapes=BoxShape3D box_gap=2.13 box_name=@StaticBody3D@3320 box_shapes=BoxShape3D box_at=(7.07,0.31,25.63) box_size=(1.35,1.10,1.35) trunk_collider_overlaps=0
+R700 counts tag=end scatter_nodes=10 scatter_instances=12245 trees_common=16 trees_birch=10 static_bodies=296 island_solid=29 cylinder_colliders=50 families=ScatterClouds=56 ScatterFlowerHeads=682 ScatterFlowerStems=682 ScatterGrass=10718 ScatterRidgeFar=24 ScatterRidgeNear=20 ScatterRocks=21 ScatterShrubs=16 ScatterTrees_BirchTree_1=10 ScatterTrees_CommonTree_1=16
+PASS: Tree instance 7 moved from the old origin (8.80, 26.00)
+R700 collider_move old_origin_colliders=0 new_origin_colliders=1
+PASS: One tree collider at the moved tree origin (1)
+PASS: No tree collider left at the old tree origin (0)
+QA probe_700_arrival: 18 check(s), 0 failure(s), 23 s

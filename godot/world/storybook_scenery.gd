@@ -568,7 +568,14 @@ func _build_trees() -> void:
 	if zone_id == "grove":
 		# 526: the four frame trees stand wider out so their crowns no longer sit
 		# between the south path and the Sun Arch; the arch keeps its frame.
-		for point in [Vector2(-8.6, 26.2), Vector2(8.8, 26.0), Vector2(-8.4, 15.2), Vector2(8.9, 15.0)]:
+		# 700: the right-hand landing frame tree moves 2.0 m along the default
+		# arrival lateral axis (0.7776, 0.6287) from (8.80, 26.00) to
+		# (10.355, 27.257). At the real fresh arrival camera (cam y 3.17) it hid
+		# the stand ring (0 visible px); +1.5 m still left 3 px, +1.75 m 204 px,
+		# and +2.0 m reveals the full ring (325 px unlit). The -1.5/-1.75 m side
+		# overlaps the 1.35 m box collider at (7.07, 25.63). This same point builds
+		# the tree's trunk collider, so the collider moves with it.
+		for point in [Vector2(-8.6, 26.2), Vector2(10.355, 27.257), Vector2(-8.4, 15.2), Vector2(8.9, 15.0)]:
 			var key: String = variants[0]
 			if not groups.has(key):
 				groups[key] = []
