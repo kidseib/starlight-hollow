@@ -306,7 +306,10 @@ The 690b audit (`docs/qa/690b-audit-690a.md`) found wrong numbers here, a weaken
 
 ### 11.3 Gate record (plain)
 
-- **Gate 1** on `b209d4b`: 127 entries, 5339 PASS lines, exit 1
+- **Gate 1** on `b209d4b`: 127 entries, 5339 PASS lines, 0 FAIL lines, exit 1, red `roll_stand` only (2 seat frame checks in a 22.5 ms window: 145 frames, 68 over 22.2 ms).
+- **Gate 2** on `2c76074`: **never produced a summary and never finished.** It was stopped after its `roll_stand` entry (111 checks, 3 failures: seat frames at 22.1 ms and the 90-call tick bar). Only `docs/qa/690a/logs/gate2-roll_stand.log` exists. It is not a gate result.
+- **Gate 3** on `c91d90d`: `SUITE PASSED`, 127 entries, 5341 PASS lines, 0 FAIL lines, exit 0 — but with the weakened relative seat frame bar and the frame table showing the 44 fps window (p95 31.54 ms, max 33.42 ms, 62 of 151 frames over 22.2 ms). It does not prove the seat frame cost, and it is superseded.
+- **Gate 4** on `19660b3` (the 690c code commit): `SUITE PASSED`, 127 entries, 5341 pass-lines, 0 fail-lines, exit 0, `roll_stand` 111/0 against the restored hard bar (`p95 17.14 ms`, max `19.18 ms`, `0` frames over 22.2 ms) — the gate result for 690a/690c. Details in §11.5.
 
 ### 11.4 The seat's lit frame after the window fix: numbers and bench (690c)
 
