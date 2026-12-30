@@ -38,6 +38,7 @@ TESTS=(
   "wind_lift||tools/qa/qa_wind_lift.gd"
   "glide||tools/qa/qa_237_glide.gd"
   "wind_glide||tools/qa/qa_glide.gd"
+  "roll_stand|window|tools/qa/qa_roll_stand.gd"
   "wind_puff||tests/wind_puff_smoke.gd"
   "finds|window|tools/qa/qa_238_secrets.gd"
   "reachability||tools/qa/qa_327_reach.gd"

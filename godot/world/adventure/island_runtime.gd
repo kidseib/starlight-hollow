@@ -580,6 +580,7 @@ func _ready() -> void:
 		wishing_lights.build(checkpoint, _ground_at)
 		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
 	_add_finds()
+	_add_roll_stands()
 	if id == "cove":
 		_add_cove_read_356()
 	_add_return_lantern()
@@ -1022,6 +1023,7 @@ func tick(delta: float, explorer: Explorer) -> void:
 	_tick_return_lantern(delta, explorer)
 	_tick_curios(delta, explorer)
 	_tick_finds(explorer)
+	_tick_roll_stands(delta, explorer)
 	if is_instance_valid(berry):
 		berry.position.y = float(berry.get_meta("hover_y")) + sin(time * 2.4) * 0.21
 		berry.rotation.y += delta * 0.85
@@ -5571,6 +5573,30 @@ const FIND_LEDGE_SIZE := Vector2(6.0, 7.5)
 ## between them is narrow at a small drop and wide at a large one — but a large
 ## drop pushes the sail past any ledge short enough to read as a ledge.
 const FIND_LEDGE_DROP := 1.3
+
+
+var roll_stands: Array = []
+
+
+func _add_roll_stands() -> void:
+	var rows: Array = definition.get("rolls", [])
+	if rows.is_empty():
+		return
+	var script: GDScript = preload("res://world/roll_stand.gd")
+	for row: Dictionary in rows:
+		if not bool(row.get("placed", false)):
+			continue
+		var stand: Node3D = script.new()
+		stand.name = "Roll_" + String(row.get("id", "stand"))
+		stand.setup(checkpoint, row)
+		add_child(stand)
+		roll_stands.append(stand)
+
+
+func _tick_roll_stands(delta: float, explorer: Explorer) -> void:
+	for stand in roll_stands:
+		if is_instance_valid(stand):
+			stand.tick(delta, explorer)
 
 
 func _add_finds() -> void:

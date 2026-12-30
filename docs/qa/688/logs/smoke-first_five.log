@@ -1,0 +1,193 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=8
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=405
+CACHE221 miss zone=meadow mem_mb=182.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044) mode=0 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: The packaged EXE leaves the title through the real Play button
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=76
+PERF warm unhidden=49 of 1414 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=45.9 draws=143 prims=564110 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=27.3 draws=148 prims=567967 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=78
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=437
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=9.7
+PERF warm sprites=0
+PERF warm sprites=16
+PERF warm hud=188
+PERF warm previews=88
+PERF warmup total=899
+PERF control total=4593 veil=899 started=9569
+PASS: The cold open hands control to the explorer
+FIRSTFIVE LOOK_GAIN per_px=0.003350 source=MODEL window_scale=1.6121 step=0.0027 sensitivity=2.00
+PASS: The packaged cold open fires before control
+FIRSTFIVE OPENING spoken=story-open-one,story-open-two authored=story-open-one,story-open-two cold_open_lines= cues=
+PASS: The packaged opening plays its two authored lines before control
+PASS: The packaged opening fires every cue it authors
+PASS: The explorer is active after the cold open
+SAVE_WRITE_MS 6.16 checkpoint=3
+SAVE_WRITE_MS 4.15 checkpoint=4
+SPEECH388 drop clip=hour-hint playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=puzzle-instruction-5feddfa0 playing=story-open-three why=non_story_cuts_story
+SAVE_WRITE_MS 3.30 checkpoint=5
+SPIKE_FRAME: {"at":0.016,"camera_rotation":[-0.0896774902939796,0.0424743220210075,0.0],"center_hit":"/root/SunbeamMeadow/@Node3D@81/@Node3D@177/@StaticBody3D@179","draws":548.0,"frame_ms":24.2424242424242,"goal":"Tickle the vines with the Leafwhisk  •  0 / 3 sunbeams","physics_ms":10.768,"player":[-0.0216579269617796,-0.749564588069916,29.9783267974854],"process_ms":25.674,"prompt":"","setup_cpu_ms":1.137,"stage":"first_control"}
+SPIKE_NEW_MESHES count=17 /root/SunbeamMeadow/@Node3D@81/@Node3D@159/RootNode/BirchTree_1, /root/SunbeamMeadow/@Node3D@81/@Node3D@165/RootNode/CommonTree_2, /root/SunbeamMeadow/@Node3D@81/@Node3D@177/RootNode/CommonTree_5, /root/SunbeamMeadow/@Node3D@81/@Node3D@183/RootNode/PineTree_3, /root/SunbeamMeadow/@Node3D@81/@Node3D@207/RootNode/CommonTree_1, /root/SunbeamMeadow/@Node3D@81/@Node3D@225/RootNode/CommonTree_5, /root/SunbeamMeadow/@Node3D@81/@Node3D@231/RootNode/Willow_3, /root/SunbeamMeadow/@Node3D@81/@Node3D@237/RootNode/Willow_2, /root/SunbeamMeadow/@Node3D@81/@Node3D@240/RootNode/CommonTree_1, /root/SunbeamMeadow/@Node3D@81/@Node3D@249/RootNode/CommonTree_1
+SPIKE_NEW_MATERIALS count=3 /root/SunbeamMeadow/@Node3D@81/@Node3D@830/RootNode/Rock_Moss_1, /root/SunbeamMeadow/@Node3D@81/@Node3D@833/RootNode/Rock_Moss_1, /root/SunbeamMeadow/@Node3D@1473/@Node3D@1689/@MeshInstance3D@1690
+SPIKE_NEW_BY /root/SunbeamMeadow/@Node3D@1473/@Node3D@1689=1, /root/SunbeamMeadow/@Node3D@81/@Node3D@833=1, /root/SunbeamMeadow/@Node3D@81/@Node3D@830=1, /root/SunbeamMeadow/@Node3D@81/@Node3D@799=1, /root/SunbeamMeadow/@Node3D@81/@Node3D@290=1, /root/SunbeamMeadow/@Node3D@81/@Node3D@289=1
+SPIKE_NEW_VARIANTS count=2
+FIRSTFIVE LOOK_TURN px=-328.69 expect=1.101014 measured=1.101014 window_scale=1.6121
+PASS: walk to the First Spark sapling
+PASS: The sapling hint is earned by walking, not teleporting
+FIRSTFIVE LOOK_TURN px=212.86 expect=-0.713002 measured=-0.713002 window_scale=1.6121
+FIRSTFIVE LOOK_PITCH px=-212.50 expect=0.711813 measured=0.712246 camera=0.5451 window_scale=1.6121
+SAVE_WRITE_MS 3.30 checkpoint=6
+PERF opening_found total=0.8 tree=0.1 nav=0.0 line=0.2 status=0.5
+SPEECH388 park clip=opening-spark-found playing=story-open-four
+PASS: The route frees the First Spark with a real zap
+SAVE_WRITE_MS 3.12 checkpoint=7
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-four why=non_story_cuts_story
+PASS: walk to Mossy's vines
+PASS: Q switches to the Leafwhisk on the route
+SAVE_WRITE_MS 3.37 checkpoint=8
+SAVE_WRITE_MS 3.21 checkpoint=9
+SAVE_WRITE_MS 4.10 checkpoint=10
+SPEECH388 park clip=opening-mossy-7e6e3a7f playing=opening-spark-found
+FIRSTFIVE RESCUE ready=true tangles=0
+PASS: Holding the Leafwhisk frees Mossy Puff on the route
+PASS: The Leafwhisk is put away when Mossy Puff is free
+SPEECH388 drop clip=puzzle-round-5a24fd2e playing=opening-spark-found why=non_story_cuts_story
+PASS: walk to Mossy Puff
+SAVE_WRITE_MS 3.57 checkpoint=11
+PERF opening_found total=0.8 tree=0.1 nav=0.0 line=0.2 status=0.5
+SPEECH388 park clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f
+PASS: The route wakes the first sunbeam
+PASS: walk to the floating trail sunbeam
+SAVE_WRITE_MS 3.59 checkpoint=12
+SPEECH388 drop clip=opening-one-21bd69ea playing=opening-mossy-7e6e3a7f why=story_waits
+PERF opening_found total=3.4 tree=0.1 nav=0.0 line=2.7 status=0.5
+SPEECH388 park clip=opening-two-8bf026f4 playing=opening-mossy-7e6e3a7f
+PASS: The route catches the floating sunbeam
+SAVE_WRITE_MS 3.09 checkpoint=13
+SAVE_WRITE_MS 3.91 checkpoint=14
+PASS: walk under the golden bud
+SAVE_WRITE_MS 3.04 checkpoint=15
+PERF opening_found total=1.6 tree=0.1 nav=0.0 line=0.2 status=1.2
+SPEECH388 drop clip=opening-three-addf58c5 playing=opening-two-8bf026f4 why=story_waits
+PERF opening_complete total=3.9 tree=0.1 cheer=1.0 line=1.3 visibility=1.5 bloom=0.0
+SPEECH388 park clip=opening-three-addf58c5 playing=opening-two-8bf026f4
+SPEECH388 park clip=opening-grove-c5a4a514 playing=opening-two-8bf026f4
+PASS: The route looks up and wakes the third sunbeam
+PASS: Three sunbeams complete the opening on the route
+PASS: The route carries all three sunbeams
+SAVE_WRITE_MS 4.33 checkpoint=16
+ROUTE_WANT awake from=(-31.0, 10.0, -17.0) to=(-35.0, 3.0, -19.0)
+ROUTE_RUN complete runs=1 at=(-26.0, -1.0, -13.0)
+SAVE_WRITE_MS 2.74 checkpoint=17
+PASS: walk to the first gate
+PASS: The Grove arch is open at the end of the route
+PASS: The Meadow color physical lesson is in the world
+SAVE_WRITE_MS 3.01 checkpoint=18
+ROUTE_WANT landed at=(-35.0, 3.0, -19.0)
+SAVE_WRITE_MS 2.95 checkpoint=19
+PASS: walk to the physical lesson
+PASS: The physical lesson shows its spoken answer
+SAVE_WRITE_MS 2.97 checkpoint=20
+PASS: walk to the answer stone
+PASS: Walking to the answer stone picks up the spoken answer
+SAVE_WRITE_MS 2.42 checkpoint=21
+SAVE_WRITE_MS 2.73 checkpoint=22
+ROUTE_RUN reset
+PASS: carry the answer to the hollow
+ROUTE_HOLLOW step=solve dist=0.862 dy=0.06 reach=1.54 answer=0 carrying=-1 solved=true practice=false child=(10.79, 22.39) hollow=(10.97, 21.54) stone=(9.78, 21.68) hollow_to_stone=1.19 lesson=meadow-color
+PASS: The physical lesson is solved on foot
+PASS: The physical lesson writes its save flag
+PASS: The solved board wears its gold replay ring
+PASS: Zapping the gold-ringed sign starts practice
+PASS: Practice re-arms the board and hides its ring
+PASS: walk to the practice answer stone
+PASS: Practice accepts the answer on foot
+PASS: carry the practice answer to the hollow
+ROUTE_HOLLOW step=practice dist=0.857 dy=0.06 reach=1.54 answer=0 carrying=-1 solved=true practice=false child=(10.80, 22.38) hollow=(10.97, 21.54) stone=(9.81, 21.65) hollow_to_stone=1.17 lesson=meadow-color
+PASS: The replay round is solved on foot
+PASS: The replay ring returns after practice
+PASS: Practice pays no second page or star
+PASS: The replay round is counted as practice, not a first solve
+SAVE_WRITE_MS 3.24 checkpoint=23
+PASS: The physical lesson survives a disk reload
+PASS: The First Spark survives the same disk reload
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=347.9
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=7
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=353
+CACHE221 miss zone=meadow mem_mb=354.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+StaticGeometryBatch: meadow-color 34 meshes -> 7 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=34 batches=7 items_sources=0 items_batches=0
+PASS: The save reload rebuilds Sunbeam Meadow
+PASS: The explorer still has control after the reload
+PASS: The reloaded board is still solved and still offers its replay ring
+SAVE_WRITE_MS 3.39 checkpoint=25
+PASS: The route reached the lesson with injected mouse and W input, with no fallback path
+PASS: Handoff: veil 899 ms (ceiling 2500), press to control 4593 ms (ceiling 22000)
+ROUTE_REPORT: {"adapter":"AMD Radeon Graphics","beat_frames_over_budget":250,"beat_gate_pass":false,"beat_max_ms":130.834666666666,"beat_p95_ms":26.281,"beat_repeat_spikes":true,"beat_stage_max_ms":{"golden_bud":130.834666666666,"grove_arch":23.692,"mossy_vines":36.392,"physical_carry":21.751,"physical_lesson":20.223,"practice_carry":22.121,"replay_ring":22.207,"second_pass_bud":128.439666666667,"second_pass_ring":25.666},"cache":{},"caption_events":[{"at":0.657,"kind":"caption","text":"Light it and the path opens. That is all."},{"at":3.637,"kind":"caption","text":"A little spark sneezed itself loose! It zipped up to the Star Tree. I "},{"at":9.237,"kind":"caption","text":"Mossy Puff is free! Zap your round friend to wake the first sunbeam."},{"at":13.899,"kind":"caption","text":"Two sunbeams! One more, explorer!"},{"at":16.702,"kind":"caption","text":"The Grove Arch is awake! Walk through when you are ready."},{"at":20.344,"kind":"caption","text":"The first lantern is dark. Its wick hides in the Grove storybook."},{"at":27.744,"kind":"caption","text":"A tiny brass bell on top of the crate! It rings when the wind finds it"},{"at":28.666,"kind":"caption","text":"You did it!"},{"at":30.236,"kind":"caption","text":"A tiny brass bell on top of the crate! It rings when the wind finds it"},{"at":30.721,"kind":"caption","text":"You did it!"},{"at":33.986,"kind":"caption","text":"A little hourglass! Zap it and the whole island tries a different time"}],"check_results":[{"name":"The packaged EXE leaves the title through the real Play button","result":true},{"name":"The cold open hands control to the explorer","result":true},{"name":"The packaged cold open fires before control","result":true},{"name":"The packaged opening plays its two authored lines before control","result":true},{"name":"The packaged opening fires every cue it authors","result":true},{"name":"The explorer is active after the cold open","result":true},{"name":"walk to the First Spark sapling","result":true},{"name":"The sapling hint is earned by walking, not teleporting","result":true},{"name":"The route frees the First Spark with a real zap","result":true},{"name":"walk to Mossy's vines","result":true},{"name":"Q switches to the Leafwhisk on the route","result":true},{"name":"Holding the Leafwhisk frees Mossy Puff on the route","result":true},{"name":"The Leafwhisk is put away when Mossy Puff is free","result":true},{"name":"walk to Mossy Puff","result":true},{"name":"The route wakes the first sunbeam","result":true},{"name":"walk to the floating trail sunbeam","result":true},{"name":"The route catches the floating sunbeam","result":true},{"name":"walk under the golden bud","result":true},{"name":"The route looks up and wakes the third sunbeam","result":true},{"name":"Three sunbeams complete the opening on the route","result":true},{"name":"The route carries all three sunbeams","result":true},{"name":"walk to the first gate","result":true},{"name":"The Grove arch is open at the end of the route","result":true},{"name":"The Meadow color physical lesson is in the world","result":true},{"name":"walk to the physical lesson","result":true},{"name":"The physical lesson shows its spoken answer","result":true},{"name":"walk to the answer stone","result":true},{"name":"Walking to the answer stone picks up the spoken answer","result":true},{"name":"carry the answer to the hollow","result":true},{"name":"The physical lesson is solved on foot","result":true},{"name":"The physical lesson writes its save flag","result":true},{"name":"The solved board wears its gold replay ring","result":true},{"name":"Zapping the gold-ringed sign starts practice","result":true},{"name":"Practice re-arms the board and hides its ring","result":true},{"name":"walk to the practice answer stone","result":true},{"name":"Practice accepts the answer on foot","result":true},{"name":"carry the practice answer to the hollow","result":true},{"name":"The replay round is solved on foot","result":true},{"name":"The replay ring returns after practice","result":true},{"name":"Practice pays no second page or star","result":true},{"name":"The replay round is counted as practice, not a first solve","result":true},{"name":"The physical lesson survives a disk reload","result":true},{"name":"The First Spark survives the same disk reload","result":true},{"name":"The save reload rebuilds Sunbeam Meadow","result":true},{"name":"The explorer still has control after the reload","result":true},{"name":"The reloaded board is still solved and still offers its replay ring","result":true},{"name":"The route reached the lesson with injected mouse and W input, with no fallback path","result":true},{"name":"Handoff: veil 899 ms (ceiling 2500), press to control 4593 ms (ceiling 22000)","result":true}],"checks":48,"cold_open_cues":[],"cold_open_lines":[],"control_budget_ms":22000,"data_root":"C:/Users/error/freebuff/build/688-smoke/first_five/data","draw_calls_max":885.0,"draw_calls_mean":301.770957398076,"engine":"4.7.2-stable (official)","engine_max_fps":0,"failures":0,"focus_window":true,"fps_mean":58.6683161520405,"frame_ms_max":130.834666666666,"frame_ms_mean":17.0449753050432,"frame_ms_median":16.362,"frame_ms_p95":27.0833333333333,"frame_ms_p99":29.495,"frame_ms_worst":[{"at":12.843,"draws":525.0,"ms":130.834666666666,"near":[],"physics_ms":19.349,"process_ms":25.289,"setup_cpu_ms":0.44,"stage":"golden_bud"},{"at":33.152,"draws":885.0,"ms":128.439666666667,"near":[{"at":33.152,"checkpoint":24,"kind":"save"}],"physics_ms":0.979,"process_ms":166.179,"setup_cpu_ms":0.454,"stage":"second_pass_bud"},{"at":0.093,"draws":548.0,"ms":73.2953333333333,"near":[],"physics_ms":10.768,"process_ms":25.674,"setup_cpu_ms":1.137,"stage":"first_control"},{"at":5.4,"draws":379.0,"ms":36.392,"near":[{"at":4.996,"checkpoint":8,"kind":"save"},{"at":5.242,"checkpoint":9,"kind":"save"},{"at":5.379,"checkpoint":10,"kind":"save"}],"physics_ms":4.826,"process_ms":19.359,"setup_cpu_ms":0.666,"stage":"mossy_vines"},{"at":12.874,"draws":513.0,"ms":35.4280000000002,"near":[],"physics_ms":19.349,"process_ms":25.289,"setup_cpu_ms":0.536,"stage":"golden_bud"},{"at":34.704,"draws":722.0,"ms":31.52,"near":[],"physics_ms":9.317,"process_ms":24.168,"setup_cpu_ms":0.816,"stage":"second_pass_bud"},{"at":12.903,"draws":521.0,"ms":31.2386666666664,"near":[],"physics_ms":19.349,"process_ms":25.289,"setup_cpu_ms":0.585,"stage":"golden_bud"},{"at":34.672,"draws":729.0,"ms":31.218,"near":[],"physics_ms":9.317,"process_ms":24.168,"setup_cpu_ms":0.801,"stage":"second_pass_bud"},{"at":12.217,"draws":243.0,"ms":30.7403333333331,"near":[{"at":12.203,"checkpoint":12,"kind":"save"}],"physics_ms":16.447,"process_ms":24.606,"setup_cpu_ms":0.667,"stage":"floating_sunbeam"},{"at":34.733,"draws":717.0,"ms":30.728,"near":[],"physics_ms":9.317,"process_ms":24.168,"setup_cpu_ms":0.761,"stage":"second_pass_bud"},{"at":34.638,"draws":737.0,"ms":30.654,"near":[],"physics_ms":9.317,"process_ms":24.168,"setup_cpu_ms":0.802,"stage":"second_pass_bud"},{"at":34.609,"draws":738.0,"ms":30.104,"near":[],"physics_ms":9.317,"process_ms":24.168,"setup_cpu_ms":0.773,"stage":"second_pass_bud"}],"frames":2183,"frames_over_12ms":1820,"frames_over_15ms":1369,"frames_over_budget":338,"handoff_pass":true,"lesson_first_solved":true,"lesson_id":"meadow-color","look_fallbacks":0,"memory_static_bytes":373992290,"mode":"windowed","move_fallbacks":0,"node_count":3469.0,"opening_lines":["story-open-one","story-open-two"],"performance_pass":false,"phase":"first-five","physics_ms_mean":11.4751662849289,"pitch_ceilings":0,"pitch_injections":5,"play_pressed":true,"practice_reward_unchanged":true,"practice_solved":true,"practice_started":true,"process_ms_mean":23.5168827301879,"reload_solved":true,"reload_transition_ms":577,"render_height":648,"render_width":1191,"reward_counts":{"discoveries_after":5,"discoveries_before":4,"pages_after":0,"pages_before":0,"solved_after":1,"solved_before":1,"stars_after":0,"stars_before":0},"route_complete":true,"route_details":{},"save_events":[{"at":1.304,"checkpoint":6,"kind":"save"},{"at":2.001,"checkpoint":7,"kind":"save"},{"at":4.996,"checkpoint":8,"kind":"save"},{"at":5.242,"checkpoint":9,"kind":"save"},{"at":5.379,"checkpoint":10,"kind":"save"},{"at":11.175,"checkpoint":11,"kind":"save"},{"at":12.203,"checkpoint":12,"kind":"save"},{"at":13.574,"checkpoint":13,"kind":"save"},{"at":14.876,"checkpoint":14,"kind":"save"},{"at":15.247,"checkpoint":15,"kind":"save"},{"at":15.852,"checkpoint":16,"kind":"save"},{"at":19.057,"checkpoint":17,"kind":"save"},{"at":20.756,"checkpoint":18,"kind":"save"},{"at":26.367,"checkpoint":19,"kind":"save"},{"at":27.744,"checkpoint":20,"kind":"save"},{"at":28.666,"checkpoint":22,"kind":"save"},{"at":31.189,"checkpoint":23,"kind":"save"},{"at":33.152,"checkpoint":24,"kind":"save"},{"at":33.886,"checkpoint":25,"kind":"save"}],"save_loaded":true,"second_pass":{"bud_visited":true,"practice_started":true,"ring_visited":true},"seconds":38.994,"soft_locks":0,"stage_max_ms":{"first_control":73.2953333333333,"floating_sunbeam":30.7403333333331,"golden_bud":130.834666666666,"grove_arch":23.692,"mossy_vines":36.392,"physical_carry":21.751,"physical_lesson":20.223,"practice_carry":22.121,"replay_ring":22.207,"save_reload":16.6666666666667,"second_pass_bud":128.439666666667,"second_pass_ring":25.666},"stages":[{"at":0.0,"checkpoint":0,"stage":"title"},{"at":0.0,"checkpoint":5,"stage":"first_control"},{"at":1.631,"checkpoint":6,"stage":"mossy_vines"},{"at":11.483,"checkpoint":11,"stage":"floating_sunbeam"},{"at":12.826,"checkpoint":12,"stage":"golden_bud"},{"at":15.545,"checkpoint":15,"stage":"grove_arch"},{"at":19.482,"checkpoint":17,"stage":"physical_lesson"},{"at":27.507,"checkpoint":19,"stage":"physical_carry"},{"at":29.097,"checkpoint":22,"stage":"replay_ring"},{"at":29.655,"checkpoint":22,"stage":"practice_carry"},{"at":31.177,"checkpoint":22,"stage":"save_reload"},{"at":31.807,"checkpoint":24,"stage":"reload_transition"},{"at":33.143,"checkpoint":24,"stage":"second_pass_bud"},{"at":36.151,"checkpoint":25,"stage":"second_pass_ring"},{"at":39.008,"checkpoint":25,"stage":"route_complete"}],"teleports":0,"time_to_control_ms":4593,"turn_injections":20,"vendor":"AMD","version":"godot-alpha.11.121","video_memory_bytes":848105472.0,"voice_events":[{"at":-3.551,"id":"story-open-three.ogg","kind":"voice"},{"at":0.655,"id":"story-open-four.ogg","kind":"voice"},{"at":3.636,"id":"opening-spark-found.ogg","kind":"voice"},{"at":9.236,"id":"opening-mossy-7e6e3a7f.ogg","kind":"voice"},{"at":13.897,"id":"opening-two-8bf026f4.ogg","kind":"voice"},{"at":16.7,"id":"opening-grove-c5a4a514.ogg","kind":"voice"},{"at":20.342,"id":"story-first-wick.ogg","kind":"voice"},{"at":27.732,"id":"secret-crate-2f9a1c40.ogg","kind":"voice"},{"at":28.654,"id":"praise-47aa2927.ogg","kind":"voice"},{"at":30.235,"id":"secret-crate-2f9a1c40.ogg","kind":"voice"},{"at":30.72,"id":"praise-47aa2927.ogg","kind":"voice"},{"at":33.979,"id":"hour-hint.ogg","kind":"voice"}],"vsync_mode":0,"warmup_budget_ms":2500,"warmup_ms":899,"window_height":1044,"window_width":1920,"worst_fps":7.64323420907814}
+ROUTE_REPORT: report written to C:/Users/error/freebuff/build/688-smoke/out_ff/first_five.json
+CACHE234 drop cached=1 mem_mb=342.7

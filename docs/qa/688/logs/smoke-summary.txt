@@ -1,0 +1,17 @@
+first_five exit=1 PASS=0 FAIL=0 :: 
+boot_hl exit=1 PASS=0 FAIL=0 :: 
+boot_win exit=1 PASS=0 FAIL=0 :: 
+third_hl exit=0 PASS=54 FAIL=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 32 s
+third_win exit=0 PASS=56 FAIL=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 45 s
+collision exit=0 PASS=103 FAIL=0 :: Collision smoke: 0 failure(s)
+island_hours exit=0 PASS=290 FAIL=0 :: Island hours smoke: 0 failure(s)
+movement exit=0 PASS=17 FAIL=0 :: Movement smoke: 0 failure(s)
+collision_audit exit=0 PASS=0 FAIL=0 :: Collision audit: 0 failure(s)
+movement_feel exit=0 PASS=16 FAIL=0 :: Movement feel smoke: 0 failure(s)
+pad_arc exit=0 PASS=30 FAIL=0 :: QA qa_pad_arc: 30 check(s), 0 failure(s), 10 s
+touch_arc exit=0 PASS=16 FAIL=0 :: QA qa_touch_arc: 16 check(s), 0 failure(s), 7 s
+DONE_A
+reachability exit=0 PASS=2 FAIL=0 :: QA qa_327_reach: 128 check(s), 0 failure(s), 227 s
+finds exit=0 PASS=83 FAIL=0 :: QA qa_238_secrets: 83 check(s), 0 failure(s), 125 s
+ground_sites exit=0 PASS=50 FAIL=0 :: QA qa_ground_sites: 50 check(s), 0 failure(s), 12 s
+DONE_B

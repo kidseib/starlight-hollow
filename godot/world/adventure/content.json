@@ -945,6 +945,18 @@
       ],
       "name": "Letterleaf Grove",
       "hour_start": "green-noon",
+      "rolls": [
+        {
+          "id": "grove-roll",
+          "flag": "roll-grove",
+          "kind": "root-ball",
+          "at": [34, 0, 4],
+          "dir": [0, -1],
+          "length": 9.0,
+          "nook": [31.4, 0, -5],
+          "placed": true
+        }
+      ],
       "radius": 58,
       "palette": {
         "skyTop": 2911832,
@@ -2912,6 +2924,18 @@
       ],
       "name": "Pattern Peaks",
       "hour_start": "golden",
+      "rolls": [
+        {
+          "id": "peaks-roll",
+          "flag": "roll-peaks",
+          "kind": "snowball",
+          "at": [-32, 0, -22],
+          "dir": [0, 1],
+          "length": 9.0,
+          "nook": [-34.4, 0, -13],
+          "placed": false
+        }
+      ],
       "radius": 58,
       "palette": {
         "skyTop": 5202888,
@@ -3626,6 +3650,18 @@
       ],
       "name": "Storysong Glade",
       "hour_start": "dusk",
+      "rolls": [
+        {
+          "id": "words-roll",
+          "flag": "roll-words",
+          "kind": "story-bale",
+          "at": [36, 0, 2],
+          "dir": [0, -1],
+          "length": 9.0,
+          "nook": [38.2, 0, -7],
+          "placed": false
+        }
+      ],
       "radius": 58,
       "palette": {
         "skyTop": 11565120,

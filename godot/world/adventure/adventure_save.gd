@@ -97,6 +97,9 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	var quest_ids := {}
 	var quest_item_ids := {}
 	var story_ids := {"story-festival": true, "story-festival-thanks": true, "star-shard": true, "star-planted": true, "mossy-home": true, "wick-honey": true, "opening-lantern-ask": true, "star-wick": true, "star-lantern-lit": true, "meadow-return-lit": true, "meadow-bridge-lit": true, "story-open-told": true, "story-ending": true, "meadow-bundle-open": true, "find-meadow-rock": true, "find-falls-wind": true, "find-peaks-cairn": true, "find-words-shade": true, "find-cove-pool": true, "find-market-stall": true}
+	story_ids["roll-grove"] = true
+	story_ids["roll-peaks"] = true
+	story_ids["roll-words"] = true
 	# The story loop's own flags, one pair per zone: its lantern lit, its owner's
 	# line on leaving already heard. Content owns the zone list, so the whitelist
 	# cannot fall behind the world.
