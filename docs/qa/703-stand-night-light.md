@@ -2,6 +2,8 @@
 
 Date: 2026-12-30. Branch `godot-development`; start HEAD `72a6281` = `origin/godot-development`
 (702 audit), tracked tree clean (only the pre-existing untracked foreign logs and `*.uid`).
+Record corrected 2026-12-30 after the 704 audit (docs only); numbers and wording below now
+match `docs/qa/703/logs/` and `docs/qa/704-audit-703.md`. No product change, no rebuild.
 No `VERSION` bump, no export, no build, no reseal, no Desktop copy touched. One product file
 changed: `godot/world/roll_stand.gd`. No QA bar, tolerance, check or `qa_roll_stand.gd` line
 changed. `RING_R 0.92`, `RING_TUBE 0.28`, `RING_Y 1.74`, the hold radius, the seat timing and
@@ -54,8 +56,9 @@ Same probe as before (`docs/qa/703/scripts/probe_703.gd`, `run-703.sh after`, 3 
 failures, exit 0). Padded = the before method (ring bbox + 2 px, frame with ring shown minus
 the same frame with `ring_mesh` hidden). Core = strictly inside the hoop's projected box (no
 pad; added in this turn so bright background pixels on the bbox border are not counted; the
-before log predates this column, but in before every lit hoop pixel was 248.6-249 mean/p90
-clipped, so its core was the same flat slab). Luminance 0..255; `clip` = pixels with any
+before log predates this column, but before the lit night hoop was a clipped slab: at arrival
+max 249.0 / p90 248.7 / mean 245.4, clip 272/272; at 21.8 m max 249.6 / p90 249.0 / mean
+248.6, clip 550/550, so its core was the same flat slab). Luminance 0..255; `clip` = pixels with any
 channel >= 250.
 
 | view | state | hour | before max / p90 / mean / clip / rgb | after max / p90 / mean / clip / rgb | after core max / p90 / mean / clip / rgb |
@@ -79,22 +82,30 @@ Notes on the table:
 
 - **Night lit hoop (the goal):** peak luminance at the arrival camera 249.0 -> 179.9
   (core 176.1, max channel 202), at 21.8 m core peak 178.6 / p90 148.5 / mean 123.3 with
-  **0 clipped hoop pixels**, side 195.6, chase 179.5. Before, every hoop pixel sat at
-  248.6-249.0 (p90 249.0 at 21.8 m, mean 248.6, 550/550 clipped). The after spread
+  **0 clipped hoop pixels**, side 195.6, chase 179.5. Before, the lit night hoop was a flat
+  clipped slab: at 21.8 m max 249.6 / p90 249.0 / mean 248.6, clip 550/550; at arrival max
+  249.0 / p90 248.7 / mean 245.4, clip 272/272. The after spread
   (ridge 1.0, outer 0.70, underside 0.34) gives a bright top, a softer rim and a dim
   underside: rgb (147,126,90) mean at arrival, core pixel (206,177,126), warm gold instead
   of (255,250,195) white.
 - **Padded vs core at night:** the 6 padded clip px at 21.8 m and the 2 unlit path px are
   bbox-border background pixels, not the hoop: the probe's `top=` list shows them at
-  (938,513) / (939,513) / (961,518) with rgb 255,255,210-213 (bluish white, ambient life /
-  sky behind the ring) while the hoop core is rgb 143-147,121-126,83-86. The before log also
+  (938,513), (939,513), (982,513), (985,513), (983,514), (984,514) with rgb 255,255,208-211
+  (bluish white, ambient life / sky behind the ring; (961,518) is from the unlit path-night
+  top list, rgb 255,255,211) while the hoop core is rgb 143-147,121-126,83-86. The before log also
   had 4-5 such stray pixels (before path unlit night max 250.1 from 4 stray px).
-- **Unlit unchanged:** arrival and 21.8 m unlit numbers are identical to before (arrival
-  227.2 noon / 103.7 night, path 225.8 noon / p90 105.3-105.6 night). The night peak bar for
-  the unlit case (190) is untouched and not approached by the ring itself (103.7 arrival,
-  p90 96.8-105.6 at 21.8 m). The side unlit noon padded max rose 195.1 -> 239.9 only because
-  ring edge pixels now anti-alias against the new stone post behind the rim (core mean
-  107.8 -> 109.3, p90 153.6 -> 156.2, unchanged within noise).
+- **Unlit:** arrival unlit numbers are identical to before (noon 227.2 / 212.6 / 181.2 /
+  13; night 103.7 / 94.3 / 74.0 / 0) and path unlit noon is identical (225.8 / 200.3 /
+  163.5 / 9). Path unlit night is not identical: after max 250.0 / p90 96.8 / mean 66.3 /
+  clip 2 vs before 250.1 / 105.3 / 67.1 / clip 4. The 2 clipped after pixels are stray
+  background pixels at (961,518) and (962,518), rgb 255,255,210-211; the before log had 4
+  clipped pixels at 21.8 m (before max 250.1, no pixel list). The hoop core is unchanged
+  (p90 96.8 after, 105.3 before; max 250.0 after, 250.1 before). The
+  night peak bar for the unlit case (190) is untouched; the ring itself stays at 103.7 at
+  arrival and p90 96.8 at 21.8 m (105.3 before). The side unlit noon padded max rose
+  195.1 -> 239.9 only because ring edge pixels now anti-alias against the new stone post
+  behind the rim. The before log has no core line; before padded p90 153.6 / mean 107.8,
+  after core p90 156.7 / mean 109.3 (after padded p90 156.2), unchanged within noise.
 - **Day lit (changed, reported):** the lit hoop at noon now reads warm gold (mean
   199.7 arrival, was 249.9). Its top ridge still clips on the red channel in sunlight
   (noon max channel 255, max lum 243.3-243.5, 115/259 arrival core px, 31296/57941 chase px
@@ -111,8 +122,11 @@ Notes on the table:
 
 ## Why the contact geometry (and why these numbers)
 
-The side still before shows a horizontal hoop at y 1.74 above the stand with 0.30 m of air
-between its inner hole and the seated stone top and nothing joining it to the stand. A base
+The side still before shows a horizontal hoop at y 1.74 above the stand with nothing
+joining it to the stand. Geometry: the seated stone top is ground+1.10; the unlit hoop
+underside is ground+1.60 (0.50 m above the stone top) and the lit hoop underside
+ground+1.569 (0.47 m); the radial gap from the hoop inner hole to the seated stone is
+0.09 m unlit / 0.23 m lit. No reading gives 0.30 m (an earlier draft said 0.30 m). A base
 ring alone on the ground would not touch the hoop, so the smallest thing that gives real
 contact is two slim stone posts from the base ring up into the hoop tube: 2 boxes in the
 existing `StandStone` MultiMesh (+24 tris, 0 draws) and one 16 x 4 torus base ring on the
@@ -120,7 +134,8 @@ existing stone surface (+128 tris, +1 draw, 0 new materials). Posts at radius 0.
 ring centre sit under the unlit tube (radius 0.64-0.92) and under the inner half of the lit
 tube (0.78-1.12); they enter the tube from below and end at y 1.70 inside it. Base ring
 outer 0.84 and posts outer 0.81 stay inside the 0.87 m nearest capsule surface at the
-1.20 m hold ring (3 cm / 6 cm clear), so the child cannot clip them while held. Nothing new
+1.20 m hold ring (3 cm / 6 cm clear), so the child cannot clip them at the seated hold
+(the last 0.25 m before seating differs; see Not proven). Nothing new
 is a collider and nothing new is a light.
 
 ## Stills (1920x1044, real GPU, D3D12; `docs/qa/703/before/` and `docs/qa/703/after/`)
@@ -156,9 +171,11 @@ boots from the tree with `--qa-build-170`, fresh data root per run). All eight e
 | boot `--qa-build-170` (`boot_hl`) | headless | 0 | **37 / 0** | 30 s |
 | boot `--qa-build-170` (`boot_win`) | windowed 1280x720 | 0 | **38 / 0** | 45 s |
 | `hit_miss` (`hit_miss`) | headless | 0 | **36 / 0** (`Hit/miss sound guard: 36 check(s), 0 failure(s)`) | 8 s |
-| `qa_feel` (`feel_win`) | windowed 1280x720 | 0 | **13 / 0** | 43 s |
+| `qa_feel` (`feel_win`) | windowed 1280x720 | 0 | **13 / 0** | 38 s log (43 s wall) |
 
-Check counts are unchanged from 700 (116/108, 54/56, 37/38, 36, 13).
+Check counts are unchanged from 700 (116/108, 54/56, 37/38, 36, 13). Time is the log's
+internal seconds; `smoke-summary.txt` also records wall time (`sec=`, e.g. roll 194 s wall,
+feel 43 s wall).
 
 Cost line (`qa_roll_stand` windowed, `COST688 frames_seat`):
 
@@ -178,9 +195,10 @@ tick `outside_mean_us=0.62 inside_mean_us=0.88`. All four `ROLL693 close_path` l
 
 ## Defects and notes
 
-- **Fixed in this change (not left):** the first attempt kept the default emission operator
-  (ADD), so the gradient texture added light instead of scaling it and the night hoop went
-  brighter (mean rgb 252,241,219). The operator is now `EMISSION_OP_MULTIPLY`.
+- **Unproven, not from a log or the commit:** an earlier attempt was said to keep the
+  default emission operator (ADD), so the gradient texture added light instead of scaling
+  it and the night hoop went brighter (mean rgb 252,241,219). That failed attempt is in no
+  703 log and not in the commit message. The final code does use `EMISSION_OP_MULTIPLY`.
 - **Left, low:** the lit hoop at noon still clips its red channel on the top ridge in
   sunlight (max lum 243, max channel 255, 115/259 arrival core px, 31296/57941 chase px at
   noon). The unlit day look is unchanged; dimming the lit albedo or emission further to
@@ -192,14 +210,18 @@ tick `outside_mean_us=0.62 inside_mean_us=0.88`. All four `ROLL693 close_path` l
 - **Left, accepted:** the hoop has no collider (jump-through accepted in 700). The new base
   ring and posts also have no collider, like the trough rails today: before the seat the
   child can walk through them when the ball is not at the ring; once seated the 1.20 m
-  radial hold keeps her 0.03 m clear of the base ring and 0.06 m from the posts.
+  radial hold keeps her 0.03 m clear of the base ring and 0.06 m from the posts (this holds
+  only at the seated hold; the last 0.25 m before seating is not clear, see Not proven).
 - **Left, carried:** a hard kill inside the 1.5 s save delay loses `roll-grove` (graceful
   closes flush). Not touched by 703.
 - **Note:** the base ring (ring-local y 0.22) rests on the trough rails and its far arc
   passes just over the end stop, which the seated ball already overlaps.
-- **Note:** the lit nook gold bars and gate seam (shared `gold_mat`) now also use the warm
-  `#ab8d59` emission instead of the old cream white; they were white-hot in the before
-  stills and are part of the same stand's lit gold.
+- **Note:** the other lit gold on the same stand (nook floor gold ring, pedestal seed, gate
+  seam; shared `gold_mat`) now also uses the warm `#ab8d59` emission instead of the old
+  cream white; it was white-hot in the before stills and is part of the same stand's lit
+  gold. This is a real change: the 704 audit measured it with a pixel mask (night p90
+  249.3 -> 180.1, clipped 1090 -> 68 px; green-noon p90 249.8 -> 218.9, red-channel clip
+  about the same). 703 did not measure it and saw it only in stills (see Not proven).
 
 ## Not proven
 
@@ -214,9 +236,25 @@ tick `outside_mean_us=0.62 inside_mean_us=0.88`. All four `ROLL693 close_path` l
 - One machine, AMD Radeon, D3D12 Forward+, 150% DPI (1280x720 request -> 1920x1044 capture,
   visible rect 1191x648, pscale 1.61). The GL fallback / other-backend energy branch
   (`GOLD_GLOW` 1.6) was not run or measured in 703; no 4K, mobile, Ally or thermal check.
-- Capsule clearance of the new base ring (computed 0.03 m) and posts (computed 0.06 m) was
-  computed from the geometry and is covered by `qa_roll_stand`'s side/diagonal/hold checks,
-  not by a dense capsule-vs-post/torus scan like 699's.
+- Capsule clearance of the new base ring (computed 0.03 m) and posts (computed 0.06 m) at
+  the seated hold is computed from the geometry only, not from a dense capsule-vs-post/torus
+  scan like 699's. `qa_roll_stand`'s side and diagonal checks measure only the child-to-ball
+  gap; they do not cover base ring or post clearance (and pass because the new parts have no
+  collider).
+- Near-seat overlaps are not checked by any 703 probe or test (704 audit geometry): when the
+  stone stops just short of the seat (last unseated `s = 8.75`, `SEAT_R 0.25`) and the child
+  is on the ring side, the hold is 1.20 m from the stone but only 0.95 m from the ring
+  centre, so the capsule surface is 0.62 m and overlaps the base ring outer (0.84) by up to
+  0.22 m and the post corner (0.8106) by 0.19 m. At `s = 8.75` the ball (r 0.55) also
+  overlaps the base ring inner tube by about 8 mm (seated, it clears by about 0.206 m).
+- The other lit gold on the same stand (nook floor gold ring, pedestal seed, gate seam) did
+  change with the new colour; 703 did not isolate or measure it. The 704 audit measured it:
+  night p90 249.3 -> 180.1, clipped pixels 1090 -> 68 (before max 250.8, after max 251.5);
+  green-noon p90 249.8 -> 218.9. The whole-image diff is 2.02 (noon) / 2.81 (night), so
+  ambient life also varies.
+- The `ROLL688` shared-materials bar (<= 3) runs on the first unlit run only. The unlit
+  stand has 3 materials (stone, moss, `gold_mat`); the lit stand has 4 (adds `ring_lit_mat`,
+  printed in the after facts). The bar does not count the lit 4th material.
 - One smoke run per mode (numbers vary run to run, especially the pair-sampled draws/prims).
 - No pack/export proof: 703 is not exported, so nothing here was checked inside a packed EXE.
 
