@@ -38,11 +38,11 @@ func _run() -> void:
 		_check(color.item_nodes.size() == 3 and color.fixture != null, "Three loose stones and a hollow exist in the world")
 		# A stone inside the hollow's reach would be picked up and delivered on
 		# the approach, turning the carry into a touch. Keep every stone at least
-		# pickup (0.95) + deposit (1.35) away from the hollow.
+		# pickup (1.12) + deposit (1.54) = 2.66 m away from the hollow (683).
 		for i in color.item_homes.size():
 			var home: Vector3 = color.item_homes[i]
 			var gap := Vector2(home.x - color.fixture.position.x, home.z - color.fixture.position.z).length()
-			_check(gap > 2.30, "Loose stone %d sits outside the hollow's reach (%.2f m)" % [i, gap])
+			_check(gap > LessonStation.PICKUP_REACH + LessonStation.DEPOSIT_REACH, "Loose stone %d sits outside the hollow's reach (%.2f m)" % [i, gap])
 		explorer.position = color.to_global(Vector3(0, 0.3, 3.6))
 		await _frames(8)
 		_check(color.carrying < 0 and not color.solved, "Walking to the hollow does not pick up or deliver a stone")

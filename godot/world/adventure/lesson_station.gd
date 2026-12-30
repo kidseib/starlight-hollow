@@ -2,6 +2,20 @@ class_name LessonStation
 extends Node3D
 
 const HOLLOW_LANTERN := preload("res://assets/models/wishing_lantern.glb")
+## 683: the reach a child gets when standing at a carry stand, built from what
+## the child sees: the stand's stone rim + the child's body capsule (radius
+## 0.33 m, godot/player/explorer.tscn) + one child's step (0.45 m). Touching
+## the hollow (rim 0.76 m) puts the child's centre at 1.09 m; the old 1.35 m
+## gave only 0.26 m beyond contact, less than one step, so a child who stopped
+## 1.386 m from the hollow (qa_first_five failing run) held the right stone in
+## front of it and nothing counted. Same rule for the loose stones (plinth
+## 0.34 m): 0.34 + 0.33 + 0.45 = 1.12 m (was 0.95 m).
+const CHILD_STEP := 0.45
+const CHILD_BODY_RADIUS := 0.33
+const HOLLOW_RIM_RADIUS := 0.76
+const STONE_RIM_RADIUS := 0.34
+const PICKUP_REACH := STONE_RIM_RADIUS + CHILD_BODY_RADIUS + CHILD_STEP
+const DEPOSIT_REACH := HOLLOW_RIM_RADIUS + CHILD_BODY_RADIUS + CHILD_STEP
 
 signal narrated(line: Array)
 signal completed(lesson: LessonStation)
@@ -413,10 +427,10 @@ func _build_carry_stones() -> void:
 		Scenery.orb(card, 0.37, Vector3.ZERO, dim).scale.z = 0.20
 		socket_icons.append(Scenery.picture(card, catalog.glyph(_answer_glyph(i)), 0.62, Vector3(0, 0, 0.07), false))
 	# The loose stones ring the clearing at 4.8 m. The hollow sits at 2.55 m,
-	# so the gap between a stone and the hollow is larger than the pickup plus
-	# the deposit reach (0.95 + 1.35). A child cannot pick a stone up and have it
-	# delivered in the same step; the centre stone is beyond the hollow, not on
-	# the way in.
+	# so the nearest stone home is 2.80 m from the hollow, more than the pickup
+	# plus the deposit reach (PICKUP_REACH 1.12 + DEPOSIT_REACH 1.54 = 2.66). A
+	# child cannot pick a stone up and have it delivered in the same step; the
+	# centre stone is beyond the hollow, not on the way in.
 	var spread := 60.0 if choices.size() > 1 else 0.0
 	for i in choices.size():
 		var angle := deg_to_rad((float(i) - (choices.size() - 1) * 0.5) * spread)
@@ -658,7 +672,7 @@ func _tick_echo(delta: float) -> void:
 func _tick_carry(player: Explorer) -> void:
 	if carrying < 0:
 		var nearest := -1
-		var nearest_gap := 0.95
+		var nearest_gap := PICKUP_REACH
 		for i in item_nodes.size():
 			if not item_nodes[i].visible or item_placed[i]:
 				continue
@@ -672,7 +686,7 @@ func _tick_carry(player: Explorer) -> void:
 	if carrying < 0:
 		return
 	var reach := player.global_position - fixture.global_position
-	if Vector2(reach.x, reach.z).length() < 1.35 and absf(reach.y) < 2.2:
+	if Vector2(reach.x, reach.z).length() < DEPOSIT_REACH and absf(reach.y) < 2.2:
 		_deposit(carrying)
 
 
