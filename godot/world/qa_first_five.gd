@@ -507,6 +507,7 @@ func _route_lesson() -> void:
 	if not await _walk_checked(lesson.fixture.global_position + Vector3(0, 0.15, 1.1), 0.45, 15.0, "carry the answer to the hollow"):
 		return
 	await _frames(4)
+	_report_hollow("solve", lesson, index)
 	lesson_first_solved = lesson.solved
 	_check(lesson_first_solved, "The physical lesson is solved on foot")
 	_check(game.progress.solved.has(lesson_id), "The physical lesson writes its save flag")
@@ -542,6 +543,7 @@ func _route_lesson() -> void:
 	if not await _walk_checked(lesson.fixture.global_position + Vector3(0, 0.15, 1.1), 0.45, 15.0, "carry the practice answer to the hollow"):
 		return
 	await _frames(4)
+	_report_hollow("practice", lesson, practice_index)
 	lesson_practice_solved = lesson.solved and not lesson.practice
 	_check(lesson_practice_solved, "The replay round is solved on foot")
 	_check(lesson.practice_ring.visible, "The replay ring returns after practice")
@@ -1763,6 +1765,20 @@ func _walk_to(target: Vector3, tolerance := 1.1, max_seconds := 24.0) -> bool:
 	var end := target - explorer.global_position
 	end.y = 0.0
 	return end.length() <= tolerance
+
+
+## 683: prints where the child stopped beside the carry hollow, the hollow's
+## flat distance and the deposit reach the game uses (lesson_station.gd
+## _tick_carry: reach 1.35 m). Diagnostic only; changes nothing.
+func _report_hollow(tag: String, lesson: LessonStation, index: int) -> void:
+	var at := explorer.global_position
+	var hollow := lesson.fixture.global_position
+	var flat := Vector2(at.x - hollow.x, at.z - hollow.z).length()
+	var stone := hollow
+	if index >= 0 and index < lesson.item_nodes.size():
+		stone = lesson.item_nodes[index].global_position
+	var gap := Vector2(stone.x - hollow.x, stone.z - hollow.z).length()
+	print("ROUTE_HOLLOW step=%s dist=%.3f dy=%.2f reach=1.35 answer=%d carrying=%d solved=%s practice=%s child=(%.2f, %.2f) hollow=(%.2f, %.2f) stone=(%.2f, %.2f) hollow_to_stone=%.2f lesson=%s" % [tag, flat, absf(at.y - hollow.y), index, lesson.carrying, str(lesson.solved), str(lesson.practice), at.x, at.z, hollow.x, hollow.z, stone.x, stone.z, gap, lesson_id])
 
 
 func _walk_checked(target: Vector3, tolerance: float, max_seconds: float, label: String) -> bool:
