@@ -1,0 +1,3 @@
+stills green-noon exit=0
+stills dusk exit=0
+STILLSDONE

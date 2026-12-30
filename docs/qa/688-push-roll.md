@@ -5,11 +5,26 @@ Date: 2026-12-30. Branch `godot-development`, on top of `ae0e352` plus Max's `fb
 Elapsed: the 110-minute cap was passed (see "What is not proven"). The record follows
 `docs/qa/687-fun-plan.md` §2, §2.1, §4; every difference from the plan is listed in §3.
 
+> **Addendum (piece 690a, full record in `docs/qa/690a-push-roll-fix.md`).** This file keeps what 688 wrote;
+> the points the 690 audit and 690a corrected are fixed inline below and summed up here: reload rest is
+> **3.77 m** (not 3.63); the real steady speed is the **2.6 m/s cap** (not 2.37–2.38, which was a wall-clock
+> average including the ramp); the **0.10 s** was the walk-in to contact; the wrong-side push had only
+> tested the **s = 0 clamp**; boot 37/0, 38/0 and first_five 48/0 ran the **pre-688 export** and were
+> re-run on the 690a tree (37/0 exit 0, 38/0 exit 0, 48 PASS / 0 FAIL exit 1 on `beat_gate_pass: false`);
+> Peaks and Words were **not scanned** in 688 and were scanned in 690a (both sites not clean, both still
+> `placed: false`); stills 01 and 02 were from **different spots** (3.4 m and 2.6 m); `_measured_ticks`
+> (never cleared in play) was removed in 690a. Four 688 defects were fixed in 690a: the stone had **no
+> body** and could be walked through from the side; the nook walls were **90° out of orientation**; the
+> seat had no sound, no material change and left a 0.10 m gate lip; and `roll_stand` was red inside the
+> 689a gate (frame/gap/tick measurement). See 690a for the fixed numbers: body + hold ring 1.00 m, walls
+> turned with the nook, soft `rustle`/`place`, gold emission 1.6 + ring 1.22×, `GATE_SINK` 1.80 m
+> (0.05 m below the floor), gap 0.89–1.02 m, push 2.61 m/s, gate open 899 ms.
+
 ## 1. What was built
 
 | File | Change |
 |---|---|
-| `godot/world/roll_stand.gd` (new) | `RollStand`: `Ball` (mesh only, **no collider**), trough (rails, bed, end stops; fixed blocks in 3 MultiMeshes: stone, moss, gold), `Ring`, `Nook` with `Gate` (slab + gold seam, `StaticBody3D` layer 1 mask 0) + `NookWalls` (3 wall boxes, layer 1 mask 0), a gold floor ring and pedestal seed inside. `tick(delta, explorer)`. Group `roll_stands`. |
+| `godot/world/roll_stand.gd` (new) | `RollStand`: `Ball` (mesh only, **no collider** at 688; 690a gives it `BallBody`, a layer-1 sphere body), trough (rails, bed, end stops; fixed blocks in 3 MultiMeshes: stone, moss, gold), `Ring`, `Nook` with `Gate` (slab + gold seam, `StaticBody3D` layer 1 mask 0) + `NookWalls` (3 wall boxes, layer 1 mask 0), a gold floor ring and pedestal seed inside. `tick(delta, explorer)`. Group `roll_stands`. |
 | `godot/world/adventure/content.json` | `"rolls"` array in `grove` (`grove-roll`, `placed: true`, at `[34,0,4]`, dir `[0,-1]`, length 9.0, nook `[31.4,0,-5]`, kind `root-ball`), `peaks` (`peaks-roll`, `placed: false`), `words` (`words-roll`, `placed: false`). Stations and puzzles untouched. |
 | `godot/world/adventure/island_runtime.gd` | `roll_stands` array; `_add_roll_stands()` at build line 583 (after `_add_finds()`); `_tick_roll_stands(delta, explorer)` in `tick()` line 1026 (after `_tick_finds(explorer)`). |
 | `godot/world/adventure/adventure_save.gd` | `story_ids["roll-grove"]`, `["roll-peaks"]`, `["roll-words"]` = true (lines 100–102). |
@@ -53,18 +68,18 @@ ambient home ≥ 4, hourglass ≥ 4.
 |---|---|---|
 | trough length | 9.0 m | plan; rails 1.5 m apart (inner clear 1.5 m), rail height 0.14 m (visual only, no collider) |
 | ball radius | 0.55 m (diameter 1.10 m) | fits the 1.5 m trough with 0.2 m each side; ring inner radius 0.62 m |
-| push speed cap `MAX_PUSH` | 2.6 m/s | plan; measured steady speed **2.37–2.38 m/s** average from hold to 2.5 m (ramp at touch) |
+| push speed cap `MAX_PUSH` | 2.6 m/s | plan; the real steady speed is the **2.6 m/s cap**. The 2.37–2.38 m/s 688 printed was a wall-clock average that started at the hold and included the ramp (and followed the host's simulation rate); 690a measures 2.0 m of travel between two marks in simulation steps: **2.61 m/s** |
 | push rule | the child's own movement along the trough, only when the stone's centre is ahead of her (or behind her when she pushes back) by > 0.30 m | sideways contact does not push it; walking back pushes it back |
-| back-face hold | the stand holds the child at `BALL_R + CHILD_R + 0.07` = 0.95 m from the stone's centre while it moves ahead of her (or in front of her when pushing back) | **change from the plan** (the plan let her walk through the stone's spot): with the hold the push is one continuous push, not 2–4 bumps. Measured back-face gap 0.82–1.02 m, never 0.77 m or less; sideways motion stays free, so she walks round it |
+| back-face hold | the stand holds the child at `BALL_R + CHILD_R + 0.07` = 0.95 m from the stone's centre while it moves ahead of her (or in front of her when pushing back) | **change from the plan** (the plan let her walk through the stone's spot). 688 measured gap 0.82–1.02 m. **Correction (690):** there was no radial hold, so sideways motion did **not** keep her out: she walked straight through the ball from the side. 690a gives the ball a body (sphere r 0.55, contact 0.88 m), moves the hold ring to **1.00 m** (her 0.113 m step then never clips the body, so the stone holds the 2.6 m/s cap; at 0.95 m with the body it read 2.31 m/s) and holds her radially on every non-push contact; measured gap 0.89–1.02 m |
 | `COAST` | 12 m/s² | not in the plan: the stone stops in ≤ 0.22 m after she lets go, so "stops when she stops" holds; measured s 3.245 → 3.245 over 0.6 s |
 | seat radius `SEAT_R` | 0.25 m | measured ring distance at lighting **0.000 m**; the stone snaps to the ring centre |
-| gate sink `GATE_SINK` / `GATE_TIME` | 1.65 m / 0.9 s | measured **918 ms** from lighting, drop **1.650 m**; layer goes 1 → 0 halfway; one step (1 frame) under reduced motion |
-| tick range | 25 m of the trough mid | measured outside mean 5.93 µs, inside mean 13.67 µs |
+| gate sink `GATE_SINK` / `GATE_TIME` | 1.65 m / 0.9 s | measured **918 ms** from lighting, drop **1.650 m**; layer goes 1 → 0 halfway; one step (1 frame) under reduced motion. **690a:** 1.65 m left a 0.10 m slab lip (`GATE_H` 1.75); `GATE_SINK` is now **1.80 m** (top 0.05 m below the nook floor), measured **899 ms** in simulation steps, drop 1.800 m |
+| tick range | 25 m of the trough mid | 688 measured outside mean 5.93 µs, inside mean 13.67 µs (per presented frame, with the `_measured_ticks` array growing every tick). **690a:** `_measured_ticks` removed; `bench_tick` at 1/60 s × 90 calls × 3 batches: outside 1.81–2.22 µs, inside 3.16–4.09 µs best-batch mean |
 | materials | 3 shared: stone `#8a7658`, moss `#6f9a52`, gold `#ffd489` (glow 0.85) | 0 textures, 0 lights |
-| ring lit look | ring scales 1.16× in place (same gold) | judged modest — see §7 |
+| ring lit look | ring scales 1.16× in place (same gold) | judged modest — see §7. **690a:** unlit gold `#a9894f` with no emission, lit `#ffd489` with emission energy 1.6, ring grows 1.22× |
 | reduced motion | travel, seat, gate all unchanged; roll spin is a slide (ball rotation stays 0); gate opens in one frame | measured spin 6.22 rad → 0.000 rad, same travel 3.770 m in 1.4 s, gate open in 1 frame |
-| sound | **not built** | the plan's soft creak on first touch and chime on seat were not added: no audio clip exists for them, and new clips were outside this piece. The stand only emits `seated` |
-| Peaks / Words | rows written, `placed: false` | not built, not scanned |
+| sound | **not built** | 688: no clip added, only `seated` emitted. **690a:** soft `rustle` on first touch and soft `place` on seat through the existing sound bank (`adventure_sound`), recorded in `sound_events` |
+| Peaks / Words | rows written, `placed: false` | not built, not scanned in 688. **690a scanned both** (`docs/qa/690a/logs/scan_peaks_words.log`): Peaks secret `peaks-chart` 9.22 m (< 10.5) and a 0.29 m ground drop; Words trunk at `(36.9, 0.3, -2.7)` 0.9 m from the trough line and a 0.31 m drop; both stay `placed: false` |
 
 ## 4. Probe: red, then green
 
@@ -79,9 +94,9 @@ ambient home ≥ 4, hourglass ≥ 4.
 
 Every check is in the probe; the measured lines it prints (`ROLL688`, `COST688`):
 
-- wrong-side push (walks into the stone from the ring side): stone stays at the trough head (min s 0.000, end s 0.000), 0.0000 m off the line, child held at gap 0.83 m; ring dark, gate shut.
-- closed gate: walks straight at the nook, closest 1.48 m from its centre; open gate: walks in to 0.46 m from the centre. Nook holds a pedestal with a gold seed and a gold floor ring (`nook_gold`).
-- walk-in push from behind: first move at **0.10 s**; to 3.0 m in one hold (t25 at 1051 ms); 0.0000 m off the line; spin 5.52 rad; back-face gap 0.82–1.02 m; ring still dark mid-trough.
+- wrong-side push (walks into the stone from the ring side): stone stays at the trough head (min s 0.000, end s 0.000), 0.0000 m off the line, child held at gap 0.83 m; ring dark, gate shut. **Correction (690):** at s = 0 this only tests the head clamp; the code pushes the stone back when s > 0 (690a push-back: s 1.26 → 0.00).
+- closed gate: walks straight at the nook, closest 1.48 m from its centre; open gate: walks in to 0.46 m from the centre. **Correction (690):** the 0.46 m stop was a misplaced wall crossing the nook (walls built 90° out of orientation), not the nook; 690a walks in to 0.03–0.04 m from the centre. Nook holds a pedestal with a gold seed and a gold floor ring (`nook_gold`).
+- walk-in push from behind: first move at **0.10 s** — **correction (690):** 0.10 s was the walk from the 1.15 m start to the contact radius; the stone moves on the first contact tick. 690a: `touch_at 0.05 s`, `first_move_at 0.06 s`; to 3.0 m in one hold (t25 at 1051 ms); 0.0000 m off the line; spin 5.52 rad; back-face gap 0.82–1.02 m (690a 0.89–1.02 m at a 1.00 m ring); ring still dark mid-trough; steady speed 2.61 m/s.
 - stop and leave: s 3.245 → 3.245 over 0.6 s after she stops; still 3.245 after she walks 5 m away and waits 1 s.
 - back behind it, push to the ring: seats and lights at **2.14 s**; ring distance at lighting 0.000 m (≤ 0.25); gate open fraction at the lit frame 0.000; lit once; ring distance at rest 0.000 m; gate starts at the same millisecond as the light or later; gate open in 918 ms, drop 1.650 m, layer 0.
 - reduced motion: normal 3.770 m vs calm 3.770 m in 1.4 s; spin 6.22 → 0.000 rad; seats, ring distance 0.000 m at lighting, gate shut at the lit frame, open in 1 frame, drop 1.650 m, layer 0.
@@ -93,14 +108,14 @@ The save keeps **one thing**: `story["roll-grove"] = true` (the homed flag), all
 `adventure_save.gd` (`roll-grove`, `roll-peaks`, `roll-words`).
 
 - Before homing, nothing about the stone is saved. Its resting spot between the trough head and the
-  ring is not kept: measured — rolled to 3.63 m, left, reloaded → stone back at the trough head (s 0.000),
-  ring dark, gate shut.
+  ring is not kept: measured — rolled to **3.77 m** (log `probe_green.log:343`; the earlier 3.63 here was a
+  transcription slip), left, reloaded → stone back at the trough head (s 0.000), ring dark, gate shut.
 - After homing, a reload puts the stone seated at the ring, the ring lit, the gate fully down and
   passable. A reload never animates: the gate is already open.
 
 ## 6. Cost, measured against the budgets
 
-Clean windowed run, 1280×720, D3D12 on AMD Radeon Graphics, nothing else running (`probe_win_green.log`):
+Clean windowed run, 1280×720, D3D12 on AMD Radeon Graphics, nothing else running (`probe_win_green.log`). **Note (690):** the 688 rows below are as 688 logged them; "nothing else running" is not evidenced by the 688 logs (no timestamps), "no repeatable spike" rests on one run, and the frame/tick/gap measurement was replaced in 690a (vsync-off seat window after warm-up, physics-step gap, real-time tick bench; 5 clean runs in `docs/qa/690a-push-roll-fix.md` §3):
 
 | item | budget | measured | ok |
 |---|---|---|---|
@@ -132,8 +147,16 @@ the trough head); `02`–`04` are the homed state. Stills viewed downscaled to 9
 | `688-dusk-03-ring-lit.png` | dusk, close: ball in the bright gold ring, open nook on the left | reads: lit ring, seated ball |
 | `688-dusk-04-gate-open-nook.png` | dusk, close to the nook: open doorway with the gold seed and floor glowing inside | reads: open, with something warm inside |
 
-**Human look (plain words).** Standing where the child stands in `01` (the path a child walks to
-the Grove: the grass north of the trough, the ring in sight), yes — a child who has never read
+**Corrections (690) to the still table.** `01` (both hours) did **not** show the far-end ring (the
+trough read up to the nook box); `04` did not show the pedestal seed (it sat inside a misplaced wall);
+`01` was taken 3.4 m behind the trough head and `02` 2.6 m from the ring side, not "the same spot"; there
+is no path a child walks there (the Grove trail is ~19 m away, the trail arch at `(18, 12)` hides the stand
+from the elbow); the walls were built 90° out of orientation. The 690a stills
+(`docs/qa/690a/stills/`) replace this set: trail-side arrival spot `(29.0, 7.0)` showing the stone, the
+trough and the far ring at both hours, 02/05 the same spot ring-side, 06 first person in the open nook.
+
+**Human look (plain words).** Standing where the child stands in `01` (the grass north of the trough,
+the ring in sight), yes — a child who has never read
 anything would walk into that stone within a second or two. It is directly in front of her, the only
 round thing in the frame, and the two rails run straight from it to the glowing ring, so the ring
 reads as where the stone goes without a word. What is weaker: at dusk the stone is a dark blob and
@@ -150,9 +173,9 @@ not frame claims. No full gate was run.
 
 | check | result |
 |---|---|
-| headless boot `--qa-build-170` | ok=true, **37 checks / 0 failures**, exit 0 |
-| windowed D3D12 boot `--qa-build-170` | ok=true, **38 checks / 0 failures**, exit 0 |
-| `qa_first_five` (windowed) | **48 PASS / 0 FAIL**, exit 1 — `beat_gate_pass: false` (the beat frame gate, as in 686); this run shared the CPU with the smoke runs |
+| headless boot `--qa-build-170` | ok=true, **37 checks / 0 failures**, exit 0. **Correction (690):** this and the next two rows ran the **pre-688 packaged export**; on the 690a tree from source they read 37/0 (exit 0), 38/0 (exit 0) and 48 PASS / 0 FAIL (exit 1, `beat_gate_pass: false`, 118 frames over budget, p95 22.03 ms) |
+| windowed D3D12 boot `--qa-build-170` | ok=true, **38 checks / 0 failures**, exit 0 (pre-688 export, see above) |
+| `qa_first_five` (windowed) | **48 PASS / 0 FAIL**, exit 1 — `beat_gate_pass: false` (the beat frame gate, as in 686; the log has 47 `^PASS` lines, `sum-fix.txt` counts 48); ran the pre-688 export |
 | `qa_third_person` headless | **54 / 0**, exit 0 |
 | `qa_third_person` windowed | **56 / 0**, exit 0 |
 | `island_hours_smoke` headless | **290 PASS / 0 failure(s)**, exit 0 |
@@ -180,10 +203,7 @@ One commit on `godot-development`, parent `1a1ad2e` (Max's 689 audit of 686, whi
 ## 10. What is not proven
 
 - No child has tried it. The human look is one adult's read of eight stills and the windowed runs on this machine; the noticing question is still the son's to answer.
-- No sound: the plan's creak on first touch and chime on seat are not built.
-- The ring-lit change is modest (scale 1.16×, same gold); a child not looking at the ring at that instant may not see it "light".
-- The dusk windowed frame numbers are not clean (they ran with the smoke batch); only the green-noon frame numbers are frame claims.
-- The push was driven with the W key only. Pad and touch use the same movement stick (`pad_arc`, `touch_arc` pass), but pushing with the pad or touch stick was not driven through this probe.
-- Peaks (`peaks-roll`) and Words (`words-roll`) rows are written with `placed: false`; neither site is scanned and no stand is built there.
+- **690a status:** sound added (`rustle`, `place`); ring-lit is now emission 1.6 + 1.22× (not just scale); the dusk numbers are superseded by 690a's 5 clean runs; the probe now drives touch (real touch events) and the pad's shared `forward` action at 0.35 and 1.0 (no physical pad on the host); Peaks and Words are scanned in 690a and both sites are not clean (`placed: false` kept).
+- 688 as written: no sound; ring-lit only 1.16× same gold; dusk frame numbers not clean; W key only; Peaks/Words not scanned.
 - No full gate, no full campaign, no build, no export were run.
 - The 110-minute cap was passed: the pieces that took the extra time were the windowed cost and still runs, the two smoke runs (the first smoke script was pointed at a POSIX data path and failed three entries, which were then re-run correctly) and the dusk run sharing the CPU.

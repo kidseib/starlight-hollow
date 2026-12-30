@@ -6,31 +6,52 @@ extends Node3D
 ## it seats, the ring lights and a stone gate beside the ring sinks to open a
 ## small nook. No button, no prompt, no text.
 ##
-## Rules (docs/qa/688-push-roll.md):
-## - The ball has NO collider. Its centre is clamped to the trough line in code,
-##   so it cannot leave the trough, fall or be lost.
+## Rules (docs/qa/690a-push-roll-fix.md, docs/qa/688-push-roll.md):
+## - The ball has a real body (StaticBody3D, sphere, layer 1) that moves with
+##   it; its centre is also clamped to the trough line in code, so it cannot
+##   leave the trough, fall or be lost.
 ## - It moves only while the child's body touches it (flat gap < BALL_R +
 ##   CHILD_R + PUSH_EXTRA) and her own movement along the trough axis points
-##   into it. Sideways contact along the trough axis is zero: no push.
+##   into it. Sideways contact along the trough axis is zero: no push, and she
+##   is held on the surface (never through it). A diagonal push rolls it and
+##   holds her on the surface.
 ## - Push speed is capped at MAX_PUSH (2.6 m/s). With no contact it coasts to a
-##   stop in under 0.2 s and stays where it stopped.
-## - At the ring (s >= length - SEAT_R) it seats: ring lights, the save flag is
-##   written, then the gate sinks over GATE_TIME (one step under reduced motion).
+##   stop in under 0.2 s and stays where it stopped. Pushing from the ring side
+##   rolls it back toward the head (clamped at 0).
+## - At the ring (s >= length - SEAT_R) it seats: ring lights (bright gold,
+##   larger), a soft chime plays, the save flag is written, then the gate sinks
+##   fully under the ground over GATE_TIME (one step under reduced motion).
+## - First touch plays a soft creak from the existing sound bank.
 ## - The save keeps ONE thing: story["roll-grove"] = true (the homed flag). The
 ##   ball's resting spot between the start and the ring is not saved.
-## - Tick work happens only within TICK_RANGE (25 m) of the stand.
+## - Tick work happens only within TICK_RANGE (25 m) of the stand; after the
+##   gate is open the stand still holds the child off the seated ball.
 
 signal seated
+signal touched
 
 const BALL_R := 0.55
+## The stone's body sphere is the visible ball (r 0.55, shape margin 0), so the
+## child's capsule (r 0.33) touches it at 0.88 m. The stand's hold ring sits at
+## 1.00 m (below): the child runs at 6.8 m/s (0.113 m per physics step), so from
+## the 1.00 m ring her step ends at 0.887 m, still outside the 0.88 m contact.
+## She never clips the body while pushing, so her speed is not zeroed by it and
+## the stone rolls at the 2.6 m/s cap. (With the ring at 0.95 m the body capped
+## the step and the stone rolled at only 2.31 m/s: see 690a record.)
+const BODY_R := BALL_R
 const CHILD_R := 0.33
 const PUSH_EXTRA := 0.04
+## Hold radius: r_sum + PUSH_EXTRA + HOLD_EXTRA = 1.00 m (see BODY_R). Touch
+## radius: hold radius plus TOUCH_BAND = 1.06 m, so a walk into the stone, a
+## diagonal or a side approach are caught while touching stays true (no
+## flicker) and the child is pressed onto the 1.00 m ring.
+const TOUCH_BAND := 0.06
+const HOLD_EXTRA := 0.08
 const MAX_PUSH := 2.6
 const COAST := 12.0
 const SIDE_MIN := 0.30
 const SEAT_R := 0.25
 const GATE_TIME := 0.9
-const GATE_SINK := 1.65
 const TICK_RANGE := 25.0
 
 const NOOK_HALF := 1.0
@@ -38,11 +59,18 @@ const WALL_T := 0.25
 const NOOK_H := 1.9
 const OPEN_HALF := 0.86
 const GATE_H := 1.75
+## 690a: GATE_SINK is GATE_H + 0.05, so the open gate top sits 0.05 m below the
+## nook floor and no 0.10 m slab lip stays across the open doorway.
+const GATE_SINK := GATE_H + 0.05
 
-## Three shared surfaces for every push-roll stand: Grove stone, moss and gold.
+const GOLD_COLOR := Color("#ffd489")
+const GOLD_OFF := Color("#a9894f")
+const GOLD_GLOW := 1.6
+
+## Two shared surfaces for every push-roll stand: Grove stone and moss. The gold
+## is per stand, so one stand's lit state never lights another stand's gold.
 static var _stone: StandardMaterial3D
 static var _moss: StandardMaterial3D
-static var _gold: StandardMaterial3D
 static var _unit_box: BoxMesh
 
 var save
@@ -60,22 +88,26 @@ var ball_vel := 0.0
 var gate_open := 0.0
 var gate_closed_y := 0.0
 var ball: Node3D
+var ball_body: StaticBody3D
 var ring_node: Node3D
 var ring_mesh: MeshInstance3D
 var gate: Node3D
 var gate_body: StaticBody3D
 var gate_seam: MeshInstance3D
 var nook_gold: MultiMeshInstance3D
+var walls_body: StaticBody3D
+var gold_mat: StandardMaterial3D
 var lit_count := 0
 var lit_msec := -1
 var gate_start_msec := -1
 var seat_distance := 99.0
 var gate_started_at := -1.0
+var sound_events: Array[String] = []
 var _prev_child := Vector3.ZERO
 var _child_known := false
+var _was_touching := false
 var _mid := Vector3.ZERO
 var _yaw_nook := 0.0
-var _measured_ticks: Array[float] = []
 var explorer_ref: Explorer
 
 
@@ -84,7 +116,6 @@ static func _surfaces() -> void:
 		return
 	_stone = Scenery.material(Color("#8a7658"), 0.02)
 	_moss = Scenery.material(Color("#6f9a52"), 0.06)
-	_gold = Scenery.material(Color("#ffd489"), 0.85)
 	_unit_box = BoxMesh.new()
 	_unit_box.size = Vector3.ONE
 
@@ -104,6 +135,7 @@ func setup(owner_save, what: Dictionary) -> void:
 
 func _ready() -> void:
 	_surfaces()
+	gold_mat = Scenery.material(GOLD_OFF, 0.0)
 	add_to_group("roll_stands")
 	ground_at_points()
 	# The stand node sits at the trough head; everything below is local to it.
@@ -118,6 +150,8 @@ func _ready() -> void:
 	_place_ball(0.0, false)
 	_apply_gate()
 	_apply_lit_look()
+	seated.connect(_on_seated)
+	touched.connect(_on_touched)
 
 
 ## Drop the three anchor points onto the ground (the ground the terrain has).
@@ -137,6 +171,8 @@ func _box(parent: Node3D, size: Vector3, at: Vector3, mat: Material) -> MeshInst
 	return Scenery.box(parent, size, at, mat)
 
 
+## One MultiMesh from [size, at] or [size, at, yaw] entries. The yaw turns the
+## box with the nook (the walls and posts are built in nook-local axes).
 func _multimesh(parent: Node3D, mat: Material, boxes: Array, name_text: String) -> MultiMeshInstance3D:
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = name_text
@@ -148,7 +184,9 @@ func _multimesh(parent: Node3D, mat: Material, boxes: Array, name_text: String) 
 		var b: Array = boxes[i]
 		var size: Vector3 = b[0]
 		var at: Vector3 = b[1]
-		mm.set_instance_transform(i, Transform3D(Basis().scaled(size), at))
+		var yaw := float(b[2]) if b.size() > 2 else 0.0
+		var basis := Basis(Vector3.UP, yaw) * Basis.from_scale(size)
+		mm.set_instance_transform(i, Transform3D(basis, at))
 	mmi.multimesh = mm
 	mmi.material_override = mat
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -170,6 +208,9 @@ func _build() -> void:
 	stone_boxes.append([Vector3(1.66, 0.20, 0.22), Vector3(0.0, 0.10, -length - 0.28)])
 	moss_boxes.append([Vector3(1.42, 0.05, length), Vector3(0.0, 0.025, -length * 0.5)])
 	# The nook beside the ring: back wall, two side walls, a roof, two posts.
+	# The nook node is turned so its local -Z faces the ring; the wall boxes and
+	# their colliders carry the same yaw, so the opening faces the ring and the
+	# solid walls close the back and the two sides.
 	var to_ring := Vector3(ring_at.x - nook_at.x, 0.0, ring_at.z - nook_at.z)
 	if to_ring.length() > 0.01:
 		to_ring = to_ring.normalized()
@@ -181,26 +222,27 @@ func _build() -> void:
 	nook.position = Vector3(nook_at.x - from_at.x, nook_at.y - from_at.y, nook_at.z - from_at.z)
 	nook.rotation.y = _yaw_nook
 	add_child(nook)
+	var nb := Basis(Vector3.UP, _yaw_nook)
 	# Local -Z of the nook faces the ring (the opening); +Z is the back wall.
 	var span := NOOK_HALF + WALL_T * 0.5
-	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0, NOOK_H, WALL_T), nook.position + (Basis(Vector3.UP, _yaw_nook) * Vector3(0.0, NOOK_H * 0.5, span))])
+	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0, NOOK_H, WALL_T), nook.position + (nb * Vector3(0.0, NOOK_H * 0.5, span)), _yaw_nook])
 	for side in [-1.0, 1.0]:
-		stone_boxes.append([Vector3(WALL_T, NOOK_H, 2.0 + WALL_T), nook.position + (Basis(Vector3.UP, _yaw_nook) * Vector3(side * span, NOOK_H * 0.5, 0.0))])
-		stone_boxes.append([Vector3(0.26, 1.95, 0.34), nook.position + (Basis(Vector3.UP, _yaw_nook) * Vector3(side * (OPEN_HALF + 0.13), 0.975, -NOOK_HALF - 0.06))])
-	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0 + 0.3, 0.22, 2.0 + WALL_T * 2.0 + 0.3), nook.position + (Basis(Vector3.UP, _yaw_nook) * Vector3(0.0, NOOK_H + 0.11, 0.0))])
+		stone_boxes.append([Vector3(WALL_T, NOOK_H, 2.0 + WALL_T), nook.position + (nb * Vector3(side * span, NOOK_H * 0.5, 0.0)), _yaw_nook])
+		stone_boxes.append([Vector3(0.26, 1.95, 0.34), nook.position + (nb * Vector3(side * (OPEN_HALF + 0.13), 0.975, -NOOK_HALF - 0.06)), _yaw_nook])
+	stone_boxes.append([Vector3(2.0 + WALL_T * 2.0 + 0.3, 0.22, 2.0 + WALL_T * 2.0 + 0.3), nook.position + (nb * Vector3(0.0, NOOK_H + 0.11, 0.0))])
 	# A pedestal in the nook's middle, so the opened nook is never an empty box.
 	stone_boxes.append([Vector3(0.42, 0.52, 0.42), nook.position + Vector3(0.0, 0.26, 0.0)])
 	moss_boxes.append([Vector3(2.0, 0.04, 2.0), nook.position + Vector3(0.0, 0.02, 0.0)])
 	_multimesh(self, _stone, stone_boxes, "StandStone")
 	_multimesh(self, _moss, moss_boxes, "StandMoss")
-	# The nook wears a warm floor ring (four gold bars) and a small gold seed
-	# on its pedestal, so the opened nook is never an empty box.
+	# The nook wears a warm floor ring (four gold bars turned to make a ring) and
+	# a small gold seed on its pedestal, so the opened nook is never an empty box.
 	var gold_boxes: Array = []
 	for k in 4:
 		var ang := float(k) * PI * 0.5 + PI * 0.25
-		gold_boxes.append([Vector3(0.80, 0.05, 0.07), nook.position + Vector3(cos(ang), 0.05, sin(ang)) * 0.56])
+		gold_boxes.append([Vector3(0.80, 0.05, 0.07), nook.position + Vector3(cos(ang), 0.05, sin(ang)) * 0.56, -(ang + PI * 0.5)])
 	gold_boxes.append([Vector3(0.22, 0.22, 0.22), nook.position + Vector3(0.0, 0.63, 0.0)])
-	nook_gold = _multimesh(self, _gold, gold_boxes, "NookGold")
+	nook_gold = _multimesh(self, gold_mat, gold_boxes, "NookGold")
 	# The gate: one slab with a gold seam on the face toward the ring. It slides
 	# straight down into the ground when the ring lights.
 	gate = Node3D.new()
@@ -210,7 +252,7 @@ func _build() -> void:
 	gate.position = Vector3(0.0, gate_closed_y, -NOOK_HALF - 0.02)
 	var slab := _box(gate, Vector3(OPEN_HALF * 2.0 + 0.06, GATE_H, 0.22), Vector3.ZERO, _stone)
 	slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	gate_seam = _box(gate, Vector3(OPEN_HALF * 2.0 - 0.22, 0.07, 0.04), Vector3(0.0, 0.16, -0.13), _gold)
+	gate_seam = _box(gate, Vector3(OPEN_HALF * 2.0 - 0.22, 0.07, 0.04), Vector3(0.0, 0.16, -0.13), gold_mat)
 	gate_seam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gate_body = StaticBody3D.new()
 	gate_body.name = "GateBody"
@@ -222,12 +264,12 @@ func _build() -> void:
 	gcol.shape = gbox
 	gate_body.add_child(gcol)
 	gate.add_child(gate_body)
-	# Nook walls are solid: one body with three wall boxes (world space).
-	var walls := StaticBody3D.new()
-	walls.name = "NookWalls"
-	walls.collision_layer = 1
-	walls.collision_mask = 0
-	var nb := Basis(Vector3.UP, _yaw_nook)
+	# Nook walls are solid: one body with three wall boxes, each turned with the
+	# nook so the back and sides close the nook and the ring side stays open.
+	walls_body = StaticBody3D.new()
+	walls_body.name = "NookWalls"
+	walls_body.collision_layer = 1
+	walls_body.collision_mask = 0
 	for w in [[Vector3(2.0 + WALL_T * 2.0, NOOK_H, WALL_T), Vector3(0.0, NOOK_H * 0.5, span)],
 			[Vector3(WALL_T, NOOK_H, 2.0 + WALL_T), Vector3(-span, NOOK_H * 0.5, 0.0)],
 			[Vector3(WALL_T, NOOK_H, 2.0 + WALL_T), Vector3(span, NOOK_H * 0.5, 0.0)]]:
@@ -236,9 +278,11 @@ func _build() -> void:
 		sb.size = w[0]
 		cs.shape = sb
 		cs.position = nook.position + nb * w[1]
-		walls.add_child(cs)
-	add_child(walls)
-	# The ball: a mossy root-ball, mesh only, no collider.
+		cs.rotation.y = _yaw_nook
+		walls_body.add_child(cs)
+	add_child(walls_body)
+	# The ball: a mossy root-ball with a real body (sphere, layer 1) that moves
+	# with it, so nothing can walk through it from the side or after the gate.
 	ball = Node3D.new()
 	ball.name = "Ball"
 	add_child(ball)
@@ -246,12 +290,26 @@ func _build() -> void:
 	sphere.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var band := Scenery.ring(ball, BALL_R - 0.03, 0.075, Vector3.ZERO, _moss)
 	band.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ball_body = StaticBody3D.new()
+	ball_body.name = "BallBody"
+	ball_body.collision_layer = 1
+	ball_body.collision_mask = 0
+	var bcol := CollisionShape3D.new()
+	bcol.name = "BallShape"
+	var bshape := SphereShape3D.new()
+	bshape.radius = BODY_R
+	# Zero shape margin: the contact is set by the radius (BALL_R + CHILD_R =
+	# 0.88 m), not by a default 0.04 m skin.
+	bshape.margin = 0.0
+	bcol.shape = bshape
+	ball_body.add_child(bcol)
+	ball.add_child(ball_body)
 	# The ring the ball seats in, at the far end of the trough.
 	ring_node = Node3D.new()
 	ring_node.name = "Ring"
 	ring_node.position = Vector3(ring_at.x - from_at.x, ring_at.y - from_at.y, ring_at.z - from_at.z)
 	add_child(ring_node)
-	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.07, 0.075, Vector3(0.0, 0.05, 0.0), _gold)
+	ring_mesh = Scenery.ring(ring_node, BALL_R + 0.07, 0.075, Vector3(0.0, 0.05, 0.0), gold_mat)
 	ring_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
@@ -279,6 +337,12 @@ func gate_world_y() -> float:
 
 func nook_centre() -> Vector3:
 	return Vector3(nook_at.x, nook_at.y, nook_at.z)
+
+
+## Flat unit vector from the nook to the ring (the nook's doorway faces it).
+func nook_to_ring() -> Vector3:
+	var v := Vector3(ring_at.x - nook_at.x, 0.0, ring_at.z - nook_at.z)
+	return v.normalized() if v.length() > 0.01 else Vector3(1, 0, 0)
 
 
 ## Flat distance from a world point to the trough line segment.
@@ -314,9 +378,44 @@ func _apply_gate() -> void:
 			gate_body.set_deferred("collision_layer", want_layer)
 
 
+## Lit look: the gold (ring, gate seam, nook floor ring and seed) goes from a
+## dull unlit brass to a bright emissive gold, and the ring grows 1.22x. Unlit
+## gold has no emission at all, so "lit" is a real change of light and size.
 func _apply_lit_look() -> void:
 	if is_instance_valid(ring_mesh):
-		ring_mesh.scale = Vector3.ONE * (1.16 if lit else 1.0)
+		ring_mesh.scale = Vector3.ONE * (1.22 if lit else 1.0)
+	if gold_mat == null:
+		return
+	if lit:
+		gold_mat.albedo_color = GOLD_COLOR.lightened(0.12)
+		gold_mat.emission_enabled = true
+		if RenderStyle.is_forward_plus() and GOLD_COLOR.r >= GOLD_COLOR.b:
+			gold_mat.emission = GOLD_COLOR.lerp(RenderStyle.FP_LAMP_CREAM, RenderStyle.FP_LAMP_CREAM_MIX)
+			gold_mat.emission_energy_multiplier = GOLD_GLOW * RenderStyle.FP_LAMP_ENERGY
+		else:
+			gold_mat.emission = GOLD_COLOR
+			gold_mat.emission_energy_multiplier = GOLD_GLOW
+	else:
+		gold_mat.albedo_color = GOLD_OFF
+		gold_mat.emission_enabled = false
+
+
+func _sound(key: String) -> void:
+	var node := get_tree().get_first_node_in_group("adventure_sound") if is_inside_tree() else null
+	if node == null or not node.has_method("effect"):
+		return
+	node.effect(key)
+	sound_events.append(key)
+
+
+func _on_seated() -> void:
+	# A soft rising chime from the existing bank (not a sharp hit).
+	_sound("place")
+
+
+func _on_touched() -> void:
+	# A soft scuff/creak from the existing bank on the first touch of a push.
+	_sound("rustle")
 
 
 func _seat() -> void:
@@ -354,41 +453,39 @@ func _advance_gate(delta: float, calm: bool) -> void:
 func tick(delta: float, explorer: Explorer) -> void:
 	if not is_instance_valid(explorer):
 		return
-	var t0 := Time.get_ticks_usec()
 	explorer_ref = explorer
 	_advance_gate(delta, explorer.reduced_motion)
-	if homed and gate_open >= 1.0:
-		_child_known = false
-		_measured_ticks.append(float(Time.get_ticks_usec() - t0))
-		return
 	var child: Vector3 = explorer.global_position
 	var dx := child.x - _mid.x
 	var dz := child.z - _mid.z
 	if dx * dx + dz * dz > TICK_RANGE * TICK_RANGE:
 		_child_known = false
-		_measured_ticks.append(float(Time.get_ticks_usec() - t0))
+		_was_touching = false
 		return
 	var rel := Vector3(child.x - from_at.x, 0.0, child.z - from_at.z)
 	var c_s := rel.dot(dir)
 	var lat := (rel - dir * c_s).length()
 	var r_sum := BALL_R + CHILD_R
 	var side := s - c_s  # + : the ball's centre is ahead of the child along dir
-	var on_level := absf(child.y - (ball_pos().y - BALL_R)) < 1.6
-	var touching := (side * side + lat * lat) < (r_sum + PUSH_EXTRA) * (r_sum + PUSH_EXTRA) and on_level
-	var pushed := false
+	var ball_flat := ball_pos()
+	var on_level := absf(child.y - (ball_flat.y - BALL_R)) < 1.6
+	var touch_r := r_sum + PUSH_EXTRA + HOLD_EXTRA + TOUCH_BAND
+	var touching := (side * side + lat * lat) < touch_r * touch_r and on_level
+	if touching and not _was_touching and not homed:
+		touched.emit()
+	_was_touching = touching
 	if touching and _child_known and delta > 0.0:
 		var moved := child - _prev_child
 		var push := clampf(moved.dot(dir) / delta, -MAX_PUSH, MAX_PUSH)
-		if push > 0.02 and side > SIDE_MIN:
+		if not homed and push > 0.02 and side > SIDE_MIN:
 			ball_vel = push
-			pushed = true
 			child = _press_back(child, lat, r_sum, -1.0)
-		elif push < -0.02 and side < -SIDE_MIN:
+		elif not homed and push < -0.02 and side < -SIDE_MIN:
 			ball_vel = push
-			pushed = true
 			child = _press_back(child, lat, r_sum, 1.0)
 		else:
 			ball_vel = move_toward(ball_vel, 0.0, COAST * delta)
+			child = _hold_radial(child, ball_flat, r_sum)
 	else:
 		ball_vel = move_toward(ball_vel, 0.0, COAST * delta)
 	_prev_child = child
@@ -402,23 +499,23 @@ func tick(delta: float, explorer: Explorer) -> void:
 			_seat()
 		else:
 			_place_ball(delta, explorer.reduced_motion)
-	_measured_ticks.append(float(Time.get_ticks_usec() - t0))
 
 
-## Keep the child on the pushing face of the stone: the stone is mesh only, so
-## the stand holds her at its back face while it moves ahead of her (sign -1),
-## or at its front face while she pushes it back (sign +1). Her sideways motion
-## stays free: she slides off the face and walks round the stone.
+## Keep the child on the pushing face of the stone: the stone holds her at its
+## back face while it moves ahead of her (sign -1), or at its front face while
+## she pushes it back (sign +1). Her sideways motion stays free: she slides off
+## the face and walks round the stone.
 func _press_back(child: Vector3, lat: float, r_sum: float, sign: float) -> Vector3:
-	# Hold her at the touch radius plus the contact margin, so a 60 Hz walk
-	# never shows more than that margin of overlap on the frame it is sampled.
-	r_sum += PUSH_EXTRA + 0.03
+	# Hold her on the 1.00 m ring: a slow walk-in (pad stick) or a diagonal
+	# approach that enters the touch band is set on the ring at most 0.06 m
+	# away, so the gap stays on the ring for the whole push.
+	r_sum += PUSH_EXTRA + HOLD_EXTRA
 	if lat >= r_sum:
 		return child
 	var reach := sqrt(maxf(r_sum * r_sum - lat * lat, 0.0))
 	var c_s := Vector3(child.x - from_at.x, 0.0, child.z - from_at.z).dot(dir)
 	var want := s + sign * reach
-	if (sign < 0.0 and c_s <= want) or (sign > 0.0 and c_s >= want):
+	if absf(c_s - want) < 0.0001:
 		return child
 	var shift := want - c_s
 	var fixed := Vector3(child.x + dir.x * shift, child.y, child.z + dir.z * shift)
@@ -427,20 +524,39 @@ func _press_back(child: Vector3, lat: float, r_sum: float, sign: float) -> Vecto
 	return fixed
 
 
-## One-off measurement for the QA probe: mean and worst microseconds of tick().
-func tick_cost() -> Dictionary:
-	if _measured_ticks.is_empty():
-		return {"n": 0, "mean": 0.0, "worst": 0.0}
+## Side, diagonal and seated contact: keep the child outside the ball's flat
+## surface, pushed straight out along the line from the ball's centre to her.
+func _hold_radial(child: Vector3, ball_flat: Vector3, r_sum: float) -> Vector3:
+	var want := r_sum + PUSH_EXTRA + HOLD_EXTRA
+	var dx := child.x - ball_flat.x
+	var dz := child.z - ball_flat.z
+	var d := sqrt(dx * dx + dz * dz)
+	if d >= want:
+		return child
+	var ux := -dir.x
+	var uz := -dir.z
+	if d > 0.001:
+		ux = dx / d
+		uz = dz / d
+	var fixed := Vector3(ball_flat.x + ux * want, child.y, ball_flat.z + uz * want)
+	if is_instance_valid(explorer_ref):
+		explorer_ref.global_position = fixed
+	return fixed
+
+
+## One-off measurement for the QA probe: `n` calls of tick() at the fixed
+## physics delta, timed in real time with no frame waits in between. This
+## measures the stand's own tick work, not the host's presentation rate.
+func bench_tick(delta: float, explorer: Explorer, n: int) -> Dictionary:
 	var total := 0.0
 	var worst := 0.0
-	for v in _measured_ticks:
-		total += v
-		worst = maxf(worst, v)
-	return {"n": _measured_ticks.size(), "mean": total / float(_measured_ticks.size()), "worst": worst}
-
-
-func reset_tick_cost() -> void:
-	_measured_ticks.clear()
+	for i in n:
+		var t0 := Time.get_ticks_usec()
+		tick(delta, explorer)
+		var dt := float(Time.get_ticks_usec() - t0)
+		total += dt
+		worst = maxf(worst, dt)
+	return {"n": n, "mean": total / float(maxi(n, 1)), "worst": worst}
 
 
 ## Draw and triangle count of the stand's own meshes (the probe reads this).

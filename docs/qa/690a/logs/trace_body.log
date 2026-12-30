@@ -1,0 +1,1196 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.121 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=112
+CACHE221 miss zone=meadow mem_mb=189.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5418
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+PASS: The child is in control
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=217.7
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=6
+GROUP265 build=curios zone=grove ms=22
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=100
+StaticGeometryBatch: @Node3D@3440 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3537 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3542 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3547 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3552 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3627 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3628 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3638 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3703 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3706 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3718 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3744 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3745 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3790 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=252.8
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Letterleaf Grove is loaded for the roll run
+PASS: The Grove roll stand is in the world (group roll_stands)
+PASS: The stand has its Ball, Ring, Gate and Nook
+PASS: The stone has a real body (StaticBody3D, sphere r 0.52 = ball core 0.03 inside the 0.55 skin, layer 1)
+PASS: First run: the stone sits at the trough head (s 0.000, 9.00 m from the ring)
+PASS: First run: the ring is dark and the stand is not homed
+PASS: First run: the gate is closed and solid
+PASS: Stand meshes: 8 draws (budget <= 10)
+PASS: Stand triangles: 1296 (budget <= 1,600)
+PASS: Stand shared materials: 3 (budget <= 3)
+ROLL688 mesh draws=8 tris=1296 materials=3
+PASS: First run: the ring is dark gold (no emission) and unscaled (emission=false scale=1.00)
+PASS: First run: the nook's gold shares the same per-stand material
+PASS: Clear trough corridor (1.8 x 9.4 m, layer 1): 0 colliders besides the ground and the stand's own stone
+PASS: Trough corridor holds only the stand's own stone body (found ["BallBody"])
+PASS: Clear nook interior (1.7 x 1.7 m, layer 1): 0 other colliders, stand boxes inside: []
+ROLL688 nook_walls back=["NookWalls"] left=["NookWalls"] right=["NookWalls"] inside=[] door_closed=["GateBody"]
+PASS: Nook walls stand at the back and both sides, turned with the nook
+PASS: Nook centre (pedestal spot) is clear of walls: []
+PASS: The closed gate fills the doorway on the ring side: ["GateBody"]
+PASS: The stand's two sounds (rustle on touch, place on seat) are in the existing sound bank
+TRACE f=0 steps=1 s=0.0000 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=0.0000 gap=0.9334 vel=5.20 body=1
+TRACE f=4 steps=5 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=5 steps=6 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=6 steps=7 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=7 steps=8 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=8 steps=9 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=9 steps=10 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=10 steps=11 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=11 steps=12 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=12 steps=13 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=13 steps=14 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=14 steps=15 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=15 steps=16 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=16 steps=17 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=17 steps=18 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=18 steps=19 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=19 steps=20 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=20 steps=21 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=21 steps=22 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=22 steps=23 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=23 steps=24 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=24 steps=25 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=25 steps=26 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=26 steps=27 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=27 steps=28 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=28 steps=29 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=29 steps=30 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=30 steps=31 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=31 steps=32 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=32 steps=33 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=33 steps=34 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=34 steps=35 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=35 steps=36 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=36 steps=37 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=37 steps=38 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=38 steps=39 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=39 steps=40 s=0.0000 gap=0.8503 vel=0.00 body=1
+ROLL688 side_contact s=0.000 gap_min=0.85 gap_max=0.93 max_line=0.0000 end_gap=0.95
+PASS: Side contact: the stone does not move (s 0.000)
+PASS: Side contact: the child is blocked at the stone's surface, not through it (closest 0.85 m)
+PASS: Side contact: she ends outside the stone (gap 0.95 m)
+PASS: Side contact: the soft touch sound plays once from the sound bank (1 rustle)
+TRACE f=0 steps=1 s=0.0000 gap=1.2502 vel=1.84 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.1893 vel=3.68 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0981 vel=5.52 body=1
+TRACE f=3 steps=4 s=0.0000 gap=0.9863 vel=6.71 body=1
+TRACE f=4 steps=5 s=0.0433 gap=0.8844 vel=0.00 body=1
+TRACE f=5 steps=6 s=0.0867 gap=0.9561 vel=1.84 body=1
+TRACE f=6 steps=7 s=0.1083 gap=0.9086 vel=3.68 body=1
+TRACE f=7 steps=8 s=0.1517 gap=0.9001 vel=5.52 body=1
+TRACE f=8 steps=9 s=0.1950 gap=0.8908 vel=1.80 body=1
+TRACE f=9 steps=10 s=0.2383 gap=0.9657 vel=3.00 body=1
+TRACE f=10 steps=11 s=0.2479 gap=0.9098 vel=4.64 body=1
+TRACE f=11 steps=12 s=0.2792 gap=0.9148 vel=5.30 body=1
+TRACE f=12 steps=13 s=0.3225 gap=0.9103 vel=6.17 body=1
+TRACE f=13 steps=14 s=0.3659 gap=0.9016 vel=6.80 body=1
+TRACE f=14 steps=15 s=0.4092 gap=0.9070 vel=6.80 body=1
+TRACE f=15 steps=16 s=0.4525 gap=0.9126 vel=6.80 body=1
+TRACE f=16 steps=17 s=0.4959 gap=0.9185 vel=6.80 body=1
+TRACE f=17 steps=18 s=0.5392 gap=0.9245 vel=6.80 body=1
+TRACE f=18 steps=19 s=0.5825 gap=0.9308 vel=6.80 body=1
+TRACE f=19 steps=20 s=0.6259 gap=0.9374 vel=6.80 body=1
+TRACE f=20 steps=21 s=0.6692 gap=0.9442 vel=6.80 body=1
+TRACE f=21 steps=22 s=0.7125 gap=0.9513 vel=6.80 body=1
+TRACE f=22 steps=23 s=0.7559 gap=0.9588 vel=6.80 body=1
+TRACE f=23 steps=24 s=0.7992 gap=0.9667 vel=6.80 body=1
+TRACE f=24 steps=25 s=0.8425 gap=0.9750 vel=6.80 body=1
+TRACE f=25 steps=26 s=0.8859 gap=0.9842 vel=6.80 body=1
+TRACE f=26 steps=27 s=0.9292 gap=0.9945 vel=6.80 body=1
+TRACE f=27 steps=28 s=0.9725 gap=1.0074 vel=6.80 body=1
+TRACE f=28 steps=29 s=1.0125 gap=1.0678 vel=6.80 body=1
+TRACE f=29 steps=30 s=1.0492 gap=1.1312 vel=6.80 body=1
+TRACE f=30 steps=31 s=1.0825 gap=1.1974 vel=6.80 body=1
+TRACE f=31 steps=32 s=1.1125 gap=1.2665 vel=6.80 body=1
+TRACE f=32 steps=33 s=1.1392 gap=1.3385 vel=6.80 body=1
+TRACE f=33 steps=34 s=1.1625 gap=1.4134 vel=6.80 body=1
+TRACE f=34 steps=35 s=1.1825 gap=1.4911 vel=6.80 body=1
+TRACE f=35 steps=36 s=1.1992 gap=1.5718 vel=6.80 body=1
+TRACE f=36 steps=37 s=1.2125 gap=1.6553 vel=6.80 body=1
+TRACE f=37 steps=38 s=1.2225 gap=1.7417 vel=6.80 body=1
+TRACE f=38 steps=39 s=1.2292 gap=1.8310 vel=6.80 body=1
+TRACE f=39 steps=40 s=1.2325 gap=1.9233 vel=6.80 body=1
+ROLL688 diagonal s=1.233 gap_min=0.88 gap_max=1.01 max_line=0.0000 spin=2.24
+PASS: Diagonal contact: the stone rolls forward along the trough (s 1.23)
+PASS: Diagonal contact: the child stays outside the stone (closest 0.88 m)
+PASS: Diagonal contact: the stone stays on the line and the ring stays dark
+TRACE f=0 steps=1 s=1.2325 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=1.2325 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=1.2325 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=1.1892 gap=0.9067 vel=5.20 body=1
+TRACE f=4 steps=5 s=1.1459 gap=0.8937 vel=0.00 body=1
+TRACE f=5 steps=6 s=1.1025 gap=0.9717 vel=1.30 body=1
+TRACE f=6 steps=7 s=1.0809 gap=0.9283 vel=2.60 body=1
+TRACE f=7 steps=8 s=1.0375 gap=0.9283 vel=3.90 body=1
+TRACE f=8 steps=9 s=0.9942 gap=0.9067 vel=5.20 body=1
+TRACE f=9 steps=10 s=0.9509 gap=0.8937 vel=0.00 body=1
+TRACE f=10 steps=11 s=0.9075 gap=0.9717 vel=1.30 body=1
+TRACE f=11 steps=12 s=0.8859 gap=0.9283 vel=2.60 body=1
+TRACE f=12 steps=13 s=0.8425 gap=0.9283 vel=3.90 body=1
+TRACE f=13 steps=14 s=0.7992 gap=0.9067 vel=5.20 body=1
+TRACE f=14 steps=15 s=0.7559 gap=0.8937 vel=0.00 body=1
+TRACE f=15 steps=16 s=0.7125 gap=0.9717 vel=1.30 body=1
+TRACE f=16 steps=17 s=0.6909 gap=0.9283 vel=2.60 body=1
+TRACE f=17 steps=18 s=0.6475 gap=0.9283 vel=3.90 body=1
+TRACE f=18 steps=19 s=0.6042 gap=0.9067 vel=5.20 body=1
+TRACE f=19 steps=20 s=0.5609 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=0.5175 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=0.4959 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=0.4525 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=0.4092 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=0.3659 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=0.3225 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=0.3009 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=0.2575 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=0.2142 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=0.1709 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=0.1275 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=0.1059 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=0.0625 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=0.0192 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=0.0000 gap=0.8695 vel=0.00 body=1
+TRACE f=35 steps=36 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=36 steps=37 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=37 steps=38 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=38 steps=39 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=39 steps=40 s=0.0000 gap=0.8503 vel=0.00 body=1
+ROLL688 push_back from_s=1.23 end_s=0.000 min_s=0.000 gap_min=0.85 gap_max=0.97 max_line=0.0000
+PASS: Push-back: the stone rolls back toward the head (from 1.23 to min 0.00)
+PASS: Push-back: the stone stops at the trough head clamp (min s 0.000, end s 0.000)
+PASS: Push-back: the child stays on the stone's front face (gap 0.85-0.97 m)
+PASS: Push-back: the stone stays on the line and the ring stays dark
+TRACE f=0 steps=1 s=0.0000 gap=1.1406 vel=2.98 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.1217 vel=3.40 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0933 vel=3.87 body=1
+TRACE f=3 steps=4 s=0.0000 gap=1.0556 vel=4.38 body=1
+TRACE f=4 steps=5 s=0.0000 gap=0.9028 vel=4.92 body=1
+TRACE f=5 steps=6 s=0.0000 gap=0.8933 vel=5.48 body=1
+TRACE f=6 steps=7 s=0.0000 gap=0.8839 vel=6.06 body=1
+TRACE f=7 steps=8 s=0.0000 gap=0.8744 vel=6.64 body=1
+TRACE f=8 steps=9 s=0.0000 gap=0.8650 vel=7.23 body=1
+TRACE f=9 steps=10 s=0.0000 gap=0.8556 vel=7.83 body=1
+TRACE f=10 steps=11 s=0.0000 gap=0.8461 vel=8.43 body=1
+TRACE f=11 steps=12 s=0.0000 gap=0.8456 vel=5.95 body=1
+TRACE f=12 steps=13 s=0.0000 gap=0.9406 vel=6.25 body=1
+TRACE f=13 steps=14 s=0.0000 gap=0.9311 vel=6.60 body=1
+TRACE f=14 steps=15 s=0.0000 gap=0.9216 vel=1.70 body=1
+TRACE f=15 steps=16 s=0.0000 gap=0.9000 vel=3.00 body=1
+TRACE f=16 steps=17 s=0.0000 gap=0.8783 vel=4.30 body=1
+TRACE f=17 steps=18 s=0.0000 gap=0.8567 vel=5.60 body=1
+TRACE f=18 steps=19 s=0.0000 gap=0.8504 vel=0.00 body=1
+TRACE f=19 steps=20 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=20 steps=21 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=21 steps=22 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=22 steps=23 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=23 steps=24 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=24 steps=25 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=25 steps=26 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=26 steps=27 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=27 steps=28 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=28 steps=29 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=29 steps=30 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=30 steps=31 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=31 steps=32 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=32 steps=33 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=33 steps=34 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=34 steps=35 s=0.0000 gap=0.9283 vel=1.30 body=1
+TRACE f=35 steps=36 s=0.0000 gap=0.9067 vel=2.60 body=1
+TRACE f=36 steps=37 s=0.0000 gap=0.8850 vel=3.90 body=1
+TRACE f=37 steps=38 s=0.0000 gap=0.8633 vel=5.20 body=1
+TRACE f=38 steps=39 s=0.0000 gap=0.8503 vel=0.00 body=1
+TRACE f=39 steps=40 s=0.0000 gap=0.9283 vel=1.30 body=1
+ROLL688 wrong_side min_s=0.000 end_s=0.000 max_line=0.0000 gap_min=0.85
+PASS: Wrong-side push at the head: the stone stays at the trough head (min s 0.000, end s 0.000)
+PASS: Wrong-side push: the stone stays on the trough line (max 0.0000 m off)
+PASS: Wrong-side push: the child is held at the stone's face, not through it (closest 0.85 m)
+PASS: Wrong-side push: the ring stays dark and the gate stays shut
+ROUTE_RUN reset
+ROLL688 nook_closed closest_to_nook=1.48 gate=0.0
+PASS: Closed gate: the child cannot enter the nook (closest 1.48 m from its centre)
+TRACE f=0 steps=1 s=0.0000 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=0.0433 gap=0.9067 vel=5.20 body=1
+TRACE f=4 steps=5 s=0.0867 gap=0.8937 vel=0.00 body=1
+TRACE f=5 steps=6 s=0.1300 gap=0.9717 vel=1.30 body=1
+TRACE f=6 steps=7 s=0.1517 gap=0.9283 vel=2.60 body=1
+TRACE f=7 steps=8 s=0.1950 gap=0.9283 vel=3.90 body=1
+TRACE f=8 steps=9 s=0.2383 gap=0.9067 vel=5.20 body=1
+TRACE f=9 steps=10 s=0.2817 gap=0.8937 vel=0.00 body=1
+TRACE f=10 steps=11 s=0.3250 gap=0.9717 vel=1.30 body=1
+TRACE f=11 steps=12 s=0.3467 gap=0.9283 vel=2.60 body=1
+TRACE f=12 steps=13 s=0.3900 gap=0.9283 vel=3.90 body=1
+TRACE f=13 steps=14 s=0.4333 gap=0.9067 vel=5.20 body=1
+TRACE f=14 steps=15 s=0.4767 gap=0.8937 vel=0.00 body=1
+TRACE f=15 steps=16 s=0.5200 gap=0.9717 vel=1.30 body=1
+TRACE f=16 steps=17 s=0.5417 gap=0.9283 vel=2.60 body=1
+TRACE f=17 steps=18 s=0.5850 gap=0.9283 vel=3.90 body=1
+TRACE f=18 steps=19 s=0.6283 gap=0.9067 vel=5.20 body=1
+TRACE f=19 steps=20 s=0.6717 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=0.7150 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=0.7367 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=0.7800 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=0.8233 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=0.8667 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=0.9100 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=0.9317 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=0.9750 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=1.0183 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=1.0617 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=1.1050 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=1.1267 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=1.1700 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=1.2133 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=1.2567 gap=0.8937 vel=0.00 body=1
+TRACE f=35 steps=36 s=1.3000 gap=0.9717 vel=1.30 body=1
+TRACE f=36 steps=37 s=1.3217 gap=0.9283 vel=2.60 body=1
+TRACE f=37 steps=38 s=1.3650 gap=0.9283 vel=3.90 body=1
+TRACE f=38 steps=39 s=1.4083 gap=0.9067 vel=5.20 body=1
+TRACE f=39 steps=40 s=1.4517 gap=0.8937 vel=0.00 body=1
+ROLL688 push_a touch_at=0.06 first_move_at=0.07 s=3.01 steady_speed=2.31 max_line=0.0000 gap_min=0.894 gap_max=1.020 spin=5.48 t05=267 t25=1133 rustles=4+5
+PASS: Walk-in push: the stone moves on first contact (touch 0.06 s, first move 0.07 s)
+PASS: Push speed between 0.5 m and 2.5 m: 2.31 m/s (cap 2.6)
+PASS: The stone follows the trough line (max 0.0000 m off)
+PASS: The stone rolls (turn 5.48 rad while it travels)
+PASS: While pushing, the child stays on the stone's back face (gap 0.89-1.02 m)
+PASS: First touch of the push plays the soft creak (rustle) once from the sound bank
+PASS: Mid-trough: the ring is still dark and the gate still shut
+PASS: She stops: the stone stops (s 3.315 -> 3.315 over 0.6 s)
+PASS: She leaves the stone: it stays where it stopped (s 3.315)
+TRACE f=0 steps=1 s=3.3150 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=3.3150 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=3.3150 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=3.3583 gap=0.9067 vel=5.20 body=1
+TRACE f=4 steps=5 s=3.4017 gap=0.8937 vel=0.00 body=1
+TRACE f=5 steps=6 s=3.4450 gap=0.9717 vel=1.30 body=1
+TRACE f=6 steps=7 s=3.4667 gap=0.9283 vel=2.60 body=1
+TRACE f=7 steps=8 s=3.5100 gap=0.9283 vel=3.90 body=1
+TRACE f=8 steps=9 s=3.5533 gap=0.9067 vel=5.20 body=1
+TRACE f=9 steps=10 s=3.5967 gap=0.8937 vel=0.00 body=1
+TRACE f=10 steps=11 s=3.6400 gap=0.9717 vel=1.30 body=1
+TRACE f=11 steps=12 s=3.6617 gap=0.9283 vel=2.60 body=1
+TRACE f=12 steps=13 s=3.7050 gap=0.9283 vel=3.90 body=1
+TRACE f=13 steps=14 s=3.7483 gap=0.9067 vel=5.20 body=1
+TRACE f=14 steps=15 s=3.7917 gap=0.8937 vel=0.00 body=1
+TRACE f=15 steps=16 s=3.8350 gap=0.9717 vel=1.30 body=1
+TRACE f=16 steps=17 s=3.8567 gap=0.9283 vel=2.60 body=1
+TRACE f=17 steps=18 s=3.9000 gap=0.9283 vel=3.90 body=1
+TRACE f=18 steps=19 s=3.9433 gap=0.9067 vel=5.20 body=1
+TRACE f=19 steps=20 s=3.9867 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=4.0300 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=4.0517 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=4.0950 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=4.1383 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=4.1817 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=4.2250 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=4.2467 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=4.2900 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=4.3333 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=4.3767 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=4.4200 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=4.4417 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=4.4850 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=4.5283 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=4.5717 gap=0.8937 vel=0.00 body=1
+TRACE f=35 steps=36 s=4.6150 gap=0.9717 vel=1.30 body=1
+TRACE f=36 steps=37 s=4.6367 gap=0.9283 vel=2.60 body=1
+TRACE f=37 steps=38 s=4.6800 gap=0.9283 vel=3.90 body=1
+TRACE f=38 steps=39 s=4.7233 gap=0.9067 vel=5.20 body=1
+TRACE f=39 steps=40 s=4.7667 gap=0.8937 vel=0.00 body=1
+ROLL688 seat lit_at=2.38 s first_lit_d=0.000 gate_at_lit=0.000 lit_while_far=false gap_min=0.85 gap_max=1.02 end_s=9.000 steady_speed=3.64 t45=567
+PASS: While pushing to the ring, the child stays on the stone's back face (gap 0.85-1.02 m)
+PASS: At the ring: the stone seats and the ring lights (at 2.38 s)
+PASS: The ring lights only when the stone is seated
+PASS: Measured by distance: 0.000 m from the ring centre when it lights (<= 0.25)
+PASS: The gate has not moved when the ring lights (open 0.000)
+PASS: The stone comes to rest in the ring (ring distance 0.000 m)
+PASS: The seat happens once (lit 1 time)
+PASS: Seat plays the soft chime (place) once from the sound bank
+PASS: Seat: the ring is lit (emissive gold, energy 1.38)
+PASS: Seat: the lit ring grows (scale 1.22 >= 1.20)
+PASS: The gate starts only after the ring lights (lit 27292 ms, gate 27292 ms)
+ROLL688 gate open_ms=899 drop=1.800 layer=0
+PASS: The gate sinks over about 0.9 s after the ring lights (measured 899 ms)
+PASS: The gate sinks 1.800 m (GATE_H 1.75 + 0.05 = 1.80, closes the lip)
+PASS: The open gate no longer blocks the nook
+PASS: Seat: the open gate top settles 0.05 m below the nook floor (no lip)
+PASS: The nook is not empty: it has its warm gold floor ring and seed on the pedestal
+PASS: Open gate: the doorway on the ring side is clear ([])
+ROLL688 nook_enter closest=0.03 along_min=-0.65 final_along=-0.65 final_dist=0.65
+PASS: Open gate: the child walks in through the open doorway to the pedestal (reaches 0.03 m from the nook centre, 0.65 m inside the door line)
+PASS: Open gate: she stands on the nook floor (height -0.00 m above the nook ground)
+ROLL688 nook_side side=-1 closest=1.58
+PASS: Nook side wall (side -1): the child is blocked outside the nook (closest 1.58 m from its centre)
+ROLL688 nook_side side=1 closest=1.58
+PASS: Nook side wall (side 1): the child is blocked outside the nook (closest 1.58 m from its centre)
+PASS: Seating writes story[roll-grove] = true
+PASS: A save read back from disk keeps story[roll-grove]
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=272.9
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=108
+StaticGeometryBatch: @Node3D@5075 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5172 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5177 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5182 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5187 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@5262 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5263 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5273 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@5338 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5341 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5353 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5379 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5380 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5425 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=293.1
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Reload with the flag: stone seated at the ring, ring lit, gate open and passable
+PASS: Reload with the flag: the open gate top settles 0.05 m below the nook floor (no lip)
+PASS: Reload with the flag: the ring is lit (emissive gold, energy 1.38)
+PASS: Reload with the flag: the lit ring grows (scale 1.22 >= 1.20)
+ROLL688 barred station=10.3 (grove-bramble) portal=54.0 secret=16.4 (grove-book) glide_gap=52.2 ambient_home=41.1 hourglass=34.3
+PASS: The stone's whole trough stays 10.3 m from the nearest station/puzzle (grove-bramble; rule >= 8)
+PASS: The trough stays 54.0 m from the nearest portal/arch (rule >= 6)
+PASS: The trough stays 16.4 m from the nearest story prompt (grove-book; rule >= 10.5)
+PASS: The trough stays 52.2 m from the 686 glide gap (rule >= 6)
+PASS: The trough stays 41.1 m from the nearest ambient-life home (rule >= 4)
+PASS: The trough stays 34.3 m from the hourglass bubble (rule >= 4)
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=297.2
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=1
+GROUP265 build=curios zone=grove ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=98
+StaticGeometryBatch: @Node3D@6685 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6782 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6787 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6792 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6797 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@6872 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6873 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6883 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@6948 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6951 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6963 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6989 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6990 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@7035 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=316.8
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Reload with no flag: the stand is fresh again (stone at the head, ring dark, gate shut)
+TRACE f=0 steps=3 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=1 steps=4 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=2 steps=5 s=0.0433 gap=0.9067 vel=5.20 body=1
+TRACE f=3 steps=6 s=0.0867 gap=0.8937 vel=0.00 body=1
+TRACE f=4 steps=7 s=0.1300 gap=0.9717 vel=1.30 body=1
+TRACE f=5 steps=8 s=0.1517 gap=0.9283 vel=2.60 body=1
+TRACE f=6 steps=9 s=0.1950 gap=0.9283 vel=3.90 body=1
+TRACE f=7 steps=10 s=0.2383 gap=0.9067 vel=5.20 body=1
+TRACE f=8 steps=11 s=0.2817 gap=0.8937 vel=0.00 body=1
+TRACE f=9 steps=12 s=0.3250 gap=0.9717 vel=1.30 body=1
+TRACE f=10 steps=13 s=0.3467 gap=0.9283 vel=2.60 body=1
+TRACE f=11 steps=14 s=0.3900 gap=0.9283 vel=3.90 body=1
+TRACE f=12 steps=15 s=0.4333 gap=0.9067 vel=5.20 body=1
+TRACE f=13 steps=16 s=0.4767 gap=0.8937 vel=0.00 body=1
+TRACE f=14 steps=17 s=0.5200 gap=0.9717 vel=1.30 body=1
+TRACE f=15 steps=18 s=0.5417 gap=0.9283 vel=2.60 body=1
+TRACE f=16 steps=19 s=0.5850 gap=0.9283 vel=3.90 body=1
+TRACE f=17 steps=20 s=0.6283 gap=0.9067 vel=5.20 body=1
+TRACE f=18 steps=21 s=0.6717 gap=0.8937 vel=0.00 body=1
+TRACE f=19 steps=22 s=0.7150 gap=0.9717 vel=1.30 body=1
+TRACE f=20 steps=23 s=0.7367 gap=0.9283 vel=2.60 body=1
+TRACE f=21 steps=24 s=0.7800 gap=0.9283 vel=3.90 body=1
+TRACE f=22 steps=25 s=0.8233 gap=0.9067 vel=5.20 body=1
+TRACE f=23 steps=26 s=0.8667 gap=0.8937 vel=0.00 body=1
+TRACE f=24 steps=27 s=0.9100 gap=0.9717 vel=1.30 body=1
+TRACE f=25 steps=28 s=0.9317 gap=0.9283 vel=2.60 body=1
+TRACE f=26 steps=29 s=0.9750 gap=0.9283 vel=3.90 body=1
+TRACE f=27 steps=30 s=1.0183 gap=0.9067 vel=5.20 body=1
+TRACE f=28 steps=31 s=1.0617 gap=0.8937 vel=0.00 body=1
+TRACE f=29 steps=32 s=1.1050 gap=0.9717 vel=1.30 body=1
+TRACE f=30 steps=33 s=1.1267 gap=0.9283 vel=2.60 body=1
+TRACE f=31 steps=34 s=1.1700 gap=0.9283 vel=3.90 body=1
+TRACE f=32 steps=35 s=1.2133 gap=0.9067 vel=5.20 body=1
+TRACE f=33 steps=36 s=1.2567 gap=0.8937 vel=0.00 body=1
+TRACE f=34 steps=37 s=1.3000 gap=0.9717 vel=1.30 body=1
+TRACE f=35 steps=38 s=1.3217 gap=0.9283 vel=2.60 body=1
+TRACE f=36 steps=39 s=1.3650 gap=0.9283 vel=3.90 body=1
+TRACE f=37 steps=40 s=1.4083 gap=0.9067 vel=5.20 body=1
+TRACE f=38 steps=41 s=1.4517 gap=0.8937 vel=0.00 body=1
+TRACE f=39 steps=42 s=1.4950 gap=0.9717 vel=1.30 body=1
+ROLL688 touch_push s=3.71 spin=6.18 gap_min=0.89 gap_max=1.02 max_line=0.0000 finger=-1 thumb=(0.00,0.00)
+PASS: Touch push: the thumb pad released cleanly (finger -1, thumb (0.0, 0.0))
+PASS: Touch push: the thumb pad rolls the stone (s 3.71, spin 6.18 rad)
+PASS: Touch push: the child stays on the stone's face, stone on the line (gap 0.89-1.02 m)
+TRACE f=0 steps=3 s=3.7050 gap=1.0850 vel=2.60 body=1
+TRACE f=1 steps=4 s=3.7050 gap=1.0200 vel=3.90 body=1
+TRACE f=2 steps=5 s=3.6617 gap=0.9067 vel=5.20 body=1
+TRACE f=3 steps=6 s=3.6183 gap=0.8937 vel=0.00 body=1
+TRACE f=4 steps=7 s=3.5750 gap=0.9717 vel=1.30 body=1
+TRACE f=5 steps=8 s=3.5533 gap=0.9283 vel=2.60 body=1
+TRACE f=6 steps=9 s=3.5100 gap=0.9283 vel=3.90 body=1
+TRACE f=7 steps=10 s=3.4667 gap=0.9067 vel=5.20 body=1
+TRACE f=8 steps=11 s=3.4234 gap=0.8937 vel=0.00 body=1
+TRACE f=9 steps=12 s=3.3800 gap=0.9717 vel=1.30 body=1
+TRACE f=10 steps=13 s=3.3584 gap=0.9283 vel=2.60 body=1
+TRACE f=11 steps=14 s=3.3150 gap=0.9283 vel=3.90 body=1
+TRACE f=12 steps=15 s=3.2717 gap=0.9067 vel=5.20 body=1
+TRACE f=13 steps=16 s=3.2284 gap=0.8937 vel=0.00 body=1
+TRACE f=14 steps=17 s=3.1850 gap=0.9717 vel=1.30 body=1
+TRACE f=15 steps=18 s=3.1634 gap=0.9283 vel=2.60 body=1
+TRACE f=16 steps=19 s=3.1200 gap=0.9283 vel=3.90 body=1
+TRACE f=17 steps=20 s=3.0767 gap=0.9067 vel=5.20 body=1
+TRACE f=18 steps=21 s=3.0334 gap=0.8937 vel=0.00 body=1
+TRACE f=19 steps=22 s=2.9900 gap=0.9717 vel=1.30 body=1
+TRACE f=20 steps=23 s=2.9684 gap=0.9283 vel=2.60 body=1
+TRACE f=21 steps=24 s=2.9251 gap=0.9283 vel=3.90 body=1
+TRACE f=22 steps=25 s=2.8817 gap=0.9067 vel=5.20 body=1
+TRACE f=23 steps=26 s=2.8384 gap=0.8937 vel=0.00 body=1
+TRACE f=24 steps=27 s=2.7951 gap=0.9717 vel=1.30 body=1
+TRACE f=25 steps=28 s=2.7734 gap=0.9283 vel=2.60 body=1
+TRACE f=26 steps=29 s=2.7301 gap=0.9283 vel=3.90 body=1
+TRACE f=27 steps=30 s=2.6867 gap=0.9067 vel=5.20 body=1
+TRACE f=28 steps=31 s=2.6434 gap=0.8937 vel=0.00 body=1
+TRACE f=29 steps=32 s=2.6001 gap=0.9717 vel=1.30 body=1
+TRACE f=30 steps=33 s=2.5784 gap=0.9283 vel=2.60 body=1
+TRACE f=31 steps=34 s=2.5351 gap=0.9283 vel=3.90 body=1
+TRACE f=32 steps=35 s=2.4917 gap=0.9067 vel=5.20 body=1
+TRACE f=33 steps=36 s=2.4484 gap=0.8937 vel=0.00 body=1
+TRACE f=34 steps=37 s=2.4051 gap=0.9717 vel=1.30 body=1
+TRACE f=35 steps=38 s=2.3834 gap=0.9283 vel=2.60 body=1
+TRACE f=36 steps=39 s=2.3401 gap=0.9283 vel=3.90 body=1
+TRACE f=37 steps=40 s=2.2967 gap=0.9067 vel=5.20 body=1
+TRACE f=38 steps=41 s=2.2534 gap=0.8937 vel=0.00 body=1
+TRACE f=39 steps=42 s=2.2101 gap=0.9717 vel=1.30 body=1
+ROLL688 touch_back from_s=3.71 end_s=0.000 min_s=0.000 gap_min=0.85
+PASS: Touch push-back: the thumb pad rolls the stone back to the head (3.71 -> 0.00)
+PASS: Touch push-back: the child stays on its face (closest 0.85 m)
+TRACE f=0 steps=1 s=0.0000 gap=1.1349 vel=0.91 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.1198 vel=0.91 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.1047 vel=0.91 body=1
+TRACE f=3 steps=4 s=0.0000 gap=1.0895 vel=0.91 body=1
+TRACE f=4 steps=5 s=0.0000 gap=1.0744 vel=0.91 body=1
+TRACE f=5 steps=6 s=0.0000 gap=1.0593 vel=0.91 body=1
+TRACE f=6 steps=7 s=0.0151 gap=0.9500 vel=0.91 body=1
+TRACE f=7 steps=8 s=0.0302 gap=0.9500 vel=0.91 body=1
+TRACE f=8 steps=9 s=0.0453 gap=0.9500 vel=0.91 body=1
+TRACE f=9 steps=10 s=0.0604 gap=0.9500 vel=0.91 body=1
+TRACE f=10 steps=11 s=0.0756 gap=0.9500 vel=0.91 body=1
+TRACE f=11 steps=12 s=0.0907 gap=0.9500 vel=0.91 body=1
+TRACE f=12 steps=13 s=0.1058 gap=0.9500 vel=0.91 body=1
+TRACE f=13 steps=14 s=0.1209 gap=0.9500 vel=0.91 body=1
+TRACE f=14 steps=15 s=0.1360 gap=0.9500 vel=0.91 body=1
+TRACE f=15 steps=16 s=0.1511 gap=0.9500 vel=0.91 body=1
+TRACE f=16 steps=17 s=0.1662 gap=0.9500 vel=0.91 body=1
+TRACE f=17 steps=18 s=0.1813 gap=0.9500 vel=0.91 body=1
+TRACE f=18 steps=19 s=0.1964 gap=0.9500 vel=0.91 body=1
+TRACE f=19 steps=20 s=0.2116 gap=0.9500 vel=0.91 body=1
+TRACE f=20 steps=21 s=0.2267 gap=0.9500 vel=0.91 body=1
+TRACE f=21 steps=22 s=0.2418 gap=0.9500 vel=0.91 body=1
+TRACE f=22 steps=23 s=0.2569 gap=0.9500 vel=0.91 body=1
+TRACE f=23 steps=24 s=0.2720 gap=0.9500 vel=0.91 body=1
+TRACE f=24 steps=25 s=0.2871 gap=0.9500 vel=0.91 body=1
+TRACE f=25 steps=26 s=0.3022 gap=0.9500 vel=0.91 body=1
+TRACE f=26 steps=27 s=0.3173 gap=0.9500 vel=0.91 body=1
+TRACE f=27 steps=28 s=0.3324 gap=0.9500 vel=0.91 body=1
+TRACE f=28 steps=29 s=0.3476 gap=0.9500 vel=0.91 body=1
+TRACE f=29 steps=30 s=0.3627 gap=0.9500 vel=0.91 body=1
+TRACE f=30 steps=31 s=0.3778 gap=0.9500 vel=0.91 body=1
+TRACE f=31 steps=32 s=0.3929 gap=0.9500 vel=0.91 body=1
+TRACE f=32 steps=33 s=0.4080 gap=0.9500 vel=0.91 body=1
+TRACE f=33 steps=34 s=0.4231 gap=0.9500 vel=0.91 body=1
+TRACE f=34 steps=35 s=0.4382 gap=0.9500 vel=0.91 body=1
+TRACE f=35 steps=36 s=0.4533 gap=0.9500 vel=0.91 body=1
+TRACE f=36 steps=37 s=0.4684 gap=0.9500 vel=0.91 body=1
+TRACE f=37 steps=38 s=0.4836 gap=0.9500 vel=0.91 body=1
+TRACE f=38 steps=39 s=0.4987 gap=0.9500 vel=0.91 body=1
+TRACE f=39 steps=40 s=0.5138 gap=0.9500 vel=0.91 body=1
+ROLL688 pad_partial s=1.040 speed=0.95 gap_min=0.95 gap_max=0.95 max_line=0.0000
+PASS: Pad-equivalent partial stick (0.35): the stone moves at partial push (s 1.04 in 1.2 s)
+PASS: Pad-equivalent partial stick: speed 0.95 m/s is below the full 2.6 cap
+PASS: Pad-equivalent partial push: held on the face, on the line, the stone rolls (gap 0.95-0.95 m)
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=301.4
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=2
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=103
+StaticGeometryBatch: @Node3D@8294 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8391 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@8396 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@8401 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@8406 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@8481 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@8482 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8492 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@8557 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@8560 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@8572 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8598 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8599 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8644 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=320.2
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+TRACE f=0 steps=1 s=0.0000 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=0.0433 gap=0.9067 vel=5.20 body=1
+TRACE f=4 steps=5 s=0.0867 gap=0.8937 vel=0.00 body=1
+TRACE f=5 steps=6 s=0.1300 gap=0.9717 vel=1.30 body=1
+TRACE f=6 steps=7 s=0.1517 gap=0.9283 vel=2.60 body=1
+TRACE f=7 steps=8 s=0.1950 gap=0.9283 vel=3.90 body=1
+TRACE f=8 steps=9 s=0.2383 gap=0.9067 vel=5.20 body=1
+TRACE f=9 steps=10 s=0.2817 gap=0.8937 vel=0.00 body=1
+TRACE f=10 steps=11 s=0.3250 gap=0.9717 vel=1.30 body=1
+TRACE f=11 steps=12 s=0.3467 gap=0.9283 vel=2.60 body=1
+TRACE f=12 steps=13 s=0.3900 gap=0.9283 vel=3.90 body=1
+TRACE f=13 steps=14 s=0.4333 gap=0.9067 vel=5.20 body=1
+TRACE f=14 steps=15 s=0.4767 gap=0.8937 vel=0.00 body=1
+TRACE f=15 steps=16 s=0.5200 gap=0.9717 vel=1.30 body=1
+TRACE f=16 steps=17 s=0.5417 gap=0.9283 vel=2.60 body=1
+TRACE f=17 steps=18 s=0.5850 gap=0.9283 vel=3.90 body=1
+TRACE f=18 steps=19 s=0.6283 gap=0.9067 vel=5.20 body=1
+TRACE f=19 steps=20 s=0.6717 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=0.7150 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=0.7367 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=0.7800 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=0.8233 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=0.8667 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=0.9100 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=0.9317 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=0.9750 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=1.0183 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=1.0617 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=1.1050 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=1.1267 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=1.1700 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=1.2133 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=1.2567 gap=0.8937 vel=0.00 body=1
+TRACE f=35 steps=36 s=1.3000 gap=0.9717 vel=1.30 body=1
+TRACE f=36 steps=37 s=1.3217 gap=0.9283 vel=2.60 body=1
+TRACE f=37 steps=38 s=1.3650 gap=0.9283 vel=3.90 body=1
+TRACE f=38 steps=39 s=1.4083 gap=0.9067 vel=5.20 body=1
+TRACE f=39 steps=40 s=1.4517 gap=0.8937 vel=0.00 body=1
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=301.4
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=18
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=97
+StaticGeometryBatch: @Node3D@9904 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10001 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10006 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10011 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10016 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@10091 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@10092 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10102 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@10167 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@10170 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@10182 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10208 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10209 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10254 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=320.2
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+ROUTE_RUN reset
+PASS: Reload before the seat: the stone returns to the trough head (was s 3.36); the save does not keep its resting spot
+TRACE f=0 steps=1 s=0.0000 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=0.0433 gap=0.9067 vel=5.20 body=1
+TRACE f=4 steps=5 s=0.0867 gap=0.8937 vel=0.00 body=1
+TRACE f=5 steps=6 s=0.1300 gap=0.9717 vel=1.30 body=1
+TRACE f=6 steps=7 s=0.1517 gap=0.9283 vel=2.60 body=1
+TRACE f=7 steps=8 s=0.1950 gap=0.9283 vel=3.90 body=1
+TRACE f=8 steps=9 s=0.2383 gap=0.9067 vel=5.20 body=1
+TRACE f=9 steps=10 s=0.2817 gap=0.8937 vel=0.00 body=1
+TRACE f=10 steps=11 s=0.3250 gap=0.9717 vel=1.30 body=1
+TRACE f=11 steps=12 s=0.3467 gap=0.9283 vel=2.60 body=1
+TRACE f=12 steps=13 s=0.3900 gap=0.9283 vel=3.90 body=1
+TRACE f=13 steps=14 s=0.4333 gap=0.9067 vel=5.20 body=1
+TRACE f=14 steps=15 s=0.4767 gap=0.8937 vel=0.00 body=1
+TRACE f=15 steps=16 s=0.5200 gap=0.9717 vel=1.30 body=1
+TRACE f=16 steps=17 s=0.5417 gap=0.9283 vel=2.60 body=1
+TRACE f=17 steps=18 s=0.5850 gap=0.9283 vel=3.90 body=1
+TRACE f=18 steps=19 s=0.6283 gap=0.9067 vel=5.20 body=1
+TRACE f=19 steps=20 s=0.6717 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=0.7150 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=0.7367 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=0.7800 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=0.8233 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=0.8667 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=0.9100 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=0.9317 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=0.9750 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=1.0183 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=1.0617 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=1.1050 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=1.1267 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=1.1700 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=1.2133 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=1.2567 gap=0.8937 vel=0.00 body=1
+TRACE f=35 steps=36 s=1.3000 gap=0.9717 vel=1.30 body=1
+TRACE f=36 steps=37 s=1.3217 gap=0.9283 vel=2.60 body=1
+TRACE f=37 steps=38 s=1.3650 gap=0.9283 vel=3.90 body=1
+TRACE f=38 steps=39 s=1.4083 gap=0.9067 vel=5.20 body=1
+TRACE f=39 steps=40 s=1.4517 gap=0.8937 vel=0.00 body=1
+ROLL688 reduced_motion s_normal=3.361 s_calm=3.361 spin_normal=5.75 spin_calm=0.000
+PASS: Reduced motion: the push and travel are the same (3.36 m vs 3.36 m in 1.4 s)
+PASS: Reduced motion: the roll is a slide (spin 5.75 -> 0.000 rad)
+PASS: Reduced motion: push speed is still 2.31 m/s, capped at 2.6
+TRACE f=0 steps=1 s=3.3611 gap=1.1406 vel=2.98 body=1
+TRACE f=1 steps=2 s=3.3611 gap=1.1217 vel=3.40 body=1
+TRACE f=2 steps=3 s=3.3611 gap=1.0933 vel=3.87 body=1
+TRACE f=3 steps=4 s=3.3611 gap=1.0556 vel=4.38 body=1
+TRACE f=4 steps=5 s=3.3989 gap=0.9406 vel=4.92 body=1
+TRACE f=5 steps=6 s=3.4422 gap=0.9367 vel=5.48 body=1
+TRACE f=6 steps=7 s=3.4856 gap=0.9272 vel=6.06 body=1
+TRACE f=7 steps=8 s=3.5289 gap=0.9178 vel=6.64 body=1
+TRACE f=8 steps=9 s=3.5722 gap=0.9083 vel=7.23 body=1
+TRACE f=9 steps=10 s=3.6156 gap=0.8989 vel=7.83 body=1
+TRACE f=10 steps=11 s=3.6589 gap=0.8894 vel=8.43 body=1
+TRACE f=11 steps=12 s=3.7022 gap=0.8800 vel=9.04 body=1
+TRACE f=12 steps=13 s=3.7456 gap=0.8930 vel=6.23 body=1
+TRACE f=13 steps=14 s=3.7889 gap=0.9839 vel=6.53 body=1
+TRACE f=14 steps=15 s=3.7983 gap=0.9406 vel=6.87 body=1
+TRACE f=15 steps=16 s=3.8172 gap=0.9404 vel=1.70 body=1
+TRACE f=16 steps=17 s=3.8457 gap=0.9285 vel=3.00 body=1
+TRACE f=17 steps=18 s=3.8891 gap=0.9217 vel=4.30 body=1
+TRACE f=18 steps=19 s=3.9324 gap=0.9000 vel=5.60 body=1
+TRACE f=19 steps=20 s=3.9757 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=4.0191 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=4.0407 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=4.0841 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=4.1274 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=4.1707 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=4.2141 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=4.2357 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=4.2791 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=4.3224 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=4.3657 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=4.4091 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=4.4307 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=4.4741 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=4.5174 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=4.5607 gap=0.8937 vel=0.00 body=1
+TRACE f=35 steps=36 s=4.6041 gap=0.9717 vel=1.30 body=1
+TRACE f=36 steps=37 s=4.6257 gap=0.9283 vel=2.60 body=1
+TRACE f=37 steps=38 s=4.6691 gap=0.9283 vel=3.90 body=1
+TRACE f=38 steps=39 s=4.7124 gap=0.9067 vel=5.20 body=1
+TRACE f=39 steps=40 s=4.7557 gap=0.8937 vel=0.00 body=1
+PASS: Reduced motion: the stone seats and the ring lights (0.000 m from the ring at lighting)
+PASS: Reduced motion: the gate is still shut at the lit frame (open 0.000)
+ROLL688 reduced_motion_gate open_frames=1 open=1.00 drop=1.800 layer=0
+PASS: Reduced motion: the gate still opens (in one step, 1 frame(s)), sunk 1.80 m, passable
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=301.5
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=101
+StaticGeometryBatch: @Node3D@11513 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11610 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@11615 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@11620 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@11625 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@11700 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@11701 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11711 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@11776 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@11779 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@11791 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11817 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11818 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11863 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=320.3
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+TRACE f=0 steps=3 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=1 steps=4 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=2 steps=5 s=0.0433 gap=0.9067 vel=5.20 body=1
+TRACE f=3 steps=6 s=0.0867 gap=0.8937 vel=0.00 body=1
+TRACE f=4 steps=7 s=0.1300 gap=0.9717 vel=1.30 body=1
+TRACE f=5 steps=8 s=0.1517 gap=0.9283 vel=2.60 body=1
+TRACE f=6 steps=9 s=0.1950 gap=0.9283 vel=3.90 body=1
+TRACE f=7 steps=10 s=0.2383 gap=0.9067 vel=5.20 body=1
+TRACE f=8 steps=11 s=0.2817 gap=0.8937 vel=0.00 body=1
+TRACE f=9 steps=12 s=0.3250 gap=0.9717 vel=1.30 body=1
+TRACE f=10 steps=13 s=0.3467 gap=0.9283 vel=2.60 body=1
+TRACE f=11 steps=14 s=0.3900 gap=0.9283 vel=3.90 body=1
+TRACE f=12 steps=15 s=0.4333 gap=0.9067 vel=5.20 body=1
+TRACE f=13 steps=16 s=0.4767 gap=0.8937 vel=0.00 body=1
+TRACE f=14 steps=17 s=0.5200 gap=0.9717 vel=1.30 body=1
+TRACE f=15 steps=18 s=0.5417 gap=0.9283 vel=2.60 body=1
+TRACE f=16 steps=19 s=0.5850 gap=0.9283 vel=3.90 body=1
+TRACE f=17 steps=20 s=0.6283 gap=0.9067 vel=5.20 body=1
+TRACE f=18 steps=21 s=0.6717 gap=0.8937 vel=0.00 body=1
+TRACE f=19 steps=22 s=0.7150 gap=0.9717 vel=1.30 body=1
+TRACE f=20 steps=23 s=0.7367 gap=0.9283 vel=2.60 body=1
+TRACE f=21 steps=24 s=0.7800 gap=0.9283 vel=3.90 body=1
+TRACE f=22 steps=25 s=0.8233 gap=0.9067 vel=5.20 body=1
+TRACE f=23 steps=26 s=0.8667 gap=0.8937 vel=0.00 body=1
+TRACE f=24 steps=27 s=0.9100 gap=0.9717 vel=1.30 body=1
+TRACE f=25 steps=28 s=0.9317 gap=0.9283 vel=2.60 body=1
+TRACE f=26 steps=29 s=0.9750 gap=0.9283 vel=3.90 body=1
+TRACE f=27 steps=30 s=1.0183 gap=0.9067 vel=5.20 body=1
+TRACE f=28 steps=31 s=1.0617 gap=0.8937 vel=0.00 body=1
+TRACE f=29 steps=32 s=1.1050 gap=0.9717 vel=1.30 body=1
+TRACE f=30 steps=33 s=1.1267 gap=0.9283 vel=2.60 body=1
+TRACE f=31 steps=34 s=1.1700 gap=0.9283 vel=3.90 body=1
+TRACE f=32 steps=35 s=1.2133 gap=0.9067 vel=5.20 body=1
+TRACE f=33 steps=36 s=1.2567 gap=0.8937 vel=0.00 body=1
+TRACE f=34 steps=37 s=1.3000 gap=0.9717 vel=1.30 body=1
+TRACE f=35 steps=38 s=1.3217 gap=0.9283 vel=2.60 body=1
+TRACE f=36 steps=39 s=1.3650 gap=0.9283 vel=3.90 body=1
+TRACE f=37 steps=40 s=1.4083 gap=0.9067 vel=5.20 body=1
+TRACE f=38 steps=41 s=1.4517 gap=0.8937 vel=0.00 body=1
+TRACE f=39 steps=42 s=1.4950 gap=0.9717 vel=1.30 body=1
+ROLL688 reduced_touch s=9.00 lit_at=3.82 spin=0.000 gap_min=0.89 gate=1.00 drop=1.800 layer=0
+PASS: Reduced motion on touch: the thumb pad slides the stone to the seat (spin 0.000 rad, gap 0.89 m)
+PASS: Reduced motion on touch: the gate opens in one step, sunk 1.80 m, passable
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=301.5
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=2
+GROUP265 build=friends zone=grove ms=1
+GROUP265 build=curios zone=grove ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=118
+StaticGeometryBatch: @Node3D@13123 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13220 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13225 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13230 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13235 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@13310 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13311 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13321 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@13386 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13389 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13401 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13427 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13428 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13473 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=320.3
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+TRACE f=0 steps=1 s=0.0000 gap=1.1283 vel=1.30 body=1
+TRACE f=1 steps=2 s=0.0000 gap=1.0850 vel=2.60 body=1
+TRACE f=2 steps=3 s=0.0000 gap=1.0200 vel=3.90 body=1
+TRACE f=3 steps=4 s=0.0433 gap=0.9067 vel=5.20 body=1
+TRACE f=4 steps=5 s=0.0867 gap=0.8937 vel=0.00 body=1
+TRACE f=5 steps=6 s=0.1300 gap=0.9717 vel=1.30 body=1
+TRACE f=6 steps=7 s=0.1517 gap=0.9283 vel=2.60 body=1
+TRACE f=7 steps=8 s=0.1950 gap=0.9283 vel=3.90 body=1
+TRACE f=8 steps=9 s=0.2383 gap=0.9067 vel=5.20 body=1
+TRACE f=9 steps=10 s=0.2817 gap=0.8937 vel=0.00 body=1
+TRACE f=10 steps=11 s=0.3250 gap=0.9717 vel=1.30 body=1
+TRACE f=11 steps=12 s=0.3467 gap=0.9283 vel=2.60 body=1
+TRACE f=12 steps=13 s=0.3900 gap=0.9283 vel=3.90 body=1
+TRACE f=13 steps=14 s=0.4333 gap=0.9067 vel=5.20 body=1
+TRACE f=14 steps=15 s=0.4767 gap=0.8937 vel=0.00 body=1
+TRACE f=15 steps=16 s=0.5200 gap=0.9717 vel=1.30 body=1
+TRACE f=16 steps=17 s=0.5417 gap=0.9283 vel=2.60 body=1
+TRACE f=17 steps=18 s=0.5850 gap=0.9283 vel=3.90 body=1
+TRACE f=18 steps=19 s=0.6283 gap=0.9067 vel=5.20 body=1
+TRACE f=19 steps=20 s=0.6717 gap=0.8937 vel=0.00 body=1
+TRACE f=20 steps=21 s=0.7150 gap=0.9717 vel=1.30 body=1
+TRACE f=21 steps=22 s=0.7367 gap=0.9283 vel=2.60 body=1
+TRACE f=22 steps=23 s=0.7800 gap=0.9283 vel=3.90 body=1
+TRACE f=23 steps=24 s=0.8233 gap=0.9067 vel=5.20 body=1
+TRACE f=24 steps=25 s=0.8667 gap=0.8937 vel=0.00 body=1
+TRACE f=25 steps=26 s=0.9100 gap=0.9717 vel=1.30 body=1
+TRACE f=26 steps=27 s=0.9317 gap=0.9283 vel=2.60 body=1
+TRACE f=27 steps=28 s=0.9750 gap=0.9283 vel=3.90 body=1
+TRACE f=28 steps=29 s=1.0183 gap=0.9067 vel=5.20 body=1
+TRACE f=29 steps=30 s=1.0617 gap=0.8937 vel=0.00 body=1
+TRACE f=30 steps=31 s=1.1050 gap=0.9717 vel=1.30 body=1
+TRACE f=31 steps=32 s=1.1267 gap=0.9283 vel=2.60 body=1
+TRACE f=32 steps=33 s=1.1700 gap=0.9283 vel=3.90 body=1
+TRACE f=33 steps=34 s=1.2133 gap=0.9067 vel=5.20 body=1
+TRACE f=34 steps=35 s=1.2567 gap=0.8937 vel=0.00 body=1
+TRACE f=35 steps=36 s=1.3000 gap=0.9717 vel=1.30 body=1
+TRACE f=36 steps=37 s=1.3217 gap=0.9283 vel=2.60 body=1
+ROUTE_RUN reset
+TRACE f=37 steps=38 s=1.3650 gap=0.9283 vel=3.90 body=1
+TRACE f=38 steps=39 s=1.4083 gap=0.9067 vel=5.20 body=1
+TRACE f=39 steps=40 s=1.4517 gap=0.8937 vel=0.00 body=1
+ROLL688 reduced_pad s=9.00 lit_at=3.80 spin=0.000 gap_min=0.89 gate=1.00 drop=1.800 layer=0
+PASS: Reduced motion on the pad stick: the forward action slides the stone to the seat (spin 0.000 rad, gap 0.89 m)
+PASS: Reduced motion on the pad stick: the gate opens in one step, sunk 1.80 m, passable
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=301.5
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=1
+GROUP265 build=curios zone=grove ms=19
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=120
+StaticGeometryBatch: @Node3D@14732 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@14829 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@14834 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@14839 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@14844 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@14919 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@14920 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@14930 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@14995 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@14998 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@15010 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@15036 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@15037 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@15082 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=320.3
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Final reload: the flag from the reduced-motion seat brings back the seated stone, lit ring and open gate
+PASS: Final reload: the ring is lit (emissive gold, energy 1.38)
+PASS: Final reload: the lit ring grows (scale 1.22 >= 1.20)
+PASS: The flag is in the save on disk at the end
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=267.4
+QA qa_roll_stand: 103 check(s), 0 failure(s), 65 s

@@ -1,0 +1,4 @@
+win1 exit=0
+win2 exit=0
+win3 exit=0
+WINDONE
