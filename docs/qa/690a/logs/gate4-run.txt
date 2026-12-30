@@ -1,0 +1,10 @@
+suite run 2026-12-30 11:18:47 UTC
+commit=19660b33f3d2ea2a073bc2306f1d10eef196d4e9
+tree=dirty
+entries=127
+pass-lines=5341
+fail-lines=0
+exit=0
+verdict=SUITE PASSED
+
+note: the suite's per-entry ok/FAIL stdout was not kept for gate 4; the 127 per-entry logs are in docs/qa/690a/logs/gate4/ (none has a ^FAIL line) and roll_stand.log reads 111 check(s), 0 failure(s) with COST688 frames_seat frames=195 before_mean_ms=16.53 lit_frame_ms=19.18 after_mean_ms=16.69 p95_ms=17.14 max_ms=19.18 over_22_2=0.
