@@ -1,0 +1,4 @@
+focused=0
+smoke=0
+cost=0
+done

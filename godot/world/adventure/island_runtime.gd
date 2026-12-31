@@ -4594,7 +4594,7 @@ func _add_cove_read_356() -> void:
 	var shell_places: Array = []
 	var strand_angle := -PI
 	var strand_i := 0
-	while strand_angle < PI:
+	while strand_angle < PI and strand_i < 12:
 		var sa := strand_angle + rng.randf_range(-0.03, 0.03)
 		var sr := _cove_edge_radius(sa) - 2.7 + rng.randf_range(-0.7, 0.7)
 		var px := COVE_CENTRE.x + cos(sa) * sr
@@ -4612,8 +4612,10 @@ func _add_cove_read_356() -> void:
 			else:
 				shell_places.append([Vector3(px, gy + 0.01, pz), yaw, Vector3.ONE * sc])
 			strand_i += 1
-		# 445: strand 33 -> about 15: one strand spot every 0.30 rad instead of 0.14.
-		strand_angle += 0.30
+		# 725: strand 16 -> 12: one strand spot every 0.38 rad instead of 0.30,
+		# capped at 12 (445 pinned the 12..18 bar; 12 is its floor, so the 16 -> 8
+		# half cut is bar-blocked).
+		strand_angle += 0.38
 	_cove_multimesh("CoveStrandDriftwood", "res://assets/models/cove-driftwood.glb", drift_places, mat)
 	_cove_multimesh("CoveStrandWeed", "res://assets/models/cove-weed.glb", weed_places, mat)
 	_cove_multimesh("CoveStrandShells", "res://assets/models/cove-shell.glb", shell_places, mat)
@@ -4665,9 +4667,96 @@ func _add_cove_read_356() -> void:
 		guard_a += step
 	add_child(sea_guard)
 	_open_cove_rim_over_jetty(jetty)
+	_add_cove_harbour_725(mat, path_pts, keep)
 	print("COVE_READ_356 shelves=%d rocks=%d drift=%d weed=%d shell=%d nets=%d" % [
 		shelf_places.size(), rock_places.size(), drift_places.size(), weed_places.size(),
 		shell_places.size(), net_places.size()])
+
+
+## 725: the harbour vignette on the harbour green east of the lighthouse. With
+## the shared scatter cut, the view into the harbour gets a few larger, calmer
+## props so the eye lands on the boat and the water: one warm path lantern at
+## the harbour edge of the walking line (the same meadow path lantern model the
+## Meadow uses, its glass already lit, under one soft OmniLight3D with no
+## shadow), one big rounded sea-stack rock east of the boat and the drying nets,
+## and one beached driftwood log at its foot. The two large props each carry one
+## footprint collider (the box the scatter boulders use) so the child cannot
+## walk through them; the lamp and the existing boat, nets and rim rocks stay
+## without a collider, as they were. Nothing casts a shadow, nothing is a target,
+## a pickup or a story line, and every prop reuses an existing model (the two
+## rock and log models keep the Cove's shared dress material).
+func _add_cove_harbour_725(mat: Material, path_pts: Array[Vector2], keep: Array) -> void:
+	var group := Node3D.new()
+	group.name = "CoveHarbour725"
+	add_child(group)
+	# 1. The lamp at the harbour edge of the path (2.19 m off the bowed line).
+	var lamp_at := Vector2(3.6, 24.6)
+	if _cove_spot_clear(lamp_at, path_pts, keep, 2.0):
+		var lamp_packed := load("res://assets/models/meadow-path-lantern.glb") as PackedScene
+		if lamp_packed != null:
+			var lantern := lamp_packed.instantiate() as Node3D
+			lantern.name = "HarbourLamp"
+			lantern.position = Vector3(lamp_at.x, _cove_ground(lamp_at.x, lamp_at.y) - 0.05, lamp_at.y)
+			lantern.rotation.y = -1.15
+			group.add_child(lantern)
+			for item in _mesh_nodes(lantern):
+				item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var glow := OmniLight3D.new()
+			glow.name = "CoveHarbourLamp"
+			glow.light_color = Color("#ffd489")
+			glow.light_energy = 0.55
+			glow.omni_range = 5.5
+			glow.shadow_enabled = false
+			glow.position = Vector3(0.0, 1.92, -0.34)
+			lantern.add_child(glow)
+	# 2. The breakwater rock east of the nets, with the beached log at its foot.
+	var stack_at := Vector2(13.6, 20.2)
+	if _cove_spot_clear(stack_at, path_pts, keep, 4.0, 0.4):
+		var stack := _cove_harbour_prop(group, "HarbourStack", "res://assets/models/cove-sea-rock.glb",
+			Vector3(stack_at.x, _cove_ground(stack_at.x, stack_at.y) + 0.06, stack_at.y), 0.6, 2.35, mat)
+		if stack != null:
+			_cove_foot(stack, "HarbourStackFoot", Vector3(1.064, 0.723, 1.021), Vector3(0.0, 0.36, 0.0))
+	var log_at := Vector2(10.4, 25.4)
+	if _cove_spot_clear(log_at, path_pts, keep, 4.0, 0.4):
+		var log := _cove_harbour_prop(group, "HarbourLog", "res://assets/models/cove-driftwood.glb",
+			Vector3(log_at.x, _cove_ground(log_at.x, log_at.y) + 0.02, log_at.y), 1.35, 1.55, mat)
+		if log != null:
+			_cove_foot(log, "HarbourLogFoot", Vector3(2.26, 0.55, 0.48), Vector3(0.0, 0.275, 0.06))
+
+
+## 725: one instantiated model under a parent node, sharing the Cove dress
+## material and with its shadow casting off (the _cove_model rule, under a
+## group instead of straight on the island).
+func _cove_harbour_prop(parent: Node3D, node_name: String, model_path: String, at: Vector3, yaw: float, scale: float, mat: Material) -> Node3D:
+	var packed := load(model_path) as PackedScene
+	if packed == null:
+		return null
+	var node := packed.instantiate() as Node3D
+	node.name = node_name
+	node.position = at
+	node.rotation.y = yaw
+	node.scale = Vector3.ONE * scale
+	parent.add_child(node)
+	for item in _mesh_nodes(node):
+		item.material_override = mat
+		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
+## 725: one footprint box under a scaled prop. The size and centre are in the
+## prop's own local units, so the box turns and scales with the model.
+func _cove_foot(prop: Node3D, foot_name: String, size: Vector3, centre: Vector3) -> void:
+	var foot := StaticBody3D.new()
+	foot.name = foot_name
+	foot.collision_layer = 1
+	foot.collision_mask = 0
+	var box := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	box.shape = shape
+	box.position = centre
+	foot.add_child(box)
+	prop.add_child(foot)
 
 
 ## 526: the Falls hub pool is open water like the Meadow pond and the Cove sea,

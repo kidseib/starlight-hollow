@@ -1,0 +1,6 @@
+reverted=0
+probe=0
+focused=0
+smoke=0
+restored=0
+done

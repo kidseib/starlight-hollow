@@ -35,7 +35,11 @@ const ZONE_FLOW := {
 	"falls": {"grass": 0.16, "flowers": 0.16, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.18, "trees": 0.60, "petals": 0.14, "blossoms": 0.22, "fireflies": 8, "route_margin": 4.2, "low_clear": 2.2, "bed_leaves": 2},
 	"peaks": {"grass": 0.16, "flowers": 0.18, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.20, "trees": 0.60, "petals": 0.16, "blossoms": 0.25, "fireflies": 8, "route_margin": 4.0, "low_clear": 2.0, "bed_leaves": 3},
 	"words": {"grass": 0.16, "flowers": 0.16, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.18, "trees": 0.60, "petals": 0.14, "blossoms": 0.22, "fireflies": 8, "route_margin": 4.2, "low_clear": 2.2, "bed_leaves": 2},
-	"cove": {"grass": 0.65, "flowers": 0.48, "shrubs": 0.42, "rocks": 0.50, "mushrooms": 0.35, "trees": 0.60, "petals": 0.45, "blossoms": 0.60, "fireflies": 16, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
+	# 725: Cove opened up like Grove (719): the shared scatter was never hard-thinned
+	# here (grass 0.65, flowers 0.48), so the same RNG stream is cut hard now. Rocks
+	# and trees stay on their 493 values so every scatter boulder and tree keeps its
+	# place and its collider, and route_margin stays 2.8 for the same reason.
+	"cove": {"grass": 0.16, "flowers": 0.16, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.18, "trees": 0.60, "petals": 0.14, "blossoms": 0.22, "fireflies": 8, "route_margin": 2.8, "low_clear": 2.2, "bed_leaves": 2},
 }
 
 ## 499: solid edge frame. 493's thinning of the tree and boulder scatter left

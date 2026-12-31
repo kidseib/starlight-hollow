@@ -1,0 +1,31 @@
+exit=0 PASS=48 FAIL=0
+QA725 dress tag=after shelves=12 sea_rocks=12 rim_total=24 drift=4 weed=4 shells=4 strand_total=12 nets=3 boat=(7.50,21.00) boat_gap=0.00 far_pole=2.52 poles=[(9.30,19.90)d=2.11,(10.00,21.30)d=2.52,(8.90,23.00)d=2.44] jetty=true sea=true lighthouse=true
+QA725 scatter tag=after scatter_grass=2278 scatter_flower_stems=382 scatter_flower_heads=382 scatter_shrubs=7 scatter_rocks=20 scatter_trees=22 scatter_blossoms=1 scatter_ground=2710 scatter_mush_stems=4 scatter_mush_caps=4 scatter_petals=21 clouds=56 ridge_near=20 ridge_far=24 fireflies=8 scatter_all=2839
+QA725 booths tag=after booths=8 looks=5 trimmed=8 wood_colours=5 list=[cove-count@(-17.0,16.0)look=0 cove-add@(16.0,14.0)look=1 cove-take@(-2.0,-9.0)look=2 cove-match@(22.0,-21.0)look=3 cove-more@(-22.0,-23.0)look=4 cove-memory@(0.0,-34.0)look=0 cove-pebbles@(27.3,5.1)look=1 cove-tide@(-10.4,-29.5)look=2]
+QA725 harbour tag=after node=true geoms=3 bodies=2 shadow_on=0 lamp=OmniLight3D lamp_pos=(3.91,2.79,24.46) energy=0.55 range=5.5 shadow=false colour=ffd489 list=[MeadowPathLantern@(3.6,0.9,24.6) CoveSeaRock@(13.6,1.0,20.2) CoveDriftwood@(10.4,1.0,25.4)]
+QA725 world tag=after stations=6 puzzles=2 friends=4 portals=1 secrets=4 curios=3 solids_prop=38 camera_occ=184 lights=7 pickups=0 crouch_only=0 covers=0 pads=0 pots=0 puffs=0 body_cats=scatter=28,prop=10,target=8 bodies_all=285 solids_top=1 shadow_casters=306
+QA725 targets tag=after shelves=12 sea_rocks=12 strand=4/4/4 boat_gap=0.00 nets=3 far_pole=2.52 grass=2278 flowers=382
+QA725 harbour_target tag=after harbour=true geoms=3 bodies=2 feet=[HarbourStackFoot,HarbourLogFoot] shadow_on=0 lamp=OmniLight3D lamp_ok=true
+QA725 harbour_gap tag=after nearest_to_boat=5.27 name=CoveDriftwood
+QA725 solids tag=after count=46 cats=scatter=28,prop=10,target=8 prop_like_gap_checked=37 floating_gt_0.30=3 sink_lt_-1.20=0 worst_gap=5.93 at=LighthouseGallery@(0.0,14.0) lowest_gap=-0.55 at=CoveSeaEdgeGuard@(0.0,0.0) orphan_solids=0 floats_all_cats=target=4,prop=3
+QA725 stops tag=after ground_pieces=2412 nearest_stop_dist=1.04 within4m=163 within5m=293
+QA725 ground_family tag=after name=CoveRockShelves count=12 ref=sea min_gap=-0.16 bottom_y=[-1.66..-1.66]
+QA725 ground_family tag=after name=CoveSeaRocks count=12 ref=sea min_gap=-0.27 bottom_y=[-1.77..-1.70]
+QA725 ground_family tag=after name=CoveStrandDriftwood count=4 ref=terrain min_gap=-0.04 bottom_y=[0.50..1.06]
+QA725 ground_family tag=after name=CoveStrandWeed count=4 ref=terrain min_gap=-0.05 bottom_y=[0.46..0.87]
+QA725 ground_family tag=after name=CoveStrandShells count=4 ref=terrain min_gap=-0.08 bottom_y=[0.55..0.96]
+QA725 ground_family tag=after name=CoveNetPoles count=3 ref=terrain min_gap=-0.05 bottom_y=[0.81..0.86]
+QA725 ground tag=after checked=904 floating_gt_0.30=3 sink_lt_-1.20=0 worst_gap=0.51 at=CoveJetty@(3.9,-50.0) lowest_gap=-0.47 at=ScatterRocks@(36.7,17.1) min_bottom_y=-1.77 at=CoveSeaRocks@(-53.3,-2.3)
+QA725 overlap_pair tag=after area=6.76 a=LighthouseBase<@Node3D@3108> rect=[P: (-1.62, 12.38), S: (3.24, 3.24)] b=LighthouseShaft<@Node3D@3108> rect=[P: (-1.3, 12.7), S: (2.6, 2.6)]
+QA725 overlap_pair tag=after area=3.24 a=LighthouseBase<@Node3D@3108> rect=[P: (-1.62, 12.38), S: (3.24, 3.24)] b=LighthouseGallery<@Node3D@3108> rect=[P: (-0.9, 13.1), S: (1.8, 1.799999)]
+QA725 overlap_pair tag=after area=3.24 a=LighthouseShaft<@Node3D@3108> rect=[P: (-1.3, 12.7), S: (2.6, 2.6)] b=LighthouseGallery<@Node3D@3108> rect=[P: (-0.9, 13.1), S: (1.8, 1.799999)]
+QA725 overlap tag=after colliders=35 overlaps=3 overlap_area=13.24
+QA725 overlap_dress tag=after blocks=7 overlaps=0 min_gap=0.42 pair=rowboat@(7.3,21.1) / net0@(9.3,19.9)
+QA725 stats tag=after view=cove-arrival hour=low-tide nodes=349 surfaces=364 instances=3750 tris=339966 materials=231 material_keys=168 frame_draws=371.0 frame_prims=290600.0
+QA725 stats tag=after view=cove-harbour hour=low-tide nodes=367 surfaces=382 instances=3768 tris=350342 materials=248 material_keys=168 frame_draws=334.0 frame_prims=286783.0
+QA725 harbour_sight tag=after targets=5 path=[rowboat: clear from bend(1.41,21.31) | HarbourLamp: clear from bend(1.41,21.31) | HarbourStack: clear from bend(1.41,21.31) | HarbourLog: clear from bend(1.41,21.31) | CoveHarbourLamp: clear from bend(1.41,21.31)] cam=[rowboat in=true (48%,56%) d=11.3 hit=clear | HarbourLamp in=true (35%,63%) d=7.2 hit=clear | HarbourStack in=true (63%,43%) d=15.0 hit=clear | HarbourLog in=true (69%,61%) d=9.6 hit=clear | CoveHarbourLamp in=true (35%,55%) d=7.0 hit=clear]
+QA725 stats tag=after view=cove-shore hour=low-tide nodes=406 surfaces=421 instances=3807 tris=371370 materials=268 material_keys=174 frame_draws=80.0 frame_prims=179494.0
+QA725 stats tag=after view=cove-strand-east hour=low-tide nodes=350 surfaces=365 instances=3751 tris=340182 materials=232 material_keys=165 frame_draws=108.0 frame_prims=203769.0
+QA725 stats tag=after view=cove-strand-west hour=low-tide nodes=331 surfaces=346 instances=3732 tris=329590 materials=214 material_keys=164 frame_draws=84.0 frame_prims=177068.0
+QA probe_725: 48 check(s), 0 failure(s), 42 s
+EXIT=0
