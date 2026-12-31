@@ -5,7 +5,7 @@
 set -u
 cd /c/Users/error/freebuff/projects/StarlightHollow
 export GODOT="/c/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe"
-export QA_LOG_DIR="/c/Users/error/freebuff/projects/StarlightHollow/build/qa-721"
+export QA_LOG_DIR="/c/Users/error/freebuff/projects/StarlightHollow/build/qa-721-full"
 export STARLIGHT_QA_GRABBER=0
 mkdir -p "$QA_LOG_DIR" docs/qa/721/logs
 bash godot/tools/qa/run_suite.sh > docs/qa/721/logs/suite-after.log 2>&1
