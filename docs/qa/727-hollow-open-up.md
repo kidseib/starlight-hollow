@@ -365,4 +365,22 @@ overlaps, no orphans, no dress beyond the zone's existing ground spread
 
 ## 9. Full suite (final commit)
 
-(pending — added with the suite summary)
+Run command: `GODOT="$PWD/.toolchain/Godot_v4.7.2-stable_win64_console.exe" QA_LOG_DIR="$PWD/build/qa/727-suite" bash godot/tools/qa/run_suite.sh`,
+started 11:44 UTC on 31 December 2026 on commit `732aa1660c567226619db7cd5b2fdb24e9257e97` (the product and
+record commit of this piece, already pushed to `origin/godot-development`;
+HEAD was not changed while the suite ran). The tree line reads `dirty`
+because the pre-existing untracked files (`godot/**/*.uid` and
+`docs/qa/{662,665,666,677,703,706}`) stay untracked; `git status --porcelain`
+shows no modified or added tracked file at commit `732aa1660c567226619db7cd5b2fdb24e9257e97`.
+
+suite run 2026-12-31 20:36:53 UTC
+
+**127 entries, 5346 pass lines, 0 fail lines, exit 0, SUITE PASSED.** Kept logs:
+`docs/qa/727/logs/suite-727-summary.txt` (the exit, entry, pass and fail
+counts, the verdict, the commit and tree state) and
+`docs/qa/727/logs/suite-727-console.txt` (the per-entry `ok` lines, the
+verdict, the summary path and `EXIT=0`; the stray `p11-kit` line the
+background shell printed first comes from the shell profile, not the suite, and
+is removed). The summary refers to the run folder `build/qa/727-suite/` (the
+per-entry logs), which is gitignored and not committed.
+`docs/qa/727/logs/SHA256SUMS.txt` lists the SHA-256 of all 63 other kept files in that folder.
