@@ -29,7 +29,7 @@ const ZONE_FLOW := {
 	"grove": {"grass": 0.72, "flowers": 0.55, "shrubs": 0.50, "rocks": 0.55, "mushrooms": 0.45, "trees": 0.65, "petals": 0.55, "blossoms": 0.60, "fireflies": 20, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 	"falls": {"grass": 0.70, "flowers": 0.50, "shrubs": 0.45, "rocks": 0.50, "mushrooms": 0.40, "trees": 0.65, "petals": 0.50, "blossoms": 0.60, "fireflies": 18, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 	"peaks": {"grass": 0.16, "flowers": 0.18, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.20, "trees": 0.60, "petals": 0.16, "blossoms": 0.25, "fireflies": 8, "route_margin": 4.0, "low_clear": 2.0, "bed_leaves": 3},
-	"words": {"grass": 0.68, "flowers": 0.48, "shrubs": 0.45, "rocks": 0.50, "mushrooms": 0.40, "trees": 0.60, "petals": 0.50, "blossoms": 0.60, "fireflies": 18, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
+	"words": {"grass": 0.16, "flowers": 0.16, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.18, "trees": 0.60, "petals": 0.14, "blossoms": 0.22, "fireflies": 8, "route_margin": 4.2, "low_clear": 2.2, "bed_leaves": 2},
 	"cove": {"grass": 0.65, "flowers": 0.48, "shrubs": 0.42, "rocks": 0.50, "mushrooms": 0.35, "trees": 0.60, "petals": 0.45, "blossoms": 0.60, "fireflies": 16, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 }
 

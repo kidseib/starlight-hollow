@@ -1,0 +1,81 @@
+probe_709_after exit=0
+PASS: Play button leaves the title screen
+PASS: 709 loaded The Whispering Words
+QA709 window tag=after image=1422x800 logical=1152x648 display=Windows
+QA709 dress tag=after words_mm=463 trail_lanterns=3 trail_lights=3 scatter=3128 all=3591 scatter_solids=26 parts={ "WordsDressGrass": 99, "WordsDressBushes": 6, "WordsDressPebbles": 30, "WordsDressBlooms": 56, "WordsDressPosts": 4, "WordsDressLanternPosts": 4, "WordsDressLanternOrbs": 4, "WordsDressHueStones": 4, "WordsTrailStraw": 101, "WordsTrailPebbles": 88, "WordsTrailBoulders": 10, "WordsTrailPosts": 6, "WordsBuntingPoles": 2, "WordsBuntingKnobs": 2, "WordsBuntingRopes": 24, "WordsBuntingFlags": 23 } scatter_parts={ "ScatterGrass": 2265, "ScatterFlowerStems": 398, "ScatterFlowerHeads": 398, "ScatterShrubs": 7, "ScatterRocks": 19, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 25, "ScatterBlossoms": 0, "ScatterFireflies": 8 }
+PASS: 709 Words dress stays inside the 441 bar 1..900 (463)
+PASS: 709 Words shared scatter keeps at least 24 solid trees/rocks (26)
+QA709 targets tag=after gate_frame_gone=true arch_meshes=1 stage_meshes=11 poles=2 knobs=2 flags=23 ropes=24 straw=99 straw_size=1.90..2.90 dress_pebbles=30 trail_pebbles=88 trail_straw=101 stops=11 stop_min_gap=10.2 wonder=true
+PASS: 436 target: entry gate, canopy blobs and frame boulders are gone
+PASS: 436 target: theatre arch and stage stand as one hero (arch 1 mesh, stage 11 meshes)
+PASS: 436 target: stage keeps its ray target and spoken wonder
+PASS: 436 target: bunting is one span on 2 poles (2 poles, 2 knobs, 23 flags, 24 ropes)
+PASS: 436 target: straw halved (<=280), trail pebbles 88 and dress pebbles 30 (straw 99, 30/88)
+PASS: 436 target: straw clumps stay scale 1.9..2.9 (1.90..2.90)
+PASS: 436 target: 11 story stops min gap >= 8 m (11, 10.2 m)
+QA709 stops tag=after ground_pieces=3101 nearest_stop_dist=3.03 within4m=103 within5m=287
+QA709 ground tag=after checked=410 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.01 at=WordsDressBlooms@(-9.9,30.2) lowest_gap=-0.70
+PASS: 709 no grounded Words dress prop floats (worst bottom gap 0.01 m at WordsDressBlooms@(-9.9,30.2))
+QA709 overlap tag=after blocks=36 overlaps=0 min_gap=0.73 pair=WordsDressHueStones@(12.8,5.5) / WordsTrailBoulders@(16.0,6.0)
+PASS: 709 no drawn core Words prop overlaps (min gap 0.73 m: WordsDressHueStones@(12.8,5.5) / WordsTrailBoulders@(16.0,6.0))
+QA709 stats tag=after view=arrival hour=dusk nodes=537 surfaces=547 instances=4449 tris=388248 materials=395 material_keys=209 frame_draws=494.0 frame_prims=338844.0
+QA709 stats tag=after view=mid hour=dusk nodes=551 surfaces=561 instances=4463 tris=396668 materials=407 material_keys=211 frame_draws=418.0 frame_prims=311945.0
+QA709 stats tag=after view=edge hour=dusk nodes=517 surfaces=527 instances=4429 tris=370568 materials=375 material_keys=209 frame_draws=532.0 frame_prims=332824.0
+QA709 stats tag=after view=stop hour=dusk nodes=542 surfaces=552 instances=4454 tris=388116 materials=398 material_keys=212 frame_draws=354.0 frame_prims=292309.0
+QA709 walk tag=after seg=arrival frames=124 start=(0.00,0.14,31.20) end=(-0.00,-0.02,17.23) walked=13.97 remain=0.43 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk arrival has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk arrival reaches its target with no snag (reached true, remain 0.43 m, max stall far 0 frames)
+QA709 walk tag=after seg=far_side frames=134 start=(0.00,0.05,9.50) end=(0.00,0.07,-5.60) walked=15.10 remain=0.40 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk far_side reaches its target with no snag (reached true, remain 0.40 m, max stall far 0 frames)
+QA709 walk tag=after seg=edge_left frames=174 start=(-14.50,0.26,31.00) end=(-14.50,-0.12,11.37) walked=19.63 remain=0.37 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 709 walk edge_left reaches its target with no snag (reached true, remain 0.37 m, max stall far 0 frames)
+QA709 walk tag=after seg=edge_right frames=174 start=(14.50,-0.02,31.00) end=(14.32,0.04,11.40) walked=19.60 remain=0.44 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk edge_right reaches its target with no snag (reached true, remain 0.44 m, max stall far 0 frames)
+QA709 walk tag=after seg=stop:words-sound frames=29 start=(-12.04,-0.12,15.34) end=(-15.22,-0.12,15.70) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-sound has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-sound reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-sound ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-rhyme frames=29 start=(11.01,0.04,13.35) end=(14.21,0.04,13.16) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-rhyme has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-rhyme reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-rhyme ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-cat frames=29 start=(-2.19,0.07,-2.06) end=(-2.63,0.08,-5.23) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-cat has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-cat reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-cat ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-clap frames=29 start=(17.98,0.38,-16.82) end=(19.61,0.38,-19.59) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-clap has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-clap reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 709 walk stop:words-clap ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-animals frames=29 start=(-18.99,-0.06,-18.81) end=(-20.62,-0.06,-21.59) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-animals has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-animals reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 709 walk stop:words-animals ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-dog frames=29 start=(1.76,0.47,-30.00) end=(1.89,0.47,-33.20) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-dog has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-dog reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-dog ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-cat frames=29 start=(-10.24,0.11,-19.91) end=(-11.18,0.14,-22.98) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-cat has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-cat reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 709 walk stop:words-cat ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-path frames=29 start=(-24.44,-0.15,21.36) end=(-27.51,-0.26,22.29) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-path has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 709 walk stop:words-path reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 709 walk stop:words-path ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-rhythm frames=28 start=(26.42,0.34,-11.63) end=(28.66,0.35,-13.80) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-rhythm has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-rhythm reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 709 walk stop:words-rhythm ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-story frames=29 start=(23.84,0.15,22.33) end=(26.87,0.20,23.41) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-story has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-story reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 709 walk stop:words-story ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-library frames=29 start=(-29.21,-0.38,12.34) end=(-32.40,-0.52,12.15) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-library has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 709 walk stop:words-library reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-library ends on the floor (clearance 0.02)
+QA probe_709: 54 check(s), 0 failure(s), 58 s

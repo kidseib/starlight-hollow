@@ -1,0 +1,239 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.123 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=439
+CACHE221 miss zone=meadow mem_mb=186.1
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=6
+PERF warm unhidden=49 of 1414 radius=8
+PERF warm unhide=9
+PERF warm turn_pose yaw=-0.61 ms=54.5 draws=137 prims=560866 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=12.8 draws=20 prims=537464 variants=1 meshes_facing=4 keys=[[4, "std:shade1,trans0,cull0,depth0:fmt34896613383"]]
+PERF warm turn=71
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=486
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=278.5
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=99 bushes=6 kerb=30 blooms=56 posts=4 hue=4 lanterns=4
+WORDS_TRAILS routes=10 kerb=88 straw=101 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=3
+GROUP265 build=friends zone=words ms=9
+GROUP265 build=curios zone=words ms=72
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=455
+CACHE221 miss zone=words mem_mb=310.6
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@2733 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@2733 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=31 ms=6770.8
+PERF warm sprites=0
+PERF warm sprites=6836
+WORDS_FARWARM ms=2885 from=(16.0,-30.3)
+SKY_WARM ms=919
+PERF warm hud=656
+PERF warm previews=126
+PERF warmup total=8227
+PERF control total=8281 veil=8227 started=12221
+PASS: 709 loaded The Whispering Words
+QA709 window tag=after image=1422x800 logical=1152x648 display=Windows
+QA709 dress tag=after words_mm=463 trail_lanterns=3 trail_lights=3 scatter=3128 all=3591 scatter_solids=26 parts={ "WordsDressGrass": 99, "WordsDressBushes": 6, "WordsDressPebbles": 30, "WordsDressBlooms": 56, "WordsDressPosts": 4, "WordsDressLanternPosts": 4, "WordsDressLanternOrbs": 4, "WordsDressHueStones": 4, "WordsTrailStraw": 101, "WordsTrailPebbles": 88, "WordsTrailBoulders": 10, "WordsTrailPosts": 6, "WordsBuntingPoles": 2, "WordsBuntingKnobs": 2, "WordsBuntingRopes": 24, "WordsBuntingFlags": 23 } scatter_parts={ "ScatterGrass": 2265, "ScatterFlowerStems": 398, "ScatterFlowerHeads": 398, "ScatterShrubs": 7, "ScatterRocks": 19, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 25, "ScatterBlossoms": 0, "ScatterFireflies": 8 }
+PASS: 709 Words dress stays inside the 441 bar 1..900 (463)
+PASS: 709 Words shared scatter keeps at least 24 solid trees/rocks (26)
+QA709 targets tag=after gate_frame_gone=true arch_meshes=1 stage_meshes=11 poles=2 knobs=2 flags=23 ropes=24 straw=99 straw_size=1.90..2.90 dress_pebbles=30 trail_pebbles=88 trail_straw=101 stops=11 stop_min_gap=10.2 wonder=true
+PASS: 436 target: entry gate, canopy blobs and frame boulders are gone
+PASS: 436 target: theatre arch and stage stand as one hero (arch 1 mesh, stage 11 meshes)
+PASS: 436 target: stage keeps its ray target and spoken wonder
+PASS: 436 target: bunting is one span on 2 poles (2 poles, 2 knobs, 23 flags, 24 ropes)
+PASS: 436 target: straw halved (<=280), trail pebbles 88 and dress pebbles 30 (straw 99, 30/88)
+PASS: 436 target: straw clumps stay scale 1.9..2.9 (1.90..2.90)
+PASS: 436 target: 11 story stops min gap >= 8 m (11, 10.2 m)
+QA709 stops tag=after ground_pieces=3101 nearest_stop_dist=3.03 within4m=103 within5m=287
+QA709 ground tag=after checked=410 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.01 at=WordsDressBlooms@(-9.9,30.2) lowest_gap=-0.70
+PASS: 709 no grounded Words dress prop floats (worst bottom gap 0.01 m at WordsDressBlooms@(-9.9,30.2))
+QA709 overlap tag=after blocks=36 overlaps=0 min_gap=0.73 pair=WordsDressHueStones@(12.8,5.5) / WordsTrailBoulders@(16.0,6.0)
+PASS: 709 no drawn core Words prop overlaps (min gap 0.73 m: WordsDressHueStones@(12.8,5.5) / WordsTrailBoulders@(16.0,6.0))
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+QA709 stats tag=after view=arrival hour=dusk nodes=537 surfaces=547 instances=4449 tris=388248 materials=395 material_keys=209 frame_draws=494.0 frame_prims=338844.0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+QA709 stats tag=after view=mid hour=dusk nodes=551 surfaces=561 instances=4463 tris=396668 materials=407 material_keys=211 frame_draws=418.0 frame_prims=311945.0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+QA709 stats tag=after view=edge hour=dusk nodes=517 surfaces=527 instances=4429 tris=370568 materials=375 material_keys=209 frame_draws=532.0 frame_prims=332824.0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+QA709 stats tag=after view=stop hour=dusk nodes=542 surfaces=552 instances=4454 tris=388116 materials=398 material_keys=212 frame_draws=354.0 frame_prims=292309.0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+QA709 walk tag=after seg=arrival frames=124 start=(0.00,0.14,31.20) end=(-0.00,-0.02,17.23) walked=13.97 remain=0.43 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk arrival has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk arrival reaches its target with no snag (reached true, remain 0.43 m, max stall far 0 frames)
+QA709 walk tag=after seg=far_side frames=134 start=(0.00,0.05,9.50) end=(0.00,0.07,-5.60) walked=15.10 remain=0.40 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk far_side reaches its target with no snag (reached true, remain 0.40 m, max stall far 0 frames)
+QA709 walk tag=after seg=edge_left frames=174 start=(-14.50,0.26,31.00) end=(-14.50,-0.12,11.37) walked=19.63 remain=0.37 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 709 walk edge_left reaches its target with no snag (reached true, remain 0.37 m, max stall far 0 frames)
+QA709 walk tag=after seg=edge_right frames=174 start=(14.50,-0.02,31.00) end=(14.32,0.04,11.40) walked=19.60 remain=0.44 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk edge_right reaches its target with no snag (reached true, remain 0.44 m, max stall far 0 frames)
+ROUTE_RUN reset
+QA709 walk tag=after seg=stop:words-sound frames=29 start=(-12.04,-0.12,15.34) end=(-15.22,-0.12,15.70) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-sound has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-sound reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-sound ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-rhyme frames=29 start=(11.01,0.04,13.35) end=(14.21,0.04,13.16) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-rhyme has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-rhyme reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-rhyme ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-cat frames=29 start=(-2.19,0.07,-2.06) end=(-2.63,0.08,-5.23) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-cat has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-cat reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-cat ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-clap frames=29 start=(17.98,0.38,-16.82) end=(19.61,0.38,-19.59) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-clap has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-clap reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 709 walk stop:words-clap ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-animals frames=29 start=(-18.99,-0.06,-18.81) end=(-20.62,-0.06,-21.59) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-animals has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-animals reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 709 walk stop:words-animals ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-dog frames=29 start=(1.76,0.47,-30.00) end=(1.89,0.47,-33.20) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-dog has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-dog reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-dog ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-cat frames=29 start=(-10.24,0.11,-19.91) end=(-11.18,0.14,-22.98) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-cat has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-cat reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 709 walk stop:words-cat ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-path frames=29 start=(-24.44,-0.15,21.36) end=(-27.51,-0.26,22.29) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-path has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 709 walk stop:words-path reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 709 walk stop:words-path ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-rhythm frames=28 start=(26.42,0.34,-11.63) end=(28.66,0.35,-13.80) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-rhythm has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-rhythm reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 709 walk stop:words-rhythm ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-story frames=29 start=(23.84,0.15,22.33) end=(26.87,0.20,23.41) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-story has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 709 walk stop:words-story reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 709 walk stop:words-story ends on the floor (clearance 0.02)
+QA709 walk tag=after seg=stop:words-library frames=29 start=(-29.21,-0.38,12.34) end=(-32.40,-0.52,12.15) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 709 walk stop:words-library has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 709 walk stop:words-library reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 709 walk stop:words-library ends on the floor (clearance 0.02)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=359.0
+QA probe_709: 54 check(s), 0 failure(s), 58 s

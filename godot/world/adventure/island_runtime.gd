@@ -3219,15 +3219,20 @@ func _add_words_dress() -> void:
 	words_dress.name = "WordsDress"
 	add_child(words_dress)
 	var keep: Array = []
+	# 709: give the 11 story stops and the stage open ground around them.
 	for spec: Dictionary in definition.stations + definition.puzzles:
 		var at := AdventureContent.vec(spec.get("at", [0, 0, 0]))
-		keep.append([at.x, at.z, 3.2])
+		keep.append([at.x, at.z, 4.5])
 	for friend: Dictionary in definition.get("friends", []):
 		var at := AdventureContent.vec(friend.get("at", [0, 0, 0]))
-		keep.append([at.x, at.z, 3.0])
+		keep.append([at.x, at.z, 3.6])
 	for portal: Dictionary in definition.get("portals", []):
 		var at := AdventureContent.vec(portal.get("at", [0, 0, 0]))
-		keep.append([at.x, at.z, 3.4])
+		keep.append([at.x, at.z, 4.2])
+	var mark: Dictionary = definition.get("landmark", {})
+	if mark.has("at"):
+		var mark_at := AdventureContent.vec(mark.at)
+		keep.append([mark_at.x, mark_at.z, 7.0])
 	var free_spot := func(x: float, z: float) -> bool:
 		for spot: Array in keep:
 			if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
@@ -3243,7 +3248,6 @@ func _add_words_dress() -> void:
 	var leaf := AdventureContent.color(int(definition.palette.get("leaf", 0xFF9A76)))
 	var leaf_alt := AdventureContent.color(int(definition.palette.get("leafAlt", 0xFFC48F)))
 	var gold := AdventureContent.color(int(definition.palette.get("crystal", 0xFFE08A)))
-	var stone := Scenery.material(trunk.lerp(edge, 0.30), 0.40)
 	# 1. Straw clumps. At dusk the ground is one value; pale straw tussocks are the
 	#    cheapest thing that breaks it, and they belong to the zone's own grass.
 	var clump_material := StandardMaterial3D.new()
@@ -3252,11 +3256,13 @@ func _add_words_dress() -> void:
 	clump_material.roughness = 1.0
 	var clumps: Array[Transform3D] = []
 	var clump_colors: Array[Color] = []
+	# 709: the near-lane straw drifts move out to the flanks (|x| 10.5-13.2)
+	# and thin to about 100 big tussocks, so the arrival frame opens up.
 	for drift: Array in [
-		[-5.6, 28.6, 2.4, 52], [5.8, 29.2, 2.4, 52], [-9.0, 26.0, 2.2, 44],
-		[9.4, 25.6, 2.2, 44], [-6.4, 33.4, 2.6, 48], [6.8, 33.8, 2.6, 48],
-		[-12.0, 30.0, 2.6, 44], [12.4, 31.0, 2.4, 40], [-14.0, 18.0, 3.0, 48],
-		[15.0, 16.0, 3.0, 44], [-8.0, 12.0, 2.8, 44], [8.0, 10.0, 2.8, 40],
+		[-10.5, 31.5, 2.4, 30], [10.8, 31.8, 2.4, 28],
+		[-13.0, 25.5, 2.6, 28], [13.2, 25.0, 2.6, 26],
+		[-12.5, 18.5, 2.4, 26], [12.8, 18.0, 2.4, 24],
+		[-11.0, 39.0, 2.6, 20], [11.2, 39.2, 2.6, 20],
 	]:
 		var centre := Vector2(float(drift[0]), float(drift[1]))
 		var radius: float = float(drift[2])
@@ -3277,10 +3283,10 @@ func _add_words_dress() -> void:
 	#    band gets a warm shape instead of another shade of green.
 	var bushes: Array[Transform3D] = []
 	var bush_colors: Array[Color] = []
+	# 709: six coral/sage bushes on the outer flanks instead of twelve along the lane.
 	for bush: Array in [
-		[-6.2, 30.2, 1.05], [6.4, 31.0, 0.95], [-9.6, 23.4, 1.15], [10.2, 23.0, 1.0],
-		[-5.0, 35.0, 0.9], [5.4, 35.4, 0.95], [-13.6, 27.4, 1.2], [13.8, 27.8, 1.1],
-		[-16.0, 34.0, 1.3], [16.4, 33.0, 1.2], [-10.0, 9.0, 1.25], [10.4, 7.0, 1.2],
+		[-12.5, 29.5, 1.2], [12.6, 29.2, 1.15], [-13.4, 21.0, 1.25], [13.8, 21.5, 1.2],
+		[-10.0, 9.0, 1.25], [10.4, 7.0, 1.2],
 	]:
 		var bx: float = float(bush[0])
 		var bz: float = float(bush[1])
@@ -3337,30 +3343,17 @@ func _add_words_dress() -> void:
 		kerb_material.vertex_color_use_as_albedo = true
 		kerb_material.roughness = 0.82
 		_dress_multimesh("WordsDressPebbles", kerb_mesh, kerb, kerb_material, kerb_colors, false, words_dress)
-	# 4. Boulders in the trunk-brown stone: dark against the straw, so the field has
-	#    a third value and not only light and mid.
-	var boulders: Array[Transform3D] = []
-	for rock: Array in [
-		[-7.6, 28.0, 0.85], [7.8, 28.4, 0.80], [-10.8, 31.6, 1.0], [11.2, 30.6, 0.95],
-		[-8.4, 36.0, 1.1], [8.6, 36.2, 1.0], [-15.0, 24.0, 1.25], [15.4, 23.6, 1.2],
-		[-18.0, 31.0, 1.4], [18.2, 29.0, 1.3], [-12.0, 13.0, 1.2], [12.6, 11.0, 1.15],
-	]:
-		var cx: float = float(rock[0])
-		var cz: float = float(rock[1])
-		if not free_spot.call(cx, cz):
-			continue
-		var size: float = float(rock[2])
-		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(size, size * rng.randf_range(0.8, 1.0), size))
-		boulders.append(Transform3D(basis, Vector3(cx, _dress_ground(cx, cz) - 0.10, cz)))
-	if not boulders.is_empty():
-		_dress_multimesh("WordsDressBoulders", Scenery.boulder_mesh(rng), boulders, stone, [], false, words_dress)
+	# 4. 709: the 12 glade boulders (including all six dark entry boulders) are
+	#    deleted. The far-band WordsTrailBoulders still carry dark value out on
+	#    the long walks; nothing dark sits on the arrival lane or inside the glade.
 	# 5. Blooms in the zone's gold and peach: small warm points in the dark field.
+	#    709: thinned and moved out from |x| 4.5-9.5 to |x| 10.5-13.
 	var blooms: Array[Transform3D] = []
 	var bloom_colors: Array[Color] = []
 	for bloom: Array in [
-		[-4.6, 30.4, 1.2, 10, gold], [4.8, 30.8, 1.2, 10, leaf_alt],
-		[-9.4, 28.0, 1.3, 9, gold], [9.6, 27.6, 1.3, 9, leaf_alt],
-		[-6.8, 35.0, 1.2, 8, leaf_alt], [7.0, 35.4, 1.2, 8, gold],
+		[-10.5, 30.5, 1.8, 6, gold], [10.8, 30.8, 1.8, 6, leaf_alt],
+		[-11.5, 24.5, 1.6, 6, gold], [11.8, 24.0, 1.6, 6, leaf_alt],
+		[-12.8, 18.0, 1.5, 6, leaf_alt], [13.0, 17.5, 1.5, 6, gold],
 	]:
 		var centre := Vector2(float(bloom[0]), float(bloom[1]))
 		var radius: float = float(bloom[2])
@@ -3376,9 +3369,9 @@ func _add_words_dress() -> void:
 			bloom_colors.append(tint.lerp(Color("#ffffff"), rng.randf_range(0.12, 0.36)))
 	# One drift of pale lilac: the glade's dusk sky is rose and warm, so a cool
 	# bloom is the one hue the field does not already carry.
-	for i in 12:
-		var lx := -7.6 + rng.randf_range(-1.4, 1.4)
-		var lz := 23.4 + rng.randf_range(-1.4, 1.4)
+	for i in 6:
+		var lx := -11.0 + rng.randf_range(-1.4, 1.4)
+		var lz := 26.5 + rng.randf_range(-1.4, 1.4)
 		if not free_spot.call(lx, lz):
 			continue
 		var size := rng.randf_range(2.0, 2.7)
@@ -3391,9 +3384,9 @@ func _add_words_dress() -> void:
 	# drifts (mint #8fd9c8, sky #8fb8e8, violet #b49ae0) put the missing cool
 	# third into the bloom batch: same one draw, no new collider, no new light.
 	for cool: Array in [
-		[-9.2, 31.4, 1.5, 10, Color("#8fd9c8")],
-		[8.6, 32.2, 1.5, 10, Color("#8fb8e8")],
-		[-5.0, 23.0, 1.4, 10, Color("#b49ae0")],
+		[-11.5, 32.0, 1.4, 5, Color("#8fd9c8")],
+		[11.8, 32.2, 1.4, 5, Color("#8fb8e8")],
+		[-10.0, 21.5, 1.4, 5, Color("#b49ae0")],
 	]:
 		var cool_centre := Vector2(float(cool[0]), float(cool[1]))
 		var cool_radius: float = float(cool[2])
@@ -3412,8 +3405,10 @@ func _add_words_dress() -> void:
 	# 6. Page stones: five tall sand slabs standing off the path. The glade is a
 	#    place about words, so the tall stones read as its own furniture.
 	var posts: Array[Transform3D] = []
+	# 709: the page stone at (-16.4, 20) stood 4.3 m from the words-sound stop;
+	# the wider stop clearing skips it, so four tall slabs stand on the outer flanks.
 	for post: Array in [
-		[-11.6, 34.0, 2.3], [11.8, 34.6, 2.1], [-16.4, 20.0, 2.6],
+		[-11.6, 34.0, 2.3], [11.8, 34.6, 2.1],
 		[-20.0, 28.0, 2.8], [20.0, 22.0, 2.5],
 	]:
 		var px: float = float(post[0])
@@ -3431,8 +3426,10 @@ func _add_words_dress() -> void:
 	#    the two edges of the glade. At dusk a lit orb is the only thing in the
 	#    frame as bright as the sky, and the zone already carries small lights, so
 	#    this reads as the glade being lit for company, not as a new mechanic.
+	# 709: four orb lanterns on the outer flanks instead of six hugging the lane
+	# at |x| 4.4-5.4; the z 26.6 pair is removed.
 	var lantern_grounds: Array[Vector3] = []
-	for spot: Array in [[-4.4, 33.0], [4.6, 33.4], [-5.2, 26.6], [5.4, 26.2], [-8.4, 22.0], [8.8, 21.6]]:
+	for spot: Array in [[-8.2, 32.0], [8.4, 32.2], [-8.6, 22.0], [9.0, 21.6]]:
 		var lx: float = float(spot[0])
 		var lz: float = float(spot[1])
 		if not free_spot.call(lx, lz):
@@ -3467,10 +3464,10 @@ func _add_words_dress() -> void:
 	var band_spots: Array[Transform3D] = []
 	var band_colors: Array[Color] = []
 	var band_hues: Array[Color] = [grass_a, leaf, Color("#6fb8a8"), gold]
+	# 709: four larger hue stones on the outer flanks keep the colour accents and
+	# drop the six lane-side stones that crowded the way and the start lanterns.
 	for spot: Array in [
-		[-4.6, 32.4, 1.5], [4.8, 33.0, 1.4], [-6.4, 25.0, 1.7], [6.6, 24.6, 1.6],
-		[-9.8, 29.2, 1.3], [10.0, 28.8, 1.35], [-4.2, 21.6, 1.2], [4.4, 21.2, 1.25],
-		[-12.6, 33.0, 1.55], [12.8, 32.4, 1.5],
+		[-15.5, 30.5, 1.7], [15.8, 30.0, 1.65], [-12.8, 6.0, 1.45], [12.8, 5.5, 1.4],
 	]:
 		var bx: float = float(spot[0])
 		var bz: float = float(spot[1])
@@ -3494,8 +3491,8 @@ func _add_words_dress() -> void:
 	#    still, not as a change in the straw. It did not earn its place, so the
 	#    patches are gone. Any future field-hue lever has to come from the terrain's
 	#    own vertex colours, not from a mesh laid over it.
-	print("WORDS_DRESS clumps=%d bushes=%d kerb=%d boulders=%d blooms=%d posts=%d hue=%d lanterns=%d" % [
-		clumps.size(), bushes.size(), kerb.size(), boulders.size(), blooms.size(), posts.size(), band_spots.size(), lantern_orbs.size(),
+	print("WORDS_DRESS clumps=%d bushes=%d kerb=%d blooms=%d posts=%d hue=%d lanterns=%d" % [
+		clumps.size(), bushes.size(), kerb.size(), blooms.size(), posts.size(), band_spots.size(), lantern_orbs.size(),
 	])
 
 
@@ -3628,15 +3625,17 @@ func _add_words_trails() -> void:
 	for route: Dictionary in routes:
 		var span: float = route.span
 		var across: Vector2 = route.across
-		for i in 26:
+		# 709: 441 thinned trail straw once (418 -> 222); thin it again and hold it
+		# 2.6-7.0 m off the walks so each stop approach reads as open ground.
+		for i in 12:
 			var centre := stage + (route.direction as Vector2) * rng.randf_range(0.0, span)
-			var point := centre + across * rng.randf_range(2.1, 6.8) * (1.0 if rng.randf() < 0.5 else -1.0)
+			var point := centre + across * rng.randf_range(2.6, 7.0) * (1.0 if rng.randf() < 0.5 else -1.0)
 			if furnished.call(point.x, point.y) or not clear.call(point.x, point.y):
 				continue
 			add_straw.call(point.x, point.y)
 	for drift: Array in [
-		[-25.0, -6.0, 3.4, 17], [25.0, -5.0, 3.4, 17], [-11.0, -30.0, 3.0, 14],
-		[13.0, -31.0, 3.0, 14], [-32.0, 8.0, 3.2, 13], [33.0, 4.0, 3.2, 13],
+		[-25.0, -6.0, 3.4, 8], [25.0, -5.0, 3.4, 8], [-11.0, -30.0, 3.0, 7],
+		[13.0, -31.0, 3.0, 7], [-32.0, 8.0, 3.2, 6], [33.0, 4.0, 3.2, 6],
 	]:
 		var centre := Vector2(float(drift[0]), float(drift[1]))
 		var radius: float = float(drift[2])
@@ -3701,7 +3700,10 @@ func _add_words_trails() -> void:
 	#    It is the thing to walk toward on a stretch that had nothing.
 	var lanterns := 0
 	var lights := 0
-	var lantern_routes: Array = [[0.50, 1.0], [0.58, -1.0], [0.54, 1.0], [0.60, -1.0]]
+	# 709: the path lantern moved from fraction 0.60 to 0.80 so it no longer stands
+	# in the words-sound stop approach view (it is now 7.2 m from the words-path
+	# stop and 10.2 m from words-sound, clear of the frame).
+	var lantern_routes: Array = [[0.50, 1.0], [0.58, -1.0], [0.54, 1.0], [0.80, -1.0]]
 	for i in mini(lantern_routes.size(), routes.size()):
 		var route: Dictionary = routes[routes.size() - 1 - i]
 		var point: Vector2 = stage + (route.direction as Vector2) * float(route.span) * float(lantern_routes[i][0]) + (route.across as Vector2) * 3.4 * float(lantern_routes[i][1])
