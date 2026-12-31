@@ -1,0 +1,124 @@
+probe_719_after exit=0
+PASS: Play button leaves the title screen
+PASS: 719 loaded Letterleaf Grove (grove)
+QA719 window tag=after image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.125
+QA719 dress tag=after scatter_grass=2370 scatter_flower_stems=407 scatter_flower_heads=407 scatter_shrubs=16 scatter_rocks=21 scatter_trees=26 scatter_blossoms=4 scatter_ground=2844 scatter_mush_stems=0 scatter_mush_caps=0 scatter_petals=0 clouds=56 ridge_near=20 ridge_far=24 fireflies=20 scatter_all=2944 tufts=150 moss=1 storycaps=11 storycaps_node=1 edges=false shrine_meshes=1 answer=true glide=true
+QA719 grove_story tag=after exists=true children=20 letters=3
+QA719 story_child tag=after name=@Node3D@3451 class=Node3D meshes=23 mm=0 children=4
+QA719 story_child tag=after name=@Node3D@3472 class=Node3D meshes=3 mm=0 children=4
+QA719 story_child tag=after name=@Node3D@3477 class=Node3D meshes=61 mm=0 children=63
+QA719 story_child tag=after name=@Node3D@3536 class=Node3D meshes=33 mm=0 children=16
+QA719 story_child tag=after name=@Node3D@3574 class=Node3D meshes=5 mm=0 children=5
+QA719 story_child tag=after name=@Node3D@3579 class=Node3D meshes=5 mm=0 children=5
+QA719 story_child tag=after name=@Node3D@3584 class=Node3D meshes=5 mm=0 children=5
+QA719 story_child tag=after name=@Node3D@3589 class=Node3D meshes=41 mm=0 children=42
+QA719 story_child tag=after name=@Node3D@3626 class=Node3D meshes=33 mm=0 children=16
+QA719 story_child tag=after name=@Node3D@3664 class=Node3D meshes=8 mm=0 children=8
+QA719 story_child tag=after name=@Node3D@3665 class=Node3D meshes=6 mm=0 children=6
+QA719 story_child tag=after name=@Node3D@3675 class=Node3D meshes=32 mm=0 children=33
+QA719 story_child tag=after name=@Node3D@3702 class=Node3D meshes=33 mm=0 children=16
+QA719 story_child tag=after name=@Node3D@3740 class=Node3D meshes=9 mm=0 children=9
+QA719 story_child tag=after name=@Node3D@3743 class=Node3D meshes=10 mm=0 children=10
+QA719 story_child tag=after name=@Node3D@3755 class=Node3D meshes=29 mm=0 children=30
+QA719 story_child tag=after name=@Node3D@3781 class=Node3D meshes=64 mm=0 children=23
+QA719 story_child tag=after name=RescueCues class=Node3D meshes=12 mm=0 children=3
+QA719 story_child tag=after name=ClearingMoss class=MeshInstance3D meshes=1 mm=0 children=0
+QA719 story_child tag=after name=ClearingTufts class=MultiMeshInstance3D meshes=0 mm=150 children=0
+QA719 scenery_mm tag=after name=ScatterGrass count=2370
+QA719 scenery_mm tag=after name=ScatterFlowerStems count=407
+QA719 scenery_mm tag=after name=ScatterFlowerHeads count=407
+QA719 scenery_mm tag=after name=ScatterShrubs count=16
+QA719 scenery_mm tag=after name=ScatterRocks count=21
+QA719 scenery_mm tag=after name=ScatterTrees_CommonTree_1 count=16
+QA719 scenery_mm tag=after name=ScatterTrees_BirchTree_1 count=10
+QA719 scenery_mesh tag=after name=ScatterBlossom count=1
+QA719 scenery_mesh tag=after name=ScatterBlossom2 count=1
+QA719 scenery_mesh tag=after name=ScatterBlossom3 count=1
+QA719 scenery_mesh tag=after name=ScatterBlossom4 count=1
+QA719 scenery_mm tag=after name=ScatterRidgeFar count=24
+QA719 scenery_mm tag=after name=ScatterRidgeNear count=20
+QA719 scenery_mm tag=after name=ScatterClouds count=56
+QA719 world tag=after stations=5 puzzles=2 friends=4 portals=1 secrets=6 curios=3 solids_prop=35 camera_occ=138 lights=19 pickups=40 crouch_only=1 covers=1 pads=3 pots=3 puffs=2 body_cats=scatter=29,prop=6,target=56,glide=14,pot=3
+QA719 targets tag=after guardian=(-7.40,24.20,-0.13) axis=7.40 route=2.34 ground=-0.13 gap=0.00 bodies=1 keyhole=(-2.80,22.60,2.10) k_axis=2.80 k_spawn=9.81 k_route=2.37 k_bodies=0 edges=false tufts=150 caps=11 shrine_at=(-5.0,1.0)
+PASS: 719 the 18 GroveEdges kerb stones are absent
+PASS: 719 ClearingTufts stays inside the 444 bar 140..160 (got 150)
+PASS: 719 the guardian stays 444-cleared off the arrival axis (x -7.40, axis 7.40 m, needs >= 4.8)
+PASS: 719 the gold keyhole hoop stays 444-cleared off the arrival axis (x -2.80, axis 2.80 m, needs >= 2.5)
+PASS: 719 the guardian stands on solid ground (gap 0.00 m)
+PASS: 719 the guardian sits 2..3 m off the walked lane (route 2.34 m)
+PASS: 719 the keyhole sits 2..3 m off the walked lane (route 2.37 m)
+PASS: 719 the keyhole stays inside the 10 m spawn bar (spawn 9.81 m)
+PASS: 719 the guardian carries its own collider (bodies 1)
+QA719 near tag=after guardian_solids=[GuardianBody@0.00] keyhole_solids=[] guardian_route_min=2.34 keyhole_route_min=2.37 spawn=(0.0,32.0) arch=(0.0,18.0)
+QA719 route_near tag=after who=guardian dist=2.34 seg=(0.0,32.0)->(-19.0,9.0) near=(-5.59,22.71)
+QA719 route_near tag=after who=keyhole dist=2.37 seg=(0.0,32.0)->(-19.0,9.0) near=(-4.80,23.87)
+QA719 solids tag=after count=108 cats=scatter=29,prop=6,target=56,glide=14,pot=3 prop_like_gap_checked=35 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.01 at=StorybookDais@(-5.0,1.0) lowest_gap=-0.22 at=@StaticBody3D@4014<@Node3D@2435>@(-11.4,-42.7) orphan_solids=0 floats_all_cats=target=34,glide=7
+QA719 stops tag=after ground_pieces=2702 nearest_stop_dist=1.03 within4m=140 within5m=287
+QA719 ground_shrine tag=after origin=(-5.00,-0.11,1.00) ground=-0.11 foot_gap=0.000
+QA719 ground tag=after checked=1039 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.11 at=grove_story:@Node3D@3665@(25.0,20.4) lowest_gap=-0.82 at=grove_story:RescueCues@(2.5,5.0)
+QA719 overlap tag=after colliders=35 overlaps=0 overlap_area=0.00
+QA719 overlap_dress tag=after blocks=13 overlaps=0 min_gap=-0.00 pair=cap@(-7.0,-1.2) / shrine@(-5.0,1.0)
+PASS: 719 no drawn Grove core prop overlaps (min gap -0.00 m: cap@(-7.0,-1.2) / shrine@(-5.0,1.0))
+QA719 pickups_clear tag=after pickups=40 in_prop_plan=0 no_free_stand_point=0 nearest_prop_gap=0.38 list=
+QA719 stats tag=after view=arrival hour=dawn nodes=625 surfaces=635 instances=4196 tris=509354 materials=398 material_keys=237 frame_draws=515.0 frame_prims=343268.0
+QA719 arrival_geoms tag=after frustum_geoms=621 groups=@Node3D@934=52 StarlightLantern=49 island:letterling=36 MeadowRouteLure=28 island:GroveGlideGap=26 island:Hourglass=23 island:@Node3D@3387=23 island:Puzzle1Closed=14 MeadowReturnLantern=12 island:honey_sculpt=12 island:@Node3D@3023=11 island:grove-f=11 island:Curio2=11 island:@Node3D@3035=11 island:@Node3D@3047=11 island:Curio0=10 island:@Node3D@3452=9 island:guardian_alpha10=8 island:Node111=7 island:QuestTarget=7 island:@Node3D@3589=6 island:@Node3D@2965=6 island:Wisp=6 island:@Node3D@3059=5 island:@Node3D@3755=5 island:@Node3D@3477=5 island:@Node3D@3781=5 island:@StaticBody3D@3134=5 island:@Node3D@3016=4 island:Curio1=4 island:@Node3D@3151=4 island:@Node3D@3006=4 island_loose=4 island:@Node3D@2435=4 island:@Node3D@3142=3 island:Node86=3 island:PopPad0=3 island:PopPad1=3 island:PopPad2=3 island:MeadowAnswer=3 island:SqueakPuff0=3 island:ClatterStack=3 island:@Node3D@3743=3 island:LeftUpper=3 island:LeftLower=3 island:@Node3D@3740=3 island:RightUpper=3 island:RightLower=3 island:@Node3D@3472=3 island:@Node3D@3458=3 island:@Node3D@3453=3 island:FunPickup9=2 island:FunPickup8=2 island:FunPickup7=2 island:FunPickup6=2 island:FunPickup10=2 island:FunPickup11=2 island:FunPickup12=2 island:FunPickup13=2 island:FunPickup14=2 island:FunPickup5=2 island:FunPickup4=2 island:FunPickup3=2 island:FunPickup2=2 Explorer=2 island:Friend2=2 island:IslandHour=2 island:@Node3D@3003=2 island:@Node3D@3013=2 island:Ring=2 island:Ball=2 island:Gate=2 island:@Node3D@3835=2 island:@Node3D@3782=2 island:grove-letter-n=2 island:grove-letter-s=2 island:@Node3D@3412=2 island:@Node3D@3411=2 island:BreakPot2=2 island:BreakPot0=2 island:FunPickup39=2 island:FunPickup38=2 island:FunPickup37=2 island:FunPickup36=2 island:FunPickup24=2 island:FunPickup27=2 island:FunPickup28=2 island:FunPickup18=2 island:FunPickup29=2 island:FunPickup30=2 island:FunPickup31=2 island:FunPickup32=2 island:FunPickup17=2 island:FunPickup33=2 island:FunPickup35=2 island:FunPickup16=2 island:FunPickup15=2 island_mm_@MultiMeshInstance3D@2857=1 island_mm_@MultiMeshInstance3D@2849=1 island:@Node3D@3450=1 island_mm_@MultiMeshInstance3D@2853=1 island_mm_ScatterRidgeNear=1 island:Cue-grove-letter-n=1 island_mm_ScatterRidgeFar=1 island_mm_ScatterTrees_BirchTree_1=1 island_mm_ScatterTrees_CommonTree_1=1 island_mm_ScatterRocks=1 island_mm_ScatterShrubs=1 island_mm_ScatterFlowerHeads=1 island_mm_ScatterFlowerStems=1 island_mm_ScatterGrass=1 island_mm_ClearingTufts=1 island_mm_StandStone=1 island_mm_StandMoss=1 island_mm_NookGold=1 island_mm_AmbientHares=1 island_mm_@MultiMeshInstance3D@3156=1 island_mm_AmbientFlock=1 island:FunPass=1 island:@Node3D@3140=1 island:CrouchCover0=1 island:Node7=1 island:Socket0=1 island:Socket1=1 island:Socket2=1 island:@Node3D@3574=1 island:@Node3D@3579=1 island:@Node3D@3584=1 island_mm_GroveStorycaps=1 island:GroveStorybookShrine=1 island:@Node3D@3827=1 island:Cue-grove-letter-s=1 island:LooseStone2=1 island:LooseStone1=1 island:LooseStone0=1 island:@Node3D@2529=1 island:@Node3D@2500=1
+QA719 stats tag=after view=mid hour=dawn nodes=649 surfaces=659 instances=4220 tris=526614 materials=420 material_keys=239 frame_draws=365.0 frame_prims=287986.0
+QA719 stats tag=after view=edge hour=dawn nodes=625 surfaces=635 instances=4196 tris=509354 materials=398 material_keys=237 frame_draws=536.7 frame_prims=352544.0
+QA719 stats tag=after view=stop hour=dawn nodes=616 surfaces=626 instances=4187 tris=500802 materials=389 material_keys=238 frame_draws=117.0 frame_prims=184345.0
+QA719 walk tag=after seg=arrival_to_arch frames=114 start=(0.00,-0.08,31.20) end=(0.00,-0.05,18.37) walked=12.83 remain=0.37 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk arrival_to_arch has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk arrival_to_arch reaches its target with no snag (reached true, remain 0.37 m, max stall far 0 frames)
+QA719 walk tag=after seg=edge_left frames=171 start=(-20.00,-0.04,31.00) end=(-20.00,-0.12,11.71) walked=19.29 remain=0.71 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk edge_left reaches its target with no snag (reached true, remain 0.71 m, max stall far 0 frames)
+QA719 walk tag=after seg=edge_right frames=171 start=(20.00,-0.11,31.00) end=(20.00,0.06,11.71) walked=19.29 remain=0.71 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk edge_right reaches its target with no snag (reached true, remain 0.71 m, max stall far 0 frames)
+QA719 guardian_pass tag=after nearest_route=2.34 from=(-4.03,25.05) to=(-7.26,20.46) guardian=(-7.40,24.20) guardian_to_walk_line=2.26
+QA719 walk tag=after seg=guardian_pass frames=44 start=(-4.03,-0.09,25.05) end=(-6.87,-0.09,21.03) walked=4.92 remain=0.69 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk guardian_pass has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk guardian_pass reaches its target with no snag (reached true, remain 0.69 m, max stall far 0 frames)
+QA719 walk tag=after seg=far_side frames=191 start=(4.00,-0.04,16.00) end=(4.00,-0.12,-5.56) walked=21.56 remain=0.44 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk far_side reaches its target with no snag (reached true, remain 0.44 m, max stall far 0 frames)
+QA719 walk tag=after seg=stop:grove-b frames=29 start=(-18.08,-0.12,21.01) end=(-21.24,-0.12,21.55) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-b has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-b reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-b ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=stop:grove-f frames=29 start=(11.34,0.06,14.00) end=(14.37,0.06,12.91) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-f has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-f reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-f ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=stop:grove-sun frames=29 start=(-3.15,-0.16,-4.06) end=(-3.62,-0.16,-7.23) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-sun has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-sun reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-sun ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=stop:grove-m frames=29 start=(20.91,-0.16,-16.86) end=(22.58,-0.16,-19.61) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-m has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-m reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-m ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=stop:grove-cat frames=29 start=(-21.13,-0.29,-20.73) end=(-22.68,-0.28,-23.55) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-cat has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-cat reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-cat ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=stop:grove-bramble frames=29 start=(25.66,0.13,14.79) end=(28.83,0.27,14.39) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-bramble has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-bramble reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-bramble ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=stop:grove-sounds frames=29 start=(-6.27,-0.16,-29.35) end=(-6.70,-0.05,-32.52) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk stop:grove-sounds has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk stop:grove-sounds reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 719 walk stop:grove-sounds ends on the floor (clearance 0.02)
+QA719 walk tag=after seg=friend:Friend0 frames=32 start=(-10.91,-0.14,24.82) end=(-13.92,-0.14,26.72) walked=3.56 remain=2.44 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk friend:Friend0 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk friend:Friend0 reaches its target with no snag (reached true, remain 2.44 m, max stall far 0 frames)
+QA719 walk tag=after seg=friend:Friend1 frames=32 start=(16.36,0.05,23.95) end=(19.70,0.03,25.18) walked=3.55 remain=2.45 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk friend:Friend1 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk friend:Friend1 reaches its target with no snag (reached true, remain 2.45 m, max stall far 0 frames)
+QA719 walk tag=after seg=friend:Friend2 frames=33 start=(5.26,-0.23,-24.05) end=(5.72,-0.25,-27.67) walked=3.66 remain=2.34 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk friend:Friend2 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk friend:Friend2 reaches its target with no snag (reached true, remain 2.34 m, max stall far 0 frames)
+QA719 walk tag=after seg=friend:Friend3 frames=33 start=(37.20,0.33,19.21) end=(40.86,0.30,19.33) walked=3.65 remain=2.35 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 719 walk friend:Friend3 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 719 walk friend:Friend3 reaches its target with no snag (reached true, remain 2.35 m, max stall far 0 frames)
+QA probe_719: 51 check(s), 0 failure(s), 49 s

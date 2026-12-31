@@ -1,0 +1,14 @@
+roll_win exit=0 sec=193 PASS=116 FAIL=0 :: QA qa_roll_stand: 116 check(s), 0 failure(s), 189 s
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=7.08 add_prims=835.7 (stand on minus off, same camera)
+COST688 tick outside_batches=[1.75,0.90,0.76] outside_mean_us=0.76 outside_worst_us=18.00 inside_batches=[1.96,1.44,1.31] inside_mean_us=1.31 inside_worst_us=18.00
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.52 lit_frame_ms=17.06 after_mean_ms=16.66 p95_ms=17.10 max_ms=17.30 over_22_2=0
+tp_win exit=0 sec=50 PASS=56 FAIL=0 :: QA qa_third_person: 56 check(s), 0 failure(s), 43 s
+boot_win exit=0 sec=60 PASS=38 FAIL=0 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:/Users/error/freebuff/build/719-smoke-after/out_boot_win/170-01-meadow-pads-sign.png", "C:/Use
+feel_win exit=0 sec=48 PASS=13 FAIL=0 :: QA qa_feel: 13 check(s), 0 failure(s), 41 s
+roll_hl exit=0 sec=117 PASS=108 FAIL=0 :: QA qa_roll_stand: 108 check(s), 0 failure(s), 113 s
+ROLL688 mesh draws=9 tris=1460 materials=3
+tp_hl exit=0 sec=35 PASS=54 FAIL=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 31 s
+boot_hl exit=0 sec=29 PASS=37 FAIL=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:/Users/error/freebuff/build/719-smoke-after/out_boot_hl
+hit_miss exit=0 sec=7 PASS=0 FAIL=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
+SMOKEDONE

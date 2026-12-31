@@ -160,13 +160,31 @@ func _arch_position() -> Vector3:
 
 func _build_guardian() -> void:
 	# 444: the guardian moves 2.5 m further off the arrival axis, to the shrine side.
-	var at := _arch_position() + Vector3(-5.2, 0, 4.4)
+	# 719: the S-trail bows past this spot, so the guardian steps a further 2.3 m
+	# off that lane to the shrine side. It still faces the path and stays in the
+	# arrival view. Its collider is a child of the creature, so any move of the
+	# guardian carries the collider with it.
+	var at := _arch_position() + Vector3(-7.4, 0, 6.2)
 	at.y = _ground(at.x, at.z)
 	guardian = StorybookCreature.new()
 	add_child(guardian)
 	guardian.setup("guardian")
 	guardian.place(at)
 	guardian.rotation.y = 0.28
+	# 719: one cylinder for the guardian's robe footprint (radius 0.55 m, height
+	# 1.78 m from its feet). Layer 1, mask 0, same as the other play solids.
+	var body := StaticBody3D.new()
+	body.name = "GuardianBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 0.55
+	cyl.height = 1.78
+	shape.shape = cyl
+	shape.position.y = 0.89
+	body.add_child(shape)
+	guardian.add_child(body)
 	guardian.set_mood(StorybookCreature.Mood.SAD)
 	guardian.look_at_node(player if is_instance_valid(player) else null)
 	# The robe, hood, bark pauldrons and leaf collar are part of the guardian

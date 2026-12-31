@@ -26,7 +26,10 @@ var _flow_cfg: Dictionary = {}
 var _routes: Array = []
 
 const ZONE_FLOW := {
-	"grove": {"grass": 0.72, "flowers": 0.55, "shrubs": 0.50, "rocks": 0.55, "mushrooms": 0.45, "trees": 0.65, "petals": 0.55, "blossoms": 0.60, "fireflies": 20, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
+	# 719: Grove opened up like Meadow (717): grass and flowers thinned hard on the
+	# same RNG stream so trees, rocks and their colliders keep their exact places.
+	# Shrubs, rocks, trees, blossoms and fireflies stay: they make the Grove read as Grove.
+	"grove": {"grass": 0.16, "flowers": 0.16, "shrubs": 0.50, "rocks": 0.55, "mushrooms": 0.45, "trees": 0.65, "petals": 0.55, "blossoms": 0.60, "fireflies": 20, "route_margin": 2.8, "low_clear": 1.5, "bed_leaves": 3},
 	# 713: Falls opened up like Words (709): thin shared scatter hard, widen the
 	# route corridor and the low clear band, two leaves per station bed.
 	"falls": {"grass": 0.16, "flowers": 0.16, "shrubs": 0.25, "rocks": 0.50, "mushrooms": 0.18, "trees": 0.60, "petals": 0.14, "blossoms": 0.22, "fireflies": 8, "route_margin": 4.2, "low_clear": 2.2, "bed_leaves": 2},
