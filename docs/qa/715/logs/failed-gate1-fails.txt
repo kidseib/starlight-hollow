@@ -1,0 +1,2 @@
+ERROR: FAIL: Frames around the ring lighting and gate sinking (seat): 1 frame(s) over 22.2 ms
+COST688 frames_seat frames=189 vsync_off=1 before_mean_ms=16.52 lit_frame_ms=16.85 after_mean_ms=18.26 p95_ms=17.08 max_ms=114.49 over_22_2=1

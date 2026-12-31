@@ -70,8 +70,9 @@ mesh parts with named heights, the 3.6 x 6.4 x 3.6 collision box, `top` = ground
 (`P611 PARTS total=22 ...` before and after). The perch read was improved around
 it, all under `PerchDress` (new meshes, no collider, no light):
 
-- **Landing rail** (`PerchRail`): 4 posts and 4 top rails around the cap edge at
-  ±1.74 m, 0.10 m timber, so the top reads as a balcony/perch, not a flat cap.
+- **Landing rail** (`PerchRail`): 4 posts (0.12 m square) and 4 top rails
+  (0.10 to 0.12 m thick) around the cap edge at ±1.74 m, so the top reads as a
+  balcony/perch, not a flat cap.
 - **Timber X braces** (`PerchBracesNS`, `PerchBracesEW`): two crossing beams on
   each of the four lower faces, between the base and the first band; they break
   the plain pale face into a built tower.
@@ -93,8 +94,13 @@ back. **I moved neither, and this is the call:**
    suite) requires cascade `x` within 0.05 of 0.0 and `z` in 11.5..11.7, and
    wheel `z` within 0.5 of 14.0; `qa_366` requires wheel `(0, 14)` and cascade
    `(0, 11.6)`.
-2. The pull-back was already tried and reverted in 441: a 5 m pull-back put the
-   cascade's low west pool 0.003 m from the walked wheel-to-falls-sub trail.
+2. A pull-back was already tried and reverted in 441. The 5 m pull-back figure
+   (low west pool 0.003 m from the walked wheel-to-falls-sub trail) comes from
+   the 441 record and the `qa_441` code comment; it was not re-measured in 713,
+   and the 441 audit notes there is no kept log for that z 6.6 trial. The kept
+   z 10.6 trial (1 m pull-back) gives 16 low water vertices, nearest 1.044 m
+   from the bowed trail (441 record/audit), which already fails the
+   `qa_366` 1.25 m clearance bar.
 3. The stills show the cascade already works as a gateway framing the wheel on
    the wheel's own centre line, not as two objects fighting: arrival-day and
    mid-day show the wheel inside the twin cascade's open stone gate, with the
@@ -178,8 +184,11 @@ Primitives fell by about 290,000 (47–54%) and triangles by 291,697 (42–44%)
 at every view. Draws are flat at arrival, mid and stop; they rise by **+6 at the
 perch view and +5.8 at the edge view** because the new perch dressing (three
 perch MultiMeshes plus the six vane meshes) is in those frames — the same
-dressing that makes the perch read as a perch. Materials rise by 2 at every
-view (perch timber and accent). `frame_draws` varies by ±1–2 run to run.
+dressing that makes the perch read as a perch. Active materials fall by 1 at
+every view (arrival 319 -> 318, mid 337 -> 336, stop and perch 319 -> 318,
+edge 317 -> 316); `material_keys` rise by 2 (212 -> 214) because the new
+perch timber and accent keys are new keys, not more active materials.
+`frame_draws` varies by ±1–2 run to run.
 
 ### `COST688` cost lines and bars
 
@@ -189,13 +198,21 @@ tree, after on the final tree (windowed, logs
 
 | Line | Before (`5642eea`) | After (713) |
 | --- | --- | --- |
-| `COST688 view pairs` | `pairs=12 add_draws=8.92 add_prims=1545.2` | `pairs=12 add_draws=6.83 add_prims=743.0` |
+| `COST688 view pairs` | `pairs=12 add_draws=8.92 add_prims=1545.2` | `pairs=12 add_draws=6.83 add_prims=743.0` (one run; see note below) |
 | `COST688 frames_seat` | `frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.87 after_mean_ms=16.67 p95_ms=17.15 max_ms=17.75 over_22_2=0` | `frames=195 vsync_off=1 before_mean_ms=16.56 lit_frame_ms=17.31 after_mean_ms=16.68 p95_ms=17.16 max_ms=17.46 over_22_2=0` |
 | `ROLL688 mesh` | `draws=9 tris=1460 materials=3` | `draws=9 tris=1460 materials=3` |
 
 The stand-pair bars pass both times: before 8.92 <= 10.5 draws and 1,545.2 <=
-2000 primitives; after **6.83 <= 10.5 draws and 743.0 <= 2000 primitives**. The
-seat frame bar passes both times: p95 17.15 -> **17.16 ms** (bar <= 22.2 ms),
+2000 primitives; after **6.83 <= 10.5 draws and 743.0 <= 2000 primitives**.
+**Correction (piece 715):** the `COST688 view pairs` after line does not
+reproduce. Clean-window re-runs of `qa_roll_stand` on the same 713 product gave
+`6.08 / 668.7` (standalone, 715) and `7.92 / 1134.5` (gate, 715), and the 714
+audit on a clean window got `9.00 / 1563.0` (its before was `8.92 / 1523.2`).
+The 713 after line was one run's value, not an effect of 713 (the Grove stand,
+roll code and `qa_roll_stand.gd` did not change) and not proven to be a
+throttled window; the stand-pair readout swings run to run with the rendered
+stand-off frame. Every run is inside the bars (<= 10.5 draws, <= 2000 prims).
+The seat frame bar passes both times: p95 17.15 -> **17.16 ms** (bar <= 22.2 ms),
 max 17.75 -> 17.46 ms, **0 frames over 22.2 ms** both times. The Grove stand,
 the roll code and `qa_roll_stand.gd` were not edited. The Falls total frame
 draws above are the whole scene at the Falls cameras, not the 10.5-draw
@@ -236,7 +253,9 @@ target with no hole, no fall-through and no snag (`QA713 walk` lines, after):
 - Grounded prop check over the 252 checked `FallsDress` pieces (`checked=252`):
   before `floating_gt_0.30=2`, `worst_gap=0.88 at FallsFrameShrubs@(-4.4,29.4)`,
   `lowest_gap=-0.46`; after **`floating_gt_0.30=0`, `sink_lt_-1.20=0`,
-  `worst_gap=0.02 at FallsDressBushes@(6.4,17.0)`, `lowest_gap=-0.46`**.
+  `worst_gap=0.02 at FallsDressBushes@(6.4,17.0)`, `lowest_gap=-0.46`**, and the
+  715 pack probe names that lowest piece: `FallsDressBoulders@(-5.4,20.2)` (same
+  -0.46 m before and after; inside the -1.20 m sink bar).
 - Overlap check over the 18 core upright blocks (7 boulders, 5 bushes, 4 wind
   posts, 2 frame shrubs; the low ridge bank and flat path apron are ground
   cover, as in 709): **3 overlaps before -> 0 after**, minimum gap before
@@ -262,14 +281,17 @@ captured but not individually viewed.
 - **Arrival:** before, the lane led up the apron slabs and steps to the wheel
   framed inside the twin cascade's open stone gate, with grass drifts either
   side of the lane and station signs and frames left and right; after, the same
-  composition with visibly open green ground: the shared grass, flowers and
-  petals are gone, the lane-side drifts and the lane-mouth boulder are off the
-  lane, and the perch at the right shows its X braces and landing rail. No
-  lighting shift seen between the two day stills.
-- **Mid:** before, the wheel in the cascade gate behind the landing with dense
-  low scatter; after, the same one-picture gate + wheel composition with clean
-  open foreground and the "ALMOST" counter at left. It reads as one gateway
-  scene, not two objects fighting.
+  composition with thinner ground: grass tufts and flowers still stand at the
+  flanks and in the foreground, but there are fewer of them (9.5% of day pixels
+  and 9.9% of noon pixels changed); the lane-side drifts and the lane-mouth
+  boulder are off the lane, and the perch at the right shows its X braces and
+  landing rail. The after still is thinner, not bare. No lighting shift seen
+  between the two day stills.
+- **Mid:** before and after are nearly the same picture (0.83% of day pixels
+  and 2.28% of noon pixels changed): the wheel sits in the cascade gate behind
+  the landing, with the "ALMOST" counter at left, and the foreground is not
+  visibly cleaner in the after still. It reads as one gateway scene, not two
+  objects fighting, in both.
 - **Edge:** before, the pale tower read as a plain white box with a flat cap;
   after, the tower carries dark timber X braces on its lower faces, a landing
   rail around the cap and a teal weather vane with two streamers above it, and
@@ -334,8 +356,9 @@ product files stashed (tree at `5642eea`).
 - **The wheel + cascade composition was not changed.** I decided to keep both
   on the centre line (section 2). If the review still reads them as fighting,
   that needs an owner decision to change the `qa_441` / `qa_366` placement bars;
-  a 5 m cascade pull-back was already measured and reverted in 441 (pool on the
-  trail).
+  the 441 record says a 5 m cascade pull-back was measured and reverted (its
+  kept z 10.6 trial already fails the trail clearance); that 5 m figure was not
+  re-measured in 713.
 - **The perch tower stack is pinned.** `qa_611` pins the 22-part `WindPerch`
   stack and collision box, so the tower itself was not rebuilt; the wind-perch
   reading was added around it (rail, braces, vane, stone tone) under `PerchDress`.

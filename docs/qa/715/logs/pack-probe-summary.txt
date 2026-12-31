@@ -1,0 +1,47 @@
+pack_probe_headless exit=0 pack_sha256=b7572ed53d8ed2a4f682c05f3cb5b182ef3e8708ec537c839b19e21590e40c31
+PASS: Play button leaves the title screen
+QA715 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.125 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.125 (godot-alpha.11.125)
+PASS: 715 pack loaded The Singing Falls
+QA715 falls dress falls_mm=259 plumes=7 scatter=3202 all=3468 scatter_solids=28 parts={ "FallsDressGrass": 191, "FallsDressBushes": 5, "FallsDressBoulders": 7, "FallsDressFlowers": 19, "FallsWindRing": 7, "FallsWindPosts": 4, "FallsPathApron": 24, "FallsFrameShrubs": 2 } scatter_parts={ "ScatterGrass": 2336, "ScatterFlowerStems": 399, "ScatterFlowerHeads": 399, "ScatterShrubs": 7, "ScatterRocks": 21, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 23, "ScatterBlossoms": 1, "ScatterFireflies": 8 }
+PASS: Pack Falls counts match 713: falls_mm 259, plumes 7, scatter 3202, all 3468, solids 28
+PASS: Pack FallsDress families match 713 (grass 191, bushes 5, boulders 7, flowers 19, wind ring 7, wind posts 4, apron 24, frame shrubs 2)
+PASS: Pack Falls scatter families match 713 (grass 2336, flower stems/heads 399/399, shrubs 7, rocks 21, mushroom stems/caps 4/4, petals 23, blossoms 1, fireflies 8)
+QA715 targets cascade=(0.00,11.60) wheel=(0.00,14.00) sight_on_wheel=true stops=11 stop_min_axis=16.3(falls-add) friends=[Friend0@(-18,30)d=18.0, Friend1@(24,24)d=24.0, Friend2@(0,-32)d=50.0] friend_min_axis=18.0 perch_top=6.40 perch_meshes=22 perch_dress_meshes=10
+PASS: Pack Falls cascade stands on the wheel line (0.00, 11.60) behind the wheel (0.00, 14.00) and the arrival eye sees it
+PASS: Pack Falls stops and friend stay off the entry lane (nearest stop 16.3 m, friend 18.0 m)
+PASS: Pack WindPerch is the 22-part stack with 10 PerchDress meshes (top 6.40 m, dress 10)
+QA715 falls ground/overlap/stops/stills skipped headless (the MultiMesh instance buffer is empty in headless; all are checked in the windowed run on the same pack)
+QA715 falls done
+QA probe_715_pack: 10 check(s), 0 failure(s), 6 s
+pack_probe_windowed exit=0 pack_sha256=b7572ed53d8ed2a4f682c05f3cb5b182ef3e8708ec537c839b19e21590e40c31
+PASS: Play button leaves the title screen
+QA715 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.125 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.125 (godot-alpha.11.125)
+PASS: 715 pack loaded The Singing Falls
+QA715 falls dress falls_mm=259 plumes=7 scatter=3202 all=3468 scatter_solids=28 parts={ "FallsDressGrass": 191, "FallsDressBushes": 5, "FallsDressBoulders": 7, "FallsDressFlowers": 19, "FallsWindRing": 7, "FallsWindPosts": 4, "FallsPathApron": 24, "FallsFrameShrubs": 2 } scatter_parts={ "ScatterGrass": 2336, "ScatterFlowerStems": 399, "ScatterFlowerHeads": 399, "ScatterShrubs": 7, "ScatterRocks": 21, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 23, "ScatterBlossoms": 1, "ScatterFireflies": 8 }
+PASS: Pack Falls counts match 713: falls_mm 259, plumes 7, scatter 3202, all 3468, solids 28
+PASS: Pack FallsDress families match 713 (grass 191, bushes 5, boulders 7, flowers 19, wind ring 7, wind posts 4, apron 24, frame shrubs 2)
+PASS: Pack Falls scatter families match 713 (grass 2336, flower stems/heads 399/399, shrubs 7, rocks 21, mushroom stems/caps 4/4, petals 23, blossoms 1, fireflies 8)
+QA715 targets cascade=(0.00,11.60) wheel=(0.00,14.00) sight_on_wheel=true stops=11 stop_min_axis=16.3(falls-add) friends=[Friend0@(-18,30)d=18.0, Friend1@(24,24)d=24.0, Friend2@(0,-32)d=50.0] friend_min_axis=18.0 perch_top=6.40 perch_meshes=22 perch_dress_meshes=10
+PASS: Pack Falls cascade stands on the wheel line (0.00, 11.60) behind the wheel (0.00, 14.00) and the arrival eye sees it
+PASS: Pack Falls stops and friend stay off the entry lane (nearest stop 16.3 m, friend 18.0 m)
+PASS: Pack WindPerch is the 22-part stack with 10 PerchDress meshes (top 6.40 m, dress 10)
+QA715 ground checked=252 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.02 at=FallsDressBushes@(6.4,17.0) lowest_gap=-0.46 at=FallsDressBoulders@(-5.4,20.2)
+PASS: Pack Falls grounded props checked 252, floating 0, sink 0, worst 0.02 m at FallsDressBushes@(6.4,17.0), lowest -0.46 m at FallsDressBoulders@(-5.4,20.2)
+QA715 overlap blocks=18 overlaps=0 min_gap=1.05 pair=FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-8.8,27.4)
+PASS: Pack Falls core blocks 18, overlaps 0, min gap 1.05 m (FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-8.8,27.4))
+QA715 stops ground_pieces=3019 nearest_stop_dist=2.63 within4m=128 within5m=292
+PASS: Pack Falls stops room matches 713: ground pieces 3019, within 4 m 128, within 5 m 292, nearest 2.63 m
+PASS: Still saved 715-falls-arrival-day.png
+PASS: Still saved 715-falls-arrival-noon.png
+PASS: Still saved 715-falls-mid-day.png
+PASS: Still saved 715-falls-mid-noon.png
+PASS: Still saved 715-falls-edge-day.png
+PASS: Still saved 715-falls-edge-noon.png
+PASS: Still saved 715-falls-perch-day.png
+PASS: Still saved 715-falls-perch-noon.png
+QA715 falls done
+QA probe_715_pack: 21 check(s), 0 failure(s), 25 s

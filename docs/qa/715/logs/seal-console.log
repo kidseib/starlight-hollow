@@ -1,0 +1,17 @@
+sha check exit=0 19 OK
+files=20 bytes=208906836 sums=19
+seal  C:\Users\error\freebuff\build\StarlightHollow-11.125-2026-12-30
+MISSING  logs/headless.log      the packed EXE's headless boot
+MISSING  logs/window.log        the packed EXE's windowed boot
+MISSING  logs/gl-fallback.log   the packed EXE's gl_compatibility boot
+present  logs/build.log             2,117 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL INCOMPLETE: 3 of 5 required records missing or bad. See docs/BUILD-CHECKLIST.md step 4.
+seal_check exit=1
+desktop sha exit=0 19 OK
+diff stamp vs desktop exit=0 lines=0
+desktop files=20 bytes=208906836
+moved /c/Users/error/Desktop/StarlightHollow-11.124-2026-12-30 to /c/Users/error/freebuff/build/old-builds/StarlightHollow-11.124-2026-12-30
+moved /c/Users/error/freebuff/build/StarlightHollow-11.124-2026-12-30 to /c/Users/error/freebuff/build/old-builds/StarlightHollow-11.124-2026-12-30-build-stamp
+desktop: StarlightHollow-11.125-2026-12-30 

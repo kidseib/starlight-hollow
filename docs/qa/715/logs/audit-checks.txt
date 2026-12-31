@@ -1,0 +1,17 @@
+sealed logs vs originals:
+OK headless.log = docs/qa/715/logs/headless.log
+OK window.log = docs/qa/715/logs/window.log
+OK gl-fallback.log = docs/qa/715/logs/gl-fallback.log
+OK packed-checks.txt = docs/qa/715/logs/boot-console.txt
+OK build.log = docs/qa/715/logs/export.log
+OK suite-summary.txt = docs/qa/715/logs/gate-summary.txt
+OK roll_stand-gate.log = docs/qa/715/logs/roll_stand-gate.log
+stamp files=25 sums=24
+desktop files=25
+zip entries (unzip -Z1): 27
+zip bytes=130798640
+zip sha256=e529a7fde6439a12a1bb2dab3d791a5b0fa9d4401800bad207882a1da73f4234
+unzip -t: No errors detected in compressed data of /c/Users/error/freebuff/build/old-builds/StarlightHollow-ally-11.125.zip. unzip -t exit=0 
+desktop: StarlightHollow-11.125-2026-12-30 
+old-builds 11.12x: StarlightHollow-11.120-2026-12-29 StarlightHollow-11.120-2026-12-29-build-stamp StarlightHollow-11.121-2026-12-29 StarlightHollow-11.121-2026-12-29-build-stamp StarlightHollow-11.122-2026-12-30 StarlightHollow-11.122-2026-12-30-build-stamp StarlightHollow-11.123-2026-12-30 StarlightHollow-11.123-2026-12-30-build-stamp StarlightHollow-11.124-2026-12-30 StarlightHollow-11.124-2026-12-30-build-stamp StarlightHollow-ally-11.120.zip StarlightHollow-ally-11.121.zip StarlightHollow-ally-11.122.zip StarlightHollow-ally-11.123.zip StarlightHollow-ally-11.124.zip StarlightHollow-ally-11.125.zip 
+stamp exe sha=b7572ed53d8ed2a4f682c05f3cb5b182ef3e8708ec537c839b19e21590e40c31 bytes=208697504
