@@ -39,6 +39,13 @@ records were checked against the live runtime at start (`QA709 targets` lines in
   2.8 → 4.2, low clear 1.5 → 2.2, bed leaves 3 → 2. Trees (0.60) and rocks
   (0.50) stay so the solid edge frame and rock colliders stay. Other zones use
   their own rows and are untouched.
+- **One shared scatter tree and its collider removed.** The wider 4.2 m
+  scatter route margin dropped one shared scatter tree at `(-14.43,-3.45)`
+  (north-east of the stage, off the lane and off every stop approach), with
+  its cylinder collider: Words trees 21 → 20, shared-scatter solids 27 → 26.
+  The 710 audit walked it: before, the child stalled there (`reached=false
+  walked=2.87 max_stall=272`); after, it walks through (`reached=true
+  walked=6.83`).
 - **Glade boulders deleted.** `WordsDressBoulders` (12) was the dark stone layer
   in `_add_words_dress`, including the six dark entry boulders at
   `(-7.6,28)`, `(7.8,28.4)`, `(-10.8,31.6)`, `(11.2,30.6)`, `(-8.4,36)`,
@@ -73,8 +80,9 @@ records were checked against the live runtime at start (`QA709 targets` lines in
   nearest 1.77 → 3.03 m). The remaining nearest pieces are the pinned trail
   pebbles along each stop approach.
 - **Trail lantern out of the stop view.** The path lantern used fraction 0.60
-  and sat at `(-17.34,22.52)`, 0.8 m from the stop still camera and 6.6 m from
-  `words-sound`; it now uses fraction 0.80 (about `(-23.2,24.7)`), clear of the
+  and sat at `(-17.13,22.71)`, 1.12 m from the `(-18,22)` stop camera and
+  6.77 m from `words-sound`; it now uses fraction 0.80 at `(-23.17,24.52)`,
+  9.97 m from `words-sound` and 7.16 m from `words-path`, still clear of the
   stop view. The 3 trail lanterns and their 3 lights are kept (one moved).
 
 ### Kept, and why
@@ -86,14 +94,23 @@ bunting span (2 poles, 2 knobs, 23 flags, 24 ropes); all 6 stations, 5 puzzles
 `words-rhyme` and far stops' clear approach; the 30 lane pebbles, 88 trail
 pebbles, 4 page stones, 6 far trail posts, 10 far trail boulders, 3 trail
 lanterns, 4 hue stones, 6 coral/sage bushes, 4 orb lanterns, 56 blooms, 99
-straw tussocks; every shared rock (19) and tree collider plus edge trees. Words
-shared-scatter solids are **27 before, 26 after** (collision guard needs 24);
-no collider was added or left behind by a removed prop because the removed
-boulders/hue stones/lantern posts had no collider (the `shadow` flag in
-`_dress_multimesh` is not a collider), and scatter colliders are created only in
-the loop that keeps each tree/rock instance. The 443 Words-landmark probe
-passes 49/0, so every voiced Words line still names a landmark that exists in
-the scene or content.
+straw tussocks; every remaining shared tree (20) and rock (19) collider plus
+edge trees (one scatter tree and its collider at `(-14.43,-3.45)` were
+removed; see above). Words shared-scatter solids are **27 before, 26 after**
+(collision guard needs 24); no collider was added or left behind by a removed
+prop because the removed boulders/hue stones/lantern posts had no collider (the
+`shadow` flag in `_dress_multimesh` is not a collider), and scatter colliders
+are created only in the loop that keeps each tree/rock instance, so the removed
+tree's collider went with it. The 443 Words-landmark probe passes 49/0, so
+every voiced Words line still names a landmark that exists in the scene or
+content.
+
+Two content notes, both pre-existing and not changed by 709: "6 stations + 5
+puzzles" is 11 content entries but 10 unique ids — `words-cat` is both the
+station at `(-3,-8)` and the puzzle at `(-11.97,-25.65)` (both positions exist
+and are reachable; 10 `lesson_station` nodes are named by id). The
+`words-paper-boat` find node sits 2.34 m off its content spot (the 443
+Words-landmark probe still passes 49/0).
 
 ## 3. Measured counts before and after
 
@@ -175,11 +192,18 @@ time.
 The stand-pair bars from the brief (`draws <= 10.5`, `primitives <= 2000` at the
 arrival view) are the `qa_roll_stand` same-view pair bars, quoted as measured:
 
-| Line | Before (on start HEAD `17c295e`, from `docs/qa/706/logs/smoke-roll_win.log`) | After (709 smoke) |
+| Line | Reference on the same `17c295e` tree (from `docs/qa/706/logs/smoke-roll_win.log`) | After (709 smoke) |
 | --- | --- | --- |
-| `COST688 view pairs` | `pairs=12 add_draws=6.25 add_prims=964.0` | `pairs=12 add_draws=9.00 add_prims=1582.0` |
+| `COST688 view pairs` | `pairs=12 add_draws=6.25 add_prims=964.0` — 706's **after** value on `17c295e`, not a 709 before read¹ | `pairs=12 add_draws=9.00 add_prims=1582.0` |
 | `COST688 frames_seat` | `frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=16.48 after_mean_ms=16.67 p95_ms=17.10 max_ms=17.59 over_22_2=0` | `frames=194 vsync_off=1 before_mean_ms=16.49 lit_frame_ms=17.25 after_mean_ms=16.77 p95_ms=17.26 max_ms=17.54 over_22_2=0` |
 | `ROLL688 mesh` | `draws=9 tris=1460 materials=3` | `draws=9 tris=1460 materials=3` |
+
+¹ 706's own before value on `17c295e` was `8.83 / 1,483.2` (see
+`docs/qa/706-peaks-open-up.md`). 709 did not touch the Grove stand, the roll
+code or `qa_roll_stand.gd`, so the readout moves between runs on the same tree:
+the 710 audit's clean real-tree 709 read is `COST688 view pairs=12
+add_draws=5.58 add_prims=691.0`, and runs swung over 5.58–9.08 draws and
+691–1,618 prims on either tree.
 
 The Grove stand is untouched and its mesh line is unchanged. The stand-pair
 addition varies between runs (706 measured 8.83 draws / 1,483.2 prims before
@@ -243,7 +267,7 @@ after edge-noon were captured but not individually viewed.
   tussocks, one page stone, a trail lantern and one coral bush; Stage is small
   in the distance. No floating or overlapping prop seen.
 - **Story stop (`words-sound`):** before, the path trail lantern filled the
-  bottom-centre of the frame 0.8 m from the camera and a tall page stone stood
+  bottom-centre of the frame 1.12 m from the camera and a tall page stone stood
   beside the child; after, both are gone from the view and the `words-sound`
   stop, its ring, its sign and the open field read clearly.
 - Stills are look evidence only, not a play-feel proof.
