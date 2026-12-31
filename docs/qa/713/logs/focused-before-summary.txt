@@ -1,0 +1,10 @@
+look_cuts_441 exit=0 sec=17 PASS=37 FAIL=0 :: QA qa_441_look_cuts: 37 check(s), 0 failure(s), 13 s :: QA441 falls cascade_x=0.00 cascade_z=11.60 wheel_z=14.00|QA441 falls plumes=7|QA441 falls dress pieces=259|QA441 falls perch_top=6.40 perch_meshes=22|QA441 falls axis_min=16.0|QA441 falls sight hit=@StaticBody3D@4966 on_landmark=true|
+words_landmarks_443 exit=0 sec=11 PASS=49 FAIL=0 :: QA qa_443_words_landmarks: 49 check(s), 0 failure(s), 8 s :: 
+look_cuts_444 exit=0 sec=20 PASS=24 FAIL=0 :: QA qa_444_look_cuts_2: 24 check(s), 0 failure(s), 15 s :: QA444 peaks dress pieces=277 families=6|QA444 falls friend0 at=(-18.0,30.0) axis=18.00 node=(-18.0,30.0)|
+words_362 exit=1 sec=15 PASS=59 FAIL=1 :: QA qa_362_words_check: 60 check(s), 1 failure(s), 11 s :: 
+falls_366 exit=1 sec=15 PASS=52 FAIL=4 :: QA qa_366_falls_check: 56 check(s), 4 failure(s), 11 s :: PASS: FallsDress keeps its 8 families cut to 259 pieces (was 514) and no kerb (8 batches, 259 pieces, 0 kerb)|ERROR: FAIL: FallsDress keeps its apron body and mill pool (11 children)|ERROR: FAIL: the island keeps its 158 colliders after the 30 apron slabs cut (397, was 188)|
+windperch_611 exit=0 sec=15 PASS=40 FAIL=0 :: QA qa_611_windperch: 40 check(s), 0 failure(s), 11 s :: P611 PARTS total=22 body_y=0.995..5.525 plinth=0.000..0.550 base=0.545..1.000 columns=4 capitals=4 band_strips=8 cornice=5.877..6.217 slab=6.222..6.400 moss=6.405..6.435|
+zone_flow exit=0 sec=21 PASS=0 FAIL=0 :: Zone flow guard: 7 check(s), 0 failure(s) :: FLOWGUARD zone=falls line=18.0 m checked=14.6 m samples=30 blocked=0|
+collision exit=0 sec=19 PASS=103 FAIL=0 :: Collision smoke: 0 failure(s) :: 
+island_hours exit=0 sec=32 PASS=290 FAIL=0 :: Island hours smoke: 0 failure(s) :: 
+FOCUSEDDONE

@@ -1970,7 +1970,9 @@ func _add_move_toys() -> void:
 func _add_wind_perch(at: Vector3) -> void:
 	var ground := _ground_at(at.x, at.z)
 	const HEIGHT := 6.4
-	var stone := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.30), 0.96)
+	# 713: the body stone was 0.30 toward trunk and read as a white box against the
+	# pale Falls sky; 0.46 matches the Falls dress stone and gives the tower a tone.
+	var stone := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))).lerp(AdventureContent.color(int(definition.palette.get("trunk", 0x7D6E58))), 0.46), 0.96)
 	var pale := Scenery.material(AdventureContent.color(int(definition.palette.get("edge", 0xE4D5B8))), 0.96)
 	var moss := Scenery.material(Color("#6f8f52"), 0.10)
 	wind_perch = Node3D.new()
@@ -2235,9 +2237,11 @@ func _add_falls_dress() -> void:
 	clump_material.roughness = 1.0
 	var clumps: Array[Transform3D] = []
 	var clump_colors: Array[Color] = []
+	# 713: the two drifts that sat on the lane below the landing moved to the
+	# west and east flanks, so the way in from the arrival is open ground.
 	for drift: Array in [
 		[-6.2, 29.6, 2.0, 22], [-6.8, 26.4, 2.2, 26], [-3.0, 23.2, 1.8, 17],
-		[-2.4, 19.4, 2.6, 29], [1.9, 19.0, 2.4, 22], [2.9, 29.8, 2.2, 25],
+		[-9.6, 21.6, 2.2, 29], [12.2, 17.2, 1.9, 22], [2.9, 29.8, 2.2, 25],
 		[7.6, 29.6, 2.0, 19], [8.4, 21.0, 2.2, 22], [12.6, 28.9, 2.4, 24],
 		[16.4, 25.8, 2.0, 17],
 	]:
@@ -2264,9 +2268,13 @@ func _add_falls_dress() -> void:
 	#     solid shape from the chase camera and not only pale blades. Seven
 	#     segments a sphere, one draw, no collider.
 	var bush_spots: Array[Transform3D] = []
+	# 713: three bushes moved off the lane and off the props they overlapped:
+	# (-4.6, 30.2) sat inside the frame shrub at (-4.4, 29.4); (-6.0, 28.4)
+	# overlapped the boulder at (-6.4, 27.6); (2.8, 18.6) overlapped the boulder
+	# at (1.6, 18.6). Same count, five bushes.
 	for bush: Array in [
-		[-4.6, 30.2, 1.05], [-6.0, 28.4, 0.92], [-3.2, 22.0, 1.10],
-		[2.8, 18.6, 1.00], [9.9, 18.9, 1.12],
+		[-8.8, 27.4, 1.05], [-11.4, 25.6, 0.92], [-3.2, 22.0, 1.10],
+		[6.4, 17.0, 1.00], [9.9, 18.9, 1.12],
 		# 611: the bush at (16.6, 26.6) stood against the perch beacon's foot
 		# and hid the pole from the middle; the beacon now stands clear.
 	]:
@@ -2289,8 +2297,10 @@ func _add_falls_dress() -> void:
 	# 2. Stone, two sizes: boulders with a rounded silhouette at the edges of the
 	#    middle, and the kerb of set stones along the worn way and the bank foot.
 	var boulders: Array[Transform3D] = []
+	# 713: the 0.62 m lane-mouth boulder at (-2.9, 31.2) moved to the west flank
+	# at (-12.8, 31.0), off the arrival path and off the path apron.
 	for rock_spot: Array in [
-		[-6.4, 27.6, 0.85], [-8.2, 23.2, 0.95], [-2.9, 31.2, 0.62], [1.6, 18.6, 0.78],
+		[-6.4, 27.6, 0.85], [-8.2, 23.2, 0.95], [-12.8, 31.0, 0.62], [1.6, 18.6, 0.78],
 		[-5.4, 20.2, 0.90], [13.4, 18.4, 0.80], [-9.8, 30.2, 1.00],
 		# 611: the 1.30 m boulder at (13.8, 20.8) sat in the open south apron
 		# of the perch and read as a second lump beside the tower foot; gone.
@@ -2508,7 +2518,10 @@ func _add_falls_dress() -> void:
 			continue
 		var shrub_basis := Basis(Vector3.UP, rng.randf() * TAU)
 		shrub_basis = shrub_basis.scaled(Vector3(shrub_size, shrub_size * rng.randf_range(0.62, 0.80), shrub_size))
-		shrubs.append(Transform3D(shrub_basis, Vector3(sx, _dress_ground(sx, sz) + shrub_size * 1.05, sz)))
+		# 713: the blob sphere is 1.0 tall at scale 1 and y-scaled 0.62..0.80, so
+		# a centre at size * 0.30 leaves the bottom just under the ground. Before
+		# it sat at size * 1.05 and the two frame shrubs floated 0.73-0.88 m.
+		shrubs.append(Transform3D(shrub_basis, Vector3(sx, _dress_ground(sx, sz) + shrub_size * 0.30, sz)))
 	if not shrubs.is_empty():
 		var shrub_mesh := SphereMesh.new()
 		shrub_mesh.radius = 0.5
@@ -3961,7 +3974,58 @@ func _add_perch_dress() -> void:
 	cap.height = 0.36
 	cap.radial_segments = 8
 	Scenery.place(beacon, cap, Vector3(pole_x, 8.30, 0.0), Scenery.material(edge.lerp(trunk, 0.30), 0.35))
-	print("PERCH_DRESS corbels=%d disc=1 beacon=1 ground=%.2f" % [corbels.size(), at.y])
+	# 713: the wind perch. The 611 tower stack (22 parts) is pinned by qa_611 and
+	# stays untouched; this adds the perch and wind reading around it, under
+	# PerchDress: a timber X brace on each lower face, a landing rail around the
+	# cap, and a weather vane with two streamers on the south-east corner.
+	var timber := Scenery.material(edge.lerp(trunk, 0.58), 0.28)
+	var accent := Scenery.material(AdventureContent.color(int(definition.palette.get("accent", 0x49CFD8))), 0.35)
+	var brace_x := 2.48
+	var brace_y := 1.30
+	var brace_len := sqrt(brace_x * brace_x + brace_y * brace_y)
+	var brace_ang := atan2(brace_y, brace_x)
+	var brace_cy := 1.73
+	var brace_out := 1.865
+	var brace_ns: Array[Transform3D] = []
+	var brace_ew: Array[Transform3D] = []
+	for side: float in [-1.0, 1.0]:
+		for tilt: float in [-brace_ang, brace_ang]:
+			brace_ns.append(Transform3D(Basis(Vector3.BACK, tilt), Vector3(0, brace_cy, side * brace_out)))
+			brace_ew.append(Transform3D(Basis(Vector3.RIGHT, tilt), Vector3(side * brace_out, brace_cy, 0)))
+	var brace_ns_mesh := BoxMesh.new()
+	brace_ns_mesh.size = Vector3(brace_len, 0.10, 0.11)
+	_dress_multimesh("PerchBracesNS", brace_ns_mesh, brace_ns, timber, [], true, perch_dress)
+	var brace_ew_mesh := BoxMesh.new()
+	brace_ew_mesh.size = Vector3(0.11, 0.10, brace_len)
+	_dress_multimesh("PerchBracesEW", brace_ew_mesh, brace_ew, timber, [], true, perch_dress)
+	var rail: Array[Transform3D] = []
+	var rail_mesh := BoxMesh.new()
+	rail_mesh.size = Vector3(1.0, 1.0, 1.0)
+	for rx: float in [-1.74, 1.74]:
+		for rz: float in [-1.74, 1.74]:
+			rail.append(Transform3D(Basis().scaled(Vector3(0.12, 0.62, 0.12)), Vector3(rx, HEIGHT + 0.31, rz)))
+	for rs: float in [-1.74, 1.74]:
+		rail.append(Transform3D(Basis().scaled(Vector3(3.60, 0.10, 0.12)), Vector3(0, HEIGHT + 0.57, rs)))
+		rail.append(Transform3D(Basis().scaled(Vector3(0.12, 0.10, 3.60)), Vector3(rs, HEIGHT + 0.57, 0)))
+	_dress_multimesh("PerchRail", rail_mesh, rail, timber, [], true, perch_dress)
+	var vane := Node3D.new()
+	vane.name = "PerchVane"
+	vane.position = Vector3(1.50, HEIGHT, 1.50)
+	perch_dress.add_child(vane)
+	var rod := CylinderMesh.new()
+	rod.top_radius = 0.045
+	rod.bottom_radius = 0.045
+	rod.height = 1.85
+	rod.radial_segments = 8
+	Scenery.place(vane, rod, Vector3(0, 0.925, 0), timber)
+	Scenery.box(vane, Vector3(1.05, 0.07, 0.05), Vector3(0, 1.62, 0), timber)
+	var arrow := Scenery.box(vane, Vector3(0.20, 0.20, 0.05), Vector3(0.56, 1.62, 0), timber)
+	arrow.rotation.z = PI * 0.25
+	Scenery.box(vane, Vector3(0.42, 0.30, 0.04), Vector3(-0.48, 1.62, 0), accent)
+	for si in 2:
+		var streamer := Scenery.box(vane, Vector3(1.25, 0.14, 0.03), Vector3(0.62, 1.36 - float(si) * 0.20, 0), accent)
+		streamer.rotation.y = -0.50
+	print("PERCH_DRESS corbels=%d disc=1 beacon=1 vane=1 braces=8 rail=8 ground=%.2f" % [corbels.size(), at.y])
 
 
 ## Ground for decoration only: terrain first, so a tuft never sits on a step slab

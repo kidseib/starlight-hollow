@@ -1,0 +1,298 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.124 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=12
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=329
+CACHE221 miss zone=meadow mem_mb=186.2
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=5
+PERF warm unhidden=49 of 1414 radius=8
+PERF warm unhide=6
+PERF warm turn_pose yaw=-0.61 ms=25.2 draws=68 prims=556642 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=19.0 draws=148 prims=566785 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=47
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=303
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=31 ms=5.4
+PERF warm sprites=0
+PERF warm sprites=11
+PERF warm hud=63
+PERF warm previews=41
+PERF warmup total=482
+PERF control total=545 veil=482 started=9125
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=283.3
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=3
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=23
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=346.7
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=falls t=7.0 lat=-3.6 why=bubble at=(-3.6, 25.0)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.6 why=bubble at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-3.6 why=bubble at=(-3.6, 23.8)
+AMBIENT680_SKIP zone=falls t=7.0 lat=-4.4 why=bubble at=(-4.4, 25.0)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-4.4 why=bubble at=(-4.4, 23.8)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-2.0 why=bubble at=(-2.0, 24.4)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.5 why=bubble at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=falls t=8.3 lat=-3.1 why=bubble at=(-3.1, 23.7)
+AMBIENT680_SKIP zone=falls t=6.9 lat=-3.1 why=bubble at=(-3.1, 25.1)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-1.9 why=bubble at=(-1.9, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-3.7 why=bubble at=(-3.7, 25.3)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-3.7 why=bubble at=(-3.7, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-1.9 why=taken at=(-1.9, 25.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-2.5 why=bubble at=(-2.5, 23.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-3.1 why=bubble at=(-3.1, 23.3)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-2.0 why=bubble at=(-2.0, 24.0)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-3.5 why=bubble at=(-3.5, 24.0)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-2.6 why=bubble at=(-2.6, 22.9)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-3.0 why=bubble at=(-3.0, 22.9)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-1.8 why=bubble at=(-1.8, 23.6)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-3.8 why=bubble at=(-3.8, 23.6)
+AMBIENT680 zone=falls hares=6 birds=4 draw_nodes=2
+PASS: 713 loaded The Singing Falls
+QA713 window tag=before image=1422x800 logical=1152x648 display=Windows
+QA713 dress tag=before falls_mm=259 plumes=7 scatter=11965 all=12231 scatter_solids=28 parts={ "FallsDressGrass": 191, "FallsDressBushes": 5, "FallsDressBoulders": 7, "FallsDressFlowers": 19, "FallsWindRing": 7, "FallsWindPosts": 4, "FallsPathApron": 24, "FallsFrameShrubs": 2 } scatter_parts={ "ScatterGrass": 10518, "ScatterFlowerStems": 646, "ScatterFlowerHeads": 646, "ScatterShrubs": 13, "ScatterRocks": 22, "ScatterMushroomStems": 8, "ScatterMushroomCaps": 8, "ScatterPetals": 82, "ScatterBlossoms": 4, "ScatterFireflies": 18 }
+PASS: 713 Falls dress stays inside the 441 bar 200..290 (259)
+PASS: 713 Falls spray plumes stay 6..8 (7)
+PASS: 713 Falls shared scatter keeps at least 24 solid trees/rocks (28)
+QA713 targets tag=before cascade=(0.00,11.60) wheel=(0.00,14.00) wheel_meshes=14 wheel_rotor=true sight_on_wheel=true stops=11 stop_min_axis=16.3(falls-add) friends=[Friend0@(-18,30)d=18.0, Friend1@(24,24)d=24.0, Friend2@(0,-32)d=50.0] friend_min_axis=18.0(Friend0) perch_top=6.40 perch_meshes=22 perch_dress_meshes=4
+PASS: 436 target: cascade stands on the wheel centre line behind it (x 0.00, z 11.60)
+PASS: 436 target: counting wheel stays at its landmark spot (x 0.00, z 14.00)
+PASS: 436 target: the arrival eye sees the counting wheel with no other prop in the way
+PASS: 436 target: no friend sits near the entry lane (nearest 18.0 m, Friend0)
+PASS: 436 target: WindPerch keeps its high top and dressed tower (top 6.40 m, 22 meshes)
+QA713 stops tag=before ground_pieces=11459 nearest_stop_dist=3.00 within4m=530 within5m=1198
+QA713 ground tag=before checked=252 floating_gt_0.30=2 sink_lt_-1.20=0 worst_gap=0.88 at=FallsFrameShrubs@(-4.4,29.4) lowest_gap=-0.46
+ERROR: FAIL: 713 no grounded Falls dress prop floats (worst bottom gap 0.88 m at FallsFrameShrubs@(-4.4,29.4))
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _ground_check (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/713/scripts/probe_713.gd:362)
+       [2] _scenario (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/713/scripts/probe_713.gd:56)
+       [3] _wait_island (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/713/scripts/probe_713.gd:94)
+       [4] _seconds (res://tools/qa/qa_base.gd:301)
+QA713 overlap_pair tag=before gap=-0.41 a=FallsDressBoulders@(-6.4,27.6) r=0.88 b=FallsDressBushes@(-6.0,28.4) r=0.43
+QA713 overlap_pair tag=before gap=-0.07 a=FallsDressBoulders@(1.6,18.6) r=0.80 b=FallsDressBushes@(2.8,18.6) r=0.46
+QA713 overlap_pair tag=before gap=-0.26 a=FallsDressBushes@(-4.6,30.2) r=0.49 b=FallsFrameShrubs@(-4.4,29.4) r=0.60
+QA713 overlap tag=before blocks=18 overlaps=3 min_gap=-0.41 pair=FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-6.0,28.4)
+ERROR: FAIL: 713 no drawn core Falls prop overlaps (min gap -0.41 m: FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-6.0,28.4))
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _overlap_check (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/713/scripts/probe_713.gd:414)
+       [2] _scenario (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/713/scripts/probe_713.gd:57)
+       [3] _wait_island (C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/713/scripts/probe_713.gd:94)
+       [4] _seconds (res://tools/qa/qa_base.gd:301)
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+QA713 stats tag=before view=arrival hour=mist nodes=587 surfaces=596 instances=13208 tris=670715 materials=319 material_keys=212 frame_draws=520.3 frame_prims=617600.0
+STORY_NIGHT zone=falls hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=falls hour=green-noon fog=f2f8f7 fog_density=0.000418 ambient=dbf3ed ambient_e=0.621 sky_top=389fcd sky_horizon=e9fbf7 sun=fafaef sun_e=1.06 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.621 warmth=0.00 key=0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+QA713 stats tag=before view=mid hour=mist nodes=608 surfaces=617 instances=13229 tris=689259 materials=337 material_keys=212 frame_draws=399.0 frame_prims=603152.0
+STORY_NIGHT zone=falls hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=falls hour=green-noon fog=f2f8f7 fog_density=0.000418 ambient=dbf3ed ambient_e=0.621 sky_top=389fcd sky_horizon=e9fbf7 sun=fafaef sun_e=1.06 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.621 warmth=0.00 key=0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+QA713 stats tag=before view=edge hour=mist nodes=590 surfaces=599 instances=13211 tris=674975 materials=317 material_keys=212 frame_draws=476.5 frame_prims=589568.0
+STORY_NIGHT zone=falls hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=falls hour=green-noon fog=f2f8f7 fog_density=0.000418 ambient=dbf3ed ambient_e=0.621 sky_top=389fcd sky_horizon=e9fbf7 sun=fafaef sun_e=1.06 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.621 warmth=0.00 key=0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+QA713 stats tag=before view=stop hour=mist nodes=590 surfaces=599 instances=13211 tris=672635 materials=319 material_keys=212 frame_draws=223.0 frame_prims=534981.0
+STORY_NIGHT zone=falls hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=falls hour=green-noon fog=f2f8f7 fog_density=0.000418 ambient=dbf3ed ambient_e=0.621 sky_top=389fcd sky_horizon=e9fbf7 sun=fafaef sun_e=1.06 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.621 warmth=0.00 key=0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+QA713 stats tag=before view=perch hour=mist nodes=587 surfaces=596 instances=13208 tris=670715 materials=319 material_keys=212 frame_draws=333.0 frame_prims=548165.0
+STORY_NIGHT zone=falls hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=falls hour=green-noon fog=f2f8f7 fog_density=0.000418 ambient=dbf3ed ambient_e=0.621 sky_top=389fcd sky_horizon=e9fbf7 sun=fafaef sun_e=1.06 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.621 warmth=0.00 key=0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+ROUTE_RUN reset
+QA713 walk tag=before seg=arrival frames=119 start=(0.00,0.38,31.20) end=(0.00,0.45,16.96) walked=14.24 remain=0.54 reached=true end_clear=0.22 min_clear=0.02 max_clear=1.18 max_drop=0.07 holes=0 below=0 max_stall_far=0 floor=false
+PASS: 713 walk arrival has no hole and no fall-through (holes 0, below 0, max drop 0.07)
+PASS: 713 walk arrival reaches its target with no snag (reached true, remain 0.54 m, max stall far 0 frames)
+QA713 walk tag=before seg=far_side frames=134 start=(0.00,0.22,9.50) end=(-0.00,0.20,-5.60) walked=15.10 remain=0.40 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk far_side reaches its target with no snag (reached true, remain 0.40 m, max stall far 0 frames)
+QA713 walk tag=before seg=edge_left frames=176 start=(-15.00,0.64,31.00) end=(-14.32,0.43,11.40) walked=19.61 remain=0.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 713 walk edge_left reaches its target with no snag (reached true, remain 0.79 m, max stall far 0 frames)
+QA713 walk tag=before seg=edge_right frames=171 start=(19.00,0.34,31.00) end=(19.00,0.22,11.71) walked=19.29 remain=0.71 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk edge_right reaches its target with no snag (reached true, remain 0.71 m, max stall far 0 frames)
+ROUTE_RUN reset
+QA713 walk tag=before seg=stop:falls-count frames=29 start=(-11.15,0.43,15.91) end=(-14.31,0.43,16.49) walked=3.21 remain=2.74 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-count has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-count reaches its target with no snag (reached true, remain 2.74 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-count ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-add frames=29 start=(10.01,0.22,14.63) end=(13.21,0.22,14.83) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-add has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-add reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-add ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-more frames=29 start=(-1.46,0.20,-2.02) end=(-1.75,0.20,-5.21) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-more has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-more reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-more ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-order frames=28 start=(18.74,0.53,-14.96) end=(20.44,0.53,-17.56) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-order has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-order reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-order ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-sub frames=29 start=(-18.87,-0.12,-16.88) end=(-20.56,-0.13,-19.62) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-sub has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-sub reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-sub ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-steps frames=29 start=(-2.85,0.29,-19.26) end=(-3.13,0.34,-22.45) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-steps has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-steps reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-steps ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-twenty frames=29 start=(10.40,0.44,-21.84) end=(11.31,0.49,-24.92) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-twenty has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-twenty reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-twenty ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-spouts frames=28 start=(17.09,0.21,-2.43) end=(19.33,0.22,-4.59) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-spouts has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-spouts reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-spouts ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-fives frames=28 start=(-16.60,0.30,0.51) end=(-19.01,0.32,-1.45) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-fives has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-fives reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-fives ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-bridge frames=29 start=(20.05,0.22,16.57) end=(23.23,0.23,16.99) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-bridge has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-bridge reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-bridge ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-cairn frames=28 start=(26.86,0.53,-15.04) end=(28.98,0.54,-17.33) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-cairn has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-cairn reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-cairn ends on the floor (clearance 0.02)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=402.9
+QA probe_713: 53 check(s), 2 failure(s), 49 s

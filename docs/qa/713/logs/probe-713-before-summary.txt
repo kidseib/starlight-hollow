@@ -1,0 +1,84 @@
+probe_713_before exit=1
+PASS: Play button leaves the title screen
+PASS: 713 loaded The Singing Falls
+QA713 window tag=before image=1422x800 logical=1152x648 display=Windows
+QA713 dress tag=before falls_mm=259 plumes=7 scatter=11965 all=12231 scatter_solids=28 parts={ "FallsDressGrass": 191, "FallsDressBushes": 5, "FallsDressBoulders": 7, "FallsDressFlowers": 19, "FallsWindRing": 7, "FallsWindPosts": 4, "FallsPathApron": 24, "FallsFrameShrubs": 2 } scatter_parts={ "ScatterGrass": 10518, "ScatterFlowerStems": 646, "ScatterFlowerHeads": 646, "ScatterShrubs": 13, "ScatterRocks": 22, "ScatterMushroomStems": 8, "ScatterMushroomCaps": 8, "ScatterPetals": 82, "ScatterBlossoms": 4, "ScatterFireflies": 18 }
+PASS: 713 Falls dress stays inside the 441 bar 200..290 (259)
+PASS: 713 Falls spray plumes stay 6..8 (7)
+PASS: 713 Falls shared scatter keeps at least 24 solid trees/rocks (28)
+QA713 targets tag=before cascade=(0.00,11.60) wheel=(0.00,14.00) wheel_meshes=14 wheel_rotor=true sight_on_wheel=true stops=11 stop_min_axis=16.3(falls-add) friends=[Friend0@(-18,30)d=18.0, Friend1@(24,24)d=24.0, Friend2@(0,-32)d=50.0] friend_min_axis=18.0(Friend0) perch_top=6.40 perch_meshes=22 perch_dress_meshes=4
+PASS: 436 target: cascade stands on the wheel centre line behind it (x 0.00, z 11.60)
+PASS: 436 target: counting wheel stays at its landmark spot (x 0.00, z 14.00)
+PASS: 436 target: the arrival eye sees the counting wheel with no other prop in the way
+PASS: 436 target: no friend sits near the entry lane (nearest 18.0 m, Friend0)
+PASS: 436 target: WindPerch keeps its high top and dressed tower (top 6.40 m, 22 meshes)
+QA713 stops tag=before ground_pieces=11459 nearest_stop_dist=3.00 within4m=530 within5m=1198
+QA713 ground tag=before checked=252 floating_gt_0.30=2 sink_lt_-1.20=0 worst_gap=0.88 at=FallsFrameShrubs@(-4.4,29.4) lowest_gap=-0.46
+ERROR: FAIL: 713 no grounded Falls dress prop floats (worst bottom gap 0.88 m at FallsFrameShrubs@(-4.4,29.4))
+QA713 overlap_pair tag=before gap=-0.41 a=FallsDressBoulders@(-6.4,27.6) r=0.88 b=FallsDressBushes@(-6.0,28.4) r=0.43
+QA713 overlap_pair tag=before gap=-0.07 a=FallsDressBoulders@(1.6,18.6) r=0.80 b=FallsDressBushes@(2.8,18.6) r=0.46
+QA713 overlap_pair tag=before gap=-0.26 a=FallsDressBushes@(-4.6,30.2) r=0.49 b=FallsFrameShrubs@(-4.4,29.4) r=0.60
+QA713 overlap tag=before blocks=18 overlaps=3 min_gap=-0.41 pair=FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-6.0,28.4)
+ERROR: FAIL: 713 no drawn core Falls prop overlaps (min gap -0.41 m: FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-6.0,28.4))
+QA713 stats tag=before view=arrival hour=mist nodes=587 surfaces=596 instances=13208 tris=670715 materials=319 material_keys=212 frame_draws=520.3 frame_prims=617600.0
+QA713 stats tag=before view=mid hour=mist nodes=608 surfaces=617 instances=13229 tris=689259 materials=337 material_keys=212 frame_draws=399.0 frame_prims=603152.0
+QA713 stats tag=before view=edge hour=mist nodes=590 surfaces=599 instances=13211 tris=674975 materials=317 material_keys=212 frame_draws=476.5 frame_prims=589568.0
+QA713 stats tag=before view=stop hour=mist nodes=590 surfaces=599 instances=13211 tris=672635 materials=319 material_keys=212 frame_draws=223.0 frame_prims=534981.0
+QA713 stats tag=before view=perch hour=mist nodes=587 surfaces=596 instances=13208 tris=670715 materials=319 material_keys=212 frame_draws=333.0 frame_prims=548165.0
+QA713 walk tag=before seg=arrival frames=119 start=(0.00,0.38,31.20) end=(0.00,0.45,16.96) walked=14.24 remain=0.54 reached=true end_clear=0.22 min_clear=0.02 max_clear=1.18 max_drop=0.07 holes=0 below=0 max_stall_far=0 floor=false
+PASS: 713 walk arrival has no hole and no fall-through (holes 0, below 0, max drop 0.07)
+PASS: 713 walk arrival reaches its target with no snag (reached true, remain 0.54 m, max stall far 0 frames)
+QA713 walk tag=before seg=far_side frames=134 start=(0.00,0.22,9.50) end=(-0.00,0.20,-5.60) walked=15.10 remain=0.40 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk far_side reaches its target with no snag (reached true, remain 0.40 m, max stall far 0 frames)
+QA713 walk tag=before seg=edge_left frames=176 start=(-15.00,0.64,31.00) end=(-14.32,0.43,11.40) walked=19.61 remain=0.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 713 walk edge_left reaches its target with no snag (reached true, remain 0.79 m, max stall far 0 frames)
+QA713 walk tag=before seg=edge_right frames=171 start=(19.00,0.34,31.00) end=(19.00,0.22,11.71) walked=19.29 remain=0.71 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk edge_right reaches its target with no snag (reached true, remain 0.71 m, max stall far 0 frames)
+QA713 walk tag=before seg=stop:falls-count frames=29 start=(-11.15,0.43,15.91) end=(-14.31,0.43,16.49) walked=3.21 remain=2.74 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-count has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-count reaches its target with no snag (reached true, remain 2.74 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-count ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-add frames=29 start=(10.01,0.22,14.63) end=(13.21,0.22,14.83) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-add has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-add reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-add ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-more frames=29 start=(-1.46,0.20,-2.02) end=(-1.75,0.20,-5.21) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-more has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-more reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-more ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-order frames=28 start=(18.74,0.53,-14.96) end=(20.44,0.53,-17.56) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-order has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-order reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-order ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-sub frames=29 start=(-18.87,-0.12,-16.88) end=(-20.56,-0.13,-19.62) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-sub has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-sub reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-sub ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-steps frames=29 start=(-2.85,0.29,-19.26) end=(-3.13,0.34,-22.45) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-steps has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-steps reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-steps ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-twenty frames=29 start=(10.40,0.44,-21.84) end=(11.31,0.49,-24.92) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-twenty has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-twenty reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-twenty ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-spouts frames=28 start=(17.09,0.21,-2.43) end=(19.33,0.22,-4.59) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-spouts has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-spouts reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-spouts ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-fives frames=28 start=(-16.60,0.30,0.51) end=(-19.01,0.32,-1.45) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-fives has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-fives reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-fives ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-bridge frames=29 start=(20.05,0.22,16.57) end=(23.23,0.23,16.99) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-bridge has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-bridge reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-bridge ends on the floor (clearance 0.02)
+QA713 walk tag=before seg=stop:falls-cairn frames=28 start=(26.86,0.53,-15.04) end=(28.98,0.54,-17.33) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 713 walk stop:falls-cairn has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 713 walk stop:falls-cairn reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 713 walk stop:falls-cairn ends on the floor (clearance 0.02)
+QA probe_713: 53 check(s), 2 failure(s), 49 s

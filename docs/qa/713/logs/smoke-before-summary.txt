@@ -1,0 +1,5 @@
+roll_hl exit=0 sec=115 PASS=108 FAIL=0 :: QA qa_roll_stand: 108 check(s), 0 failure(s), 111 s
+ROLL688 mesh draws=9 tris=1460 materials=3
+tp_hl exit=0 sec=34 PASS=54 FAIL=0 :: QA qa_third_person: 54 check(s), 0 failure(s), 30 s
+boot_hl exit=0 sec=29 PASS=37 FAIL=0 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:/Users/error/freebuff/build/713-smoke-before/out_boot_hl
+hit_miss exit=0 sec=7 PASS=0 FAIL=0 :: Hit/miss sound guard: 36 check(s), 0 failure(s)
