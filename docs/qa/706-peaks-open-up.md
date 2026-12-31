@@ -30,7 +30,7 @@ Two product files only:
 | File | Change |
 | --- | --- |
 | `godot/world/storybook_scenery.gd` | Peaks row of `ZONE_FLOW` only: grass 0.62 -> 0.16, flowers 0.50 -> 0.18, shrubs 0.45 -> 0.25, mushrooms 0.35 -> 0.20, petals 0.45 -> 0.16, blossoms 0.60 -> 0.25, fireflies 16 -> 8, route margin 2.8 -> 4.0, low clear 1.4 -> 2.0. Trees stay 0.60 and rocks stay 0.50. |
-| `godot/world/adventure/island_runtime.gd` | Peaks-only `_add_peaks_dress()` and `_add_peaks_read_364()`. Shards: 34 spikes in 6 clusters -> 20 spikes in 5 outer clusters, height 0.9–2.1 -> 1.3–2.5, radius 0.30–0.46 -> 0.38–0.56. Boulders: 7 -> 8, moved from `|x| 4.4–4.6` beside the lane to outer flanks. Grass drifts: 208 -> 211, arrivals moved from `|x| 6.2–6.6` to `|x| 11`, flanks spread wider. Blooms: 24 -> 30, moved to four outer drifts. Star crystals: 8 kept, scale 0.90–1.15 -> 1.30–1.60, two moved as in section 1. Snow 6 and posts 2 unchanged. |
+| `godot/world/adventure/island_runtime.gd` | Peaks-only `_add_peaks_dress()` and `_add_peaks_read_364()`. Shards: 34 spikes in 6 clusters -> 20 spikes in 5 outer clusters, height 0.9–2.1 -> 1.3–2.5, radius 0.30–0.46 -> 0.38–0.56. Boulders: 7 -> 8; the code diff and 708 audit show the 7 old drawn boulders stood at x -4.4, 8.6, -13.8, -11.0, -22.0, -9.0 and -28.0. Only -4.4 sat in the old `|x| 4.4–4.6` band; the 4.6 entry was skipped by the old even-index filter and was never drawn. All 7 old spots were replaced by 8 new ones, none shared. Grass drifts: 208 -> 211, arrivals moved from `|x| 6.2–6.6` to `|x| 11`, flanks spread wider. Blooms: 24 -> 30, moved to four outer drifts. Star crystals: 8 kept, scale 0.90–1.15 -> 1.30–1.60, two moved as in section 1. Snow 6 and posts 2 unchanged. |
 
 ### Removed or changed, and why
 
@@ -41,10 +41,13 @@ Two product files only:
   station approaches open up. Hollow and every other zone use their own rows and
   are untouched.
 - **Near-lane crystal spikes and boulders moved out.** The pink shard clusters
-  at `(-4.2, 28.0)`, `(7.0, 23.4)` and other lane-side spots were the large
-  foreground shapes in the arrival and side views. Five outer clusters of four
+  at `(-4.2, 28.0)`, `(-7.4, 31.0)`, `(14.6, 26.2)` and other lane-side spots
+  were the large foreground shapes in the arrival and side views. (The old code
+  also listed `(7.0, 23.4)`, but the old even-index filter skipped it and it was
+  never drawn.) Five outer clusters of four
   bigger spikes now sit at `(-19, 20)`, `(20, 16)`, `(-17, -14)`, `(15, -20)` and
-  `(-17, 2)`. Boulders moved off `|x| 4.5` to the outer flanks.
+  `(-17, 2)`. All 7 old boulder spots were replaced by 8 new ones on the outer
+  flanks, none shared; only the old `-4.4` boulder sat beside the lane.
 - **Star crystals made bigger and off the spawn.** All 8 clusters now use scale
   `1.30..1.60` (old `0.90..1.15`). The two at `(-4.2, 31.2)` and `(4.4, 31.0)`
   moved to the mid flanks, so the arrival frame has no crystal right beside the
@@ -168,14 +171,15 @@ QA706 walk tag=after frames=105 start=(0.00,-0.97,31.20) end=(-0.11,-0.67,19.39)
   14.6 m checked, 30 samples, **0 blocked**.
 - Grounded prop check over all 285 PeaksDress + crystal instances:
   `floating_gt_0.30=0`, `worst_gap=0.01 m` (a bloom at `(-10.5, 29.3)`),
-  `lowest_gap=-0.74 m` (a bedded shard/clump, not floating).
+  `lowest_gap=-0.74 m` (the log does not name the family; an earlier draft
+  guessed 'bedded shard/clump'; not floating).
 - Overlap check over 18 core blocks (8 crystals, 8 boulders, 2 posts):
   `overlaps=0`, `min_gap=0.46 m` between the boulder at `(-10.6, 28.0)` and the
-  crystal at `(-12.8, 29.0)`. (After enlarging the crystals, four lane-side
-  boulders sat too close to them; those four boulders moved to the outer flanks,
-  an overlap check was added to the probe, and the final tree was re-probed and
-  re-walked, 14/0. The check uses each drawn mesh's XZ bounding radius and flags
-  any pair closer than 0.05 m.)
+  crystal at `(-12.8, 29.0)`. (All 7 old boulder spots were replaced by 8 new
+  ones, none shared; the intermediate state is not in the logs and cannot be
+  checked. An overlap check was added to the probe, and the final tree was
+  re-probed and re-walked, 14/0. The check uses each drawn mesh's XZ bounding
+  radius and flags any pair closer than 0.05 m.)
 
 ## 5. Stills
 
@@ -251,6 +255,14 @@ quoted in section 3.
 - **Bar limit on further cuts.** `PeaksDress` cannot go below 260 or above 300,
   or drop a family, without changing `qa_444_look_cuts_2`, which this piece was
   forbidden to touch. A deeper PeaksDress cut needs an owner decision on that bar.
+- **Dress props are walk-through.** The boulders, shards, posts and star
+  crystals have no colliders and can be walked through (unchanged from before).
+  One more uncollared boulder now stands in Peaks than before (8 vs 7).
+- **One crystal is blocked from the lane side.** The direct lane-side line to
+  the crystal at `(-12.6, 5.6)` stops at an existing scatter tree at
+  `(-11.29, 5.88)` (2.06 m from the stone, 440 stall frames). The north, west
+  and south approaches reach it (1.43 / 1.51 / 1.35 m, 0 stall). The tree was
+  not moved by this piece.
 - **No quantitative exposure check.** Lighting/exposure were not changed; noon
   and day stills were captured, and the after noon arrival still was viewed, but
   no pixel/exposure metric was run.
