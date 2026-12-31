@@ -1,0 +1,79 @@
+pack_probe_headless exit=0 pack_sha256=396a160652de3c056b160035841ba90cb6227dd9f18a29bb250fc42a59426e63
+PASS: Play button leaves the title screen
+QA711 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.124 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.124 (godot-alpha.11.124)
+QA711 stand ring_at=(34.000,0.3679,-5.000) constants RING_R=0.92 RING_TUBE=0.28 RING_Y=1.74 HOLD_EXTRA=0.28 torus inner=0.640 outer=0.920 rings=24 segments=8 mesh_pos=(0.0, 1.74, 0.0) faces=384
+PASS: Pack stand constants RING_R 0.92 / RING_TUBE 0.28 / RING_Y 1.74 / HOLD_EXTRA 0.28
+PASS: Pack hoop torus inner 0.640 / outer 0.920
+QA711 stand base_ring=pos=(0.0, 0.22, 0.0) inner=0.680 outer=0.840 rings=16 seg=4 faces=128 mat=shared_stone
+PASS: Pack base ring y 0.22, inner 0.68, outer 0.84, 16x4, 128 faces
+PASS: Real W push seats the stone in the pack and lights the ring (3602 ms)
+QA711 stand lit=true push_ms=3602 s=9.000 homed=true scale=1.220 mat_class=StandardMaterial3D emission=ab8d59 energy=1.376 operator=1 albedo=ffd997 em_tex=yes draws=9 tris=1460 materials=4 lights=1
+PASS: Pack lit hoop material emission ab8d59 energy 1.376 multiply operator, albedo ffd997, shade texture yes
+PASS: Pack lit stand scale 1.220, draws 9, tris 1460, materials 4, lights 1
+QA711 ring_shade tex=1x64 stops=[0.0, 0.25, 0.5, 0.75, 1.0] inner=0.62 ridge=1.00 outer=0.70 under=0.34
+PASS: Pack ring shade gradient 1x64 stops inner 0.62 / ridge 1.00 / outer 0.70 / under 0.34
+QA711 hoop_night skipped headless (pixel grab, luminance and stills run in the windowed run)
+QA711 grove done
+PASS: 711 pack loaded Pattern Peaks
+QA711 peaks dress peaks_dress=277 crystals=8 scatter=3245 all=3530 scatter_solids=28 parts={ "PeaksDressSnow": 6, "PeaksDressShards": 20, "PeaksDressBoulders": 8, "PeaksDressGrass": 211, "PeaksDressBlooms": 30, "PeaksDressPosts": 2 } scatter_parts={ "ScatterGrass": 2342, "ScatterFlowerStems": 416, "ScatterFlowerHeads": 416, "ScatterShrubs": 8, "ScatterRocks": 17, "ScatterMushroomStems": 5, "ScatterMushroomCaps": 5, "ScatterPetals": 26, "ScatterBlossoms": 2, "ScatterFireflies": 8 }
+PASS: Pack Peaks counts match 706: PeaksDress 277, crystals 8, scatter 3245, solids 28
+PASS: Pack Peaks parts match 706 (shards 20, boulders 8, grass 211, blooms 30, snow 6, posts 2; scatter grass 2342, rocks 17, fireflies 8)
+QA711 peaks overlap/ground skipped headless (the MultiMesh instance buffer is empty in headless; both are checked in the windowed run on the same pack)
+QA711 peaks walk frames=105 start=(0.00,-0.97,31.20) end=(-0.11,-0.67,19.39) walked=11.81 end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall=0 floor=true
+PASS: Pack Peaks lane walk clears from z 31.2 to z 19.4 (11.81 m), 105 frames, max drop 0.00, stall 0
+PASS: 711 pack loaded The Whispering Words
+QA711 words dress words_mm=463 trail_lanterns=3 trail_lights=3 scatter=3128 all=3591 scatter_solids=26 parts={ "WordsDressGrass": 99, "WordsDressBushes": 6, "WordsDressPebbles": 30, "WordsDressBlooms": 56, "WordsDressPosts": 4, "WordsDressLanternPosts": 4, "WordsDressLanternOrbs": 4, "WordsDressHueStones": 4, "WordsTrailStraw": 101, "WordsTrailPebbles": 88, "WordsTrailBoulders": 10, "WordsTrailPosts": 6, "WordsBuntingPoles": 2, "WordsBuntingKnobs": 2, "WordsBuntingRopes": 24, "WordsBuntingFlags": 23 } scatter_parts={ "ScatterGrass": 2265, "ScatterFlowerStems": 398, "ScatterFlowerHeads": 398, "ScatterShrubs": 7, "ScatterRocks": 19, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 25, "ScatterBlossoms": 0, "ScatterFireflies": 8 }
+PASS: Pack Words counts match 709: words_mm 463, scatter 3128, all 3591, solids 26, trail lanterns 3/3
+PASS: Pack Words parts match 709 (straw 99, no boulders, bushes 6, blooms 56, trail straw 101, pebbles 88/30, bunting 2/23/24; scatter grass 2265, fireflies 8)
+QA711 words stops/overlap skipped headless (the MultiMesh instance buffer is empty in headless; both are checked in the windowed run on the same pack)
+QA711 words done
+QA probe_711_pack: 17 check(s), 0 failure(s), 24 s
+pack_probe_windowed exit=0 pack_sha256=396a160652de3c056b160035841ba90cb6227dd9f18a29bb250fc42a59426e63
+PASS: Play button leaves the title screen
+QA711 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.124 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.124 (godot-alpha.11.124)
+QA711 stand ring_at=(34.000,0.3679,-5.000) constants RING_R=0.92 RING_TUBE=0.28 RING_Y=1.74 HOLD_EXTRA=0.28 torus inner=0.640 outer=0.920 rings=24 segments=8 mesh_pos=(0.0, 1.74, 0.0) faces=384
+PASS: Pack stand constants RING_R 0.92 / RING_TUBE 0.28 / RING_Y 1.74 / HOLD_EXTRA 0.28
+PASS: Pack hoop torus inner 0.640 / outer 0.920
+QA711 stand base_ring=pos=(0.0, 0.22, 0.0) inner=0.680 outer=0.840 rings=16 seg=4 faces=128 mat=shared_stone
+PASS: Pack base ring y 0.22, inner 0.68, outer 0.84, 16x4, 128 faces
+PASS: Real W push seats the stone in the pack and lights the ring (3617 ms)
+QA711 stand lit=true push_ms=3617 s=9.000 homed=true scale=1.220 mat_class=StandardMaterial3D emission=ab8d59 energy=1.376 operator=1 albedo=ffd997 em_tex=yes draws=9 tris=1460 materials=4 lights=1
+PASS: Pack lit hoop material emission ab8d59 energy 1.376 multiply operator, albedo ffd997, shade texture yes
+PASS: Pack lit stand scale 1.220, draws 9, tris 1460, materials 4, lights 1
+QA711 ring_shade tex=1x64 stops=[0.0, 0.25, 0.5, 0.75, 1.0] inner=0.62 ridge=1.00 outer=0.70 under=0.34
+PASS: Pack ring shade gradient 1x64 stops inner 0.62 / ridge 1.00 / outer 0.70 / under 0.34
+QA711 hoop_night view=side img=1280x720 cam_dist_ring=3.50 core_px=55480 max_lum=195.6 p90_lum=165.1 mean_lum=128.8 max_ch=224 clip_px=0 rgb=(147,127,93)
+PASS: Pack lit night hoop core is warm and not clipped (max lum 195.6, clip 0 of 55480 px)
+PASS: Still saved 711-grove-hoop-chase-night.png
+QA711 grove done
+PASS: 711 pack loaded Pattern Peaks
+QA711 peaks dress peaks_dress=277 crystals=8 scatter=3245 all=3530 scatter_solids=28 parts={ "PeaksDressSnow": 6, "PeaksDressShards": 20, "PeaksDressBoulders": 8, "PeaksDressGrass": 211, "PeaksDressBlooms": 30, "PeaksDressPosts": 2 } scatter_parts={ "ScatterGrass": 2342, "ScatterFlowerStems": 416, "ScatterFlowerHeads": 416, "ScatterShrubs": 8, "ScatterRocks": 17, "ScatterMushroomStems": 5, "ScatterMushroomCaps": 5, "ScatterPetals": 26, "ScatterBlossoms": 2, "ScatterFireflies": 8 }
+PASS: Pack Peaks counts match 706: PeaksDress 277, crystals 8, scatter 3245, solids 28
+PASS: Pack Peaks parts match 706 (shards 20, boulders 8, grass 211, blooms 30, snow 6, posts 2; scatter grass 2342, rocks 17, fireflies 8)
+QA711 peaks overlap blocks=18 overlaps=0 min_gap=0.46
+PASS: Pack Peaks core blocks 18, overlaps 0, min gap 0.46 m
+QA711 peaks ground checked=285 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.01 lowest_gap=-0.74
+PASS: Pack Peaks grounded props checked 285, floating 0, sink 0, worst 0.01 m
+PASS: Still saved 711-peaks-lane-day.png
+QA711 peaks walk frames=105 start=(0.00,-0.97,31.20) end=(-0.11,-0.67,19.39) walked=11.81 end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall=0 floor=true
+PASS: Pack Peaks lane walk clears from z 31.2 to z 19.4 (11.81 m), 105 frames, max drop 0.00, stall 0
+PASS: 711 pack loaded The Whispering Words
+QA711 words dress words_mm=463 trail_lanterns=3 trail_lights=3 scatter=3128 all=3591 scatter_solids=26 parts={ "WordsDressGrass": 99, "WordsDressBushes": 6, "WordsDressPebbles": 30, "WordsDressBlooms": 56, "WordsDressPosts": 4, "WordsDressLanternPosts": 4, "WordsDressLanternOrbs": 4, "WordsDressHueStones": 4, "WordsTrailStraw": 101, "WordsTrailPebbles": 88, "WordsTrailBoulders": 10, "WordsTrailPosts": 6, "WordsBuntingPoles": 2, "WordsBuntingKnobs": 2, "WordsBuntingRopes": 24, "WordsBuntingFlags": 23 } scatter_parts={ "ScatterGrass": 2265, "ScatterFlowerStems": 398, "ScatterFlowerHeads": 398, "ScatterShrubs": 7, "ScatterRocks": 19, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 25, "ScatterBlossoms": 0, "ScatterFireflies": 8 }
+PASS: Pack Words counts match 709: words_mm 463, scatter 3128, all 3591, solids 26, trail lanterns 3/3
+PASS: Pack Words parts match 709 (straw 99, no boulders, bushes 6, blooms 56, trail straw 101, pebbles 88/30, bunting 2/23/24; scatter grass 2265, fireflies 8)
+QA711 words stops ground_pieces=3101 nearest_stop_dist=3.03 within4m=103 within5m=287
+PASS: Pack Words stops room matches 709: within 4 m 103, within 5 m 287, nearest 3.03 m
+QA711 words overlap blocks=36 overlaps=0 min_gap=0.73
+PASS: Pack Words core blocks 36, overlaps 0, min gap 0.73 m
+PASS: Still saved 711-words-arrival-day.png
+PASS: Still saved 711-words-arrival-noon.png
+PASS: Still saved 711-words-mid-day.png
+PASS: Still saved 711-words-mid-noon.png
+PASS: Still saved 711-words-edge-day.png
+PASS: Still saved 711-words-edge-noon.png
+QA711 words done
+QA probe_711_pack: 30 check(s), 0 failure(s), 38 s

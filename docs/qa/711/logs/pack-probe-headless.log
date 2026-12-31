@@ -1,0 +1,256 @@
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64_console.exe pack=/c/Users/error/freebuff/build/StarlightHollow-11.124-2026-12-30/StarlightHollow.exe pack_sha256=396a160652de3c056b160035841ba90cb6227dd9f18a29bb250fc42a59426e63
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=main-pack engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=C:\Users\error\freebuff\build\StarlightHollow-11.124-2026-12-30\StarlightHollow.exe pack_sha256=396a160652de3c056b160035841ba90cb6227dd9f18a29bb250fc42a59426e63 version=godot-alpha.11.124 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=[(4.2, 12.05), (9.85, 11.55)]
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@338 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 46 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@845 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 58 meshes -> 19 draw(s)
+StaticGeometryBatch: @Node3D@81 97 meshes -> 27 draw(s)
+STATIC263 merge=on groups=10 sources=483 batches=95 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=9
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=134
+CACHE221 miss zone=meadow mem_mb=180.8
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=5320
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+QA711 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.124 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.124 (godot-alpha.11.124)
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=209.4
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 25.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=5
+GROUP265 build=curios zone=grove ms=24
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=111
+StaticGeometryBatch: @Node3D@3440 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3537 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3542 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3547 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3552 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3627 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3628 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3638 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3703 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3706 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3718 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3744 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3745 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3790 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=244.5
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+QA711 stand ring_at=(34.000,0.3679,-5.000) constants RING_R=0.92 RING_TUBE=0.28 RING_Y=1.74 HOLD_EXTRA=0.28 torus inner=0.640 outer=0.920 rings=24 segments=8 mesh_pos=(0.0, 1.74, 0.0) faces=384
+PASS: Pack stand constants RING_R 0.92 / RING_TUBE 0.28 / RING_Y 1.74 / HOLD_EXTRA 0.28
+PASS: Pack hoop torus inner 0.640 / outer 0.920
+QA711 stand base_ring=pos=(0.0, 0.22, 0.0) inner=0.680 outer=0.840 rings=16 seg=4 faces=128 mat=shared_stone
+PASS: Pack base ring y 0.22, inner 0.68, outer 0.84, 16x4, 128 faces
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PASS: Real W push seats the stone in the pack and lights the ring (3602 ms)
+QA711 stand lit=true push_ms=3602 s=9.000 homed=true scale=1.220 mat_class=StandardMaterial3D emission=ab8d59 energy=1.376 operator=1 albedo=ffd997 em_tex=yes draws=9 tris=1460 materials=4 lights=1
+PASS: Pack lit hoop material emission ab8d59 energy 1.376 multiply operator, albedo ffd997, shade texture yes
+PASS: Pack lit stand scale 1.220, draws 9, tris 1460, materials 4, lights 1
+QA711 ring_shade tex=1x64 stops=[0.0, 0.25, 0.5, 0.75, 1.0] inner=0.62 ridge=1.00 outer=0.70 under=0.34
+PASS: Pack ring shade gradient 1x64 stops inner 0.62 / ridge 1.00 / outer 0.70 / under 0.34
+QA711 hoop_night skipped headless (pixel grab, luminance and stills run in the windowed run)
+QA711 grove done
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=264.0
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Closed 56 meshes -> 15 draw(s)
+StaticGeometryBatch: Puzzle1Open 53 meshes -> 13 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 147 source mesh(es) -> 40 draw(s)
+PEAKS_DRESS clumps=211 snow=6 shards=20 boulders=8 kerb=0 kerb_removed=28 blooms=30 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=1
+GROUP265 build=friends zone=peaks ms=6
+GROUP265 build=curios zone=peaks ms=8
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=294.7
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+PASS: 711 pack loaded Pattern Peaks
+QA711 peaks dress peaks_dress=277 crystals=8 scatter=3245 all=3530 scatter_solids=28 parts={ "PeaksDressSnow": 6, "PeaksDressShards": 20, "PeaksDressBoulders": 8, "PeaksDressGrass": 211, "PeaksDressBlooms": 30, "PeaksDressPosts": 2 } scatter_parts={ "ScatterGrass": 2342, "ScatterFlowerStems": 416, "ScatterFlowerHeads": 416, "ScatterShrubs": 8, "ScatterRocks": 17, "ScatterMushroomStems": 5, "ScatterMushroomCaps": 5, "ScatterPetals": 26, "ScatterBlossoms": 2, "ScatterFireflies": 8 }
+PASS: Pack Peaks counts match 706: PeaksDress 277, crystals 8, scatter 3245, solids 28
+PASS: Pack Peaks parts match 706 (shards 20, boulders 8, grass 211, blooms 30, snow 6, posts 2; scatter grass 2342, rocks 17, fireflies 8)
+QA711 peaks overlap/ground skipped headless (the MultiMesh instance buffer is empty in headless; both are checked in the windowed run on the same pack)
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+QA711 peaks walk frames=105 start=(0.00,-0.97,31.20) end=(-0.11,-0.67,19.39) walked=11.81 end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall=0 floor=true
+PASS: Pack Peaks lane walk clears from z 31.2 to z 19.4 (11.81 m), 105 frames, max drop 0.00, stall 0
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=311.7
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=99 bushes=6 kerb=30 blooms=56 posts=4 hue=4 lanterns=4
+WORDS_TRAILS routes=10 kerb=88 straw=101 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=1
+GROUP265 build=friends zone=words ms=4
+GROUP265 build=curios zone=words ms=17
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=127
+CACHE221 miss zone=words mem_mb=352.7
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@5279 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@5279 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PASS: 711 pack loaded The Whispering Words
+QA711 words dress words_mm=463 trail_lanterns=3 trail_lights=3 scatter=3128 all=3591 scatter_solids=26 parts={ "WordsDressGrass": 99, "WordsDressBushes": 6, "WordsDressPebbles": 30, "WordsDressBlooms": 56, "WordsDressPosts": 4, "WordsDressLanternPosts": 4, "WordsDressLanternOrbs": 4, "WordsDressHueStones": 4, "WordsTrailStraw": 101, "WordsTrailPebbles": 88, "WordsTrailBoulders": 10, "WordsTrailPosts": 6, "WordsBuntingPoles": 2, "WordsBuntingKnobs": 2, "WordsBuntingRopes": 24, "WordsBuntingFlags": 23 } scatter_parts={ "ScatterGrass": 2265, "ScatterFlowerStems": 398, "ScatterFlowerHeads": 398, "ScatterShrubs": 7, "ScatterRocks": 19, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 25, "ScatterBlossoms": 0, "ScatterFireflies": 8 }
+PASS: Pack Words counts match 709: words_mm 463, scatter 3128, all 3591, solids 26, trail lanterns 3/3
+PASS: Pack Words parts match 709 (straw 99, no boulders, bushes 6, blooms 56, trail straw 101, pebbles 88/30, bunting 2/23/24; scatter grass 2265, fireflies 8)
+QA711 words stops/overlap skipped headless (the MultiMesh instance buffer is empty in headless; both are checked in the windowed run on the same pack)
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+QA711 words done
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=280.1
+QA probe_711_pack: 17 check(s), 0 failure(s), 24 s

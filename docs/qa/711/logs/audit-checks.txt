@@ -1,0 +1,26 @@
+audit time: 2026-12-31 02:25:55 UTC
+stamp files=25 desktop files=25 sums=24 desk_sums=24
+stamp sha exit=0 24 OK
+desktop sha exit=0 24 OK
+diff stamp vs desktop exit=0 lines=0
+exe stamp=396a160652de3c056b160035841ba90cb6227dd9f18a29bb250fc42a59426e63 bytes=208695424
+exe desktop=396a160652de3c056b160035841ba90cb6227dd9f18a29bb250fc42a59426e63
+sealed contents: ASSET_CREDITS.md BUILD-NOTES.md BUILD.txt CREDITS.md DEVELOPER-CONSOLE.md PORTABLE-SAVES.md RUNTIME_CREDITS.md START-HERE.txt StarlightHollow.exe licenses/Apache-2.0.txt licenses/CC0-1.0.txt licenses/LICENSE-DejaVu.txt licenses/MIT-Godot.txt licenses/MIT-StarlightHollow.txt licenses/OFL-Fredoka.txt licenses/OFL-Nunito.txt logs/build-11.124-record.md logs/build.log logs/gl-fallback.log logs/headless.log logs/packed-checks.txt logs/roll_stand-gate.log logs/suite-summary.txt logs/window.log 
+---sealed logs vs repo/gate---
+headless.log identical to repo copy
+window.log identical to repo copy
+gl-fallback.log identical to repo copy
+build.log == export.log
+suite-summary == gate-summary
+suite-summary == gate folder summary
+roll_stand-gate.log == repo copy == gate roll_stand.log
+packed-checks.txt == boot-console.txt
+gate folder logs=127 PASS=5346 FAIL=0
+clone head=67c73064946154b022cd75e986198ce7b213f1a4 status_lines=0
+---zip---
+zip bytes=130799739 sha=75e0aec335d1e14c51b1158b0572309a7fb7b078ad26bed6547d00232a368572 entries=27
+unzip -t exit=0 No errors detected in compressed data of /c/Users/error/freebuff/build/old-builds/StarlightHollow-ally-11.124.zip.
+zip names: ASSET_CREDITS.md BUILD-NOTES.md BUILD.txt CREDITS.md DEVELOPER-CONSOLE.md licenses/ licenses/Apache-2.0.txt licenses/CC0-1.0.txt licenses/LICENSE-DejaVu.txt licenses/MIT-Godot.txt licenses/MIT-StarlightHollow.txt licenses/OFL-Fredoka.txt licenses/OFL-Nunito.txt logs/ logs/build-11.124-record.md logs/build.log logs/gl-fallback.log logs/headless.log logs/packed-checks.txt logs/roll_stand-gate.log logs/suite-summary.txt logs/window.log PORTABLE-SAVES.md RUNTIME_CREDITS.md SHA256SUMS StarlightHollow.exe START-HERE.txt 
+desktop: StarlightHollow-11.124-2026-12-30 
+old-builds 11.123/11.124: StarlightHollow-11.123-2026-12-30 StarlightHollow-11.123-2026-12-30-build-stamp StarlightHollow-ally-11.123.zip StarlightHollow-ally-11.124.zip 
+main head=67c7306 tracked_dirty=0
