@@ -1,0 +1,69 @@
+pack_probe_headless exit=0 pack_sha256=22c30af44a4d52e57f5fcaf80327cc02d2455b936431e01f162b09fa44673dcd
+PASS: Play button leaves the title screen
+QA729 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.127 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.127 (godot-alpha.11.127)
+PASS: 729 pack loaded Lantern Hollow
+QA729 hollow scatter grass=3011 stems=414 heads=414 shrubs=9 rocks=18 trees=16 blossoms=3 ground=3471 mush=7/7 petals=43 clouds=56 ridge=20/24 fireflies=11 all=3628
+PASS: 729 pack Hollow shared scatter stays at the 445 pin floor (3011 grass, 414 flowers, 9 shrubs, 18 rocks, 16 trees, 3 blossoms, ground 3471, 7/7 mushrooms, 43 petals, 11 fireflies, all 3628)
+QA729 hollow dress node=true draws=3 list=[HollowDressBatch0 HollowDressBatch1 HollowDressBatch2] bodies=0 lights=0 shadow_on=0
+PASS: 729 pack HollowDress727 is present in 3 merged draws with 0 bodies, 0 lights and no shadow casting (draws 3)
+QA729 hollow world bodies_all=192 camera_occ=122 lights=9 shadow_casters=391
+QA729 hollow shadow_casters skipped headless (headless reports 391; the windowed run on the same pack reads the visible casters)
+PASS: 729 pack Hollow world counts match 727 headless (bodies 192, occluders 122, lights 9)
+QA729 hollow obs at=(10.00,-1.59,23.00) base=true base_r=2.57 base_gap=0.00 target=true tpos=(10.00,1.65,24.08) tlayer=2 wonder=true
+PASS: 729 pack observatory stands at (10, 23) on its solid MoonBase (base r 2.57, gap 0.00 m)
+PASS: 729 pack observatory keeps its aim target and wonder line (target (10.00, 1.65, 24.08), layer 2)
+QA729 hollow court lanterns=4 targets=2 bells=3 path=5 garland_vis=2 book=true
+PASS: 729 pack Wishing court matches 727 (4 lanterns / 2 targets, 3 bells, 5 path embers, 2 garland meshes, book present)
+QA729 hollow stills skipped headless
+PASS: 729 pack loaded Pebblecount Cove
+QA729 cove dress shelves=12 sea_rocks=12 rim=24 drift=4 weed=4 shells=4 strand=12 nets=3 boat_gap=0.00
+QA729 cove scatter grass=2278 stems=382 heads=382 shrubs=7 rocks=20 trees=22 blossoms=1 ground=2710 mush=4/4 petals=21 clouds=56 ridge=20/24 fireflies=8 all=2839
+PASS: 729 pack Cove dress matches 725 (shelves 12 + sea rocks 12, strand 4/4/4 = 12, nets 3, boat 0.00 m from (7.5, 21))
+PASS: 729 pack Cove shared scatter stays at 2,839 (grass 2278, flowers 382/382, shrubs 7, rocks 20, trees 22, blossoms 1, ground 2710, petals 21, fireflies 8)
+QA729 cove harbour node=true geoms=3 bodies=2 feet=[HarbourStackFoot,HarbourLogFoot] shadow_on=0 lamp=OmniLight3D energy=0.55 range=5.5 shadow=false lamp_ok=true
+PASS: 729 pack CoveHarbour725 matches 725 (3 props, 2 footprint colliders, cast_shadow off everywhere)
+PASS: 729 pack Cove harbour lamp is one soft OmniLight3D with no shadow (energy 0.55, range 5.5)
+QA729 cove stills skipped headless
+QA probe_729_pack: 15 check(s), 0 failure(s), 8 s
+pack_probe_windowed exit=0 pack_sha256=22c30af44a4d52e57f5fcaf80327cc02d2455b936431e01f162b09fa44673dcd
+PASS: Play button leaves the title screen
+QA729 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.127 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.127 (godot-alpha.11.127)
+PASS: 729 pack loaded Lantern Hollow
+QA729 hollow scatter grass=3011 stems=414 heads=414 shrubs=9 rocks=18 trees=16 blossoms=3 ground=3471 mush=7/7 petals=43 clouds=56 ridge=20/24 fireflies=11 all=3628
+PASS: 729 pack Hollow shared scatter stays at the 445 pin floor (3011 grass, 414 flowers, 9 shrubs, 18 rocks, 16 trees, 3 blossoms, ground 3471, 7/7 mushrooms, 43 petals, 11 fireflies, all 3628)
+QA729 hollow dress node=true draws=3 list=[HollowDressBatch0 HollowDressBatch1 HollowDressBatch2] bodies=0 lights=0 shadow_on=0
+PASS: 729 pack HollowDress727 is present in 3 merged draws with 0 bodies, 0 lights and no shadow casting (draws 3)
+QA729 hollow world bodies_all=192 camera_occ=122 lights=9 shadow_casters=306
+PASS: 729 pack Hollow world counts match 727 (bodies 192, occluders 122, lights 9, shadow casters 306)
+QA729 hollow obs at=(10.00,-1.59,23.00) base=true base_r=2.57 base_gap=0.00 target=true tpos=(10.00,1.65,24.08) tlayer=2 wonder=true
+PASS: 729 pack observatory stands at (10, 23) on its solid MoonBase (base r 2.57, gap 0.00 m)
+PASS: 729 pack observatory keeps its aim target and wonder line (target (10.00, 1.65, 24.08), layer 2)
+QA729 hollow court lanterns=4 targets=2 bells=3 path=5 garland_vis=2 book=true
+PASS: 729 pack Wishing court matches 727 (4 lanterns / 2 targets, 3 bells, 5 path embers, 2 garland meshes, book present)
+PASS: Still saved 729-hollow-arrival-day.png
+PASS: Still saved 729-hollow-arrival-noon.png
+PASS: Still saved 729-hollow-observatory-day.png
+PASS: Still saved 729-hollow-observatory-noon.png
+PASS: Still saved 729-hollow-path-day.png
+PASS: Still saved 729-hollow-path-noon.png
+QA729 hollow done
+PASS: 729 pack loaded Pebblecount Cove
+QA729 cove dress shelves=12 sea_rocks=12 rim=24 drift=4 weed=4 shells=4 strand=12 nets=3 boat_gap=0.00
+QA729 cove scatter grass=2278 stems=382 heads=382 shrubs=7 rocks=20 trees=22 blossoms=1 ground=2710 mush=4/4 petals=21 clouds=56 ridge=20/24 fireflies=8 all=2839
+PASS: 729 pack Cove dress matches 725 (shelves 12 + sea rocks 12, strand 4/4/4 = 12, nets 3, boat 0.00 m from (7.5, 21))
+PASS: 729 pack Cove shared scatter stays at 2,839 (grass 2278, flowers 382/382, shrubs 7, rocks 20, trees 22, blossoms 1, ground 2710, petals 21, fireflies 8)
+QA729 cove harbour node=true geoms=3 bodies=2 feet=[HarbourStackFoot,HarbourLogFoot] shadow_on=0 lamp=OmniLight3D energy=0.55 range=5.5 shadow=false lamp_ok=true
+PASS: 729 pack CoveHarbour725 matches 725 (3 props, 2 footprint colliders, cast_shadow off everywhere)
+PASS: 729 pack Cove harbour lamp is one soft OmniLight3D with no shadow (energy 0.55, range 5.5)
+PASS: Still saved 729-cove-arrival-day.png
+PASS: Still saved 729-cove-arrival-noon.png
+PASS: Still saved 729-cove-harbour-day.png
+PASS: Still saved 729-cove-harbour-noon.png
+PASS: Still saved 729-cove-strand-west-day.png
+PASS: Still saved 729-cove-strand-west-noon.png
+QA729 cove done
+QA probe_729_pack: 27 check(s), 0 failure(s), 31 s
