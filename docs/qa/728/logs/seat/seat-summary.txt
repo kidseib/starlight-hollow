@@ -1,0 +1,14 @@
+seat run 1 exit=0 sec=197 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=5.67 add_prims=630.0 (stand on minus off, same camera)
+COST688 frames_seat frames=188 vsync_off=1 before_mean_ms=16.46 lit_frame_ms=16.67 after_mean_ms=16.66 p95_ms=17.09 max_ms=17.25 over_22_2=0
+seat run 2 exit=0 sec=182 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=9.08 add_prims=1538.5 (stand on minus off, same camera)
+COST688 frames_seat frames=291 vsync_off=1 before_mean_ms=9.49 lit_frame_ms=17.22 after_mean_ms=16.68 p95_ms=17.05 max_ms=18.59 over_22_2=0
+seat run 3 exit=0 sec=190 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=9.00 add_prims=1508.3 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.88 after_mean_ms=16.68 p95_ms=17.15 max_ms=17.59 over_22_2=0
+SEAT728DONE
+SEAT_DONE 20:54:43 UTC
