@@ -601,6 +601,56 @@ func _build_clearing_cover() -> void:
 	tufts.multimesh = cluster
 	tufts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(tufts)
+	_build_stop_tufts(tuft, tuft_mat)
+
+
+## 721: after the 719 scatter cut the floor at the station stops read plain (the
+## 720 audit stop still). A small ring of tufts around each Grove station and
+## puzzle stop restores near-ground cover only where the stop cameras look. Its
+## own MultiMesh after the shared scatter, fixed offsets from its own seed, no
+## collider and no shared-RNG draw, so the scatter count, props, trees and
+## colliders do not move. The global grass density stays at 0.16.
+func _build_stop_tufts(tuft: ArrayMesh, tuft_mat: StandardMaterial3D) -> void:
+	const PER_STOP := 36
+	const RING_MIN := 4.0
+	const RING_MAX := 6.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261231
+	var placements: Array[Transform3D] = []
+	var colors: Array[Color] = []
+	var specs: Array = []
+	var zone: Dictionary = catalog.zones.get("grove", {})
+	specs.append_array(zone.get("stations", []))
+	specs.append_array(zone.get("puzzles", []))
+	for spec: Dictionary in specs:
+		if not spec.has("at"):
+			continue
+		var anchor := AdventureContent.vec(spec.at)
+		for i in PER_STOP:
+			var angle := TAU * (float(i) + 0.5 * float(i % 2)) / float(PER_STOP) + rng.randf_range(-0.05, 0.05)
+			var radius := rng.randf_range(RING_MIN, RING_MAX)
+			var x: float = anchor.x + cos(angle) * radius
+			var z: float = anchor.z + sin(angle) * radius
+			var y := _ground(x, z)
+			if not is_finite(y) or y < -30.0 or y > 30.0:
+				continue
+			var scale := rng.randf_range(0.7, 1.25)
+			placements.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(scale, scale * rng.randf_range(0.85, 1.35), scale)), Vector3(x, y + 0.01, z)))
+			colors.append(Color("#4e7c3c").lerp(Color("#78a456"), rng.randf()))
+	var ring := MultiMesh.new()
+	ring.transform_format = MultiMesh.TRANSFORM_3D
+	ring.use_colors = true
+	ring.mesh = tuft
+	ring.instance_count = placements.size()
+	for i in placements.size():
+		ring.set_instance_transform(i, placements[i])
+		ring.set_instance_color(i, colors[i])
+	var node := MultiMeshInstance3D.new()
+	node.name = "StopTufts"
+	node.multimesh = ring
+	node.material_override = tuft_mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
 
 
 func _segment_distance(point: Vector2, a: Vector2, b: Vector2) -> float:

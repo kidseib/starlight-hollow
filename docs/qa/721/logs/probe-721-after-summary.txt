@@ -1,0 +1,24 @@
+probe_721_after exit=0
+PASS: Play button leaves the title screen
+PASS: 721 loaded Letterleaf Grove (grove)
+QA721 window tag=after image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.125
+QA721 dress tag=after scatter_grass=2370 scatter_flower_stems=407 scatter_flower_heads=407 scatter_shrubs=16 scatter_rocks=21 scatter_trees=26 scatter_blossoms=4 scatter_clouds=56 ridge_near=20 ridge_far=24 fireflies=20 tufts=150 storycaps=11 stop_tufts=252 stop_tufts_node=true edges=false
+QA721 keyhole tag=after point=(-2.800,2.100,22.800) arrive=(0.000,-0.080,32.000) spawn_def=(0.000,-0.100,32.000) gap3d=9.861 gap3d_def=9.865 gap2d=9.617 axis=2.800 route=2.272 route_near=(-4.80,23.87) bodies=0 in_10m=true
+PASS: 721 keyhole x stays inside the 444 pin [-2.85,-2.75] (x -2.800)
+PASS: 721 keyhole stays off the arrival axis (axis 2.80 m, needs >= 2.5)
+PASS: 721 keyhole 2D spawn distance stays under 10 m (9.62 m)
+PASS: 721 keyhole 3D landing gap stays under 10 m (9.861 m)
+PASS: 721 keyhole stays 2..3 m off the bowed lane (route 2.27 m)
+QA721 stop_ring tag=after stop=grove-b at=(-24.00,22.00) count=36 r_min=4.01 r_max=5.94
+QA721 stop_ring tag=after stop=grove-f at=(17.00,12.00) count=36 r_min=4.04 r_max=5.96
+QA721 stop_ring tag=after stop=grove-sun at=(-4.00,-10.00) count=36 r_min=4.04 r_max=5.92
+QA721 stop_ring tag=after stop=grove-m at=(24.00,-22.00) count=36 r_min=4.08 r_max=5.96
+QA721 stop_ring tag=after stop=grove-cat at=(-24.00,-26.00) count=36 r_min=4.06 r_max=5.97
+QA721 stop_ring tag=after stop=grove-bramble at=(31.61,14.05) count=36 r_min=4.16 r_max=6.00
+QA721 stop_ring tag=after stop=grove-sounds at=(-7.06,-35.29) count=36 r_min=4.08 r_max=5.95
+QA721 stop_tufts tag=after count=252 stops=7 nearest=4.01 furthest=6.00 ground_gap_min=0.010 ground_gap_max=0.010 worst_at=grove-b@(-19.5,22.2)
+PASS: 721 StopTufts adds a ring of tufts around the Grove stops (count 252)
+PASS: 721 every StopTuft sits in a 4..6 m ring (nearest 4.01, furthest 6.00)
+PASS: 721 every StopTuft stands on the ground (gap 0.010..0.010)
+QA721 solids tag=after count=108 cats=scatter=29,prop=6,target=56,glide=14,pot=3
+QA probe_721: 10 check(s), 0 failure(s), 19 s

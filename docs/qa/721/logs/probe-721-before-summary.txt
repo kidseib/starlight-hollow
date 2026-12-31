@@ -1,0 +1,14 @@
+probe_721_before exit=1
+PASS: Play button leaves the title screen
+PASS: 721 loaded Letterleaf Grove (grove)
+QA721 window tag=before image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.125
+QA721 dress tag=before scatter_grass=2370 scatter_flower_stems=407 scatter_flower_heads=407 scatter_shrubs=16 scatter_rocks=21 scatter_trees=26 scatter_blossoms=4 scatter_clouds=56 ridge_near=20 ridge_far=24 fireflies=20 tufts=150 storycaps=11 stop_tufts=0 stop_tufts_node=false edges=false
+QA721 keyhole tag=before point=(-2.800,2.100,22.600) arrive=(0.000,-0.080,32.000) spawn_def=(0.000,-0.100,32.000) gap3d=10.047 gap3d_def=10.052 gap2d=9.808 axis=2.800 route=2.373 route_near=(-4.80,23.87) bodies=0 in_10m=false
+PASS: 721 keyhole x stays inside the 444 pin [-2.85,-2.75] (x -2.800)
+PASS: 721 keyhole stays off the arrival axis (axis 2.80 m, needs >= 2.5)
+PASS: 721 keyhole 2D spawn distance stays under 10 m (9.81 m)
+ERROR: FAIL: 721 keyhole 3D landing gap stays under 10 m (10.047 m)
+PASS: 721 keyhole stays 2..3 m off the bowed lane (route 2.37 m)
+QA721 stop_tufts tag=before count=0
+QA721 solids tag=before count=108 cats=scatter=29,prop=6,target=56,glide=14,pot=3
+QA probe_721: 7 check(s), 1 failure(s), 19 s

@@ -4802,10 +4802,12 @@ func _add_meadow_answer() -> void:
 	# post's foot in the ground, and the panel sits high by design. Lifting the
 	# sign to flush that foot would only raise the panel higher.
 	# 444: the gold keyhole hoop moves 2.8 m off the arrival axis.
-	# 719: the S-trail bows past the hoop, so the hoop moves 2.4 m further south
-	# along the arrival axis (x stays -2.8: the 444 bar pins it). It stays 9.8 m
-	# from spawn and inside the 10 m bar, and clear of the lane.
-	meadow_answer.setup(arrival + Vector3(-2.8, 0.0, -4.4), 0.0)
+	# 719: the S-trail bows past the hoop, so the hoop moves south along the arrival
+	# axis (x stays -2.8: the 444 bar pins it).
+	# 721: the 720 audit found the 3D landing gap (qa_meadow_route, < 10 m) was
+	# 10.03 m at z 22.60, so the hoop moves back north 0.2 m to z 22.80: 3D gap
+	# about 9.87 m, 2D spawn 9.62 m, still 2.27 m off the bowed lane.
+	meadow_answer.setup(arrival + Vector3(-2.8, 0.0, -4.2), 0.0)
 
 
 # 627b: play collider for each arch leg base. Measured from island-arch.glb:
