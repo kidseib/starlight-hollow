@@ -1,0 +1,53 @@
+probe_717_before exit=0
+PASS: Play button leaves the title screen
+PASS: 717 loaded Sunbeam Meadow (meadow)
+QA717 window tag=before image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.125
+QA717 dress tag=before scatter_grass=13610 scatter_flowers=714 scatter=14324 dress_fixed daisies=10 hang_lanterns=4 hang_strips=6 hang_fruit=0 valance=28 pennants=6 trail_lanterns=7(lit=3) lane_lanterns=5 light_nodes=21
+QA717 world tag=before stalls=3 props=8 sun_gate=true(meshes=1) welcome_arch=false(meshes=0) tree_colliders=74 solids=117 camera_occ=74 island_bodies=161
+QA717 pickups tag=before pickups=40 crouch_only=1 covers=1 pads=3 pots=3 puffs=2
+QA717 targets tag=before gate=true(0.55,14.20) welcome_arch=false star_tree=true sight_hit=@StaticBody3D@299<star_tree_alpha8> sight_on_tree=true lane_discs=0 stops=2 friends=1 axis_min=10.0(meadow-shape)
+QA717 open tag=before centre_nearest_solid=4.81(SpireFoot@(4.6,-1.4)) centre_nearest_dress=3.74(spire:MarketLanternSpire@(4.6,-1.4)r=1.1) lane_nearest_dress=2.86(market_focal:MarketFocal334@(7.0,11.0)r=2.9) lane_nearest_solid=1.02(@StaticBody3D@838<@Node3D@836>@(-0.3,32.0)) solids_within4m_of_centre=0 solids_within2.5m_of_lane=2
+PASS: 717 one arrival gate: Sun Gate kept, welcome arch absent, Star Tree kept
+PASS: 717 the arrival eye sees the Star Tree with no other prop in the way
+PASS: 717 the lane has no worked-earth disc (got 0)
+QA717 solids tag=before world_solids=117 orphan_solids=0
+QA717 stops tag=before points=14441 nearest_stop_dist=0.79 within2m=20
+QA717 ground tag=before checked=22 floating_gt_0.30=1 sink_lt_-1.20=0 worst_gap=1.81 at=bell:MarketBell@(5.3,6.2) lowest_gap=-0.21 at=market_read:MarketRead346@(7.7,6.0)
+QA717 overlap_pair tag=before area=2.94 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=StallCollider<VillageStall1> rect=[P: (5.566795, 3.126452), S: (2.866411, 2.947095)]
+QA717 overlap_pair tag=before area=0.23 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_crate_73_37> rect=[P: (6.879651, 3.374345), S: (0.840698, 0.85131)]
+QA717 overlap_pair tag=before area=0.49 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_basket_50_30> rect=[P: (4.64976, 2.64976), S: (0.70048, 0.70048)]
+QA717 overlap_pair tag=before area=0.28 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_pot_61_25> rect=[P: (5.937239, 2.337239), S: (0.525522, 0.525522)]
+QA717 overlap_pair tag=before area=0.13 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_basket_73_25> rect=[P: (6.958034, 2.158034), S: (0.683932, 0.683932)]
+QA717 overlap_pair tag=before area=0.72 a=StallCollider<VillageStall1> rect=[P: (5.566795, 3.126452), S: (2.866411, 2.947095)] b=PropCollider<VillageProp_crate_73_37> rect=[P: (6.879651, 3.374345), S: (0.840698, 0.85131)]
+QA717 overlap_pair tag=before area=0.12 a=StallCollider<VillageStall1> rect=[P: (5.566795, 3.126452), S: (2.866411, 2.947095)] b=PropCollider<VillageProp_sack_76_63> rect=[P: (7.316883, 5.921497), S: (0.766233, 0.757006)]
+QA717 overlap tag=before colliders=87 overlaps=7 overlap_area=4.90 hub_market_overlaps=7
+QA717 pickups_clear tag=before pickups=40 in_prop_plan=2 no_free_stand_point=0 nearest_prop_gap=-0.53 list=meadow:8 in stall:VillageStall2 (d=-0.36)|meadow:10 in market_read:MarketRead346 (d=-0.53)
+QA717 stats tag=before view=arrival hour=dawn nodes=637 surfaces=850 instances=15117 tris=923643 materials=412 material_keys=222 frame_draws=785.0 frame_prims=869785.7
+QA717 arrival_geoms tag=before frustum_geoms=871 groups=island:FunPass=124 @Node3D@2007=76 meadow_world:RootNode=69 meadow_world_loose=60 island:@Node3D@1935=54 @Node3D@977=52 StarlightLantern=46 MeadowRouteLure=28 island:IslandHour=25 WindUses=24 @Node3D@948=18 meadow_world:Goods=18 island:@Node3D@1606=16 island:@Node3D@1591=16 island:@Node3D@1576=16 island:@Node3D@1561=16 island:@Node3D@1546=16 island:@Node3D@1531=16 island:meadow-curios=15 island:meadow-color=14 island:ZoneLantern=13 MeadowReturnLantern=12 HoneyNest=10 meadow_world:MarketFocal334=9 meadow_world:MarketRead346=9 meadow_world:Body=8 meadow_world:Find=8 meadow_world:BridgeLantern=8 meadow_world:PondBridgeRead=7 meadow_world:@Node3D@845=6 @Node3D@1117=5 island:@Node3D@1699=3 meadow_world:MarketBell=3 island:@Node3D@1703=3 meadow_world:@Node3D@338=2 meadow_world:star_tree_alpha8=2 meadow_world:BridgeArchLantern=2 Explorer=2 island:meadow-friends=2 meadow_world:VillageStall1=1 meadow_world:VillageStall0=1 meadow_world:PathLantern6=1 meadow_world:PathLantern5=1 meadow_world:PathLantern4=1 meadow_world:PathLantern3=1 meadow_world:PathLantern2=1 meadow_world:PathLantern1=1 meadow_world:PathLantern0=1 meadow_world_mm_PondRimStones=1 meadow_world:PondBridge=1 meadow_world_mm_@MultiMeshInstance3D@377=1 meadow_world_mm_@MultiMeshInstance3D@376=1 island:@Node3D@1687=1 island:@Node3D@1685=1 meadow_world_mm_Flowers=1 meadow_world_mm_Grass=1 MossySpot=1 island:@MultiMeshInstance3D@=1 meadow_world_mm_MarketHangingStrips=1 meadow_world_mm_MarketHangingLanterns=1 meadow_world:MeadowSunGate=1 meadow_world_mm_MeadowSunDaisies=1 meadow_world:MarketLanternSpire=1 meadow_world_mm_MarketSpiceJars=1 meadow_world_mm_MarketValance=1 meadow_world_mm_PondMoonLilies=1 meadow_world_mm_MarketPennants=1 meadow_world:VillageProp_basket_73_25=1 meadow_world:VillageProp_crate_65_70=1 meadow_world:VillageProp_cloth_53_86=1 meadow_world:VillageProp_bucket_50_70=1 meadow_world:VillageProp_sack_76_63=1 meadow_world:VillageProp_pot_61_25=1 meadow_world:VillageProp_basket_50_30=1 meadow_world:VillageProp_crate_73_37=1 meadow_world_mm_FarGateWaystars=1 meadow_world:VillageStall2=1
+QA717 stats tag=before view=mid hour=dawn nodes=634 surfaces=847 instances=15114 tris=922779 materials=411 material_keys=221 frame_draws=683.0 frame_prims=831123.0
+QA717 stats tag=before view=edge hour=dawn nodes=635 surfaces=848 instances=15115 tris=923067 materials=412 material_keys=222 frame_draws=819.0 frame_prims=885352.0
+QA717 stats tag=before view=stop hour=dawn nodes=634 surfaces=847 instances=15114 tris=922779 materials=411 material_keys=221 frame_draws=260.0 frame_prims=662051.0
+QA717 walk tag=before seg=arrival_to_gate frames=125 start=(0.06,-0.71,31.04) end=(0.06,-0.92,16.96) walked=14.08 remain=0.36 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk arrival_to_gate has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk arrival_to_gate reaches its target with no snag (reached true, remain 0.36 m, max stall far 0 frames)
+QA717 walk tag=before seg=far_side frames=148 start=(0.00,-0.64,11.00) end=(-0.00,-0.94,-5.64) walked=16.64 remain=0.36 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk far_side reaches its target with no snag (reached true, remain 0.36 m, max stall far 0 frames)
+QA717 walk tag=before seg=edge_left frames=118 start=(-19.50,-0.89,31.00) end=(-19.50,-1.23,17.72) walked=13.28 remain=0.72 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk edge_left reaches its target with no snag (reached true, remain 0.72 m, max stall far 0 frames)
+QA717 walk tag=before seg=edge_right frames=175 start=(19.00,-1.20,31.00) end=(19.35,-0.87,11.67) walked=19.33 remain=0.75 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 717 walk edge_right reaches its target with no snag (reached true, remain 0.75 m, max stall far 0 frames)
+QA717 walk tag=before seg=stop:meadow-shape frames=60 start=(-11.96,-0.84,25.91) end=(-13.39,-1.00,22.73) walked=3.49 remain=2.76 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.03 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk stop:meadow-shape has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk stop:meadow-shape reaches its target with no snag (reached true, remain 2.76 m, max stall far 0 frames)
+PASS: 717 walk stop:meadow-shape ends on the floor (clearance 0.02)
+QA717 walk tag=before seg=stop:meadow-color frames=29 start=(7.00,-1.04,20.00) end=(10.20,-0.98,20.00) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk stop:meadow-color has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 717 walk stop:meadow-color reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 717 walk stop:meadow-color ends on the floor (clearance 0.02)
+QA717 walk tag=before seg=friend:Friend1 frames=28 start=(16.01,-0.90,9.33) end=(18.59,-0.90,7.59) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk friend:Friend1 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 717 walk friend:Friend1 reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+QA probe_717: 21 check(s), 0 failure(s), 33 s

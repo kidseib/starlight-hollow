@@ -337,6 +337,10 @@ func _build_path_details() -> void:
 	lantern_glow.emission_enabled = true
 	lantern_glow.emission = Color("#ffbf63")
 	lantern_glow.emission_energy_multiplier = 0.9
+	# 717 look cut: the five little lantern posts down the arrival lane (15 meshes
+	# and 5 OmniLights at 0.30) were the lantern scatter in the first frame. The
+	# lane reads by its slabs; the garden-trail lanterns in MeadowLanterns stay.
+	var lane_lanterns := 0
 	var lantern_index := 0
 	var start := AdventureContent.vec(catalog.zones["meadow"].spawn)
 	var arrival := Vector2(start.x, start.z)
@@ -373,7 +377,7 @@ func _build_path_details() -> void:
 					chip.material_override = pebble
 					chip.position = at + Vector3(rng.randf_range(-0.7, 0.7), 0.02, rng.randf_range(-0.7, 0.7))
 					add_child(chip)
-				if line_index == 0 and step == steps - 1 and lantern_index < 5:
+				if line_index == 0 and step == steps - 1 and lantern_index < lane_lanterns:
 					var spot := Vector2(p.x + 2.5, p.y)
 					if spot.distance_to(arrival) < 8.0:
 						continue
@@ -446,6 +450,17 @@ func _scatter_grass() -> void:
 		var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.4), s))
 		transforms.append(Transform3D(basis, Vector3(x, height_at(x, z) + 0.01, z)))
 		colors.append(Color(0.68 + rng.randf() * 0.22, 0.82 + rng.randf() * 0.15, 0.50 + rng.randf() * 0.16))
+	# 717 look cut: the meadow's shared ground cover was 13,610 clumps and about
+	# half of the arrival frame's primitives. Keep every third accepted clump and
+	# its colour. The rng stream and every position are unchanged, so the flowers,
+	# trees, pads and every collider built after this stay exactly where they were.
+	var kept_t: Array[Transform3D] = []
+	var kept_c: Array[Color] = []
+	for i in range(0, transforms.size(), 3):
+		kept_t.append(transforms[i])
+		kept_c.append(colors[i])
+	transforms = kept_t
+	colors = kept_c
 	mm.instance_count = transforms.size()
 	for i in transforms.size():
 		mm.set_instance_transform(i, transforms[i])
@@ -485,6 +500,14 @@ func _scatter_flowers() -> void:
 			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
 			transforms.append(Transform3D(basis, Vector3(x, height_at(x, z) + 0.01, z)))
 			colors.append(tint.lerp(Color.WHITE, rng.randf() * 0.25))
+	# 717 look cut: every third accepted bloom, same rng stream and positions.
+	var kept_t: Array[Transform3D] = []
+	var kept_c: Array[Color] = []
+	for i in range(0, transforms.size(), 3):
+		kept_t.append(transforms[i])
+		kept_c.append(colors[i])
+	transforms = kept_t
+	colors = kept_c
 	mm.instance_count = transforms.size()
 	for i in transforms.size():
 		mm.set_instance_transform(i, transforms[i])
@@ -1286,49 +1309,13 @@ func _market_focal(cloth_base: Material, cream: Material, warm: Material, wood: 
 		var corner: Vector2 = corners[i]
 		var strip_colour: Color = Color("#a8322a") if i % 2 == 0 else Color("#f1e6c8")
 		_hang_strip(Vector3(corner.x, eave_y - 0.02, corner.y), Vector3(0.22, 0.62, 0.035), strip_colour, 0.2 + 0.3 * float(i))
-	# Two side poles flank the way in, with a swaying strip and a rope of lanterns
-	# running back to the canopy eaves.
-	var pole_spots: Array[Vector2] = [Vector2(4.20, 12.05), Vector2(9.85, 11.55)]
-	var pole_tops: Array[Vector3] = []
-	for i in 2:
-		var p2: Vector2 = pole_spots[i]
-		var pg := height_at(p2.x, p2.y)
-		var p := Vector3(p2.x, pg, p2.y)
-		var h := 3.25 if i == 0 else 3.08
-		var pole := Scenery.column(group, 0.07, h, p + Vector3.UP * h * 0.5, wood, 7)
-		pole.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		pole.add_to_group("market_focal")
-		var knob := Scenery.orb(group, 0.09, p + Vector3.UP * (h + 0.04), cream)
-		knob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		knob.add_to_group("market_focal")
-		var strip_colour: Color = Color("#a8322a") if i == 0 else Color("#d99a4e")
-		_hang_strip(p + Vector3.UP * (h - 0.12), Vector3(0.26, 0.68, 0.035), strip_colour, 0.5 + 0.4 * float(i))
-		pole_tops.append(p + Vector3.UP * (h - 0.05))
-	for i in 2:
-		var from: Vector3 = pole_tops[i]
-		var corner: Vector2 = corners[3] if i == 0 else corners[2]
-		var to := Vector3(corner.x, eave_y, corner.y)
-		_rope_between(from, to, 0.30, cloth_base, 5, "market_focal", group)
-		for t in [0.22, 0.42, 0.62, 0.80]:
-			_hang_lantern(_rope_at(from, to, 0.30, float(t)), 0.20, float(t) * 2.0 + float(i))
-		_hang_strip(_rope_at(from, to, 0.30, 0.52), Vector3(0.16, 0.36, 0.03), Color("#f1e6c8"), 1.2 + float(i))
-	# 346: the stall counters and their goods are dressed with the stalls in
-	# `_market_read` so every tray sits on its own counter and no flat apron board
-	# hides the goods. Ground goods at the way in stay here: barrel, crate stack
-	# with a produce tray.
-	_barrel(Vector3(4.50, 0.0, 12.60), wood, group)
-	var crate_at := Vector3(9.25, 0.0, 11.95)
-	_crate_stack(crate_at, wood, group)
-	var tray_y := height_at(crate_at.x, crate_at.z) + 1.055
-	var tray := Scenery.column(group, 0.27, 0.12, Vector3(crate_at.x, tray_y, crate_at.z), wood, 12)
-	tray.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	tray.add_to_group("market_read")
-	for p in 3:
-		var ang := TAU * float(p) / 3.0
-		var orb := Scenery.orb(group, 0.135, Vector3(crate_at.x + cos(ang) * 0.11, tray_y + 0.13, crate_at.z + sin(ang) * 0.11), produce_orange if p % 2 == 0 else produce_gold)
-		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		orb.add_to_group("market_read")
-	print("AFF334 focal=%s apex_y=%.2f poles=%s" % [str(apex.round()), apex.y, str(pole_spots)])
+	# 717 look cut: the two side poles with their swaying strips and the eight rope
+	# lanterns that flanked the way in at (4.20, 12.05) and (9.85, 11.55) are gone,
+	# and the ground goods that stood beside the Sun Gate (barrel at (4.50, 12.60),
+	# crate stack at (9.25, 11.95) with its tray) are gone too. The lane and the
+	# ground by the gate are open; the canopy itself stays because qa_334 pins it
+	# as the market centre above the stall roofs.
+	print("AFF334 focal=%s apex_y=%.2f poles=717cut" % [str(apex.round()), apex.y])
 
 
 func _rope_at(from: Vector3, to: Vector3, sag: float, t: float) -> Vector3:
@@ -2400,9 +2387,13 @@ func _build_village_dressing() -> void:
 	var petal_colors := [Scenery.material(Color("#ff9ab5")), Scenery.material(Color("#ffe08a")), Scenery.material(Color("#c9b6ff")), Scenery.material(Color("#ffc38f"))]
 
 	# Painted arrival sign, angled toward the spawn path.
+	# 717 look cut: the painted sign stood at (4.6, 27.4), 4.6 m from the spawn
+	# axis, and filled the right of the arrival frame. It now stands at the
+	# village side (9.6, 28.6), out of the arrival frame and 2.0 m from the old
+	# tree at (10.8, 30.2).
 	var sign := Node3D.new()
-	sign.position = Vector3(4.6, height_at(4.6, 27.4), 27.4)
-	sign.rotation.y = -0.55
+	sign.position = Vector3(9.6, height_at(9.6, 28.6), 28.6)
+	sign.rotation.y = -0.85
 	add_child(sign)
 	for side in [-1.0, 1.0]:
 		Scenery.column(sign, 0.10, 2.15, Vector3(side * 0.82, 1.07, 0), wood, 7)
@@ -2440,8 +2431,10 @@ func _build_village_dressing() -> void:
 					rail.scale.x = 1.0
 			last = foot
 
-	# Flower barrels beside the walk.
-	for spot: Vector2 in [Vector2(-6.4, 22.2), Vector2(6.0, 18.4)]:
+	# Flower barrels beside the walk. 717: moved outside the split-rail fence
+	# line at x = +-7.3, from (-6.4, 22.2) and (6.0, 18.4), so the walked lane and
+	# its fence corridor hold only the lane, the gate and the pickups.
+	for spot: Vector2 in [Vector2(-9.4, 22.6), Vector2(9.2, 18.6)]:
 		var at := Vector3(spot.x, height_at(spot.x, spot.y), spot.y)
 		Scenery.column(self, 0.44, 0.52, at + Vector3.UP * 0.26, wood, 10)
 		Scenery.ring(self, 0.47, 0.06, at + Vector3.UP * 0.50, dark)

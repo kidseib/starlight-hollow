@@ -11,14 +11,15 @@ const UNLIT := preload("res://assets/models/meadow-path-lantern-unlit.glb")
 ## at: the route point the post serves. side: which shoulder. stretch: height
 ## multiplier. lit: warm glass and a light. sink: metres below the ground.
 ## lean: radians of sideways tilt.
+## 717 look cut: the trail carried 7 posts (3 lit); the two lean/sunk posts and
+## the two crowded posts beside them are gone, so the lantern family is a clear
+## few: 4 posts on the garden trail (3 lit) plus the 4 market hanging lanterns.
+## The same posts, at, stretch and lit states as before.
 const POSTS := [
 	{"at": Vector2(-5.4, 14.9), "side": 1.0, "stretch": 1.03, "lit": false, "sink": 0.0, "lean": 0.0},
 	{"at": Vector2(-7.4, 12.8), "side": 1.0, "stretch": 0.96, "lit": true, "sink": 0.0, "lean": 0.0},
-	{"at": Vector2(-9.5, 11.0), "side": 1.0, "stretch": 1.0, "lit": false, "sink": 0.0, "lean": 0.16},
 	{"at": Vector2(-11.5, 9.1), "side": -1.0, "stretch": 1.06, "lit": true, "sink": 0.0, "lean": 0.0},
-	{"at": Vector2(-14.9, 5.6), "side": 1.0, "stretch": 0.93, "lit": false, "sink": 0.28, "lean": 0.0},
 	{"at": Vector2(-16.4, 4.0), "side": -1.0, "stretch": 1.0, "lit": true, "sink": 0.0, "lean": 0.0},
-	{"at": Vector2(-17.8, 2.5), "side": 1.0, "stretch": 0.98, "lit": false, "sink": 0.0, "lean": 0.0},
 ]
 
 const SHOULDER := 1.9

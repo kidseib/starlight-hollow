@@ -1,0 +1,271 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.125 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=440
+CACHE221 miss zone=meadow mem_mb=183.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=7
+PERF warm unhidden=30 of 1376 radius=8
+PERF warm unhide=8
+PERF warm turn_pose yaw=-0.61 ms=31.5 draws=68 prims=249617 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=24.3 draws=148 prims=259762 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=59
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=2
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=317
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=31 ms=5.6
+PERF warm sprites=0
+PERF warm sprites=11
+PERF warm hud=65
+PERF warm previews=63
+PERF warmup total=536
+PERF control total=604 veil=536 started=9979
+PASS: 717 loaded Sunbeam Meadow (meadow)
+QA717 window tag=after image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.125
+QA717 dress tag=after scatter_grass=4537 scatter_flowers=238 scatter=4775 dress_fixed daisies=10 hang_lanterns=4 hang_strips=6 hang_fruit=0 valance=28 pennants=6 trail_lanterns=4(lit=3) lane_lanterns=0 light_nodes=16
+QA717 world tag=after stalls=3 props=8 sun_gate=true(meshes=1) welcome_arch=false(meshes=0) tree_colliders=74 solids=117 camera_occ=71 island_bodies=161
+QA717 pickups tag=after pickups=40 crouch_only=1 covers=1 pads=3 pots=3 puffs=2
+QA717 targets tag=after gate=true(0.55,14.20) welcome_arch=false star_tree=true sight_hit=@StaticBody3D@279<star_tree_alpha8> sight_on_tree=true lane_discs=0 stops=2 friends=1 axis_min=10.0(meadow-shape)
+QA717 open tag=after centre_nearest_solid=4.81(SpireFoot@(4.6,-1.4)) centre_nearest_dress=3.74(spire:MarketLanternSpire@(4.6,-1.4)r=1.1) lane_nearest_dress=3.64(market_read:MarketRead346@(7.7,6.0)r=4.1) lane_nearest_solid=1.02(@StaticBody3D@795<@Node3D@793>@(-0.3,32.0)) solids_within4m_of_centre=0 solids_within2.5m_of_lane=2
+PASS: 717 one arrival gate: Sun Gate kept, welcome arch absent, Star Tree kept
+PASS: 717 the arrival eye sees the Star Tree with no other prop in the way
+PASS: 717 the lane has no worked-earth disc (got 0)
+SOLID717 @StaticBody3D@141<@Node3D@139> @(-10.50,29.00)
+SOLID717 @StaticBody3D@144<@Node3D@142> @(10.80,30.20)
+SOLID717 @StaticBody3D@147<@Node3D@145> @(-17.50,26.00)
+SOLID717 @StaticBody3D@150<@Node3D@148> @(18.50,25.50)
+SOLID717 @StaticBody3D@153<@Node3D@151> @(-2.20,10.20)
+SOLID717 @StaticBody3D@156<@Node3D@154> @(8.50,9.80)
+SOLID717 @StaticBody3D@159<@Node3D@157> @(-22.00,19.50)
+SOLID717 @StaticBody3D@162<@Node3D@160> @(32.00,24.00)
+SOLID717 @StaticBody3D@165<@Node3D@163> @(-32.00,20.00)
+SOLID717 @StaticBody3D@168<@Node3D@166> @(34.00,6.00)
+SOLID717 @StaticBody3D@171<@Node3D@169> @(-36.00,-4.00)
+SOLID717 @StaticBody3D@174<@Node3D@172> @(36.00,-2.00)
+SOLID717 @StaticBody3D@177<@Node3D@175> @(-14.00,-15.00)
+SOLID717 @StaticBody3D@180<@Node3D@178> @(14.00,-18.00)
+SOLID717 @StaticBody3D@183<@Node3D@181> @(-25.00,-25.00)
+SOLID717 @StaticBody3D@186<@Node3D@184> @(25.00,-27.00)
+SOLID717 @StaticBody3D@189<@Node3D@187> @(-42.00,24.00)
+SOLID717 @StaticBody3D@192<@Node3D@190> @(42.00,22.00)
+SOLID717 @StaticBody3D@1938<BridgeLantern> @(-18.60,5.20)
+SOLID717 @StaticBody3D@195<@Node3D@193> @(-44.00,-20.00)
+SOLID717 @StaticBody3D@198<@Node3D@196> @(44.00,-22.00)
+SOLID717 @StaticBody3D@201<@Node3D@199> @(-6.00,42.00)
+SOLID717 @StaticBody3D@204<@Node3D@202> @(8.00,43.00)
+SOLID717 @StaticBody3D@207<@Node3D@205> @(-30.00,34.00)
+SOLID717 @StaticBody3D@210<@Node3D@208> @(30.00,35.00)
+SOLID717 @StaticBody3D@213<@Node3D@211> @(-48.00,6.00)
+SOLID717 @StaticBody3D@216<@Node3D@214> @(22.10,-39.29)
+SOLID717 @StaticBody3D@219<@Node3D@217> @(-40.22,20.29)
+SOLID717 @StaticBody3D@222<@Node3D@220> @(-32.24,28.85)
+SOLID717 @StaticBody3D@225<@Node3D@223> @(30.50,-36.86)
+SOLID717 @StaticBody3D@228<@Node3D@226> @(-35.91,-7.52)
+SOLID717 @StaticBody3D@231<@Node3D@229> @(-22.09,35.68)
+SOLID717 @StaticBody3D@234<@Node3D@232> @(14.48,-42.34)
+SOLID717 @StaticBody3D@237<@Node3D@235> @(-14.78,-41.05)
+SOLID717 @StaticBody3D@240<@Node3D@238> @(-27.12,-31.07)
+SOLID717 @StaticBody3D@243<@Node3D@241> @(26.84,-35.32)
+SOLID717 @StaticBody3D@246<@Node3D@244> @(2.32,44.32)
+SOLID717 @StaticBody3D@249<@Node3D@247> @(-8.91,-46.32)
+SOLID717 @StaticBody3D@252<@Node3D@250> @(-33.86,-28.53)
+SOLID717 @StaticBody3D@255<@Node3D@253> @(19.84,-32.93)
+SOLID717 @StaticBody3D@258<@Node3D@256> @(41.95,-2.28)
+SOLID717 @StaticBody3D@261<@Node3D@259> @(-31.50,23.70)
+SOLID717 @StaticBody3D@279<star_tree_alpha8> @(-8.00,-5.00)
+SOLID717 @StaticBody3D@364<@Node3D@362> @(-12.30,13.11)
+SOLID717 @StaticBody3D@367<@Node3D@365> @(-14.72,13.81)
+SOLID717 @StaticBody3D@370<@Node3D@368> @(-17.28,13.81)
+SOLID717 @StaticBody3D@373<@Node3D@371> @(-19.70,13.11)
+SOLID717 @StaticBody3D@376<@Node3D@374> @(-21.67,11.79)
+SOLID717 @StaticBody3D@379<@Node3D@377> @(-22.95,10.02)
+SOLID717 @StaticBody3D@382<@Node3D@380> @(-22.95,5.98)
+SOLID717 @StaticBody3D@385<@Node3D@383> @(-21.67,4.21)
+SOLID717 @StaticBody3D@388<@Node3D@386> @(-19.70,2.89)
+SOLID717 @StaticBody3D@391<@Node3D@389> @(-17.28,2.19)
+SOLID717 @StaticBody3D@394<@Node3D@392> @(-14.72,2.19)
+SOLID717 @StaticBody3D@397<@Node3D@395> @(-12.30,2.89)
+SOLID717 @StaticBody3D@400<@Node3D@398> @(-10.33,4.21)
+SOLID717 @StaticBody3D@403<@Node3D@401> @(-9.05,5.98)
+SOLID717 @StaticBody3D@733<@Node3D@731> @(-25.70,-16.00)
+SOLID717 @StaticBody3D@736<@Node3D@734> @(-30.96,-11.81)
+SOLID717 @StaticBody3D@739<@Node3D@737> @(-33.87,-14.13)
+SOLID717 @StaticBody3D@742<@Node3D@740> @(-33.87,-17.87)
+SOLID717 @StaticBody3D@745<@Node3D@743> @(-27.32,-19.36)
+SOLID717 @StaticBody3D@749<@Node3D@747> @(-9.20,20.00)
+SOLID717 @StaticBody3D@752<@Node3D@750> @(-10.09,22.44)
+SOLID717 @StaticBody3D@755<@Node3D@753> @(-12.34,23.74)
+SOLID717 @StaticBody3D@758<@Node3D@756> @(-14.90,23.29)
+SOLID717 @StaticBody3D@761<@Node3D@759> @(-16.57,21.30)
+SOLID717 @StaticBody3D@764<@Node3D@762> @(-16.57,18.70)
+SOLID717 @StaticBody3D@767<@Node3D@765> @(-14.90,16.71)
+SOLID717 @StaticBody3D@770<@Node3D@768> @(-12.34,16.26)
+SOLID717 @StaticBody3D@773<@Node3D@771> @(-10.09,17.56)
+SOLID717 @StaticBody3D@789<@Node3D@787> @(-5.50,32.00)
+SOLID717 @StaticBody3D@792<@Node3D@790> @(-2.90,32.00)
+SOLID717 @StaticBody3D@795<@Node3D@793> @(-0.30,32.00)
+SOLID717 @StaticBody3D@798<@Node3D@796> @(2.30,32.00)
+SOLID717 @StaticBody3D@801<@Node3D@799> @(4.90,32.00)
+SOLID717 GatePostFootL @(-19.51,3.61)
+SOLID717 GatePostFootR @(-15.37,0.30)
+SOLID717 GroundCollision @(0.00,0.00)
+SOLID717 PondBridgeDeck @(-13.00,7.50)
+SOLID717 PondEdgeGuard @(-13.00,7.50)
+SOLID717 PondRim0 @(-8.60,8.00)
+SOLID717 PondRim10 @(-20.61,12.61)
+SOLID717 PondRim11 @(-21.79,11.68)
+SOLID717 PondRim12 @(-22.67,10.56)
+SOLID717 PondRim13 @(-23.21,9.31)
+SOLID717 PondRim14 @(-23.40,8.00)
+SOLID717 PondRim15 @(-23.21,6.69)
+SOLID717 PondRim16 @(-22.67,5.44)
+SOLID717 PondRim17 @(-21.79,4.32)
+SOLID717 PondRim18 @(-20.61,3.39)
+SOLID717 PondRim19 @(-19.21,2.68)
+SOLID717 PondRim20 @(-17.65,2.25)
+SOLID717 PondRim23 @(-12.79,2.68)
+SOLID717 PondRim24 @(-11.39,3.39)
+SOLID717 PondRim25 @(-10.21,4.32)
+SOLID717 PondRim26 @(-9.33,5.44)
+SOLID717 PondRim27 @(-8.79,6.69)
+SOLID717 PondRim5 @(-12.79,13.32)
+SOLID717 PondRim6 @(-14.35,13.75)
+SOLID717 PondRim7 @(-16.00,13.90)
+SOLID717 PondRim8 @(-17.65,13.75)
+SOLID717 PondRim9 @(-19.21,13.32)
+SOLID717 PropCollider @(5.00,3.00)
+SOLID717 PropCollider @(5.00,7.10)
+SOLID717 PropCollider @(5.30,8.70)
+SOLID717 PropCollider @(6.20,2.60)
+SOLID717 PropCollider @(6.60,7.10)
+SOLID717 PropCollider @(7.30,2.50)
+SOLID717 PropCollider @(7.30,3.80)
+SOLID717 PropCollider @(7.70,6.30)
+SOLID717 SpireFoot @(4.60,-1.40)
+SOLID717 StallCollider @(10.30,7.60)
+SOLID717 StallCollider @(5.60,3.40)
+SOLID717 StallCollider @(7.00,4.60)
+SOLID717 ThresholdPostFootL @(-10.57,14.46)
+SOLID717 ThresholdPostFootR @(-6.74,11.40)
+QA717 solids tag=after world_solids=117 orphan_solids=0
+QA717 stops tag=after points=4892 nearest_stop_dist=0.86 within2m=5
+FLOAT717 bell:MarketBell bottom=1.31 ground=-0.50 gap=1.81 at=(5.3,6.2)
+QA717 ground tag=after checked=19 floating_gt_0.30=1 sink_lt_-1.20=0 worst_gap=1.81 at=bell:MarketBell@(5.3,6.2) lowest_gap=-0.21 at=market_read:MarketRead346@(7.7,6.0)
+QA717 overlap_pair tag=after area=2.94 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=StallCollider<VillageStall1> rect=[P: (5.566795, 3.126452), S: (2.866411, 2.947095)]
+QA717 overlap_pair tag=after area=0.23 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_crate_73_37> rect=[P: (6.879651, 3.374345), S: (0.840698, 0.85131)]
+QA717 overlap_pair tag=after area=0.49 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_basket_50_30> rect=[P: (4.64976, 2.64976), S: (0.70048, 0.70048)]
+QA717 overlap_pair tag=after area=0.28 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_pot_61_25> rect=[P: (5.937239, 2.337239), S: (0.525522, 0.525522)]
+QA717 overlap_pair tag=after area=0.13 a=StallCollider<VillageStall0> rect=[P: (4.054242, 1.810608), S: (3.091516, 3.178784)] b=PropCollider<VillageProp_basket_73_25> rect=[P: (6.958034, 2.158034), S: (0.683932, 0.683932)]
+QA717 overlap_pair tag=after area=0.72 a=StallCollider<VillageStall1> rect=[P: (5.566795, 3.126452), S: (2.866411, 2.947095)] b=PropCollider<VillageProp_crate_73_37> rect=[P: (6.879651, 3.374345), S: (0.840698, 0.85131)]
+QA717 overlap_pair tag=after area=0.12 a=StallCollider<VillageStall1> rect=[P: (5.566795, 3.126452), S: (2.866411, 2.947095)] b=PropCollider<VillageProp_sack_76_63> rect=[P: (7.316883, 5.921497), S: (0.766233, 0.757006)]
+QA717 overlap tag=after colliders=87 overlaps=7 overlap_area=4.90 hub_market_overlaps=7
+QA717 pickups_clear tag=after pickups=40 in_prop_plan=2 no_free_stand_point=0 nearest_prop_gap=-0.53 list=meadow:8 in stall:VillageStall2 (d=-0.36)|meadow:10 in market_read:MarketRead346 (d=-0.53)
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+QA717 stats tag=after view=arrival hour=dawn nodes=628 surfaces=829 instances=5559 tris=609598 materials=410 material_keys=220 frame_draws=762.8 frame_prims=551744.7
+QA717 arrival_geoms tag=after frustum_geoms=853 groups=island:FunPass=124 @Node3D@1964=76 meadow_world:RootNode=69 meadow_world_loose=56 @Node3D@934=52 island:@Node3D@1892=51 StarlightLantern=46 MeadowRouteLure=28 island:IslandHour=25 WindUses=24 @Node3D@905=18 meadow_world:Goods=18 island:@Node3D@1563=16 island:@Node3D@1548=16 island:@Node3D@1533=16 island:@Node3D@1518=16 island:@Node3D@1503=16 island:@Node3D@1488=16 island:meadow-curios=15 island:meadow-color=14 island:ZoneLantern=13 MeadowReturnLantern=12 HoneyNest=10 meadow_world:MarketRead346=9 meadow_world:Body=8 meadow_world:Find=8 meadow_world:BridgeLantern=8 meadow_world:MarketFocal334=7 meadow_world:PondBridgeRead=7 @Node3D@1074=5 island:@Node3D@1656=3 meadow_world:MarketBell=3 island:@Node3D@1660=3 Explorer=2 meadow_world:star_tree_alpha8=2 meadow_world:@Node3D@318=2 meadow_world:BridgeArchLantern=2 island:meadow-friends=2 meadow_world_mm_FarGateWaystars=1 meadow_world:VillageStall2=1 meadow_world:VillageStall1=1 meadow_world:VillageStall0=1 meadow_world:PathLantern3=1 meadow_world:PathLantern2=1 meadow_world:PathLantern1=1 meadow_world:PathLantern0=1 meadow_world_mm_PondRimStones=1 meadow_world:PondBridge=1 meadow_world_mm_@MultiMeshInstance3D@357=1 meadow_world_mm_@MultiMeshInstance3D@356=1 island:@Node3D@1644=1 island:@Node3D@1642=1 meadow_world_mm_Flowers=1 meadow_world_mm_Grass=1 MossySpot=1 island:@MultiMeshInstance3D@=1 meadow_world_mm_MarketHangingStrips=1 meadow_world_mm_MarketHangingLanterns=1 meadow_world:MeadowSunGate=1 meadow_world_mm_MeadowSunDaisies=1 meadow_world:MarketLanternSpire=1 meadow_world_mm_MarketSpiceJars=1 meadow_world_mm_MarketValance=1 meadow_world_mm_PondMoonLilies=1 meadow_world_mm_MarketPennants=1 meadow_world:VillageProp_basket_73_25=1 meadow_world:VillageProp_crate_65_70=1 meadow_world:VillageProp_cloth_53_86=1 meadow_world:VillageProp_bucket_50_70=1 meadow_world:VillageProp_sack_76_63=1 meadow_world:VillageProp_pot_61_25=1 meadow_world:VillageProp_basket_50_30=1 meadow_world:VillageProp_crate_73_37=1
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+QA717 stats tag=after view=mid hour=dawn nodes=625 surfaces=826 instances=5556 tris=608734 materials=409 material_keys=219 frame_draws=669.0 frame_prims=516394.0
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+QA717 stats tag=after view=edge hour=dawn nodes=626 surfaces=827 instances=5557 tris=609022 materials=410 material_keys=220 frame_draws=807.0 frame_prims=571019.0
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+QA717 stats tag=after view=stop hour=dawn nodes=625 surfaces=826 instances=5556 tris=608734 materials=409 material_keys=219 frame_draws=257.0 frame_prims=356950.0
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+QA717 walk tag=after seg=arrival_to_gate frames=125 start=(0.06,-0.71,31.04) end=(0.06,-0.92,16.96) walked=14.08 remain=0.36 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk arrival_to_gate has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk arrival_to_gate reaches its target with no snag (reached true, remain 0.36 m, max stall far 0 frames)
+ROUTE_RUN reset
+QA717 walk tag=after seg=far_side frames=148 start=(0.00,-0.64,11.00) end=(-0.00,-0.94,-5.64) walked=16.64 remain=0.36 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk far_side has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk far_side reaches its target with no snag (reached true, remain 0.36 m, max stall far 0 frames)
+QA717 walk tag=after seg=edge_left frames=118 start=(-19.50,-0.89,31.00) end=(-19.50,-1.23,17.72) walked=13.28 remain=0.72 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk edge_left has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk edge_left reaches its target with no snag (reached true, remain 0.72 m, max stall far 0 frames)
+QA717 walk tag=after seg=edge_right frames=175 start=(19.00,-1.20,31.00) end=(19.35,-0.87,11.67) walked=19.33 remain=0.75 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk edge_right has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 717 walk edge_right reaches its target with no snag (reached true, remain 0.75 m, max stall far 0 frames)
+QA717 walk tag=after seg=stop:meadow-shape frames=60 start=(-11.96,-0.84,25.91) end=(-13.39,-1.00,22.73) walked=3.49 remain=2.76 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.03 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk stop:meadow-shape has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 717 walk stop:meadow-shape reaches its target with no snag (reached true, remain 2.76 m, max stall far 0 frames)
+PASS: 717 walk stop:meadow-shape ends on the floor (clearance 0.02)
+QA717 walk tag=after seg=stop:meadow-color frames=29 start=(7.00,-1.04,20.00) end=(10.20,-0.98,20.00) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk stop:meadow-color has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 717 walk stop:meadow-color reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 717 walk stop:meadow-color ends on the floor (clearance 0.02)
+QA717 walk tag=after seg=friend:Friend1 frames=28 start=(16.01,-0.90,9.33) end=(18.59,-0.90,7.59) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 717 walk friend:Friend1 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 717 walk friend:Friend1 reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA probe_717: 21 check(s), 0 failure(s), 33 s
