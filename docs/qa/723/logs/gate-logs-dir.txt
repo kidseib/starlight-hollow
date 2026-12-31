@@ -1,0 +1,2 @@
+QA_DIR=/c/Users/error/freebuff/build/starlight-build-11.126/godot/build/qa/723-gate
+log files: 127

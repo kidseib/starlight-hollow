@@ -1,0 +1,93 @@
+pack_probe_headless exit=0 pack_sha256=f94171f3641ca3b49c938c700ad9dc6b36c67c52f3880b9c0f16b30a36a4af86
+PASS: Play button leaves the title screen
+QA723 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.126 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.126 (godot-alpha.11.126)
+PASS: 723 pack loaded The Singing Falls
+QA723 falls dress falls_mm=259 plumes=7 scatter=3202 all=3468 scatter_solids=28 parts={ "FallsDressGrass": 191, "FallsDressBushes": 5, "FallsDressBoulders": 7, "FallsDressFlowers": 19, "FallsWindRing": 7, "FallsWindPosts": 4, "FallsPathApron": 24, "FallsFrameShrubs": 2 } scatter_parts={ "ScatterGrass": 2336, "ScatterFlowerStems": 399, "ScatterFlowerHeads": 399, "ScatterShrubs": 7, "ScatterRocks": 21, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 23, "ScatterBlossoms": 1, "ScatterFireflies": 8 }
+PASS: Pack Falls counts match 713: falls_mm 259, plumes 7, scatter 3202, all 3468, solids 28
+PASS: Pack FallsDress families match 713 (grass 191, bushes 5, boulders 7, flowers 19, wind ring 7, wind posts 4, apron 24, frame shrubs 2)
+PASS: Pack Falls scatter families match 713 (grass 2336, flower stems/heads 399/399, shrubs 7, rocks 21, mushroom stems/caps 4/4, petals 23, blossoms 1, fireflies 8)
+QA723 targets cascade=(0.00,11.60) wheel=(0.00,14.00) sight_on_wheel=true stops=11 stop_min_axis=16.3(falls-add) friends=[Friend0@(-18,30)d=18.0, Friend1@(24,24)d=24.0, Friend2@(0,-32)d=50.0] friend_min_axis=18.0 perch_top=6.40 perch_meshes=22 perch_dress_meshes=10
+PASS: Pack Falls cascade stands on the wheel line (0.00, 11.60) behind the wheel (0.00, 14.00) and the arrival eye sees it
+PASS: Pack Falls stops and friend stay off the entry lane (nearest stop 16.3 m, friend 18.0 m)
+PASS: Pack WindPerch is the 22-part stack with 10 PerchDress meshes (top 6.40 m, dress 10)
+QA723 falls ground/overlap/stops/stills skipped headless (the MultiMesh instance buffer is empty in headless; all are checked in the windowed run on the same pack)
+QA723 falls done
+PASS: 723 pack loaded Letterleaf Grove
+QA723 grove dress scatter_grass=2370 scatter_flower_stems=407 scatter_flower_heads=407 scatter_shrubs=16 scatter_rocks=21 scatter_trees=26 scatter_blossoms=4 scatter_clouds=56 ridge_near=20 ridge_far=24 fireflies=20 ground_scatter=2844 scatter_total=2944 tufts=150 storycaps=11 stop_tufts=252 stop_tufts_node=true edges=false
+PASS: Pack Grove StopTufts stays at 252 (252)
+PASS: Pack Grove scatter stays at the 2,944 floor (grass 2370, flowers 407/407, shrubs 16, rocks 21, trees 26, blossoms 4, clouds 56, ridges 20/24, fireflies 20, ground 2844, total 2944, tufts 150, storycaps 11, edges absent)
+QA723 keyhole point=(-2.800,2.100,22.800) arrive=(0.000,-0.080,32.000) spawn_def=(0.000,-0.100,32.000) gap3d=9.861 gap2d=9.617 axis=2.800 bodies=0 guardian=(-7.40,24.20) g_axis=7.40 g_bodies=1
+PASS: Pack Grove keyhole stays at (-2.800, 2.100, 22.800) (got -2.800, 2.100, 22.800)
+PASS: Pack Grove keyhole 3D landing gap stays under 10 m (9.861 m, 2D 9.617 m, axis 2.80 m, bodies 0)
+PASS: Pack Grove guardian stays at (-7.40, 24.20) with its one collider (got (-7.40, 24.20), axis 7.40 m, bodies 1)
+QA723 stop_tufts ring skipped headless (the MultiMesh instance buffer is empty in headless; the ring is measured in the windowed run on the same pack)
+QA723 grove solids count=108 cats=scatter=29,prop=6,target=56,glide=14,pot=3
+PASS: Pack Grove solids stay at 108 with the same categories (scatter 29, prop 6, target 56, glide 14, pot 3)
+QA723 grove stills skipped headless
+PASS: 723 pack loaded Sunbeam Meadow
+QA723 meadow dress grass=4537 flowers=238 scatter=4775 trail_lanterns=4 lit=3 lane_lanterns=0 lanterns=[(-3.5,-0.9,15.5), (-5.5,-1.0,13.4), (-13.4,-2.4,8.5), (-18.3,-1.9,3.4)]
+QA723 meadow sign at=(9.60,-0.94,28.60) meshes=25 rot_y=-0.85 old_spot_sign=false
+PASS: Pack Meadow scatter stays at 4,775 (Grass 4,537, Flowers 238) -- got 4537 + 238
+PASS: Pack Meadow keeps its 4 trail lanterns (3 lit) and 0 lane lanterns -- got 4 (lit 3), lane 0
+PASS: Pack Meadow painted sign stands at (9.6, 28.6) yaw -0.85 and not at the old (4.6, 27.4) spot
+QA723 meadow stills skipped headless
+QA probe_723_pack: 21 check(s), 0 failure(s), 9 s
+pack_probe_windowed exit=0 pack_sha256=f94171f3641ca3b49c938c700ad9dc6b36c67c52f3880b9c0f16b30a36a4af86
+PASS: Play button leaves the title screen
+QA723 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.126 engine=4.7.2-stable (official)
+PASS: Probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.126 (godot-alpha.11.126)
+PASS: 723 pack loaded The Singing Falls
+QA723 falls dress falls_mm=259 plumes=7 scatter=3202 all=3468 scatter_solids=28 parts={ "FallsDressGrass": 191, "FallsDressBushes": 5, "FallsDressBoulders": 7, "FallsDressFlowers": 19, "FallsWindRing": 7, "FallsWindPosts": 4, "FallsPathApron": 24, "FallsFrameShrubs": 2 } scatter_parts={ "ScatterGrass": 2336, "ScatterFlowerStems": 399, "ScatterFlowerHeads": 399, "ScatterShrubs": 7, "ScatterRocks": 21, "ScatterMushroomStems": 4, "ScatterMushroomCaps": 4, "ScatterPetals": 23, "ScatterBlossoms": 1, "ScatterFireflies": 8 }
+PASS: Pack Falls counts match 713: falls_mm 259, plumes 7, scatter 3202, all 3468, solids 28
+PASS: Pack FallsDress families match 713 (grass 191, bushes 5, boulders 7, flowers 19, wind ring 7, wind posts 4, apron 24, frame shrubs 2)
+PASS: Pack Falls scatter families match 713 (grass 2336, flower stems/heads 399/399, shrubs 7, rocks 21, mushroom stems/caps 4/4, petals 23, blossoms 1, fireflies 8)
+QA723 targets cascade=(0.00,11.60) wheel=(0.00,14.00) sight_on_wheel=true stops=11 stop_min_axis=16.3(falls-add) friends=[Friend0@(-18,30)d=18.0, Friend1@(24,24)d=24.0, Friend2@(0,-32)d=50.0] friend_min_axis=18.0 perch_top=6.40 perch_meshes=22 perch_dress_meshes=10
+PASS: Pack Falls cascade stands on the wheel line (0.00, 11.60) behind the wheel (0.00, 14.00) and the arrival eye sees it
+PASS: Pack Falls stops and friend stay off the entry lane (nearest stop 16.3 m, friend 18.0 m)
+PASS: Pack WindPerch is the 22-part stack with 10 PerchDress meshes (top 6.40 m, dress 10)
+QA723 ground checked=252 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.02 at=FallsDressBushes@(6.4,17.0) lowest_gap=-0.46 at=FallsDressBoulders@(-5.4,20.2)
+PASS: Pack Falls grounded props checked 252, floating 0, sink 0, worst 0.02 m at FallsDressBushes@(6.4,17.0), lowest -0.46 m at FallsDressBoulders@(-5.4,20.2)
+QA723 overlap blocks=18 overlaps=0 min_gap=1.05 pair=FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-8.8,27.4)
+PASS: Pack Falls core blocks 18, overlaps 0, min gap 1.05 m (FallsDressBoulders@(-6.4,27.6) / FallsDressBushes@(-8.8,27.4))
+QA723 stops ground_pieces=3019 nearest_stop_dist=2.63 within4m=128 within5m=292
+PASS: Pack Falls stops room matches 713: ground pieces 3019, within 4 m 128, within 5 m 292, nearest 2.63 m
+PASS: Still saved 723-falls-arrival-day.png
+PASS: Still saved 723-falls-arrival-noon.png
+PASS: Still saved 723-falls-mid-day.png
+PASS: Still saved 723-falls-mid-noon.png
+PASS: Still saved 723-falls-edge-day.png
+PASS: Still saved 723-falls-edge-noon.png
+PASS: Still saved 723-falls-perch-day.png
+PASS: Still saved 723-falls-perch-noon.png
+QA723 falls done
+PASS: 723 pack loaded Letterleaf Grove
+QA723 grove dress scatter_grass=2370 scatter_flower_stems=407 scatter_flower_heads=407 scatter_shrubs=16 scatter_rocks=21 scatter_trees=26 scatter_blossoms=4 scatter_clouds=56 ridge_near=20 ridge_far=24 fireflies=20 ground_scatter=2844 scatter_total=2944 tufts=150 storycaps=11 stop_tufts=252 stop_tufts_node=true edges=false
+PASS: Pack Grove StopTufts stays at 252 (252)
+PASS: Pack Grove scatter stays at the 2,944 floor (grass 2370, flowers 407/407, shrubs 16, rocks 21, trees 26, blossoms 4, clouds 56, ridges 20/24, fireflies 20, ground 2844, total 2944, tufts 150, storycaps 11, edges absent)
+QA723 keyhole point=(-2.800,2.100,22.800) arrive=(0.000,-0.079,32.000) spawn_def=(0.000,-0.100,32.000) gap3d=9.860 gap2d=9.617 axis=2.800 bodies=0 guardian=(-7.40,24.20) g_axis=7.40 g_bodies=1
+PASS: Pack Grove keyhole stays at (-2.800, 2.100, 22.800) (got -2.800, 2.100, 22.800)
+PASS: Pack Grove keyhole 3D landing gap stays under 10 m (9.860 m, 2D 9.617 m, axis 2.80 m, bodies 0)
+PASS: Pack Grove guardian stays at (-7.40, 24.20) with its one collider (got (-7.40, 24.20), axis 7.40 m, bodies 1)
+QA723 stop_tufts count=252 stops=7 nearest=4.01 furthest=6.00 per_stop=[grove-b=36, grove-f=36, grove-sun=36, grove-m=36, grove-cat=36, grove-bramble=36, grove-sounds=36]
+PASS: Pack Grove StopTufts ring 4..6 m around 7 stops (count 252, nearest 4.01, furthest 6.00)
+QA723 grove solids count=108 cats=scatter=29,prop=6,target=56,glide=14,pot=3
+PASS: Pack Grove solids stay at 108 with the same categories (scatter 29, prop 6, target 56, glide 14, pot 3)
+PASS: Still saved 723-grove-stop-tufts-day.png
+PASS: Still saved 723-grove-stop-tufts-noon.png
+QA723 grove done
+PASS: 723 pack loaded Sunbeam Meadow
+QA723 meadow dress grass=4537 flowers=238 scatter=4775 trail_lanterns=4 lit=3 lane_lanterns=0 lanterns=[(-3.5,-0.9,15.5), (-5.5,-1.0,13.4), (-13.4,-2.4,8.5), (-18.3,-1.9,3.4)]
+QA723 meadow sign at=(9.60,-0.94,28.60) meshes=25 rot_y=-0.85 old_spot_sign=false
+PASS: Pack Meadow scatter stays at 4,775 (Grass 4,537, Flowers 238) -- got 4537 + 238
+PASS: Pack Meadow keeps its 4 trail lanterns (3 lit) and 0 lane lanterns -- got 4 (lit 3), lane 0
+PASS: Pack Meadow painted sign stands at (9.6, 28.6) yaw -0.85 and not at the old (4.6, 27.4) spot
+QA723 meadow lanterns_view in_frame=4/4 clear=4/4 screen=[(29%,50%)d=22.6m, (27%,50%)d=25.5m, (20%,53%)d=34.1m, (19%,51%)d=41.1m]
+QA723 meadow sign_view in_frame=true clear=true screen=(62%,63%) d=6.9m
+PASS: Meadow sign view frames the painted sign at (9.6, 28.6) with clear line of sight and all 4 trail lanterns (sign true, lanterns in frame 4/4, clear 4/4)
+PASS: Still saved 723-meadow-sign-lanterns-day.png
+PASS: Still saved 723-meadow-sign-lanterns-noon.png
+QA723 meadow done
+QA probe_723_pack: 38 check(s), 0 failure(s), 32 s
