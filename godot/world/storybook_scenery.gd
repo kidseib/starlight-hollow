@@ -15,7 +15,8 @@ var clutter_scale := 1.0
 ## random stream but add no nodes. The Grove uses this so skipping its repeated
 ## layers cannot re-roll anything built after them.
 var _discard_layers := false
-## 445: Hollow carries no dress pass of its own, so the shared scatter is thinned hardest there.
+## 445/727: Hollow carries no dress pass of its own (727 adds one, HollowDress727),
+## so the shared scatter is thinned hardest here and 727 cuts it to the 445 floor.
 var _hollow := false
 var rng := RandomNumberGenerator.new()
 ## 493: per-zone flow pass. Scatter keeps its random stream (every skipped spot
@@ -258,7 +259,7 @@ func _build_grass() -> void:
 		var scale := rng.randf_range(0.26, 0.52)
 		var grass_yaw := rng.randf_range(0, TAU)
 		var grass_tint := Color("#7fa66a").lerp(Color("#c6dfaa"), rng.randf())
-		if _hollow and i % 5 != 0:
+		if _hollow and (i % 5 != 0 or i % 85 == 0):
 			continue
 		if _flow_skip(i, at.x, at.z, "grass", "low_clear"):
 			continue
@@ -384,7 +385,7 @@ func _build_flowers() -> void:
 				var yaw := rng.randf_range(0, TAU)
 				var station_palette := [Color("#fff2c7"), Color("#ff9fc2"), Color("#c9b4ff"), Color("#ffd18a"), Color("#a9e7ff")]
 				var station_col: Color = station_palette[rng.randi_range(0, station_palette.size() - 1)]
-				if _hollow and leaf % 2 != 0:
+				if _hollow and leaf % 4 != 0:
 					continue
 				if not _flow_cfg.is_empty() and (leaf >= int(_flow_cfg.get("bed_leaves", 5)) or _route_near(x, z, "low_clear")):
 					continue
@@ -433,7 +434,7 @@ func _build_shrubs() -> void:
 			continue
 		var scale := rng.randf_range(0.35, 0.75)
 		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) * Basis(Vector3.RIGHT, -PI * 0.5) * Basis().scaled(Vector3.ONE * scale * 100.0)
-		if _hollow and i % 3 != 0:
+		if _hollow and (i % 3 != 0 or i >= 27):
 			continue
 		if _flow_skip(i, at.x, at.z, "shrubs", "route_margin"):
 			continue
@@ -481,7 +482,7 @@ func _build_rocks() -> void:
 		var size := rng.randf_range(0.14, 0.28)
 		var basis := Basis(Vector3.UP, rng.randf_range(0, TAU)) \
 			* Basis().scaled(Vector3(size, size * rng.randf_range(0.6, 0.9), size * rng.randf_range(0.9, 1.2)))
-		if _hollow and i % 3 != 0:
+		if _hollow and (i % 3 != 0 or i == 3 or i == 9):
 			continue
 		if _flow_skip(i, at.x, at.z, "rocks", "low_clear"):
 			continue
@@ -529,7 +530,7 @@ func _build_mushrooms() -> void:
 		var cap_yaw := rng.randf_range(0, TAU)
 		var cap_col := Color("#e46c74").lerp(Color("#ffd3a3"), rng.randf())
 		var stem_yaw := rng.randf_range(0, TAU)
-		if _hollow and i % 3 != 0:
+		if _hollow and (i % 3 != 0 or i == 21):
 			continue
 		if _flow_skip(i, at.x, at.z, "mushrooms", "low_clear"):
 			continue
@@ -631,7 +632,7 @@ func _build_trees() -> void:
 			continue
 		var blossom := AdventureContent.color(int(definition.palette.accent)).lerp(Color("#ffc5d9"), 0.45)
 		var blossom_size := rng.randf_range(0.08, 0.16)
-		if _hollow and i % 2 != 0:
+		if _hollow and (i % 2 != 0 or i == 0):
 			continue
 		if _flow_skip(i, at.x, at.z, "blossoms", "route_margin"):
 			continue
@@ -711,7 +712,7 @@ func _build_petals() -> void:
 			continue
 		var yaw := rng.randf_range(0, TAU)
 		var petal_tint := palette[rng.randi_range(0, palette.size() - 1)]
-		if _hollow and i % 4 != 0:
+		if _hollow and (i % 4 != 0 or i == 0 or i == 100):
 			continue
 		if _flow_skip(i, at.x, at.z, "petals", "low_clear"):
 			continue
@@ -854,7 +855,7 @@ func _build_fireflies() -> void:
 		at = Vector3(MeadowWorld.STAR_TREE_X, 1.2, MeadowWorld.STAR_TREE_Z)
 	var flies := CPUParticles3D.new()
 	flies.name = "ScatterFireflies"
-	flies.amount = 12 if _hollow else int(_flow_cfg.get("fireflies", 30))
+	flies.amount = 11 if _hollow else int(_flow_cfg.get("fireflies", 30))
 	flies.lifetime = 6.0
 	flies.preprocess = 6.0
 	flies.emitting = true

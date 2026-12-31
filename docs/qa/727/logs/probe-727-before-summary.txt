@@ -1,0 +1,127 @@
+probe_727_before exit=1
+PASS: Play button leaves the title screen
+PASS: 727 loaded Lantern Hollow (hollow)
+QA727 window tag=before image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.126
+QA727 spawn tag=before at=(0.00,31.00) yaw=0.000 want_yaw=0.000 cam_fwd=(-0.04,-1.00) explorer_fwd=(-0.00,-1.00) fov=70.0 targets=[observatory d=12.8 yaw_cam=53.8 yaw_expl=51.3 in=true at=(83%,51%) | wish d=22.3 yaw_cam=2.4 yaw_expl=0.0 in=true at=(50%,46%) | welcome d=8.3 yaw_cam=-38.2 yaw_expl=-40.6 in=true at=(28%,59%) | amber_bell d=13.3 yaw_cam=18.6 yaw_expl=16.1 in=true at=(58%,55%)]
+PASS: 727 the Hollow spawn keeps spawn_yaw 0.0 (got 0.000)
+QA727 scatter tag=before scatter_grass=3200 scatter_flower_stems=428 scatter_flower_heads=428 scatter_shrubs=11 scatter_rocks=20 scatter_trees=16 scatter_blossoms=4 scatter_ground=3679 scatter_mush_stems=8 scatter_mush_caps=8 scatter_petals=45 clouds=56 ridge_near=20 ridge_far=24 fireflies=12 scatter_all=3840
+QA727 scenery_mm tag=before name=ScatterGrass count=3200
+QA727 scenery_mm tag=before name=ScatterFlowerStems count=428
+QA727 scenery_mm tag=before name=ScatterFlowerHeads count=428
+QA727 scenery_mm tag=before name=ScatterShrubs count=11
+QA727 scenery_mm tag=before name=ScatterRocks count=20
+QA727 scenery_mm tag=before name=ScatterMushroomStems count=8
+QA727 scenery_mm tag=before name=ScatterMushroomCaps count=8
+QA727 scenery_mm tag=before name=ScatterTrees_PineTree_3 count=8
+QA727 scenery_mm tag=before name=ScatterTrees_CommonTree_1 count=8
+QA727 scenery_mesh tag=before name=ScatterBlossom count=1
+QA727 scenery_mesh tag=before name=ScatterBlossom2 count=1
+QA727 scenery_mesh tag=before name=ScatterBlossom3 count=1
+QA727 scenery_mesh tag=before name=ScatterBlossom4 count=1
+QA727 scenery_mm tag=before name=ScatterPetals count=45
+QA727 scenery_mm tag=before name=ScatterRidgeFar count=24
+QA727 scenery_mm tag=before name=ScatterRidgeNear count=20
+QA727 scenery_mm tag=before name=ScatterClouds count=56
+QA727 world tag=before stations=4 puzzles=3 friends=2 portals=1 secrets=4 curios=4 solids_prop=23 camera_occ=122 lights=9 pickups=0 body_cats=scatter=20,prop=3,target=8 bodies_all=192 solids_top=1 shadow_casters=307
+QA727 stations tag=before lessons=7 list=[hollow-lantern-pattern@(-28.00,8.00) d_spawn=36.2 hollow-wish-count@(28.00,-8.00) d_spawn=48.0 hollow-moon-word@(-18.00,28.00) d_spawn=18.2 hollow-lantern-count@(22.00,30.00) d_spawn=22.0 hollow-bell-sequence@(4.00,-25.00) d_spawn=56.1 hollow-moth-word@(-10.00,-10.00) d_spawn=42.2 hollow-moon@(-14.96,18.29) d_spawn=19.6] specs=[hollow-lantern-pattern@(-28.00,8.00)P hollow-wish-count@(28.00,-8.00)P hollow-moon-word@(-18.00,28.00)P hollow-lantern-count@(22.00,30.00)P hollow-bell-sequence@(4.00,-25.00)P hollow-moth-word@(-10.00,-10.00)P hollow-moon@(-14.96,18.29)P] friends=[Friend0@(-15.00,-4.00) Friend1@(16.00,13.00)]
+QA727 obs tag=before at=(10.00,-1.59,23.00) axis=10.00 model=true base=true base_r=2.57 base_gap=0.00 target=true tpos=(10.00,1.65,24.08) tlayer=2 tsize=(0.00,0.00,0.00) wonder=true aim_eye=(6.72,-0.09,21.36) aim_hit=@StaticBody3D@2942<@Node3D@2931 aim_ok=true orbit_draws=1 hourglass=(5.80,22.50)
+PASS: 727 the moon observatory stays off the arrival axis at (10, 23) (at 10.0, 23.0; axis 10.0 m)
+PASS: 727 the moon observatory keeps its model and its solid base on the ground (gap 0.00 m)
+PASS: 727 the moon observatory aim target takes a ray from the walk line (layer 2, first hit @StaticBody3D@2942<@Node3D@2931)
+QA727 court tag=before lanterns=4 targets=2 lant=[0@(-5.40,24.70)+T 1@(0.00,8.70)+T 2@(-4.70,10.90) 3@(4.70,10.90)] bells=3 bell=[amber@(3.70,18.20) violet@(6.50,15.90) jade@(3.70,13.30)] path=5 paver_draws=1 paver_src=5 path=[(-2.49,29.69) (-4.69,27.19) (-6.69,22.89) (-6.19,17.59) (-3.09,11.89)] garland_vis=2 garland_orbs=0 garland_pos=(0.00,0.00) book=(-3.90,8.40) stars=0 consts=(0.00,7.25) cast=5 cast_pos=[(-2.70,6.00) (-1.25,5.00) (0.45,4.70) (2.00,5.60) (3.30,6.60)] ring_pts=12 ring_max=21.14 ring_mean=10.35 ring_min_pair=1.89 within8=5 within12=8 within16=9 annulus2.5_6.5=4 wish_to_spawn=22.3
+QA727 targets tag=before grass=3200 flowers=428/428 shrubs=11 rocks=20 mushrooms=8/8 petals=45 blossoms=4 flies=12
+PASS: 727 Hollow grass stays in the 445 window 3000..3400 (got 3200)
+PASS: 727 Hollow flowers stay in the 445 window 400..460 pairs (got 428/428)
+PASS: 727 Hollow shrubs stay in the 445 window 8..12 (got 11)
+PASS: 727 Hollow rocks stay in the 445 window 16..22 (got 20)
+PASS: 727 Hollow mushrooms stay in the 445 window 6..9 (got 8/8)
+PASS: 727 Hollow petals stay in the 445 window 40..48 (got 45)
+PASS: 727 Hollow blossoms stay in the 445 window 3..4 (got 4)
+PASS: 727 Hollow fireflies stay in the 445 window 10..14 (got 12)
+ERROR: FAIL: 727 Hollow grass is cut to the 445 floor (got 3200 <= 3100)
+ERROR: FAIL: 727 Hollow flowers are cut to the 445 floor (got 428/428 <= 415)
+ERROR: FAIL: 727 Hollow shrubs are cut to the 445 floor (got 11 <= 10)
+ERROR: FAIL: 727 Hollow rocks are cut to the 445 floor (got 20 <= 19)
+ERROR: FAIL: 727 Hollow mushrooms are cut to the 445 floor (got 8/8 <= 7)
+ERROR: FAIL: 727 Hollow petals are cut to the 445 floor (got 45 <= 43)
+ERROR: FAIL: 727 Hollow blossoms are cut to the 445 floor (got 4 <= 3)
+ERROR: FAIL: 727 Hollow fireflies are cut to the 445 floor (got 12 <= 11)
+QA727 dress tag=before node=false meshes=0 mm_instances=0 draw_nodes=0 bodies=0 lights=0 shadow_on=0 list=[]
+ERROR: FAIL: 727 the Hollow dress pass exists with no shadow caster and no collider (draw nodes 0, shadow_on 0, bodies 0)
+QA727 solids tag=before count=31 cats=scatter=20,prop=3,target=8 prop_like_gap_checked=23 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.00 at=@StaticBody3D@3459<@Node3D@2435>@(-30.8,31.3) lowest_gap=-0.23 at=@StaticBody3D@3439<@Node3D@2435>@(11.9,-14.1) orphan_solids=0
+QA727 ground_family tag=before name=ScatterGrass checked=400 min_gap=0.00 bottom_y=[-8.41..-0.33]
+QA727 ground_family tag=before name=ScatterFlowerStems checked=400 min_gap=0.00 bottom_y=[-1.66..-0.33]
+QA727 ground_family tag=before name=ScatterShrubs checked=11 min_gap=-0.01 bottom_y=[-11.45..-0.55]
+QA727 ground_family tag=before name=ScatterRocks checked=20 min_gap=-0.51 bottom_y=[-14.13..-0.84]
+QA727 ground_family tag=before name=ScatterMushroomStems checked=8 min_gap=0.00 bottom_y=[-11.58..-0.83]
+QA727 ground_family tag=before name=ScatterMushroomCaps checked=8 min_gap=0.17 bottom_y=[-11.39..-0.63]
+QA727 ground_family tag=before name=ScatterTrees_PineTree_3 checked=8 min_gap=0.02 bottom_y=[-11.22..-0.35]
+QA727 ground_family tag=before name=ScatterTrees_CommonTree_1 checked=8 min_gap=-0.04 bottom_y=[-11.50..-0.74]
+QA727 ground_family tag=before name=ScatterPetals checked=45 min_gap=0.01 bottom_y=[-1.63..-0.32]
+QA727 ground_piece tag=before name=MoonObservatory gap=-0.37
+QA727 ground_piece tag=before name=@Node3D@3068 gap=0.00
+QA727 ground_piece tag=before name=@Node3D@3071 gap=0.00
+QA727 ground_piece tag=before name=@Node3D@3074 gap=-0.66
+QA727 ground_piece tag=before name=@Node3D@3082 gap=-0.66
+QA727 ground_piece tag=before name=@Node3D@3090 gap=-0.66
+QA727 ground_piece tag=before name=WishingCourt gap=-0.24
+QA727 ground_piece tag=before name=@Node3D@3260 gap=0.00
+QA727 ground_piece tag=before name=@Node3D@3261 gap=0.00
+QA727 ground tag=before checked=917 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.27 at=ScatterMushroomCaps@(28.2,11.2) lowest_gap=-0.66 at=@Node3D@3074@(3.7,18.2) min_bottom_y=-14.13 at=ScatterRocks@(8.4,43.9)
+QA727 overlap tag=before colliders=23 overlaps=0 overlap_area=0.00
+QA727 overlap_dress tag=before blocks=9 overlaps=0 min_gap=1.22 pair=lantern:17@(4.7,10.9) / bell:jade@(3.7,13.3)
+QA727 stats tag=before view=hollow-arrival hour=low-tide nodes=326 surfaces=340 instances=4626 tris=417624 materials=201 material_keys=176 frame_draws=372.0 frame_prims=326578.0
+QA727 stats tag=before view=hollow-mid hour=low-tide nodes=359 surfaces=373 instances=4659 tris=468838 materials=207 material_keys=180 frame_draws=158.0 frame_prims=271351.0
+QA727 stats tag=before view=hollow-observatory hour=low-tide nodes=326 surfaces=340 instances=4626 tris=417624 materials=201 material_keys=176 frame_draws=211.0 frame_prims=291117.0
+QA727 stats tag=before view=hollow-wishing hour=low-tide nodes=359 surfaces=373 instances=4659 tris=468838 materials=207 material_keys=180 frame_draws=274.0 frame_prims=299147.0
+QA727 stats tag=before view=hollow-path hour=low-tide nodes=346 surfaces=360 instances=4646 tris=458846 materials=203 material_keys=177 frame_draws=391.0 frame_prims=363660.0
+QA727 walk tag=before seg=arrival_to_bell frames=103 start=(0.00,-1.64,31.20) end=(0.00,-1.35,19.62) walked=11.58 remain=0.62 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk arrival_to_bell has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk arrival_to_bell reaches its target with no snag (reached true, remain 0.62 m, max stall far 0 frames)
+QA727 walk tag=before seg=obs:approach frames=51 start=(2.00,-1.65,25.50) end=(7.03,-1.59,22.79) walked=5.71 remain=0.42 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk obs:approach has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk obs:approach reaches its target with no snag (reached true, remain 0.42 m, max stall far 0 frames)
+PASS: 727 walk obs:approach ends on the floor (clearance 0.02)
+QA727 obs_reach tag=before end=(7.03,22.79) gap_to_center=2.98
+PASS: 727 the moon observatory can be walked up to (end 2.98 m from its centre, base radius 2.57 m)
+QA727 obs_aim_walk tag=before stand_eye=(7.03,-0.16,22.79) stand_hit=@StaticBody3D@2942<@Node3D@2931 stand_ok=true cam_eye=(3.43,-0.17,22.53) cam_hit=@StaticBody3D@2968<Hourglass<IslandHour cam_ok=false
+PASS: 727 the moon observatory aim target answers a ray from the walked approach (stand hit @StaticBody3D@2942<@Node3D@2931; camera hit @StaticBody3D@2968<Hourglass<IslandHour)
+QA727 walk tag=before seg=wish:court frames=47 start=(0.00,-1.01,16.00) end=(-0.00,-0.44,10.79) walked=5.21 remain=0.59 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk wish:court has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk wish:court reaches its target with no snag (reached true, remain 0.59 m, max stall far 0 frames)
+PASS: 727 walk wish:court ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-lantern-pattern frames=29 start=(-22.13,-1.09,9.26) end=(-25.27,-1.05,8.57) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-lantern-pattern has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk stop:hollow-lantern-pattern reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-lantern-pattern ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-wish-count frames=28 start=(23.28,-1.21,-4.29) end=(25.72,-1.21,-6.22) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-wish-count has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk stop:hollow-wish-count reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-wish-count ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-moon-word frames=28 start=(-13.26,-1.51,24.32) end=(-15.71,-1.43,26.23) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-moon-word has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk stop:hollow-moon-word reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-moon-word ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-lantern-count frames=28 start=(17.15,-1.49,26.47) end=(19.65,-1.39,28.31) walked=3.11 remain=2.89 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-lantern-count has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk stop:hollow-lantern-count reaches its target with no snag (reached true, remain 2.89 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-lantern-count ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-bell-sequence frames=29 start=(3.39,-0.92,-19.03) end=(3.72,-1.13,-22.21) walked=3.20 remain=2.80 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.01 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-bell-sequence has no hole and no fall-through (holes 0, below 0, max drop 0.01)
+PASS: 727 walk stop:hollow-bell-sequence reaches its target with no snag (reached true, remain 2.80 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-bell-sequence ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-moth-word frames=29 start=(-7.69,-0.31,-4.46) end=(-8.95,-0.33,-7.42) walked=3.22 remain=2.78 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-moth-word has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk stop:hollow-moth-word reaches its target with no snag (reached true, remain 2.78 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-moth-word ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=stop:hollow-moon frames=29 start=(-9.19,-1.23,16.63) end=(-12.27,-1.34,17.53) walked=3.21 remain=2.79 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk stop:hollow-moon has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk stop:hollow-moon reaches its target with no snag (reached true, remain 2.79 m, max stall far 0 frames)
+PASS: 727 walk stop:hollow-moon ends on the floor (clearance 0.02)
+QA727 walk tag=before seg=friend:Friend0 frames=32 start=(-11.16,-0.38,0.61) end=(-13.45,-0.45,-2.13) walked=3.57 remain=2.43 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk friend:Friend0 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk friend:Friend0 reaches its target with no snag (reached true, remain 2.43 m, max stall far 0 frames)
+QA727 walk tag=before seg=friend:Friend1 frames=33 start=(10.01,-0.98,13.37) end=(13.66,-1.11,13.14) walked=3.65 remain=2.35 reached=true end_clear=0.02 min_clear=0.02 max_clear=0.02 max_drop=0.00 holes=0 below=0 max_stall_far=0 floor=true
+PASS: 727 walk friend:Friend1 has no hole and no fall-through (holes 0, below 0, max drop 0.00)
+PASS: 727 walk friend:Friend1 reaches its target with no snag (reached true, remain 2.35 m, max stall far 0 frames)
+QA probe_727: 58 check(s), 9 failure(s), 40 s

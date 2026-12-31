@@ -579,6 +579,7 @@ func _ready() -> void:
 		add_child(wishing_lights)
 		wishing_lights.build(checkpoint, _ground_at)
 		wishing_lights.narrated.connect(func(line: Array) -> void: narrated.emit(line))
+		_add_hollow_dress_727()
 	_add_finds()
 	_add_roll_stands()
 	if id == "cove":
@@ -729,6 +730,80 @@ func _batch_cove_actor_static() -> void:
 		StaticBatch.merge_group(lesson, true, moving)
 
 
+## 727: Lantern Hollow's own authored dress pass. 445 cut the shared scatter
+## hardest here and the 445 guard pins those counts, so 727 adds a few large,
+## deliberate stone pieces in the Hollow's own three colours (the court stone
+## #bd9c9e, the bell-stone base #635371 and the court ember glow #ffcf90):
+## a low stone apron and six tall moon stones on the open arc around the moon
+## observatory, so it reads as a built place from the arrival lane; three flat
+## flags leading to it from the lane; and a nine-stone kerb with six low moon
+## lights around the WishingLights so the court reads as one ring, open where
+## the path and the walk enter. No collider, no Light3D and no shadow casting;
+## _hollow_static_batch merges the group into one draw per material and shares
+## the court's materials. Nothing here is a target, a pickup, a safe key or a
+## voiced line.
+func _add_hollow_dress_727() -> void:
+	if not is_inside_tree() or id != "hollow":
+		return
+	var group := Node3D.new()
+	group.name = "HollowDress727"
+	add_child(group)
+	var stone := Scenery.material(Color("#bd9c9e"))
+	var base := Scenery.material(Color("#635371"))
+	var glow := Scenery.material(Color("#ffcf90"), 0.56)
+	# Low stone apron around the base (radius 3.3 m, open on the lane side).
+	var obs := Vector2(10.0, 23.0)
+	var apron_angles: Array[float] = [230.0, 270.0, 310.0, 350.0, 30.0, 70.0, 110.0, 150.0]
+	for i in apron_angles.size():
+		var a := deg_to_rad(apron_angles[i])
+		var p := obs + Vector2(cos(a), sin(a)) * 3.3
+		var slab := Scenery.box(group, Vector3(1.25, 0.14, 0.62), Vector3(p.x, _ground_at(p.x, p.y) + 0.05, p.y), stone)
+		slab.name = "Apron%d" % i
+		slab.rotation.y = -a
+		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Six tall moon stones on the open arc of the observatory (radius 5.3 m).
+	var moon_angles: Array[float] = [255.0, 300.0, 345.0, 30.0, 75.0, 120.0]
+	var moon_heights: Array[float] = [2.2, 2.7, 3.0, 2.6, 2.2, 2.4]
+	var moon_radii: Array[float] = [0.40, 0.46, 0.50, 0.44, 0.38, 0.42]
+	for i in moon_angles.size():
+		var a2 := deg_to_rad(moon_angles[i])
+		var p2 := obs + Vector2(cos(a2), sin(a2)) * 5.3
+		var gy := _ground_at(p2.x, p2.y)
+		var h := moon_heights[i]
+		var moon_stone := Scenery.column(group, moon_radii[i], h, Vector3(p2.x, gy + h * 0.5 - 0.06, p2.y), base, 7)
+		moon_stone.name = "Moon%d" % i
+		moon_stone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var orb := Scenery.orb(group, 0.11, Vector3(p2.x, gy + h - 0.02, p2.y), glow)
+		orb.name = "GlowMoon%d" % i
+		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Three flat flags from the arrival lane to the apron.
+	var flag_spots: Array[Vector2] = [Vector2(1.7, 24.7), Vector2(3.6, 24.35), Vector2(5.5, 23.95)]
+	for i in flag_spots.size():
+		var f: Vector2 = flag_spots[i]
+		var flag := Scenery.box(group, Vector3(1.5, 0.08, 0.9), Vector3(f.x, _ground_at(f.x, f.y) + 0.045, f.y), stone)
+		flag.name = "Flag%d" % i
+		flag.rotation.y = 0.18
+		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# The court ring (radius 7.3 m around the wish), open toward the path and the walk.
+	var wish := Vector2(0.0, 8.7)
+	var kerb_angles: Array[float] = [0.0, 20.0, 40.0, 180.0, 200.0, 220.0, 300.0, 320.0, 340.0]
+	var light_angles: Array[float] = [0.0, 40.0, 180.0, 220.0, 300.0, 340.0]
+	for i in kerb_angles.size():
+		var a3 := deg_to_rad(kerb_angles[i])
+		var p3 := wish + Vector2(cos(a3), sin(a3)) * 7.3
+		var gy3 := _ground_at(p3.x, p3.y)
+		var kerb := Scenery.box(group, Vector3(1.10, 0.16, 0.55), Vector3(p3.x, gy3 + 0.06, p3.y), stone)
+		kerb.name = "Kerb%d" % i
+		kerb.rotation.y = -a3
+		kerb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for i in light_angles.size():
+		var a4 := deg_to_rad(light_angles[i])
+		var p4 := wish + Vector2(cos(a4), sin(a4)) * 7.3
+		var orb2 := Scenery.orb(group, 0.12, Vector3(p4.x, _ground_at(p4.x, p4.y) + 0.40, p4.y), glow)
+		orb2.name = "Glow%d" % i
+		orb2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 ## 445: Hollow batches its static props and shares its plain base materials
 ## into one set so the same colour is one material instance across the zone.
 ## `STARLIGHT_QA_NO_MERGE=1` already skips this whole deferred pass.
@@ -737,6 +812,15 @@ func _hollow_static_batch() -> void:
 		return
 	if is_instance_valid(wishing_lights) and wishing_lights.has_method("batch_static"):
 		wishing_lights.batch_static()
+	# 727: merge the Hollow dress group into one batch per material. The batch
+	# nodes are named HollowDressBatch* (not StaticBatch*) so the camera
+	# occluder pass does not put invisible chase-camera bodies on them.
+	var dress := find_child("HollowDress727", false, false) as Node3D
+	if dress != null:
+		var dress_sources: Array = []
+		for node in dress.find_children("*", "MeshInstance3D", true, false):
+			dress_sources.append(node)
+		StaticBatch.merge_sources_into(dress, dress_sources, "HollowDressBatch")
 	if is_instance_valid(landmark):
 		var orbits := landmark.find_child("MoonOrbits", false, false) as Node3D
 		if orbits != null:
