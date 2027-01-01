@@ -226,7 +226,7 @@ func _hollow_729() -> void:
 	if DisplayServer.get_name() == "headless":
 		print("QA729 hollow shadow_casters skipped headless (headless reports %d; the windowed run on the same pack reads the visible casters)" % shadow_casters)
 		_check(bodies_all == 192 and occ == 122 and lights == 9,
-			"729 pack Hollow world counts match 727 headless (bodies 192, occluders 122, lights 9)")
+			"729 pack Hollow world counts match 727 (bodies 192, occluders 122, lights 9; headless)")
 	else:
 		_check(bodies_all == 192 and occ == 122 and lights == 9 and shadow_casters == 306,
 			"729 pack Hollow world counts match 727 (bodies 192, occluders 122, lights 9, shadow casters 306)")

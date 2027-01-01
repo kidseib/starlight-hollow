@@ -20,7 +20,7 @@ touched. Two product files only:
 `wishing_lights.gd`, `landmark_art.gd`, `static_geometry_batch.gd` and every
 other zone file are byte-identical. `bell_hint_hold` is not touched.
 
-Probe and scripts: `docs/qa/727/scripts/{probe_727.gd,run-727.sh,focused-727.sh,smoke-727.sh,cost-727.sh,before-727.sh,after-727.sh}`.
+Probe and scripts: `docs/qa/727/scripts/{probe_727.gd,run-727.sh,focused-727.sh,smoke-727.sh,cost-727.sh,before-727.sh,after-727.sh,finalize-727.sh}` (8 scripts).
 Logs kept in `docs/qa/727/logs/`. Stills in `docs/qa/727/{before,after}/`
 (1280x720, HUD off).
 
@@ -40,6 +40,11 @@ baseline log.
 
 ### 436 history against the live tree
 
+The 436 review itself (r46) is not in the tree: there is no 436 review file under `docs/`.
+The column "436 review item (r46)" and the 436 reference in section 7 are the 727 record's
+own summary of that review and cannot be checked from the tree. What can be checked is
+the "Live 11.126 at start" column and the 727 column beside it.
+
 | 436 review item (r46) | Live 11.126 at start | 727 |
 | --- | --- | --- |
 | no dress pass | no Hollow dress group (`dress node=false`); the observatory stands on bare grass | new `HollowDress727` (section 3) |
@@ -57,7 +62,7 @@ baseline log.
 - Stations: 7 lessons (`hollow-lantern-pattern (-28, 8)`, `hollow-wish-count (28, -8)`,
   `hollow-moon-word (-18, 28)`, `hollow-lantern-count (22, 30)`,
   `hollow-bell-sequence (4, -25)`, `hollow-moth-word (-10, -10)`,
-  `hollow-moon (-14.96, 18.29)`), 4 puzzles, 3 friends, 2 Friend0/1 `(-15, -4)`
+  `hollow-moon (-14.96, 18.29)`), 3 puzzles, 2 friends, 2 Friend0/1 `(-15, -4)`
   and `(16, 13)`, 1 portal `(0, -36)`, 4 secrets, 4 curios, 23 prop-like solids.
 - World: `camera_occ=122`, `lights=9`, pickups 0, `StaticBody3D` total 192,
   solids top-level 1, prop-like solids 23 (solid body categories: scatter 20,
@@ -156,7 +161,9 @@ only colours the zone already has: court stone `#bd9c9e`, bell-stone base
   framing the observatory from the arrival lane and from the mid walk.
 - **3 `Flag` boxes** (1.5 x 0.08 x 0.9, yaw 0.18) at `(1.7, 24.7)`,
   `(3.6, 24.35)`, `(5.5, 23.95)`: flat flags leading from the arrival lane to
-  the apron (the last one passes 1.5 m north of the hourglass).
+  the apron (Flag2 centre is 1.45 m north of the hourglass centre `(5.80, 22.50)`,
+  1.48 m centre to centre; the nearest rotated slab edge is 0.92 m from the
+  hourglass centre).
 - **9 `Kerb` boxes** (1.10 x 0.16 x 0.55, tangential) on a 7.3 m ring around
   the wish `(0, 8.7)` at 0, 20, 40, 180, 200, 220, 300, 320, 340 degrees, and
   **6 `Glow` orbs** (r 0.12, 0.40 m above ground) at 0, 40, 180, 220, 300, 340:
@@ -171,8 +178,9 @@ draw nodes `HollowDressBatch0/1/2`, one per material (stone, base, glow), which
 share the court's existing material instances. The batch names deliberately do
 not start with `StaticBatch`: the first attempt used `merge_group`, whose
 `StaticBatch*` names made `_add_camera_occluders_541()` attach invisible
-camera bodies (measured camera_occ 122 → 125, StaticBody3D 192 → 195); with
-the `HollowDressBatch` names both are back at 122 and 192.
+camera bodies. No kept log records that intermediate run, so its counts are
+not stated; with the `HollowDressBatch` names the final counts are 122 camera
+occluders and 192 `StaticBody3D`.
 
 ## 4. After numbers (`docs/qa/727/logs/probe-727-after.log`: 58 checks, 0 failures, 40 s)
 
@@ -190,6 +198,11 @@ the `HollowDressBatch` names both are back at 122 and 192.
   lowest -0.66 at `(3.7, 18.2)`, min bottom y -14.13: identical extremes to
   before. The dress gaps are -0.06 (moon stones, planted) to 0.00 (flags), and
   -0.02 (aprons, kerbs): inside the zone's existing -0.66..+0.27 spread.
+  The ground pass excludes the 12 orbs of the dress by name: the 6 court `Glow`
+  orbs (r 0.12, centre 0.40 m above ground, bottom 0.28 m above the grass,
+  made to hover as lights) and the 6 `GlowMoon` caps that sit on the moon
+  stone tops 2.07–2.87 m up. The 26 dress meshes counted are the 8 aprons, 6
+  moon stones, 3 flags and 9 kerbs.
 - Prop-like solids: 23 checked, 0 float, 0 sink, worst 0.00, lowest -0.23,
   0 orphans (unchanged). Collider overlaps: 23 colliders, 0 overlaps,
   overlap area 0.00. WishingLights blocks: 9, 0 overlaps, min gap 1.22 m.
@@ -222,7 +235,11 @@ axis 10.00. Before: same, keys 172.
 
 ### Focused set, before and after (`docs/qa/727/logs/focused-{before,after}-summary.txt`)
 
-20 entries, identical in both runs except wall seconds: `look_cuts_441` 37/0,
+20 entries; exit codes and PASS/FAIL columns are identical in both runs. The
+logs differ beyond wall seconds in two places: `look_cuts_3` prints the changed
+scatter counts (grass 3011, flowers 414/414, shrubs 9, rocks 18, mushrooms 7/7,
+petals 43, blossoms 3, fireflies 11) and material keys 172 → 173, and
+`crown_density` differs in compile_ms (4 vs 8). Counts: `look_cuts_441` 37/0,
 `words_landmarks_443` 49/0, `look_cuts_444` 24/0, `look_cuts_3` 28/0,
 `zone_flow` 7/0 (empty PASS/FAIL columns), `collision` 103/0,
 `island_hours` 290/0, `ground_sites` 50/0, `collision_audit` 0/0,
@@ -366,7 +383,7 @@ overlaps, no orphans, no dress beyond the zone's existing ground spread
 ## 9. Full suite (final commit)
 
 Run command: `GODOT="$PWD/.toolchain/Godot_v4.7.2-stable_win64_console.exe" QA_LOG_DIR="$PWD/build/qa/727-suite" bash godot/tools/qa/run_suite.sh`,
-started 11:44 UTC on 31 December 2026 on commit `732aa1660c567226619db7cd5b2fdb24e9257e97` (the product and
+started 11:44 PST (19:44 UTC) on 31 December 2026 on commit `732aa1660c567226619db7cd5b2fdb24e9257e97` (the product and
 record commit of this piece, already pushed to `origin/godot-development`;
 HEAD was not changed while the suite ran). The tree line reads `dirty`
 because the pre-existing untracked files (`godot/**/*.uid` and

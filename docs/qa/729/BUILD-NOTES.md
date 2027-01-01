@@ -1,6 +1,6 @@
 # Starlight Hollow godot-alpha.11.127 - build notes (piece 729)
 
-Build folder: `StarlightHollow-11.127-2026-12-31` (stamp `build/StarlightHollow-11.127-2026-12-31`,
+Build folder: `StarlightHollow-11.127-2026-12-31` (stamp `C:\Users\error\freebuff\build\StarlightHollow-11.127-2026-12-31`,
 Desktop copy `C:\Users\error\Desktop\StarlightHollow-11.127-2026-12-31`, ally zip
 `C:\Users\error\freebuff\build\old-builds\StarlightHollow-ally-11.127.zip`).
 
@@ -28,8 +28,8 @@ Desktop copy `C:\Users\error\Desktop\StarlightHollow-11.127-2026-12-31`, ally zi
 ## What is new in 11.127 since 11.126
 
 Since the 11.126 build commit (`5a86779`) the product tree changed in exactly two files
-(`godot/world/adventure/island_runtime.gd` +179 lines, `godot/world/storybook_scenery.gd`
-+25/-13 lines), carrying the two open-up passes that had not shipped in 11.126:
+(`godot/world/adventure/island_runtime.gd` +176/-3 lines, `godot/world/storybook_scenery.gd`
++15/-10 lines; `git diff --numstat 5a86779..6326d44 -- . ':(exclude)docs'`), carrying the two open-up passes that had not shipped in 11.126:
 
 - **725 Pebblecount Cove opened up**: shared scatter 10,468 -> 2,839 (grass 9,611 -> 2,278,
   flowers 610 -> 382, shrubs 11 -> 7, rocks 20, trees 22, blossoms 5 -> 1, mushrooms 8 -> 4/4,
@@ -77,7 +77,7 @@ over_22_2=0`.
 ## Export and pack (from the clean gate commit)
 
 `bash docs/qa/729/scripts/export-729.sh`, exit 0; `windows-11.127-stand` moved to
-`build/StarlightHollow-11.127-2026-12-31`. Ran 23:07:31 - 23:08:18 UTC.
+`C:\Users\error\freebuff\build\StarlightHollow-11.127-2026-12-31` (outside the repo). Ran 23:07:31 - 23:08:18 UTC.
 
 ```
 GATE OK gate=ffb7dbcef2e3a908ac3c8b09a9fd79e3115a94be stamp=ffb7dbcef2e3a908ac3c8b09a9fd79e3115a94be entries=127 pass-lines=5346 fail-lines=0 exit=0 tree=clean
@@ -134,12 +134,16 @@ QA729 hollow court lanterns=4 targets=2 bells=3 path=5 garland_vis=2 book=true
 ```
 
 Probe notes: the headless run reads the same counts except the visible shadow-caster count,
-which differs without the MultiMesh instance buffer (headless reports 391; the windowed run
-reads 306, equal to 727's kept log), so the shadow-caster check is windowed-only as in 723.
-Loading order matters for the windowed body/occluder count: Hollow loaded after Cove in the
-same process read 184 bodies / 114 occluders / 299 casters; with Hollow loaded first (the
-order the probe now uses, Hollow then Cove) it reads 192 / 122 / 306, equal to 727. The pack
-was not changed for this; it is a probe measurement-order effect.
+which is a different measure without a renderer. Headless reports 391 casting nodes
+(`MeshInstance3D` 334, `MultiMeshInstance3D` 6, `CPUParticles3D` 10, `Sprite3D` 41); the
+windowed run reads 306 (`MeshInstance3D` 277, `MultiMeshInstance3D` 6, `CPUParticles3D` 6,
+`Sprite3D` 17). `MultiMeshInstance3D` is 6 in both; the 85 extra in headless are nodes the
+windowed run hides. So the shadow-caster check is windowed-only as in 723 and keeps 306
+exactly (equal to 727's kept windowed log). Loading order does not change the counts: both
+orders (Cove-then-Hollow and Hollow-then-Cove) read 192 bodies / 122 occluders / 9 lights /
+306 casters windowed (391 headless) at t0 and 4 s later, and both pass every windowed check.
+An earlier version of this note claimed 184 bodies / 114 occluders / 299 casters for
+Hollow-after-Cove; that does not reproduce. The pack was not changed.
 
 ## Stills for the record (`docs/qa/729/stills/`)
 

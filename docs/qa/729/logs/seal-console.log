@@ -15,3 +15,6 @@ diff stamp vs desktop exit=0 lines=0
 desktop files=25 bytes=208970811
 moved /c/Users/error/Desktop/StarlightHollow-11.126-2026-12-31 to /c/Users/error/freebuff/build/old-builds/StarlightHollow-11.126-2026-12-31
 desktop: StarlightHollow-11.127-2026-12-31 
+
+# 731 note: the lines above are the first seal run (before the BUILD-NOTES.md line fix).
+# Final stamp and Desktop folders after that fix: files=25 bytes=208970829 sums=24; 24 OK both places, diff -rq lines=0.
