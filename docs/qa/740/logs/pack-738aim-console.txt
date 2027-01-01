@@ -1,0 +1,6 @@
+pack 738aim exit=1 PASS=5 FAIL=1
+ERROR: FAIL: 738 pack every inside-box first-person aimed point at the visible moon and ring fires (113/115)
+PASS: 738 pack no first-person shot fired without the camera ray hitting the visible moon or ring (0)
+PASS: 738 pack lane_north third-person moon-top shot fires
+PASS: 738 probe mode aim finished
+QA probe: 6 check(s), 1 failure(s), 225 s

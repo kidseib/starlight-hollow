@@ -1,0 +1,7 @@
+stills repro exit=0 PASS=11 FAIL=0 files=6
+739-moon-aim-inside-day.png psnr average:27.458676 sha_739=53dce739f23f sha_repro=9bfa1b1fcf05
+739-moon-aim-inside-noon.png psnr average:31.776045 sha_739=bf01d2ac134e sha_repro=a4f50a85ff58
+739-moon-stones-day.png psnr average:36.396665 sha_739=ba615d86e06f sha_repro=2b28ec825757
+739-moon-stones-noon.png psnr average:36.622116 sha_739=b72b9ed0a510 sha_repro=d6671df999eb
+739-west-past-hourglass-day.png psnr average:33.687617 sha_739=7fee0f97feb7 sha_repro=56e035980154
+739-west-past-hourglass-noon.png psnr average:37.368957 sha_739=4e6cb4f59343 sha_repro=999dda932479

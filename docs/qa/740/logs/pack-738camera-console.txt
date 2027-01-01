@@ -1,0 +1,9 @@
+pack 738camera exit=0 PASS=9 FAIL=0
+PASS: 738 pack chase lane_north: no stone inside or between camera and child
+PASS: 738 pack chase lane_north keeps the full open boom (4.47 m, safe 1.000)
+PASS: 738 pack chase arc150: no stone inside or between camera and child
+PASS: 738 pack chase arc150 keeps the full open boom (4.47 m, safe 1.000)
+PASS: 738 pack chase south_of_Moon3: no stone inside or between camera and child
+PASS: 738 pack chase south_of_Moon0: no stone inside or between camera and child
+PASS: 738 probe mode camera finished
+QA probe: 9 check(s), 0 failure(s), 22 s

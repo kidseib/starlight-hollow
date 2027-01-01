@@ -1,0 +1,6 @@
+739-moon-aim-inside-day.png same 53dce739f23f20ea28779c937429e4128d4a14397e5988c251e32c1fa05972e2
+739-moon-aim-inside-noon.png same bf01d2ac134ebb397e8b20e782c80a779318762d647874bdcb87f6907364cbfb
+739-moon-stones-day.png same ba615d86e06f6490aef19ff10feac73af07ac89b35152e4e81f89b72ca8e8a02
+739-moon-stones-noon.png same b72b9ed0a510e977b86143dbd920d5e86dc536eaa9e6b1b74df06252083e7c8c
+739-west-past-hourglass-day.png same 7fee0f97feb7072362d1df3781328673206546f857e8e971adecd632f67bd1f9
+739-west-past-hourglass-noon.png same 4e6cb4f59343029ab0f63c5d84db10bc5b5a0746a3a1565425e63e72dc86ac66

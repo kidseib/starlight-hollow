@@ -1,0 +1,4 @@
+zip_check files=36 dirs=4 exe_bytes=208707728 exe_sha=62e9468e6081e56fc1cdbff2984452c0bc702fb10dc6baefcdbab17802e6432e
+manifest rc=0 ok=35 lines=35
+headless exit=0 sec=30 stderr_bytes=0 pack_sha256=62e9468e6081e56fc1cdbff2984452c0bc702fb10dc6baefcdbab17802e6432e version=version=godot-alpha.11.129 :: BUILD170_EXPORT ok=true checks=37 failures=0 stills=[] out=C:\Users\error\freebuff\build\740-audit\zipboot-headless\stills
+window exit=0 sec=41 stderr_bytes=0 pack_sha256=62e9468e6081e56fc1cdbff2984452c0bc702fb10dc6baefcdbab17802e6432e version=version=godot-alpha.11.129 :: BUILD170_EXPORT ok=true checks=38 failures=0 stills=["C:\\Users\\error\\freebuff\\build\\740-audit\\zipboot-window\\stills/170-01-meadow-pads-sign.png", "C:\\Us
