@@ -2,8 +2,8 @@
 
 Date: 2027-01-01 (UTC). Branch `godot-development`. Start HEAD `2eaf33cf` = `origin/godot-development`
 (piece 730 audit record). Product commit **`65079addb5c5b4b6c9db2536d97b5d07663fe7bb`** (Hollow only,
-3 files: `godot/world/adventure/island_runtime.gd` +40/-3, `godot/player/explorer.gd` +58,
-`godot/world/zap_target.gd` +6). Docs commit: the commit that carries this record and the
+3 files: `godot/world/adventure/island_runtime.gd` +37/-3, `godot/player/explorer.gd` +58/-0,
+`godot/world/zap_target.gd` +5). Docs commit: the commit that carries this record and the
 Part B doc fixes (section 9).
 
 This piece has two parts: four product fixes in Lantern Hollow (Part A) and record fixes in the
@@ -168,9 +168,12 @@ Hollow views (`dress-on`, day `low-tide`), before -> after:
 | hollow-wishing | 275.0 -> 275.0 | 464403 -> 464907 | 294924 -> 294924 |
 | hollow-path | 393.0 -> 393.0 | 454411 -> 454915 | 359905 -> 360409 |
 
-Nodes, surfaces, instances, materials, material keys, `frame_draws` and the dress-on minus
-dress-off draw difference are identical in all five views. Only the declared +504 tris and
-prims of the six collar feet changed.
+Nodes, surfaces, instances, materials, material keys and `frame_draws` are identical in all
+five views. The dress-on minus dress-off draw difference holds in the ON counts only: the
+dress-on draws are identical in all five views (374/161/214/275/393) and the dress batch
+count stays 3, while the off-frame averages can jitter (the 732 audit read 210.2 vs 211.0 at
+observatory from sampling noise). Only the declared +504 tris and prims of the six collar
+feet changed.
 
 ## 4. Focused checks
 

@@ -1,0 +1,14 @@
+clone head: 34164cf153debb0e68e945d49d7da9d76ed22227
+clone version: godot-alpha.11.128
+seat run 1 exit=0 sec=194 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=7.50 add_prims=1276.3 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.56 after_mean_ms=16.67 p95_ms=17.16 max_ms=17.65 over_22_2=0
+seat run 2 exit=0 sec=194 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=6.92 add_prims=880.7 (stand on minus off, same camera)
+COST688 frames_seat frames=194 vsync_off=1 before_mean_ms=16.52 lit_frame_ms=16.37 after_mean_ms=16.67 p95_ms=17.18 max_ms=17.72 over_22_2=0
+seat run 3 exit=0 sec=203 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=5.58 add_prims=658.5 (stand on minus off, same camera)
+COST688 frames_seat frames=286 vsync_off=1 before_mean_ms=9.72 lit_frame_ms=16.71 after_mean_ms=16.66 p95_ms=16.95 max_ms=18.75 over_22_2=0

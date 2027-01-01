@@ -239,7 +239,7 @@ axis 10.00. Before: same, keys 172.
 logs differ beyond wall seconds in two places: `look_cuts_3` prints the changed
 scatter counts (grass 3011, flowers 414/414, shrubs 9, rocks 18, mushrooms 7/7,
 petals 43, blossoms 3, fireflies 11) and material keys 172 → 173, and
-`crown_density` differs in compile_ms (4 vs 8). Counts: `look_cuts_441` 37/0,
+`crown_density` differs in compile_ms (8 vs 11; 4 was `hull_ms`). Counts: `look_cuts_441` 37/0,
 `words_landmarks_443` 49/0, `look_cuts_444` 24/0, `look_cuts_3` 28/0,
 `zone_flow` 7/0 (empty PASS/FAIL columns), `collision` 103/0,
 `island_hours` 290/0, `ground_sites` 50/0, `collision_audit` 0/0,
