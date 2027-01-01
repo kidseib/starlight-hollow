@@ -36,13 +36,14 @@ Probe: `docs/qa/737/scripts/probe_737.gd` mode `aim`, 26 checks, 23 aim points (
 
 | Aim case | before (`5ca9952`) | after (`e051f47`) |
 |---|---|---|
-| First person, eye inside the box, aimed at visible moon/ring | **35 / 115 fired** | **115 / 115 fired** |
+| First person, eye inside the box, aimed at visible moon/ring | **35 / 115 fired** | **115 / 115 fired** (113 of 113 aimable by hand) |
 | First person outside the box, aimed | 46 / 46 | 46 / 46 |
 | Third person aimed (probe, merge off) | 149 / 161 | **153 / 161** |
 | Third person aimed, merge on (normal game; 738 audit) | 140 / 161 | **146 / 161** |
 | `lane_north` third-person moon-top shot | `lane_north_moon_top=false` | **`true`** |
 | Probe checks | 26 checks, 2 failures (expected) | **26 checks, 0 failures** |
 
+- The 115 inside-box aimed points include 2 (`arc170/ring_orb3`, `arc190/ring_orb3`) that a player cannot aim at: those aims need a pitch of 80.5°, above the 75.6° look limit. The 113 reachable points are all reachable by hand and all 113 fire (740 audit).
 - Merge off is the probe condition for every 737 aim, camera and camscan log (`merge=off` in each log header). Merge on (normal game; 738 audit first-pass runs): first person unchanged 35/115 -> 115/115 and outside 46/46 -> 46/46; third person 140/161 -> 146/161 (21 -> 15 fails; the first-pass log reads `third_fired=140/161` before and `146/161` after, while the 738 audit text and the 739 brief wrote 138 - its own log says 140), because merged scenery adds camera-occluder bodies that pull the chase camera closer at more third-person stands. After is better than before in both worlds.
 - First-person inside-box failures before: 80 of 115, including `moon_bottom`, `moon_east/west/se/sw`, `ring_orb0..6` on multiple stands; after: **0** (`aim_fail_first_inside state=after []`).
 - Away shots (`after-aim.log`, 21 lines): 15 away lines. At `arc170`, `arc190` and `lane_north`: third-person `turn=180` plus first-person `turn=180` and `turn=90` (3 each, 9 lines). At `arc150` and `arc210`: first-person `turn=180`, `turn=90` and `turn=-90` (3 each, 6 lines); first-person `-90` exists only at `arc150` and `arc210`. **All 15 `fired=false`, `cooldown=0.00`**. The 6 aimed controls (`turn=0`) at the same stands all `fired=true`, `hollow-wonder-moon`. Before, all away lines also fired nothing (`0` away lines with `fired=true`); the difference is the aimed points.
