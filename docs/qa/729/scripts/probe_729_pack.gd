@@ -223,13 +223,14 @@ func _hollow_729() -> void:
 		if g.is_visible_in_tree() and g.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 			shadow_casters += 1
 	print("QA729 hollow world bodies_all=%d camera_occ=%d lights=%d shadow_casters=%d" % [bodies_all, occ, lights, shadow_casters])
+	# 733: 731 added the six declared moon-stone solids (MoonSolid0..5); audit dab60b6 confirmed 198.
 	if DisplayServer.get_name() == "headless":
 		print("QA729 hollow shadow_casters skipped headless (headless reports %d; the windowed run on the same pack reads the visible casters)" % shadow_casters)
-		_check(bodies_all == 192 and occ == 122 and lights == 9,
-			"729 pack Hollow world counts match 727 (bodies 192, occluders 122, lights 9; headless)")
+		_check(bodies_all == 198 and occ == 122 and lights == 9,
+			"729 pack Hollow world counts match 727 (bodies 198, occluders 122, lights 9; headless)")
 	else:
-		_check(bodies_all == 192 and occ == 122 and lights == 9 and shadow_casters == 306,
-			"729 pack Hollow world counts match 727 (bodies 192, occluders 122, lights 9, shadow casters 306)")
+		_check(bodies_all == 198 and occ == 122 and lights == 9 and shadow_casters == 306,
+			"729 pack Hollow world counts match 727 (bodies 198, occluders 122, lights 9, shadow casters 306)")
 	var lm: Node3D = island.get("landmark") as Node3D
 	var lp := Vector3(9999, 0, 9999)
 	if lm != null:
