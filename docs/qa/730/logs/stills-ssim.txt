@@ -1,0 +1,12 @@
+729-cove-arrival-day.png All:0.998823 sha_eq=no my=cfd8ba604e22 repo=bbdb65a55b8b
+729-cove-arrival-noon.png All:0.992451 sha_eq=no my=70df7f0fa3ff repo=20367d3afe33
+729-cove-harbour-day.png All:0.996138 sha_eq=no my=5f4ccac4fff7 repo=2559f44ad5de
+729-cove-harbour-noon.png All:0.989319 sha_eq=no my=ecf9845bb333 repo=15cc7c7f167b
+729-cove-strand-west-day.png All:0.973975 sha_eq=no my=f8fc8dd313ce repo=09d4e54dbb73
+729-cove-strand-west-noon.png All:0.964139 sha_eq=no my=72609ba7577a repo=b4bc775703a4
+729-hollow-arrival-day.png All:0.991709 sha_eq=no my=da48e2b1d2fc repo=552f25cc0ec5
+729-hollow-arrival-noon.png All:0.987027 sha_eq=no my=9ae31f705584 repo=ecf253c5cde0
+729-hollow-observatory-day.png All:0.994936 sha_eq=no my=6e79d251da7e repo=c94c17ff4228
+729-hollow-observatory-noon.png All:0.986481 sha_eq=no my=0a37b754a2ed repo=34485a665192
+729-hollow-path-day.png All:0.991276 sha_eq=no my=d52866b8b4ec repo=50d5b136c0fd
+729-hollow-path-noon.png All:0.988942 sha_eq=no my=fdd20a09ebfd repo=f53fb03d875c

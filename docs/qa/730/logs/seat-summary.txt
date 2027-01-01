@@ -1,0 +1,15 @@
+clone head: 1b3872f80802608a44a98148c3d5ad5442240cef
+clone version: godot-alpha.11.127
+product delta ffb7dbc..clone: 0 godot files
+seat run 1 exit=0 sec=186 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=5.58 add_prims=674.5 (stand on minus off, same camera)
+COST688 frames_seat frames=292 vsync_off=1 before_mean_ms=9.49 lit_frame_ms=16.91 after_mean_ms=16.66 p95_ms=16.97 max_ms=19.04 over_22_2=0
+seat run 2 exit=0 sec=194 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=9.00 add_prims=1508.3 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=16.20 after_mean_ms=16.66 p95_ms=17.07 max_ms=17.41 over_22_2=0
+seat run 3 exit=0 sec=192 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=5.58 add_prims=659.7 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=17.08 after_mean_ms=16.67 p95_ms=17.13 max_ms=17.28 over_22_2=0
