@@ -1,0 +1,166 @@
+PROBE736 which=735 state=before mode=aim window=no merge=nomerge clone_head=dc129616fa1258356c749ee965358ca52ce20d69
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.128 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+STATIC263 merge=off
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=12
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=136
+CACHE221 miss zone=meadow mem_mb=186.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+PERF control total=0 veil=-1 started=6898
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=201.3
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=3
+GROUP265 build=curios zone=hollow ms=30
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=244.7
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+PASS: 735 loaded Lantern Hollow (hollow)
+QA735 window tag=run state=before mode=aim image=3x3 display=headless version=godot-alpha.11.128 merge=off
+QA735 aim_begin state=before target=(10.00,1.65,24.08) inside_reachable_opt_in=1
+QA735 aimwalk state=before frames=49 end=(6.82,-1.60,22.89)
+QA735 aim label=walked_stand view=third state=before child=(6.82,-1.60,22.89) cam=(2.47,0.85,22.85) eye_inside_box=false dist_flat=3.39 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=4.51 aim_hit=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before walked_stand third fires
+QA735 aim label=walked_stand_fp view=first state=before child=(6.82,-1.60,22.89) cam=(6.82,-0.20,22.89) eye_inside_box=false dist_flat=3.39 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=0.09 aim_hit=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before walked_stand_fp first fires
+QA735 aim label=arc150 view=third state=before child=(7.40,-1.64,24.50) cam=(3.70,0.61,26.86) eye_inside_box=true dist_flat=2.63 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=3.54 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc150 third fires
+QA735 aim label=arc150_fp view=first state=before child=(7.40,-1.64,24.50) cam=(7.40,-0.24,24.50) eye_inside_box=true dist_flat=2.63 cam_angle=0.0 cam_centre=none cam_dist=-1.00 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc150_fp first fires
+QA735 aim label=arc170 view=third state=before child=(7.05,-1.62,23.52) cam=(2.75,0.74,24.34) eye_inside_box=true dist_flat=3.01 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=4.18 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc170 third fires
+QA735 aim label=arc170_fp view=first state=before child=(7.05,-1.62,23.52) cam=(7.05,-0.22,23.52) eye_inside_box=true dist_flat=3.01 cam_angle=0.0 cam_centre=none cam_dist=-1.00 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc170_fp first fires
+QA735 aim label=arc190 view=third state=before child=(7.05,-1.58,22.48) cam=(2.74,0.89,21.86) eye_inside_box=true dist_flat=3.36 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=4.37 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc190 third fires
+QA735 aim label=arc190_fp view=first state=before child=(7.05,-1.58,22.48) cam=(7.05,-0.18,22.48) eye_inside_box=true dist_flat=3.36 cam_angle=0.0 cam_centre=none cam_dist=-1.00 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc190_fp first fires
+QA735 aim label=arc210 view=third state=before child=(7.40,-1.52,21.50) cam=(3.49,1.04,19.65) eye_inside_box=true dist_flat=3.66 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=4.13 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc210 third fires
+QA735 aim label=arc210_fp view=first state=before child=(7.40,-1.52,21.50) cam=(7.40,-0.12,21.50) eye_inside_box=true dist_flat=3.66 cam_angle=0.0 cam_centre=none cam_dist=-1.00 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc210_fp first fires
+ROUTE_RUN reset
+QA735 aim label=arc230 view=third state=before child=(8.07,-1.47,20.70) cam=(4.84,1.16,17.85) eye_inside_box=false dist_flat=3.89 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=4.06 aim_hit=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc230 third fires
+QA735 aim label=arc230_fp view=first state=before child=(8.07,-1.47,20.70) cam=(8.07,-0.07,20.70) eye_inside_box=false dist_flat=3.89 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=0.34 aim_hit=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before arc230_fp first fires
+QA735 aim label=lane_north view=third state=before child=(10.00,-1.61,26.40) cam=(10.67,0.11,27.81) eye_inside_box=true dist_flat=2.32 cam_angle=11.1 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=0.67 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before lane_north third fires
+QA735 aim label=lane_north_fp view=first state=before child=(10.00,-1.61,26.40) cam=(10.00,-0.21,26.40) eye_inside_box=true dist_flat=2.32 cam_angle=0.0 cam_centre=none cam_dist=-1.00 aim_hit=none current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before lane_north_fp first fires
+QA735 aim label=far_outside view=third state=before child=(2.00,-1.65,25.50) cam=(-1.93,1.03,27.23) eye_inside_box=false dist_flat=8.13 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=9.14 aim_hit=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before far_outside third fires
+QA735 aim label=far_outside_fp view=first state=before child=(2.00,-1.65,25.50) cam=(2.00,-0.25,25.50) eye_inside_box=false dist_flat=8.13 cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 cam_dist=5.10 aim_hit=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 reach=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon blocked=false
+PASS: 735 aim before far_outside_fp first fires
+QA735 away label=arc170 view=third state=before turn=180 child=(7.05,-1.62,23.52) cam=(11.14,1.63,23.43) eye_inside_box=true cam_angle=38.4 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before arc170 third does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=arc170 view=third state=before turn=0 child=(7.05,-1.62,23.52) cam=(2.75,0.74,24.34) eye_inside_box=true cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+PASS: 735 aim before arc170 third fires (control)
+QA735 away label=arc170 view=first state=before turn=180 child=(7.05,-1.62,23.52) cam=(7.05,-0.22,23.52) eye_inside_box=true cam_angle=148.1 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before arc170 first does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=arc170 view=first state=before turn=90 child=(7.05,-1.62,23.52) cam=(7.05,-0.22,23.52) eye_inside_box=true cam_angle=90.0 cam_centre=MoonSolid0<HollowMoonSolids731 current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before arc170 first does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=arc170 view=first state=before turn=0 child=(7.05,-1.62,23.52) cam=(7.05,-0.22,23.52) eye_inside_box=true cam_angle=0.7 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+PASS: 735 aim before arc170 first fires (control)
+QA735 away label=arc190 view=third state=before turn=180 child=(7.05,-1.58,22.48) cam=(10.97,1.67,23.64) eye_inside_box=true cam_angle=50.5 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before arc190 third does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=arc190 view=third state=before turn=0 child=(7.05,-1.58,22.48) cam=(2.74,0.89,21.86) eye_inside_box=true cam_angle=0.0 cam_centre=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+PASS: 735 aim before arc190 third fires (control)
+STORY_NIGHT zone=hollow hour=dawn lit=0 fog=0.000665 ambient=0.550
+QA735 away label=arc190 view=first state=before turn=180 child=(7.05,-1.58,22.48) cam=(7.05,-0.18,22.48) eye_inside_box=true cam_angle=151.5 cam_centre=@StaticBody3D@2728<Hourglass<IslandHour current=@StaticBody3D@2728<Hourglass<IslandHour fired=false line=hour-dawn
+PASS: 735 aim before arc190 first does not fire moon (facing test)
+QA735 away label=arc190 view=first state=before turn=90 child=(7.05,-1.58,22.48) cam=(7.05,-0.18,22.48) eye_inside_box=true cam_angle=90.0 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before arc190 first does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=arc190 view=first state=before turn=0 child=(7.05,-1.58,22.48) cam=(7.05,-0.18,22.48) eye_inside_box=true cam_angle=0.7 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+PASS: 735 aim before arc190 first fires (control)
+QA735 away label=lane_north view=third state=before turn=180 child=(10.00,-1.61,26.40) cam=(9.15,1.64,22.40) eye_inside_box=true cam_angle=25.0 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before lane_north third does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=lane_north view=third state=before turn=0 child=(10.00,-1.61,26.40) cam=(10.67,0.11,27.81) eye_inside_box=true cam_angle=11.1 cam_centre=@StaticBody3D@2702<@Node3D@2691 current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+PASS: 735 aim before lane_north third fires (control)
+QA735 away label=lane_north view=first state=before turn=180 child=(10.00,-1.61,26.40) cam=(10.00,-0.21,26.40) eye_inside_box=true cam_angle=141.3 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before lane_north first does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=lane_north view=first state=before turn=90 child=(10.00,-1.61,26.40) cam=(10.00,-0.21,26.40) eye_inside_box=true cam_angle=90.0 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+ERROR: FAIL: 735 aim before lane_north first does not fire moon (facing test)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _aim_away (res://tools/qa/qa_735_probe.gd:392)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+QA735 away label=lane_north view=first state=before turn=0 child=(10.00,-1.61,26.40) cam=(10.00,-0.21,26.40) eye_inside_box=true cam_angle=0.8 cam_centre=none current=@StaticBody3D@2702<@Node3D@2691 fired=true line=hollow-wonder-moon
+PASS: 735 aim before lane_north first fires (control)
+PASS: 735 probe mode aim finished
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=241.4
+QA qa_735_probe: 34 check(s), 8 failure(s), 29 s
+exit=1
