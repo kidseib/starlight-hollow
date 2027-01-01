@@ -1,0 +1,35 @@
+stills exit=0 pack_sha256=8b82148d138adaf3478253296f32efdc133e4810810b928d68737a4edbaa2786
+PASS: Play button leaves the title screen
+QA733 stills dir=C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\734\stills packed=true version=godot-alpha.11.128 display=Windows
+PASS: Stills probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.128 (godot-alpha.11.128)
+PASS: Stills folder exists (C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\734\stills)
+PASS: 733 stills loaded hollow
+QA733 still 733-hollow-moonstone-day.png bytes=761
+PASS: Still saved 733-hollow-moonstone-day.png (761 KB)
+QA733 still 733-hollow-moonstone-noon.png bytes=774
+PASS: Still saved 733-hollow-moonstone-noon.png (774 KB)
+QA733 still 733-hollow-court-orbs-day.png bytes=776
+PASS: Still saved 733-hollow-court-orbs-day.png (776 KB)
+QA733 still 733-hollow-court-orbs-noon.png bytes=709
+PASS: Still saved 733-hollow-court-orbs-noon.png (709 KB)
+QA733 still 733-hollow-arrival-day.png bytes=753
+PASS: Still saved 733-hollow-arrival-day.png (753 KB)
+QA733 still 733-hollow-arrival-noon.png bytes=760
+PASS: Still saved 733-hollow-arrival-noon.png (760 KB)
+QA733 still 733-hollow-observatory-day.png bytes=763
+PASS: Still saved 733-hollow-observatory-day.png (763 KB)
+QA733 still 733-hollow-observatory-noon.png bytes=748
+PASS: Still saved 733-hollow-observatory-noon.png (748 KB)
+PASS: 733 stills loaded cove
+QA733 still 733-cove-arrival-day.png bytes=772
+PASS: Still saved 733-cove-arrival-day.png (772 KB)
+QA733 still 733-cove-arrival-noon.png bytes=771
+PASS: Still saved 733-cove-arrival-noon.png (771 KB)
+PASS: 733 stills loaded meadow
+QA733 still 733-meadow-arrival-day.png bytes=866
+PASS: Still saved 733-meadow-arrival-day.png (866 KB)
+QA733 still 733-meadow-arrival-noon.png bytes=882
+PASS: Still saved 733-meadow-arrival-noon.png (882 KB)
+QA733 stills done
+QA probe_733_stills: 19 check(s), 0 failure(s), 39 s
