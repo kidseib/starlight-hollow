@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: music idles so its theme lands at -30 LUFS (1.80 dB)
+PASS: ambience idles 8 dB under the music (-3.40 dB)
+PASS: music ducks 6 dB to -36 LUFS under speech (-4.20 dB)
+PASS: ambience ducks to -42.5 LUFS under speech (-11.90 dB)
+PASS: effects fall below narration (-10.00 dB)
+PASS: footsteps fall below narration (-8.00 dB)
+PASS: a new effect starts already ducked (-10.00 dB)
+PASS: a new footstep starts already ducked (-8.00 dB)
+PASS: a trail chime starts already ducked (-8.00 dB)
+PASS: music returns to its idle bed (1.80 dB)
+PASS: ambience returns to its idle bed (-3.40 dB)
+PASS: effects return to unity outside speech (0.00 dB)
+0 failure(s)
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

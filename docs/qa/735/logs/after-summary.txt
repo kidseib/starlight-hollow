@@ -1,0 +1,10 @@
+735 after fixes rc=0
+735 after aim rc=1
+735 after camera rc=0
+735 after query rc=0
+731 after aim rc=0
+731 after walks rc=0
+731 after fixes rc=0
+731 after world rc=0
+735 after stills rc=0
+AFTERDONE

@@ -1,0 +1,142 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.128 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+STATIC263 merge=off
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=5
+GROUP265 build=curios zone=meadow ms=13
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=139
+CACHE221 miss zone=meadow mem_mb=186.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+PERF control total=0 veil=-1 started=5724
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=201.3
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=2
+GROUP265 build=friends zone=hollow ms=5
+GROUP265 build=curios zone=hollow ms=24
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=244.7
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+PASS: 731 loaded Lantern Hollow (hollow)
+QA731 window tag=run state=before mode=fixes image=3x3 logical=1152x1152 display=headless version=godot-alpha.11.128 merge=off
+QA731 fixes_begin state=before dress=true pieces=44 moon_solids=6 bodies_named_dress=0
+QA731 piece name=Apron0 centre=(7.88,20.47) size=(1.28,0.14,1.36) bottom=-1.50 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron1 centre=(10.00,19.70) size=(0.62,0.14,1.25) bottom=-1.46 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron2 centre=(12.12,20.47) size=(1.28,0.14,1.36) bottom=-1.52 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron3 centre=(13.25,22.43) size=(1.34,0.14,0.83) bottom=-1.59 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron4 centre=(12.86,24.65) size=(1.39,0.14,1.16) bottom=-1.60 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron5 centre=(11.13,26.10) size=(1.01,0.14,1.39) bottom=-1.63 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron6 centre=(8.87,26.10) size=(1.01,0.14,1.39) bottom=-1.67 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Apron7 centre=(7.14,24.65) size=(1.39,0.14,1.16) bottom=-1.68 gap_ground=-0.020 top_above=+0.120 shadow=0 mat=#bd9c9e
+QA731 piece name=Moon0 centre=(8.63,17.90) size=(0.78,2.20,0.76) bottom=-1.36 gap_ground=-0.058 top_above=+2.142 shadow=0 mat=#635371
+QA731 piece name=MoonFoot0 centre=(8.63,17.91) size=(1.05,0.24,1.03) bottom=-1.30 gap_ground=+0.002 top_above=+0.242 shadow=0 mat=#635371
+QA731 piece name=GlowMoon0 centre=(8.63,17.88) size=(0.22,0.22,0.22) bottom=0.77 gap_ground=+2.070 top_above=+2.290 shadow=0 mat=#ffcf90
+QA731 piece name=Moon1 centre=(12.65,18.43) size=(0.90,2.70,0.87) bottom=-1.46 gap_ground=-0.059 top_above=+2.641 shadow=0 mat=#635371
+QA731 piece name=MoonFoot1 centre=(12.65,18.44) size=(1.17,0.24,1.14) bottom=-1.40 gap_ground=+0.002 top_above=+0.242 shadow=0 mat=#635371
+QA731 piece name=GlowMoon1 centre=(12.65,18.41) size=(0.22,0.22,0.22) bottom=1.17 gap_ground=+2.570 top_above=+2.790 shadow=0 mat=#ffcf90
+QA731 piece name=Moon2 centre=(15.12,21.65) size=(0.97,3.00,0.95) bottom=-1.62 gap_ground=-0.060 top_above=+2.940 shadow=0 mat=#635371
+QA731 piece name=MoonFoot2 centre=(15.12,21.66) size=(1.25,0.24,1.22) bottom=-1.56 gap_ground=+0.001 top_above=+0.241 shadow=0 mat=#635371
+QA731 piece name=GlowMoon2 centre=(15.12,21.63) size=(0.22,0.22,0.22) bottom=1.31 gap_ground=+2.870 top_above=+3.090 shadow=0 mat=#ffcf90
+QA731 piece name=Moon3 centre=(14.59,25.67) size=(0.86,2.60,0.84) bottom=-1.61 gap_ground=-0.060 top_above=+2.540 shadow=0 mat=#635371
+QA731 piece name=MoonFoot3 centre=(14.59,25.68) size=(1.13,0.24,1.10) bottom=-1.55 gap_ground=-0.000 top_above=+0.240 shadow=0 mat=#635371
+QA731 piece name=GlowMoon3 centre=(14.59,25.65) size=(0.22,0.22,0.22) bottom=0.92 gap_ground=+2.470 top_above=+2.690 shadow=0 mat=#ffcf90
+QA731 piece name=Moon4 centre=(11.37,28.14) size=(0.74,2.20,0.72) bottom=-1.65 gap_ground=-0.060 top_above=+2.140 shadow=0 mat=#635371
+QA731 piece name=MoonFoot4 centre=(11.37,28.15) size=(1.01,0.24,0.99) bottom=-1.59 gap_ground=-0.000 top_above=+0.240 shadow=0 mat=#635371
+QA731 piece name=GlowMoon4 centre=(11.37,28.12) size=(0.22,0.22,0.22) bottom=0.48 gap_ground=+2.070 top_above=+2.290 shadow=0 mat=#ffcf90
+QA731 piece name=Moon5 centre=(7.35,27.61) size=(0.82,2.40,0.80) bottom=-1.72 gap_ground=-0.060 top_above=+2.340 shadow=0 mat=#635371
+QA731 piece name=MoonFoot5 centre=(7.35,27.62) size=(1.09,0.24,1.06) bottom=-1.66 gap_ground=-0.000 top_above=+0.240 shadow=0 mat=#635371
+QA731 piece name=GlowMoon5 centre=(7.35,27.59) size=(0.22,0.22,0.22) bottom=0.61 gap_ground=+2.270 top_above=+2.490 shadow=0 mat=#ffcf90
+QA731 piece name=Flag0 centre=(1.70,24.70) size=(1.64,0.02,1.15) bottom=-1.68 gap_ground=-0.016 top_above=+0.004 shadow=0 mat=#bd9c9e
+QA731 piece name=Flag1 centre=(3.60,24.35) size=(1.64,0.02,1.15) bottom=-1.68 gap_ground=-0.016 top_above=+0.004 shadow=0 mat=#bd9c9e
+QA731 piece name=Flag2 centre=(5.50,23.95) size=(1.64,0.02,1.15) bottom=-1.68 gap_ground=-0.016 top_above=+0.004 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb0 centre=(7.30,8.70) size=(1.10,0.16,0.55) bottom=-0.53 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb1 centre=(6.86,11.20) size=(1.22,0.16,0.89) bottom=-0.70 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb2 centre=(5.59,13.39) size=(1.20,0.16,1.13) bottom=-0.87 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb3 centre=(-7.30,8.70) size=(1.10,0.16,0.55) bottom=-0.52 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb4 centre=(-6.86,6.20) size=(1.22,0.16,0.89) bottom=-0.39 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb5 centre=(-5.59,4.01) size=(1.20,0.16,1.13) bottom=-0.36 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb6 centre=(3.65,2.38) size=(1.03,0.16,1.23) bottom=-0.35 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb7 centre=(5.59,4.01) size=(1.20,0.16,1.13) bottom=-0.36 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Kerb8 centre=(6.86,6.20) size=(1.22,0.16,0.89) bottom=-0.40 gap_ground=-0.020 top_above=+0.140 shadow=0 mat=#bd9c9e
+QA731 piece name=Glow0 centre=(7.30,8.70) size=(0.24,0.24,0.24) bottom=0.17 gap_ground=+0.680 top_above=+0.920 shadow=0 mat=#ffcf90
+QA731 piece name=Glow1 centre=(5.59,13.39) size=(0.24,0.24,0.24) bottom=-0.17 gap_ground=+0.680 top_above=+0.920 shadow=0 mat=#ffcf90
+QA731 piece name=Glow2 centre=(-7.30,8.70) size=(0.24,0.24,0.24) bottom=0.18 gap_ground=+0.680 top_above=+0.920 shadow=0 mat=#ffcf90
+QA731 piece name=Glow3 centre=(-5.59,4.01) size=(0.24,0.24,0.24) bottom=0.34 gap_ground=+0.680 top_above=+0.920 shadow=0 mat=#ffcf90
+QA731 piece name=Glow4 centre=(3.65,2.38) size=(0.24,0.24,0.24) bottom=0.35 gap_ground=+0.680 top_above=+0.920 shadow=0 mat=#ffcf90
+QA731 piece name=Glow5 centre=(6.86,6.20) size=(0.24,0.24,0.24) bottom=0.30 gap_ground=+0.680 top_above=+0.920 shadow=0 mat=#ffcf90
+QA731 dress_end state=before pieces=44 shadow_on=0
+QA731 moonsolid name=MoonSolid0 pos=(8.63,-0.20,17.88) radius=0.56 height=2.20 bottom=-1.30 gap_ground=-0.000 layer=1 mask=0
+QA731 moonsolid name=MoonSolid1 pos=(12.65,-0.05,18.41) radius=0.62 height=2.70 bottom=-1.40 gap_ground=-0.000 layer=1 mask=0
+QA731 moonsolid name=MoonSolid2 pos=(15.12,-0.06,21.63) radius=0.66 height=3.00 bottom=-1.56 gap_ground=+0.000 layer=1 mask=0
+QA731 moonsolid name=MoonSolid3 pos=(14.59,-0.25,25.65) radius=0.60 height=2.60 bottom=-1.55 gap_ground=+0.000 layer=1 mask=0
+QA731 moonsolid name=MoonSolid4 pos=(11.37,-0.49,28.12) radius=0.54 height=2.20 bottom=-1.59 gap_ground=-0.000 layer=1 mask=0
+QA731 moonsolid name=MoonSolid5 pos=(7.35,-0.46,27.59) radius=0.58 height=2.40 bottom=-1.66 gap_ground=-0.000 layer=1 mask=0
+QA731 moonhit name=Moon0 height=0.12 stone_r=0.40 hit=MoonSolid0<HollowMoonSolids731 axis_edge=0.58
+QA731 moonhit name=Moon0 height=1.00 stone_r=0.40 hit=MoonSolid0<HollowMoonSolids731 axis_edge=0.58
+QA731 moonhit name=Moon1 height=0.12 stone_r=0.46 hit=MoonSolid1<HollowMoonSolids731 axis_edge=0.64
+QA731 moonhit name=Moon1 height=1.00 stone_r=0.46 hit=MoonSolid1<HollowMoonSolids731 axis_edge=0.64
+QA731 moonhit name=Moon2 height=0.12 stone_r=0.50 hit=MoonSolid2<HollowMoonSolids731 axis_edge=0.67
+QA731 moonhit name=Moon2 height=1.00 stone_r=0.50 hit=MoonSolid2<HollowMoonSolids731 axis_edge=0.67
+QA731 moonhit name=Moon3 height=0.12 stone_r=0.44 hit=MoonSolid3<HollowMoonSolids731 axis_edge=0.59
+QA731 moonhit name=Moon3 height=1.00 stone_r=0.44 hit=MoonSolid3<HollowMoonSolids731 axis_edge=0.59
+QA731 moonhit name=Moon4 height=0.12 stone_r=0.38 hit=MoonSolid4<HollowMoonSolids731 axis_edge=0.52
+QA731 moonhit name=Moon4 height=1.00 stone_r=0.38 hit=MoonSolid4<HollowMoonSolids731 axis_edge=0.52
+QA731 moonhit name=Moon5 height=0.12 stone_r=0.42 hit=MoonSolid5<HollowMoonSolids731 axis_edge=0.56
+QA731 moonhit name=Moon5 height=1.00 stone_r=0.42 hit=MoonSolid5<HollowMoonSolids731 axis_edge=0.56
+QA731 flaggrid name=Flag0 top=-1.662 terrain_minus_top=[-0.005..-0.003] grid_points_above_top=35 of 35
+QA731 flaggrid name=Flag1 top=-1.663 terrain_minus_top=[-0.006..+0.002] grid_points_above_top=32 of 35
+QA731 flaggrid name=Flag2 top=-1.656 terrain_minus_top=[-0.010..+0.014] grid_points_above_top=22 of 35
+QA731 flagspace name=Flag0 centre=(1.70,24.70) hourglass_centre_dist=4.653 nearest_slab_edge_dist=3.806
+QA731 flagspace name=Flag1 centre=(3.60,24.35) hourglass_centre_dist=2.874 nearest_slab_edge_dist=2.000
+QA731 flagspace name=Flag2 centre=(5.50,23.95) hourglass_centre_dist=1.481 nearest_slab_edge_dist=0.923
+QA731 orb name=GlowMoon0 centre=(8.63,17.88) bottom=+0.771 top=+0.991 above_ground_bottom=+2.070 above_kerb_top=+1.930
+QA731 orb name=GlowMoon1 centre=(12.65,18.41) bottom=+1.167 top=+1.387 above_ground_bottom=+2.570 above_kerb_top=+2.430
+QA731 orb name=GlowMoon2 centre=(15.12,21.63) bottom=+1.311 top=+1.531 above_ground_bottom=+2.870 above_kerb_top=+2.730
+QA731 orb name=GlowMoon3 centre=(14.59,25.65) bottom=+0.916 top=+1.136 above_ground_bottom=+2.470 above_kerb_top=+2.330
+QA731 orb name=GlowMoon4 centre=(11.37,28.12) bottom=+0.480 top=+0.700 above_ground_bottom=+2.070 above_kerb_top=+1.930
+QA731 orb name=GlowMoon5 centre=(7.35,27.59) bottom=+0.607 top=+0.827 above_ground_bottom=+2.270 above_kerb_top=+2.130
+QA731 orb name=Glow0 centre=(7.30,8.70) bottom=+0.174 top=+0.414 above_ground_bottom=+0.680 above_kerb_top=+0.540
+QA731 orb name=Glow1 centre=(5.59,13.39) bottom=-0.168 top=+0.072 above_ground_bottom=+0.680 above_kerb_top=+0.540
+QA731 orb name=Glow2 centre=(-7.30,8.70) bottom=+0.181 top=+0.421 above_ground_bottom=+0.680 above_kerb_top=+0.540
+QA731 orb name=Glow3 centre=(-5.59,4.01) bottom=+0.343 top=+0.583 above_ground_bottom=+0.680 above_kerb_top=+0.540
+QA731 orb name=Glow4 centre=(3.65,2.38) bottom=+0.345 top=+0.585 above_ground_bottom=+0.680 above_kerb_top=+0.540
+QA731 orb name=Glow5 centre=(6.86,6.20) bottom=+0.303 top=+0.543 above_ground_bottom=+0.680 above_kerb_top=+0.540
+QA731 dress_mats state=before visible_material_instances=3 lights=0
+PASS: 731 probe mode fixes finished
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=241.1
+QA qa_731_probe: 3 check(s), 0 failure(s), 5 s
+exit=0

@@ -1,0 +1,9 @@
+735 before aim rc=1
+735 before camera rc=0
+735 before query rc=0
+731 before aim rc=0
+731 before walks rc=0
+731 before fixes rc=0
+731 before world rc=0
+735 before stills rc=0
+BEFOREDONE

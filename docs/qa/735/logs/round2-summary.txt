@@ -1,0 +1,9 @@
+after fixes rc=0
+after world1 rc=0
+after world2 rc=0
+after world3 rc=0
+after stills rc=0
+before import rc=0
+before aim rc=1
+before world2 rc=0
+ROUND2DONE
