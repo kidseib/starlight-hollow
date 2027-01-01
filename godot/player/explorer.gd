@@ -378,6 +378,17 @@ const CAM_MIN_BODY := 1.1
 ## the tall reed clumps. The child walks through them (her body mask is layer
 ## 1); the chase sphere cast below sees them too and pulls the camera in.
 const CAMERA_OCCLUDER_LAYER := 128
+## 735: layer-1 solids the walking body still hits but the chase and eye
+## cameras ignore (the six Hollow moon stones). They join the camera query
+## exclude list, so the boom and the first-person eye treat them like
+## walk-through scenery; the stones stay solid for feet and for the aim ray.
+const CAMERA_IGNORED_GROUP := "camera_ignored_solids"
+## 735: the inside-box path (below) fires only when the camera forward ray is
+## within 20 degrees of the target centre. Aimed approaches read 0.0-0.8 deg;
+## a camera turned away or sideways reads 23-152 deg. The 16 aimed approaches
+## are unchanged; a zap while the camera faces away no longer starts the wonder
+## or its 8 s cooldown.
+const INSIDE_FACING_COS := 0.9396926
 ## 489: the chase arm pulls in at once when scenery crosses the line of sight
 ## and eases back out over about a second. Before, the push-out snapped back
 ## in four frames, so turning past a post made the camera bounce in and out.
@@ -1521,6 +1532,7 @@ func _resolve_camera_collision(delta: float, eye_height: float) -> void:
 		return
 	var safe := camera.global_position
 	var hit_any := false
+	var cam_exclude := _camera_exclude()
 	for _iteration in 3:
 		var query := PhysicsShapeQueryParameters3D.new()
 		query.shape = _camera_probe
@@ -1528,7 +1540,7 @@ func _resolve_camera_collision(delta: float, eye_height: float) -> void:
 		query.collide_with_areas = false
 		query.collide_with_bodies = true
 		query.transform = Transform3D(Basis.IDENTITY, safe)
-		query.exclude = [get_rid()]
+		query.exclude = cam_exclude
 		var space := get_world_3d().direct_space_state
 		var hits := space.intersect_shape(query, 8)
 		if hits.is_empty():
@@ -2022,9 +2034,18 @@ func _inside_zap_target() -> ZapTarget:
 	var hits := get_world_3d().direct_space_state.intersect_point(query, 8)
 	for hit: Dictionary in hits:
 		var col: Object = hit.get("collider")
-		if col is ZapTarget and (col as ZapTarget).inside_reachable:
+		if col is ZapTarget and (col as ZapTarget).inside_reachable and _faces_inside_target(col as ZapTarget):
 			return col as ZapTarget
 	return null
+
+
+## 735: true when the camera forward ray faces the inside_reachable target.
+## Measured from the camera's real position and forward, not the child's head.
+func _faces_inside_target(target: ZapTarget) -> bool:
+	var to := target.global_position - camera.global_position
+	if to.length_squared() < 0.000001:
+		return true
+	return (-camera.global_basis.z).dot(to.normalized()) >= INSIDE_FACING_COS
 
 
 func _assist_target() -> ZapTarget:
@@ -2216,7 +2237,7 @@ func _update_chase_camera(delta: float) -> void:
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
 	var cast_safe := 1.0
 	if is_inside_tree() and get_world_3d() != null:
-		cast_safe = chase_camera_safe_fraction(get_world_3d().direct_space_state, head, desired, _cam_sphere, [get_rid()])
+		cast_safe = chase_camera_safe_fraction(get_world_3d().direct_space_state, head, desired, _cam_sphere, _camera_exclude())
 	# 489: pull in at once, ease back out. A wall that suddenly crosses the arm
 	# still shortens it on the same tick, so the camera never enters geometry;
 	# when the post clears, the arm grows back smoothly instead of snapping.
@@ -2285,6 +2306,17 @@ func _update_chase_camera(delta: float) -> void:
 ## near-miss assist all read this one vector.
 func _look_dir() -> Vector3:
 	return Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
+
+
+## 735: the camera query exclude list: the child itself plus any solid in
+## CAMERA_IGNORED_GROUP (the six Hollow moon stones). Empty group in every
+## other zone, so their camera queries are unchanged.
+func _camera_exclude() -> Array:
+	var out: Array = [get_rid()]
+	for body in get_tree().get_nodes_in_group(CAMERA_IGNORED_GROUP):
+		if body is PhysicsBody3D:
+			out.append((body as PhysicsBody3D).get_rid())
+	return out
 
 
 func _ground_below(at: Vector3) -> float:

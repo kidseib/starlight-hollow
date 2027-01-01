@@ -792,6 +792,8 @@ func _add_hollow_dress_727() -> void:
 		stone_body.name = "MoonSolid%d" % i
 		stone_body.collision_layer = 1
 		stone_body.collision_mask = 0
+		# 735: the chase and eye cameras ignore this solid (the child still hits it).
+		stone_body.add_to_group("camera_ignored_solids")
 		stone_body.position = Vector3(p2.x, gy + h * 0.5, p2.y)
 		var stone_shape := CollisionShape3D.new()
 		var stone_cyl := CylinderShape3D.new()
@@ -828,9 +830,21 @@ func _add_hollow_dress_727() -> void:
 	for i in light_angles.size():
 		var a4 := deg_to_rad(light_angles[i])
 		var p4 := wish + Vector2(cos(a4), sin(a4)) * 7.3
+		var gy4 := _ground_at(p4.x, p4.y)
 		# 731: raised to a 0.80 m centre (0.54 m above the 0.14 m kerb top) so it
 		# reads as light over its stone instead of a ball hovering at knee height.
-		var orb2 := Scenery.orb(group, 0.12, Vector3(p4.x, _ground_at(p4.x, p4.y) + 0.80, p4.y), glow)
+		# 735: the lift reads in play: a low stone seat on the kerb top and a thin
+		# stem up into the orb bottom. Both reuse the dress group's court stone
+		# material, so the batch count stays 3, the stone batch is already drawn
+		# in every Hollow view and there is no new collider, light, shadow caster,
+		# material or draw; the orb stays at 0.80 m.
+		var seat := Scenery.column(group, 0.16, 0.05, Vector3(p4.x, gy4 + 0.165, p4.y), stone, 8)
+		seat.name = "GlowSeat%d" % i
+		seat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var stem := Scenery.column(group, 0.035, 0.51, Vector3(p4.x, gy4 + 0.44, p4.y), stone, 6)
+		stem.name = "GlowStem%d" % i
+		stem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var orb2 := Scenery.orb(group, 0.12, Vector3(p4.x, gy4 + 0.80, p4.y), glow)
 		orb2.name = "Glow%d" % i
 		orb2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
