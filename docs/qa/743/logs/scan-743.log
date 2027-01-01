@@ -1,0 +1,638 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.129 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=228
+CACHE221 miss zone=meadow mem_mb=189.0
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=9567
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+QA743 scan start display=headless version=godot-alpha.11.129
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=217.2
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=5
+GROUP265 build=curios zone=hollow ms=47
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=260.6
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3180 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3199 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: HollowDress727 56 meshes -> 3 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+QA743 scan zone=hollow loaded
+QA743 scan zone=hollow bodies=199
+QA743 body zone=hollow name=@StaticBody3D@3411 layer=1 shapes=1 enabled=1 pos=(8.38,-13.62,43.95) aabb=min=(7.86,-13.85,43.44) max=(8.89,-12.83,44.46) size=(1.03,1.03,1.03) parent=@Node3D@2353
+QA743 body zone=hollow name=@StaticBody3D@3425 layer=1 shapes=1 enabled=1 pos=(-9.79,-1.62,24.88) aabb=min=(-10.15,-1.62,24.51) max=(-9.43,2.01,25.24) size=(0.73,3.63,0.73) parent=@Node3D@2353
+QA743 body zone=hollow name=@StaticBody3D@2546 layer=1 shapes=1 enabled=1 pos=(22.00,-1.62,30.00) aabb=min=(19.11,-1.62,27.11) max=(24.89,-1.32,32.89) size=(5.77,0.30,5.77) parent=hollow-lantern-count
+QA743 body zone=hollow name=@StaticBody3D@2551 layer=2 shapes=1 enabled=1 pos=(22.00,1.68,30.00) aabb=min=(21.53,1.22,29.22) max=(22.47,2.14,30.78) size=(0.94,0.92,1.55) parent=hollow-lantern-count
+QA743 body zone=hollow name=@StaticBody3D@2589 layer=2 shapes=1 enabled=1 pos=(20.25,-1.00,25.21) aabb=min=(19.51,-1.65,24.48) max=(20.98,-0.35,25.95) size=(1.47,1.30,1.47) parent=LooseStone0
+QA743 body zone=hollow name=@StaticBody3D@2595 layer=2 shapes=1 enabled=1 pos=(16.84,-0.95,28.59) aabb=min=(16.10,-1.60,27.86) max=(17.58,-0.30,29.33) size=(1.47,1.30,1.47) parent=LooseStone1
+QA743 body zone=hollow name=@StaticBody3D@2601 layer=2 shapes=1 enabled=1 pos=(18.06,-0.98,33.23) aabb=min=(17.32,-1.63,32.50) max=(18.80,-0.33,33.97) size=(1.47,1.30,1.47) parent=LooseStone2
+QA743 body zone=hollow name=@StaticBody3D@2783 layer=2 shapes=1 enabled=1 pos=(-9.88,-0.75,18.63) aabb=min=(-10.72,-1.40,17.79) max=(-9.03,-0.10,19.48) size=(1.69,1.30,1.69) parent=LooseStone0
+QA743 body zone=hollow name=@StaticBody3D@2789 layer=2 shapes=1 enabled=1 pos=(-11.57,-0.70,14.14) aabb=min=(-12.42,-1.35,13.30) max=(-10.73,-0.05,14.99) size=(1.69,1.30,1.69) parent=LooseStone1
+QA743 body zone=hollow name=@StaticBody3D@2860 layer=2 shapes=1 enabled=1 pos=(10.00,1.65,24.08) aabb=min=(6.89,-1.46,20.98) max=(13.10,4.75,27.18) size=(6.21,6.21,6.21) parent=@Node3D@2849
+QA743 body zone=hollow name=@StaticBody3D@2886 layer=2 shapes=1 enabled=1 pos=(5.80,-0.39,22.50) aabb=min=(5.22,-1.34,21.92) max=(6.38,0.56,23.08) size=(1.16,1.90,1.16) parent=Hourglass
+QA743 body zone=hollow name=@StaticBody3D@2914 layer=2 shapes=1 enabled=1 pos=(16.00,-0.45,13.00) aabb=min=(14.59,-1.30,11.59) max=(17.41,0.40,14.41) size=(2.82,1.70,2.82) parent=Friend1
+QA743 body zone=hollow name=@StaticBody3D@2916 layer=1 shapes=1 enabled=1 pos=(16.00,-1.15,13.00) aabb=min=(14.90,-1.15,11.90) max=(17.10,0.35,14.10) size=(2.20,1.50,2.20) parent=Friend1
+QA743 body zone=hollow name=@StaticBody3D@2918 layer=2 shapes=1 enabled=1 pos=(9.50,0.86,7.40) aabb=min=(7.77,-0.23,5.67) max=(11.23,1.95,9.13) size=(3.45,2.18,3.45) parent=Curio0
+QA743 body zone=hollow name=@StaticBody3D@2920 layer=1 shapes=1 enabled=1 pos=(9.50,-0.56,7.40) aabb=min=(8.95,-0.56,6.85) max=(10.05,0.19,7.95) size=(1.09,0.75,1.09) parent=Curio0
+QA743 body zone=hollow name=@StaticBody3D@2943 layer=2 shapes=1 enabled=1 pos=(22.20,-0.59,2.50) aabb=min=(21.40,-1.54,1.76) max=(23.00,0.36,3.24) size=(1.60,1.90,1.48) parent=@Node3D@2352
+QA743 body zone=hollow name=@StaticBody3D@2984 layer=0 shapes=1 enabled=1 pos=(1.17,0.17,25.86) aabb=min=(0.70,-0.24,25.46) max=(1.63,0.57,26.25) size=(0.92,0.81,0.78) parent=@Node3D@2950
+QA743 body zone=hollow name=@StaticBody3D@2988 layer=0 shapes=1 enabled=1 pos=(-5.40,-0.60,24.70) aabb=min=(-6.06,-1.47,24.04) max=(-4.74,0.27,25.36) size=(1.31,1.73,1.31) parent=@Node3D@2986
+QA743 body zone=hollow name=@StaticBody3D@2991 layer=0 shapes=1 enabled=1 pos=(0.00,0.98,8.70) aabb=min=(-0.84,-0.13,7.86) max=(0.84,2.08,9.54) size=(1.68,2.21,1.67) parent=@Node3D@2989
+QA743 body zone=hollow name=@StaticBody3D@3209 layer=0 shapes=1 enabled=1 pos=(-3.90,0.77,8.40) aabb=min=(-4.50,0.13,8.00) max=(-3.30,1.41,8.80) size=(1.20,1.28,0.80) parent=@Node3D@3199
+QA743 body zone=hollow name=MoonSolid0 layer=1 shapes=2 enabled=2 pos=(8.63,-0.20,17.88) aabb=min=(8.09,-1.36,17.34) max=(9.17,0.84,18.42) size=(1.08,2.20,1.08) parent=HollowMoonSolids731
+QA743 body zone=hollow name=MoonSolid1 layer=1 shapes=2 enabled=2 pos=(12.65,-0.05,18.41) aabb=min=(12.05,-1.46,17.81) max=(13.25,1.24,19.01) size=(1.20,2.70,1.20) parent=HollowMoonSolids731
+QA743 body zone=hollow name=MoonSolid2 layer=1 shapes=2 enabled=2 pos=(15.12,-0.06,21.63) aabb=min=(14.48,-1.62,20.99) max=(15.76,1.38,22.27) size=(1.28,3.00,1.28) parent=HollowMoonSolids731
+QA743 body zone=hollow name=MoonSolid3 layer=1 shapes=2 enabled=2 pos=(14.59,-0.25,25.65) aabb=min=(14.01,-1.61,25.07) max=(15.17,0.99,26.23) size=(1.16,2.60,1.16) parent=HollowMoonSolids731
+QA743 body zone=hollow name=MoonSolid4 layer=1 shapes=2 enabled=2 pos=(11.37,-0.49,28.12) aabb=min=(10.85,-1.65,27.60) max=(11.89,0.55,28.64) size=(1.04,2.20,1.04) parent=HollowMoonSolids731
+QA743 body zone=hollow name=MoonSolid5 layer=1 shapes=2 enabled=2 pos=(7.35,-0.46,27.59) aabb=min=(6.79,-1.72,27.03) max=(7.91,0.68,28.15) size=(1.12,2.40,1.12) parent=HollowMoonSolids731
+QA743 vis zone=hollow node=HollowDressBatch2 class=MeshInstance3D parent=HollowDress727 instances=1 centre=(3.90,0.68,15.24) aabb=min=(-7.42,-0.17,2.26) max=(15.23,1.53,28.23) size=(22.65,1.70,25.97)
+QA743 vis zone=hollow node=HollowDressBatch1 class=MeshInstance3D parent=HollowDress727 instances=1 centre=(11.27,-0.17,23.02) aabb=min=(6.80,-1.72,17.39) max=(15.74,1.38,28.64) size=(8.94,3.10,11.25)
+QA743 vis zone=hollow node=HollowDressBatch0 class=MeshInstance3D parent=HollowDress727 instances=1 centre=(3.03,-0.66,14.28) aabb=min=(-7.85,-1.68,1.76) max=(13.92,0.36,26.79) size=(21.77,2.04,25.03)
+QA743 vis zone=hollow node=StaticBatch1 class=MeshInstance3D parent=wishing_lantern instances=1 centre=(4.70,0.21,10.90) aabb=min=(4.32,-0.26,10.52) max=(5.08,0.69,11.28) size=(0.77,0.95,0.77)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=wishing_lantern instances=1 centre=(4.70,0.02,10.90) aabb=min=(4.39,-0.55,10.59) max=(5.01,0.60,11.21) size=(0.62,1.15,0.62)
+QA743 vis zone=hollow node=Paper class=MeshInstance3D parent=wishing_lantern instances=1 centre=(4.70,0.11,10.90) aabb=min=(4.35,-0.23,10.55) max=(5.05,0.44,11.25) size=(0.69,0.68,0.69)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=WishingCourt instances=1 centre=(-4.10,-1.09,20.62) aabb=min=(-6.71,-1.68,11.33) max=(-1.49,-0.50,29.91) size=(5.21,1.18,18.57)
+QA743 vis zone=hollow node=ContrastInk class=MeshInstance3D parent=@Node3D@3008 instances=1 centre=(3.70,-0.55,13.30) aabb=min=(2.91,-1.34,13.27) max=(4.49,0.24,13.33) size=(1.58,1.58,0.06)
+QA743 vis zone=hollow node=ContrastRim class=MeshInstance3D parent=@Node3D@3008 instances=1 centre=(3.70,-0.54,13.30) aabb=min=(2.81,-1.43,13.26) max=(4.59,0.35,13.34) size=(1.78,1.78,0.08)
+QA743 vis zone=hollow node=ContrastInk class=MeshInstance3D parent=@Node3D@3000 instances=1 centre=(6.50,-0.87,15.90) aabb=min=(5.71,-1.66,15.87) max=(7.29,-0.08,15.93) size=(1.58,1.58,0.06)
+QA743 vis zone=hollow node=ContrastRim class=MeshInstance3D parent=@Node3D@3000 instances=1 centre=(6.50,-0.87,15.90) aabb=min=(5.61,-1.76,15.86) max=(7.39,0.02,15.94) size=(1.78,1.78,0.08)
+QA743 vis zone=hollow node=ContrastInk class=MeshInstance3D parent=@Node3D@2992 instances=1 centre=(3.70,-1.04,18.20) aabb=min=(2.91,-1.83,18.17) max=(4.49,-0.25,18.23) size=(1.58,1.58,0.06)
+QA743 vis zone=hollow node=ContrastRim class=MeshInstance3D parent=@Node3D@2992 instances=1 centre=(3.70,-1.03,18.20) aabb=min=(2.81,-1.92,18.16) max=(4.59,-0.14,18.24) size=(1.78,1.78,0.08)
+QA743 vis zone=hollow node=StaticBatch1 class=MeshInstance3D parent=wishing_lantern instances=1 centre=(0.00,1.17,8.70) aabb=min=(-0.77,0.22,7.93) max=(0.77,2.13,9.47) size=(1.53,1.91,1.53)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=wishing_lantern instances=1 centre=(0.00,0.79,8.70) aabb=min=(-0.62,-0.36,8.08) max=(0.62,1.94,9.32) size=(1.23,2.30,1.23)
+QA743 vis zone=hollow node=Paper class=MeshInstance3D parent=wishing_lantern instances=1 centre=(0.00,0.96,8.70) aabb=min=(-0.69,0.28,8.01) max=(0.69,1.63,9.39) size=(1.39,1.35,1.39)
+QA743 vis zone=hollow node=StaticBatch1 class=MeshInstance3D parent=wishing_lantern instances=1 centre=(-5.40,-0.44,24.70) aabb=min=(-6.00,-1.19,24.10) max=(-4.80,0.30,25.30) size=(1.20,1.50,1.20)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=wishing_lantern instances=1 centre=(-5.40,-0.75,24.70) aabb=min=(-5.88,-1.65,24.22) max=(-4.92,0.16,25.18) size=(0.97,1.81,0.97)
+QA743 vis zone=hollow node=Paper class=MeshInstance3D parent=wishing_lantern instances=1 centre=(-5.40,-0.61,24.70) aabb=min=(-5.94,-1.15,24.16) max=(-4.86,-0.08,25.24) size=(1.09,1.06,1.09)
+QA743 vis zone=hollow node=Scarf fold 2 class=MeshInstance3D parent=honey_sculpt instances=1 centre=(1.17,-0.01,25.82) aabb=min=(0.97,-0.19,25.75) max=(1.38,0.18,25.90) size=(0.42,0.37,0.15)
+QA743 vis zone=hollow node=Scarf fold 1 class=MeshInstance3D parent=honey_sculpt instances=1 centre=(1.18,-0.01,25.81) aabb=min=(0.97,-0.19,25.73) max=(1.39,0.18,25.88) size=(0.42,0.37,0.15)
+QA743 vis zone=hollow node=Scarf fold 0 class=MeshInstance3D parent=honey_sculpt instances=1 centre=(1.18,-0.01,25.79) aabb=min=(0.98,-0.19,25.71) max=(1.39,0.18,25.86) size=(0.41,0.37,0.15)
+QA743 vis zone=hollow node=Face class=MeshInstance3D parent=honey_sculpt instances=1 centre=(1.16,0.11,25.88) aabb=min=(0.91,-0.08,25.63) max=(1.42,0.31,26.13) size=(0.51,0.39,0.50)
+QA743 vis zone=hollow node=Thorax class=MeshInstance3D parent=honey_sculpt instances=1 centre=(1.22,-0.02,25.60) aabb=min=(0.90,-0.26,25.24) max=(1.55,0.22,25.97) size=(0.65,0.49,0.73)
+QA743 vis zone=hollow node=StaticBatch10 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.49,0.79,7.56) aabb=min=(8.66,0.42,6.76) max=(10.32,1.16,8.37) size=(1.66,0.73,1.62)
+QA743 vis zone=hollow node=StaticBatch9 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.67,0.16,8.11) aabb=min=(9.50,-0.17,7.91) max=(9.85,0.50,8.30) size=(0.35,0.68,0.39)
+QA743 vis zone=hollow node=StaticBatch8 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.68,0.38,7.26) aabb=min=(8.30,-0.58,5.86) max=(11.06,1.33,8.67) size=(2.75,1.91,2.81)
+QA743 vis zone=hollow node=StaticBatch7 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.59,0.30,7.05) aabb=min=(8.41,-0.54,5.80) max=(10.77,1.14,8.30) size=(2.36,1.67,2.50)
+QA743 vis zone=hollow node=StaticBatch6 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.19,0.30,7.58) aabb=min=(8.16,-0.60,6.48) max=(10.23,1.21,8.67) size=(2.07,1.81,2.19)
+QA743 vis zone=hollow node=StaticBatch5 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.30,0.17,7.85) aabb=min=(8.21,-0.59,6.73) max=(10.39,0.93,8.98) size=(2.18,1.52,2.25)
+QA743 vis zone=hollow node=StaticBatch4 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.13,0.32,7.52) aabb=min=(7.84,-0.61,6.28) max=(10.41,1.26,8.76) size=(2.57,1.87,2.48)
+QA743 vis zone=hollow node=StaticBatch3 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.40,0.33,7.51) aabb=min=(8.24,-0.40,6.35) max=(10.57,1.06,8.67) size=(2.33,1.46,2.33)
+QA743 vis zone=hollow node=StaticBatch2 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.60,-0.44,7.45) aabb=min=(8.09,-0.66,5.96) max=(11.12,-0.23,8.94) size=(3.03,0.44,2.98)
+QA743 vis zone=hollow node=StaticBatch1 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.50,-0.43,7.40) aabb=min=(8.18,-0.65,6.06) max=(10.82,-0.21,8.74) size=(2.63,0.44,2.68)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=Curio0 instances=1 centre=(9.49,0.17,7.38) aabb=min=(8.64,-0.10,6.56) max=(10.34,0.45,8.20) size=(1.70,0.55,1.64)
+QA743 vis zone=hollow node=Body2 class=MeshInstance3D parent=Friend1 instances=1 centre=(15.98,-0.51,13.03) aabb=min=(15.27,-1.15,12.32) max=(16.68,0.14,13.73) size=(1.41,1.29,1.41)
+QA743 vis zone=hollow node=@MeshInstance3D@2888 class=MeshInstance3D parent=IslandHour instances=1 centre=(11.30,0.99,20.50) aabb=min=(4.80,-0.91,20.50) max=(17.80,2.89,20.50) size=(13.00,3.80,0.00)
+QA743 vis zone=hollow node=@MeshInstance3D@2887 class=MeshInstance3D parent=IslandHour instances=1 centre=(0.30,0.59,19.00) aabb=min=(-6.20,-1.31,19.00) max=(6.80,2.49,19.00) size=(13.00,3.80,0.00)
+QA743 vis zone=hollow node=@MeshInstance3D@2883 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.23,-0.45,20.01) aabb=min=(5.08,-0.61,19.86) max=(5.39,-0.29,20.17) size=(0.32,0.32,0.32)
+QA743 vis zone=hollow node=@MeshInstance3D@2882 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.23,-1.05,20.01) aabb=min=(5.19,-1.61,19.96) max=(5.28,-0.49,20.07) size=(0.10,1.12,0.11)
+QA743 vis zone=hollow node=@MeshInstance3D@2881 class=MeshInstance3D parent=Hourglass instances=1 centre=(3.93,-0.45,24.23) aabb=min=(3.77,-0.61,24.08) max=(4.09,-0.29,24.39) size=(0.32,0.32,0.32)
+QA743 vis zone=hollow node=@MeshInstance3D@2880 class=MeshInstance3D parent=Hourglass instances=1 centre=(3.93,-1.05,24.23) aabb=min=(3.88,-1.61,24.18) max=(3.98,-0.49,24.29) size=(0.10,1.12,0.11)
+QA743 vis zone=hollow node=@MeshInstance3D@2879 class=MeshInstance3D parent=Hourglass instances=1 centre=(8.24,-0.45,23.25) aabb=min=(8.08,-0.61,23.10) max=(8.39,-0.29,23.41) size=(0.32,0.32,0.32)
+QA743 vis zone=hollow node=@MeshInstance3D@2878 class=MeshInstance3D parent=Hourglass instances=1 centre=(8.24,-1.05,23.25) aabb=min=(8.19,-1.61,23.20) max=(8.28,-0.49,23.31) size=(0.10,1.12,0.11)
+QA743 vis zone=hollow node=@MeshInstance3D@2876 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.80,-0.38,22.50) aabb=min=(5.77,-0.62,22.47) max=(5.84,-0.14,22.53) size=(0.07,0.48,0.07)
+QA743 vis zone=hollow node=@MeshInstance3D@2874 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.80,-0.14,22.50) aabb=min=(5.50,-0.30,22.20) max=(6.10,0.03,22.80) size=(0.59,0.33,0.59)
+QA743 vis zone=hollow node=@MeshInstance3D@2873 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.80,-0.41,22.50) aabb=min=(5.69,-0.58,22.38) max=(5.91,-0.24,22.62) size=(0.23,0.34,0.24)
+QA743 vis zone=hollow node=@MeshInstance3D@2872 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.80,-0.81,22.50) aabb=min=(5.46,-1.25,22.16) max=(6.14,-0.36,22.84) size=(0.68,0.89,0.68)
+QA743 vis zone=hollow node=@MeshInstance3D@2871 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.80,0.01,22.50) aabb=min=(5.46,-0.43,22.16) max=(6.14,0.46,22.84) size=(0.68,0.89,0.68)
+QA743 vis zone=hollow node=@MeshInstance3D@2865 class=MeshInstance3D parent=Hourglass instances=1 centre=(6.46,-0.49,22.50) aabb=min=(6.36,-1.52,22.40) max=(6.56,0.54,22.60) size=(0.20,2.06,0.20)
+QA743 vis zone=hollow node=@MeshInstance3D@2863 class=MeshInstance3D parent=Hourglass instances=1 centre=(5.14,-0.49,22.50) aabb=min=(5.04,-1.52,22.40) max=(5.24,0.54,22.60) size=(0.20,2.06,0.20)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=MoonOrbits instances=1 centre=(10.17,1.51,23.00) aabb=min=(6.78,-1.97,22.84) max=(13.56,4.99,23.16) size=(6.79,6.96,0.32)
+QA743 vis zone=hollow node=MoonObservatory class=MeshInstance3D parent=lantern-moon-observatory instances=1 centre=(10.00,1.51,22.84) aabb=min=(6.15,-1.85,20.12) max=(13.85,4.88,25.57) size=(7.69,6.73,5.44)
+QA743 vis zone=hollow node=StaticBatch11 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(17.90,-0.40,28.88) aabb=min=(17.33,-0.94,27.37) max=(18.47,0.15,30.39) size=(1.14,1.09,3.02)
+QA743 vis zone=hollow node=StaticBatch10 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(17.90,0.03,28.88) aabb=min=(17.31,-0.21,27.35) max=(18.49,0.27,30.41) size=(1.18,0.48,3.06)
+QA743 vis zone=hollow node=StaticBatch9 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(17.90,-0.07,28.88) aabb=min=(17.36,-0.36,27.40) max=(18.44,0.23,30.37) size=(1.09,0.58,2.97)
+QA743 vis zone=hollow node=StaticBatch8 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(17.90,-1.08,28.88) aabb=min=(17.48,-1.61,27.53) max=(18.32,-0.55,30.23) size=(0.84,1.06,2.71)
+QA743 vis zone=hollow node=StaticBatch6 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(19.59,-0.66,29.34) aabb=min=(19.42,-1.03,28.97) max=(19.75,-0.29,29.71) size=(0.33,0.74,0.74)
+QA743 vis zone=hollow node=StaticBatch5 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(19.54,-1.22,29.33) aabb=min=(19.46,-1.45,29.10) max=(19.62,-0.99,29.56) size=(0.16,0.46,0.46)
+QA743 vis zone=hollow node=StaticBatch4 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(20.31,-1.27,29.54) aabb=min=(15.38,-1.94,24.21) max=(25.25,-0.60,34.87) size=(9.87,1.34,10.65)
+QA743 vis zone=hollow node=StaticBatch2 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(21.55,0.20,29.88) aabb=min=(18.33,-1.62,26.99) max=(24.76,2.01,32.76) size=(6.43,3.63,5.77)
+QA743 vis zone=hollow node=StaticBatch1 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(20.40,0.27,29.56) aabb=min=(15.41,-1.62,24.25) max=(25.39,2.16,34.87) size=(9.98,3.78,10.62)
+QA743 vis zone=hollow node=StaticBatch0 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(22.00,0.42,30.00) aabb=min=(18.95,-1.64,26.95) max=(25.05,2.47,33.05) size=(6.09,4.11,6.09)
+QA743 vis zone=hollow node=@MeshInstance3D@2570 class=MeshInstance3D parent=hollow-lantern-count instances=1 centre=(22.87,3.06,30.24) aabb=min=(22.63,2.86,29.99) max=(23.11,3.26,30.48) size=(0.48,0.40,0.48)
+QA743 vis zone=hollow node=StaticBatch28 class=MeshInstance3D parent=hollow instances=1 centre=(1.47,0.94,19.50) aabb=min=(0.07,0.09,11.72) max=(2.88,1.79,27.28) size=(2.81,1.71,15.57)
+QA743 vis zone=hollow node=StaticBatch27 class=MeshInstance3D parent=hollow instances=1 centre=(1.21,1.07,19.50) aabb=min=(-0.20,0.20,11.81) max=(2.62,1.93,27.19) size=(2.82,1.74,15.38)
+QA743 vis zone=hollow node=StaticBatch26 class=MeshInstance3D parent=hollow instances=1 centre=(1.21,0.13,19.51) aabb=min=(-0.17,-1.66,11.85) max=(2.58,1.92,27.17) size=(2.75,3.59,15.32)
+QA743 vis zone=hollow node=Mesh171 class=MeshInstance3D parent=Node128 instances=1 centre=(0.80,1.48,12.00) aabb=min=(0.53,1.17,11.74) max=(1.07,1.79,12.26) size=(0.54,0.62,0.53)
+QA743 vis zone=hollow node=Mesh162 class=MeshInstance3D parent=Node126 instances=1 centre=(2.59,1.12,15.00) aabb=min=(2.32,0.81,14.74) max=(2.86,1.43,15.26) size=(0.54,0.62,0.53)
+QA743 vis zone=hollow node=Mesh153 class=MeshInstance3D parent=Node124 instances=1 centre=(1.46,0.83,18.00) aabb=min=(1.19,0.52,17.74) max=(1.73,1.14,18.26) size=(0.54,0.62,0.53)
+QA743 vis zone=hollow node=Mesh144 class=MeshInstance3D parent=Node122 instances=1 centre=(2.34,0.54,21.00) aabb=min=(2.07,0.23,20.74) max=(2.61,0.85,21.26) size=(0.54,0.62,0.53)
+QA743 vis zone=hollow node=Mesh135 class=MeshInstance3D parent=Node120 instances=1 centre=(0.35,0.40,24.00) aabb=min=(0.08,0.09,23.74) max=(0.62,0.71,24.26) size=(0.54,0.62,0.53)
+QA743 vis zone=hollow node=Mesh126 class=MeshInstance3D parent=Node118 instances=1 centre=(0.62,0.40,27.00) aabb=min=(0.35,0.09,26.74) max=(0.89,0.71,27.26) size=(0.54,0.62,0.53)
+CACHE221 free zone=hollow why=unproved
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=2
+GROUP265 build=friends zone=grove ms=60
+GROUP265 build=curios zone=grove ms=54
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=215
+StaticGeometryBatch: @Node3D@4494 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@4591 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@4596 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@4601 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@4606 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@4681 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@4682 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@4692 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@4757 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@4760 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@4772 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@4798 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@4799 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@4844 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=371.4
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+QA743 scan zone=grove loaded
+QA743 scan zone=grove bodies=298
+QA743 body zone=grove name=@StaticBody3D@5053 layer=1 shapes=1 enabled=1 pos=(44.00,0.53,0.00) aabb=min=(43.58,0.53,-0.43) max=(44.42,4.78,0.43) size=(0.85,4.25,0.85) parent=@Node3D@3452
+QA743 body zone=grove name=@StaticBody3D@5069 layer=1 shapes=1 enabled=1 pos=(35.67,0.38,-3.11) aabb=min=(35.36,0.38,-3.42) max=(35.97,3.47,-2.80) size=(0.62,3.09,0.62) parent=@Node3D@3452
+QA743 body zone=grove name=@StaticBody3D@5073 layer=1 shapes=1 enabled=1 pos=(43.62,0.58,5.74) aabb=min=(43.18,0.58,5.30) max=(44.07,5.03,6.19) size=(0.89,4.45,0.89) parent=@Node3D@3452
+QA743 body zone=grove name=@StaticBody3D@3673 layer=2 shapes=1 enabled=1 pos=(24.63,0.48,-16.94) aabb=min=(23.79,-0.17,-17.79) max=(25.48,1.13,-16.09) size=(1.70,1.30,1.70) parent=LooseStone2
+QA743 body zone=grove name=@StaticBody3D@3775 layer=2 shapes=1 enabled=1 pos=(30.61,1.01,9.05) aabb=min=(29.81,0.36,8.26) max=(31.40,1.66,9.85) size=(1.58,1.30,1.58) parent=LooseStone0
+QA743 body zone=grove name=@StaticBody3D@4151 layer=2 shapes=1 enabled=1 pos=(28.40,0.48,-19.50) aabb=min=(27.60,-0.47,-20.24) max=(29.20,1.43,-18.76) size=(1.60,1.90,1.48) parent=@Node3D@3451
+QA743 body zone=grove name=@StaticBody3D@4273 layer=2 shapes=1 enabled=1 pos=(28.00,1.14,8.32) aabb=min=(27.28,0.52,7.60) max=(28.73,1.77,9.05) size=(1.45,1.25,1.45) parent=FunPickup24
+QA743 body zone=grove name=GateBody layer=1 shapes=1 enabled=1 pos=(32.42,1.10,-5.00) aabb=min=(32.29,0.22,-6.01) max=(32.55,1.97,-3.99) size=(0.26,1.75,2.02) parent=Gate
+QA743 body zone=grove name=NookWalls layer=1 shapes=3 enabled=3 pos=(34.00,0.37,4.00) aabb=min=(30.15,0.22,-6.25) max=(32.53,2.12,-3.75) size=(2.38,1.90,2.50) parent=Roll_grove-roll
+QA743 body zone=grove name=BallBody layer=1 shapes=1 enabled=1 pos=(34.00,0.92,4.00) aabb=min=(33.45,0.37,3.45) max=(34.55,1.47,4.55) size=(1.10,1.10,1.10) parent=Ball
+QA743 body zone=grove name=StandRing layer=1 shapes=62 enabled=38 pos=(34.00,0.37,-5.00) aabb=min=(32.88,0.51,-6.12) max=(35.12,2.66,-3.88) size=(2.24,2.15,2.24) parent=Ring
+QA743 vis zone=grove node=@MeshInstance3D@4881 class=MeshInstance3D parent=Ball instances=1 centre=(34.00,0.92,4.00) aabb=min=(33.46,0.37,3.46) max=(34.54,1.47,4.54) size=(1.08,1.10,1.08)
+QA743 vis zone=grove node=@MeshInstance3D@4875 class=MeshInstance3D parent=Gate instances=1 centre=(32.42,1.10,-5.00) aabb=min=(32.31,0.22,-5.89) max=(32.53,1.97,-4.11) size=(0.22,1.75,1.78)
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=302.8
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Closed 56 meshes -> 15 draw(s)
+StaticGeometryBatch: Puzzle1Open 53 meshes -> 13 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 147 source mesh(es) -> 40 draw(s)
+PEAKS_DRESS clumps=211 snow=6 shards=20 boulders=8 kerb=0 kerb_removed=28 blooms=30 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=2
+GROUP265 build=friends zone=peaks ms=54
+GROUP265 build=curios zone=peaks ms=25
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=323.6
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+ERROR: Parameter "data.tree" is null.
+   at: get_tree (scene/main/node.h:559)
+   GDScript backtrace (most recent call first):
+       [0] _warm_lit_gold (res://world/roll_stand.gd:249)
+SCRIPT ERROR: Invalid access to property or key 'process_frame' on a base object of type 'null instance'.
+   at: _warm_lit_gold (res://world/roll_stand.gd:249)
+   GDScript backtrace (most recent call first):
+       [0] _warm_lit_gold (res://world/roll_stand.gd:249)
+QA743 scan zone=peaks loaded
+QA743 scan zone=peaks bodies=186
+QA743 body zone=peaks name=Walkable_col layer=5 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(-58.00,-13.82,-58.00) max=(58.00,0.46,58.00) size=(116.00,14.28,116.00) parent=Walkable
+QA743 body zone=peaks name=@StaticBody3D@5948 layer=1 shapes=1 enabled=1 pos=(10.19,-0.93,-32.16) aabb=min=(9.67,-1.16,-32.68) max=(10.72,-0.12,-31.63) size=(1.04,1.04,1.04) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5950 layer=1 shapes=1 enabled=1 pos=(-30.68,-0.62,-32.93) aabb=min=(-31.19,-0.84,-33.44) max=(-30.18,0.16,-32.43) size=(1.01,1.01,1.01) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5952 layer=1 shapes=1 enabled=1 pos=(11.60,-0.89,34.11) aabb=min=(11.18,-1.07,33.70) max=(12.01,-0.24,34.53) size=(0.83,0.83,0.83) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5954 layer=1 shapes=1 enabled=1 pos=(21.82,-0.69,22.19) aabb=min=(21.33,-0.91,21.70) max=(22.31,0.07,22.68) size=(0.98,0.98,0.98) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5956 layer=1 shapes=1 enabled=1 pos=(-2.66,-0.75,-25.98) aabb=min=(-3.12,-0.96,-26.43) max=(-2.21,-0.06,-25.53) size=(0.90,0.90,0.90) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5958 layer=1 shapes=1 enabled=1 pos=(-18.36,-0.44,-8.79) aabb=min=(-18.85,-0.66,-9.28) max=(-17.87,0.32,-8.30) size=(0.98,0.98,0.98) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5960 layer=1 shapes=1 enabled=1 pos=(-26.10,-0.25,18.81) aabb=min=(-26.38,-0.25,18.52) max=(-25.81,2.65,19.10) size=(0.58,2.89,0.58) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5962 layer=1 shapes=1 enabled=1 pos=(-25.97,-0.21,23.35) aabb=min=(-26.34,-0.21,22.98) max=(-25.61,3.44,23.71) size=(0.73,3.65,0.73) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5964 layer=1 shapes=1 enabled=1 pos=(41.44,0.28,-8.67) aabb=min=(41.00,0.28,-9.11) max=(41.88,4.68,-8.23) size=(0.88,4.39,0.88) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5966 layer=1 shapes=1 enabled=1 pos=(-9.98,-0.60,-19.06) aabb=min=(-10.43,-0.60,-19.51) max=(-9.54,3.86,-18.61) size=(0.89,4.46,0.89) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5968 layer=1 shapes=1 enabled=1 pos=(21.28,-0.51,0.73) aabb=min=(20.90,-0.51,0.35) max=(21.66,3.30,1.11) size=(0.76,3.81,0.76) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5970 layer=1 shapes=1 enabled=1 pos=(-7.92,-0.91,-31.79) aabb=min=(-8.32,-0.91,-32.19) max=(-7.52,3.11,-31.39) size=(0.80,4.02,0.80) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5972 layer=1 shapes=1 enabled=1 pos=(44.00,0.43,0.00) aabb=min=(43.58,0.43,-0.43) max=(44.42,4.68,0.43) size=(0.85,4.25,0.85) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5974 layer=1 shapes=1 enabled=1 pos=(42.50,0.09,11.39) aabb=min=(42.03,0.09,10.92) max=(42.97,4.75,11.85) size=(0.93,4.66,0.93) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5976 layer=1 shapes=1 enabled=1 pos=(31.11,-0.31,31.11) aabb=min=(30.69,-0.31,30.69) max=(31.54,3.94,31.54) size=(0.85,4.25,0.85) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5978 layer=1 shapes=1 enabled=1 pos=(22.00,-0.68,38.11) aabb=min=(21.53,-0.68,37.64) max=(22.47,3.98,38.57) size=(0.93,4.66,0.93) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5980 layer=1 shapes=1 enabled=1 pos=(11.39,-0.93,42.50) aabb=min=(10.96,-0.93,42.08) max=(11.81,3.32,42.93) size=(0.85,4.25,0.85) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5982 layer=1 shapes=1 enabled=1 pos=(-16.84,-0.43,40.65) aabb=min=(-17.30,-0.43,40.18) max=(-16.37,4.23,41.12) size=(0.93,4.66,0.93) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5984 layer=1 shapes=1 enabled=1 pos=(21.38,-0.70,25.13) aabb=min=(21.01,-0.70,24.75) max=(21.75,3.02,25.50) size=(0.74,3.72,0.74) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5986 layer=1 shapes=1 enabled=1 pos=(-13.14,-0.63,23.99) aabb=min=(-13.49,-0.63,23.65) max=(-12.79,2.86,24.34) size=(0.70,3.49,0.70) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5988 layer=1 shapes=1 enabled=1 pos=(-11.29,-0.42,5.88) aabb=min=(-11.68,-0.42,5.49) max=(-10.90,3.50,6.28) size=(0.79,3.93,0.79) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5990 layer=1 shapes=1 enabled=1 pos=(27.37,-0.48,5.75) aabb=min=(26.95,-0.48,5.34) max=(27.78,3.68,6.17) size=(0.83,4.16,0.83) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5992 layer=1 shapes=1 enabled=1 pos=(43.62,0.29,5.74) aabb=min=(43.18,0.29,5.30) max=(44.07,4.75,6.19) size=(0.89,4.45,0.89) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5994 layer=1 shapes=1 enabled=1 pos=(40.65,-0.04,16.84) aabb=min=(40.16,-0.04,16.35) max=(41.14,4.82,17.32) size=(0.97,4.86,0.97) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5996 layer=1 shapes=1 enabled=1 pos=(26.79,-0.49,34.91) aabb=min=(26.34,-0.49,34.46) max=(27.23,3.96,35.35) size=(0.89,4.45,0.89) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@5998 layer=1 shapes=1 enabled=1 pos=(16.84,-0.84,40.65) aabb=min=(16.35,-0.84,40.16) max=(17.32,4.02,41.14) size=(0.97,4.86,0.97) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@6000 layer=1 shapes=1 enabled=1 pos=(-11.39,-0.73,42.50) aabb=min=(-11.83,-0.73,42.06) max=(-10.94,3.72,42.95) size=(0.89,4.45,0.89) parent=@Node3D@5089
+QA743 body zone=peaks name=@StaticBody3D@6002 layer=1 shapes=1 enabled=1 pos=(-22.00,-0.23,38.11) aabb=min=(-22.49,-0.23,37.62) max=(-21.51,4.63,38.59) size=(0.97,4.86,0.97) parent=@Node3D@5089
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,-0.05,4.00) aabb=min=(-42.71,-0.06,-2.74) max=(-37.35,0.55,6.79) size=(5.36,0.62,9.52) parent=measure-bridge-static2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,-0.05,4.00) aabb=min=(-42.55,0.37,-4.08) max=(-37.45,2.60,7.01) size=(5.09,2.24,11.09) parent=measure-bridge-static3
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,-0.05,4.00) aabb=min=(-42.30,-0.05,-4.30) max=(-37.70,0.57,7.50) size=(4.60,0.62,11.80) parent=measure-bridge-static4
+QA743 body zone=peaks name=WalkSurface_col layer=1 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(-42.25,0.57,-4.10) max=(-37.75,0.59,7.60) size=(4.50,0.02,11.70) parent=WalkSurface
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(-41.63,0.22,-1.76) max=(-38.38,0.76,4.30) size=(3.25,0.55,6.06) parent=StaticBatch3
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(34.00,-0.01,24.00) aabb=min=(31.48,-0.26,21.35) max=(36.52,0.24,26.65) size=(5.04,0.50,5.30) parent=Mesh37
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(34.00,0.07,24.00) aabb=min=(32.00,-0.08,22.00) max=(36.00,0.22,26.00) size=(4.00,0.30,4.00) parent=Mesh47
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(34.00,0.23,24.00) aabb=min=(32.04,0.18,22.06) max=(35.96,0.28,25.94) size=(3.91,0.10,3.89) parent=Mesh48
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(38.33,2.04,23.75) aabb=min=(37.86,-0.26,23.29) max=(38.81,4.34,24.22) size=(0.95,4.60,0.92) parent=Mesh55
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(35.22,2.04,28.17) aabb=min=(34.75,-0.26,27.70) max=(35.69,4.34,28.63) size=(0.95,4.60,0.92) parent=Mesh57
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(36.78,4.95,25.96) aabb=min=(34.86,4.75,23.38) max=(38.70,5.15,28.54) size=(3.84,0.40,5.17) parent=Mesh59
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(36.78,5.25,25.96) aabb=min=(36.25,5.25,25.26) max=(37.31,6.05,26.66) size=(1.06,0.80,1.41) parent=Mesh60
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(36.78,3.04,25.96) aabb=min=(35.33,2.46,23.95) max=(38.23,3.62,27.97) size=(2.90,1.16,4.01) parent=Mesh61
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(40.70,5.24,28.73) aabb=min=(37.30,4.89,25.33) max=(44.10,5.59,32.13) size=(6.80,0.70,6.80) parent=Mesh75
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(40.70,3.20,28.73) aabb=min=(38.04,1.54,26.03) max=(43.36,4.86,31.27) size=(5.32,3.32,5.24) parent=Mesh76
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(40.00,6.69,28.73) aabb=min=(39.86,5.94,28.61) max=(40.14,7.44,28.88) size=(0.29,1.50,0.27) parent=Mesh86
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(41.40,6.69,28.73) aabb=min=(41.26,5.94,28.61) max=(41.54,7.44,28.88) size=(0.29,1.50,0.27) parent=Mesh87
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(40.70,7.44,28.73) aabb=min=(39.91,7.44,28.66) max=(41.49,8.23,28.80) size=(1.58,0.79,0.13) parent=Mesh88
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(40.70,5.36,28.73) aabb=min=(37.35,5.13,25.36) max=(44.05,5.59,32.09) size=(6.70,0.46,6.73) parent=@MeshInstance3D@5535
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(34.00,0.08,24.00) aabb=min=(31.39,-0.09,21.38) max=(36.61,0.24,26.62) size=(5.22,0.33,5.25) parent=@MeshInstance3D@5527
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(31.33,-0.14,21.33) max=(43.58,6.06,31.94) size=(12.25,6.21,10.60) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(32.54,0.21,22.40) max=(43.36,4.86,31.27) size=(10.82,4.64,8.87) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(32.46,1.17,22.31) max=(35.42,1.46,25.02) size=(2.97,0.29,2.71) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(34.86,-0.26,23.38) max=(44.34,6.06,32.32) size=(9.48,6.33,8.94) parent=StaticBatch3
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(34.88,4.34,23.35) max=(38.67,4.75,28.57) size=(3.79,0.40,5.22) parent=StaticBatch4
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(36.27,5.25,25.30) max=(41.54,7.44,28.88) size=(5.27,2.18,3.58) parent=StaticBatch5
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(35.33,2.46,23.95) max=(38.23,3.62,27.97) size=(2.90,1.16,4.01) parent=StaticBatch6
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(35.40,1.90,24.13) max=(37.91,3.73,27.62) size=(2.52,1.83,3.49) parent=StaticBatch7
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(35.41,3.07,24.17) max=(37.75,3.65,27.47) size=(2.34,0.59,3.30) parent=StaticBatch8
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(39.91,7.44,28.66) max=(41.49,8.23,28.80) size=(1.58,0.79,0.13) parent=StaticBatch9
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(31.39,-0.09,21.38) max=(44.05,5.59,32.09) size=(12.66,5.68,10.72) parent=StaticBatch11
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(31.31,-0.26,21.30) max=(44.15,5.13,32.20) size=(12.84,5.39,10.90) parent=StaticBatch12
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(31.33,-0.14,21.33) max=(43.58,6.06,31.94) size=(12.25,6.21,10.60) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(32.54,0.21,22.40) max=(43.36,4.86,31.27) size=(10.82,4.64,8.87) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(32.46,1.17,22.31) max=(35.42,1.46,25.02) size=(2.97,0.29,2.71) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(34.86,-0.26,23.38) max=(44.34,6.06,32.32) size=(9.48,6.33,8.94) parent=StaticBatch3
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(34.88,4.34,23.35) max=(38.67,4.75,28.57) size=(3.79,0.40,5.22) parent=StaticBatch4
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(36.27,5.25,25.30) max=(41.54,7.44,28.88) size=(5.27,2.18,3.58) parent=StaticBatch5
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(35.33,2.46,23.95) max=(38.23,3.62,27.97) size=(2.90,1.16,4.01) parent=StaticBatch6
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(35.40,1.90,24.13) max=(37.91,3.73,27.62) size=(2.52,1.83,3.49) parent=StaticBatch7
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(35.41,1.97,24.17) max=(37.75,3.65,27.47) size=(2.34,1.68,3.30) parent=StaticBatch8
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.00,0.00) aabb=min=(39.91,7.44,28.66) max=(41.49,8.23,28.80) size=(1.58,0.79,0.13) parent=StaticBatch9
+QA743 body zone=peaks name=@StaticBody3D@5091 layer=1 shapes=1 enabled=1 pos=(-15.00,-0.53,16.00) aabb=min=(-18.18,-0.53,12.82) max=(-11.82,-0.23,19.18) size=(6.36,0.30,6.36) parent=peaks-ab
+QA743 body zone=peaks name=@StaticBody3D@5096 layer=2 shapes=1 enabled=1 pos=(-15.00,2.77,16.00) aabb=min=(-15.60,2.31,15.22) max=(-14.40,3.23,16.78) size=(1.19,0.92,1.55) parent=peaks-ab
+QA743 body zone=peaks name=@StaticBody3D@5139 layer=2 shapes=1 enabled=1 pos=(-14.35,0.14,21.06) aabb=min=(-15.17,-0.51,20.24) max=(-13.54,0.79,21.87) size=(1.62,1.30,1.62) parent=LooseStone0
+QA743 body zone=peaks name=@StaticBody3D@5145 layer=2 shapes=1 enabled=1 pos=(-10.28,0.12,18.52) aabb=min=(-11.09,-0.53,17.71) max=(-9.47,0.77,19.33) size=(1.62,1.30,1.62) parent=LooseStone1
+QA743 body zone=peaks name=@StaticBody3D@5151 layer=2 shapes=1 enabled=1 pos=(-10.44,0.05,13.72) aabb=min=(-11.25,-0.60,12.91) max=(-9.63,0.70,14.53) size=(1.62,1.30,1.62) parent=LooseStone2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-15.00,-0.53,16.00) aabb=min=(-18.36,-0.55,12.64) max=(-11.64,3.56,19.36) size=(6.71,4.11,6.71) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-15.00,-0.53,16.00) aabb=min=(-19.12,-0.53,11.01) max=(-7.96,3.25,22.55) size=(11.16,3.78,11.54) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-15.00,-0.53,16.00) aabb=min=(-18.04,-0.53,12.96) max=(-11.13,3.10,19.49) size=(6.92,3.63,6.53) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-15.00,-0.53,16.00) aabb=min=(-18.99,-0.85,11.06) max=(-7.92,0.49,22.59) size=(11.08,1.34,11.53) parent=StaticBatch4
+QA743 body zone=peaks name=@StaticBody3D@5153 layer=1 shapes=1 enabled=1 pos=(16.00,-0.44,10.00) aabb=min=(12.68,-0.44,6.68) max=(19.32,-0.14,13.32) size=(6.63,0.30,6.63) parent=peaks-aab
+QA743 body zone=peaks name=@StaticBody3D@5158 layer=2 shapes=1 enabled=1 pos=(16.00,2.86,10.00) aabb=min=(15.30,2.40,9.26) max=(16.70,3.32,10.74) size=(1.39,0.92,1.47) parent=peaks-aab
+QA743 body zone=peaks name=@StaticBody3D@5202 layer=2 shapes=1 enabled=1 pos=(11.04,0.23,8.81) aabb=min=(10.20,-0.42,7.97) max=(11.89,0.88,9.66) size=(1.69,1.30,1.69) parent=LooseStone0
+QA743 body zone=peaks name=@StaticBody3D@5208 layer=2 shapes=1 enabled=1 pos=(11.97,0.21,13.52) aabb=min=(11.13,-0.44,12.68) max=(12.82,0.86,14.37) size=(1.69,1.30,1.69) parent=LooseStone1
+QA743 body zone=peaks name=@StaticBody3D@5214 layer=2 shapes=1 enabled=1 pos=(16.52,0.14,15.07) aabb=min=(15.67,-0.51,14.22) max=(17.36,0.79,15.92) size=(1.69,1.30,1.69) parent=LooseStone2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,-0.44,10.00) aabb=min=(12.50,-0.46,6.50) max=(19.50,3.65,13.50) size=(7.00,4.11,7.00) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,-0.44,10.00) aabb=min=(8.86,-0.44,5.15) max=(20.65,3.34,17.03) size=(11.79,3.78,11.88) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,-0.44,10.00) aabb=min=(12.12,-0.44,6.83) max=(19.17,3.19,13.79) size=(7.06,3.63,6.97) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,-0.44,10.00) aabb=min=(8.81,-0.75,5.23) max=(20.55,0.59,17.07) size=(11.74,1.34,11.84) parent=StaticBatch4
+QA743 body zone=peaks name=@StaticBody3D@5216 layer=1 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-2.35,-0.30,-12.35) max=(2.35,-0.00,-7.65) size=(4.70,0.30,4.70) parent=peaks-memory3
+QA743 body zone=peaks name=@StaticBody3D@5221 layer=2 shapes=1 enabled=1 pos=(0.00,3.00,-10.00) aabb=min=(-0.73,2.54,-10.29) max=(0.73,3.46,-9.71) size=(1.45,0.92,0.58) parent=peaks-memory3
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-2.48,-0.32,-12.48) max=(2.48,3.79,-7.52) size=(4.96,4.11,4.96) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-2.94,-0.30,-12.45) max=(2.94,3.48,-7.25) size=(5.89,3.78,5.19) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-2.56,-0.30,-12.42) max=(2.56,3.33,-7.28) size=(5.12,3.63,5.14) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-3.17,-0.84,-12.39) max=(3.17,0.46,-7.31) size=(6.34,1.30,5.08) parent=StaticBatch5
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-3.22,-0.90,-12.42) max=(3.22,0.50,-7.28) size=(6.44,1.40,5.14) parent=StaticBatch6
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.30,-10.00) aabb=min=(-3.28,-1.02,-12.38) max=(3.28,0.50,-7.32) size=(6.56,1.52,5.06) parent=StaticBatch7
+QA743 body zone=peaks name=@StaticBody3D@5280 layer=1 shapes=1 enabled=1 pos=(22.00,-0.63,-22.00) aabb=min=(18.68,-0.63,-25.32) max=(25.32,-0.33,-18.68) size=(6.65,0.30,6.65) parent=peaks-shape
+QA743 body zone=peaks name=@StaticBody3D@5285 layer=2 shapes=1 enabled=1 pos=(22.00,2.67,-22.00) aabb=min=(21.28,2.21,-22.72) max=(22.72,3.13,-21.28) size=(1.44,0.92,1.44) parent=peaks-shape
+QA743 body zone=peaks name=@StaticBody3D@5323 layer=2 shapes=1 enabled=1 pos=(16.97,0.04,-22.85) aabb=min=(16.13,-0.61,-23.70) max=(17.82,0.69,-22.00) size=(1.70,1.30,1.70) parent=LooseStone0
+QA743 body zone=peaks name=@StaticBody3D@5329 layer=2 shapes=1 enabled=1 pos=(18.22,0.02,-18.22) aabb=min=(17.37,-0.63,-19.07) max=(19.07,0.67,-17.37) size=(1.70,1.30,1.70) parent=LooseStone1
+QA743 body zone=peaks name=@StaticBody3D@5335 layer=2 shapes=1 enabled=1 pos=(22.85,-0.05,-16.97) aabb=min=(22.00,-0.70,-17.82) max=(23.70,0.60,-16.13) size=(1.70,1.30,1.70) parent=LooseStone2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(22.00,-0.63,-22.00) aabb=min=(18.49,-0.65,-25.51) max=(25.51,3.46,-18.49) size=(7.01,4.11,7.01) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(22.00,-0.63,-22.00) aabb=min=(14.90,-0.63,-26.76) max=(26.76,3.15,-14.90) size=(11.86,3.78,11.86) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(22.00,-0.63,-22.00) aabb=min=(18.15,-0.63,-25.18) max=(25.18,3.00,-18.15) size=(7.03,3.63,7.03) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(22.00,-0.63,-22.00) aabb=min=(14.85,-0.95,-26.67) max=(26.67,0.39,-14.85) size=(11.82,1.34,11.82) parent=StaticBatch4
+QA743 body zone=peaks name=@StaticBody3D@5337 layer=1 shapes=1 enabled=1 pos=(-22.00,-0.60,-23.00) aabb=min=(-25.32,-0.60,-26.32) max=(-18.68,-0.30,-19.68) size=(6.65,0.30,6.65) parent=peaks-memory4
+QA743 body zone=peaks name=@StaticBody3D@5342 layer=2 shapes=1 enabled=1 pos=(-22.00,2.70,-23.00) aabb=min=(-22.72,2.24,-23.71) max=(-21.28,3.16,-22.29) size=(1.45,0.92,1.42) parent=peaks-memory4
+QA743 body zone=peaks name=@StaticBody3D@5368 layer=2 shapes=1 enabled=1 pos=(-23.22,1.72,-20.76) aabb=min=(-24.10,1.20,-21.64) max=(-22.34,2.24,-19.89) size=(1.76,1.04,1.75) parent=peaks-memory4
+QA743 body zone=peaks name=@StaticBody3D@5376 layer=2 shapes=1 enabled=1 pos=(-22.05,1.72,-21.88) aabb=min=(-22.93,1.20,-22.76) max=(-21.17,2.24,-21.01) size=(1.76,1.04,1.75) parent=peaks-memory4
+QA743 body zone=peaks name=@StaticBody3D@5384 layer=2 shapes=1 enabled=1 pos=(-20.88,1.72,-23.00) aabb=min=(-21.76,1.20,-23.88) max=(-20.00,2.24,-22.13) size=(1.76,1.04,1.75) parent=peaks-memory4
+QA743 body zone=peaks name=@StaticBody3D@5392 layer=2 shapes=1 enabled=1 pos=(-19.71,1.72,-24.12) aabb=min=(-20.59,1.20,-25.00) max=(-18.83,2.24,-23.25) size=(1.76,1.04,1.75) parent=peaks-memory4
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-22.00,-0.60,-23.00) aabb=min=(-25.93,-0.62,-26.91) max=(-18.07,3.49,-19.09) size=(7.85,4.11,7.81) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-22.00,-0.60,-23.00) aabb=min=(-25.27,-0.60,-26.27) max=(-18.73,3.18,-19.73) size=(6.53,3.78,6.53) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-22.00,-0.60,-23.00) aabb=min=(-25.88,-0.60,-26.85) max=(-18.12,3.03,-19.15) size=(7.76,3.63,7.70) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-22.00,-0.60,-23.00) aabb=min=(-23.99,1.00,-24.88) max=(-18.94,2.44,-20.01) size=(5.05,1.44,4.87) parent=StaticBatch5
+QA743 body zone=peaks name=@StaticBody3D@5404 layer=1 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-42.35,0.05,6.45) max=(-37.65,0.35,11.15) size=(4.70,0.30,4.70) parent=peaks-bridge
+QA743 body zone=peaks name=@StaticBody3D@5409 layer=2 shapes=1 enabled=1 pos=(-40.00,3.35,8.80) aabb=min=(-40.72,2.89,8.51) max=(-39.28,3.81,9.09) size=(1.45,0.92,0.58) parent=peaks-bridge
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-42.48,0.03,6.32) max=(-37.52,4.14,11.28) size=(4.96,4.11,4.96) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-42.31,0.05,6.49) max=(-37.69,3.83,11.11) size=(4.62,3.78,4.62) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-42.25,0.05,6.55) max=(-36.66,3.68,11.12) size=(5.59,3.63,4.57) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-38.13,-0.51,6.81) max=(-36.04,0.81,11.09) size=(2.09,1.32,4.28) parent=StaticBatch5
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-38.19,-0.56,6.78) max=(-35.98,0.88,11.12) size=(2.21,1.44,4.34) parent=StaticBatch6
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-40.00,0.05,8.80) aabb=min=(-38.25,-0.68,6.82) max=(-35.92,0.88,11.08) size=(2.33,1.56,4.26) parent=StaticBatch7
+QA743 body zone=peaks name=@StaticBody3D@5463 layer=1 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(26.80,-0.38,17.96) max=(33.35,-0.08,24.51) size=(6.55,0.30,6.55) parent=peaks-lift
+QA743 body zone=peaks name=@StaticBody3D@5468 layer=2 shapes=1 enabled=1 pos=(30.08,2.92,21.23) aabb=min=(29.42,2.46,20.47) max=(30.73,3.38,21.99) size=(1.31,0.92,1.52) parent=peaks-lift
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(26.62,-0.40,17.78) max=(33.53,3.71,24.69) size=(6.91,4.11,6.91) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(26.86,-0.38,18.01) max=(33.30,3.40,24.45) size=(6.44,3.78,6.44) parent=StaticBatch1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(26.25,-0.38,18.06) max=(33.95,3.25,25.78) size=(7.70,3.63,7.72) parent=StaticBatch2
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(25.92,-0.94,19.84) max=(32.68,0.38,26.27) size=(6.75,1.32,6.43) parent=StaticBatch5
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(25.86,-1.00,19.77) max=(32.74,0.44,26.33) size=(6.87,1.44,6.56) parent=StaticBatch6
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(30.08,-0.38,21.23) aabb=min=(25.86,-1.12,19.75) max=(32.74,0.44,26.36) size=(6.88,1.56,6.61) parent=StaticBatch7
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(2.05,-0.80,46.00) aabb=min=(-2.67,-1.25,45.38) max=(2.67,4.42,46.62) size=(5.34,5.66,1.24) parent=IslandArch
+QA743 body zone=peaks name=ArchLegFootL layer=1 shapes=1 enabled=1 pos=(2.00,-0.73,46.00) aabb=min=(1.46,-1.03,45.46) max=(2.54,-0.43,46.54) size=(1.08,0.60,1.08) parent=@Node3D@5553
+QA743 body zone=peaks name=ArchLegFootR layer=1 shapes=1 enabled=1 pos=(-2.00,-0.73,46.00) aabb=min=(-2.54,-1.03,45.46) max=(-1.46,-0.43,46.54) size=(1.08,0.60,1.08) parent=@Node3D@5553
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.95,46.00) aabb=min=(-1.72,-0.90,45.89) max=(1.72,2.81,46.11) size=(3.45,3.71,0.22) parent=@MeshInstance3D@5557
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-0.00,7.03,45.51) aabb=min=(-5.94,3.56,45.53) max=(5.94,10.50,45.53) size=(11.88,6.94,0.00) parent=TitleFrame
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-0.00,7.03,45.51) aabb=min=(-5.79,3.71,45.50) max=(5.79,10.35,45.50) size=(11.58,6.64,0.00) parent=@MeshInstance3D@5559
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-0.00,7.03,45.50) aabb=min=(-5.63,3.87,45.46) max=(5.63,10.19,45.46) size=(11.26,6.32,0.00) parent=TitlePlate
+QA743 body zone=peaks name=@StaticBody3D@5575 layer=2 shapes=1 enabled=1 pos=(0.00,0.74,36.00) aabb=min=(-0.80,-0.21,35.20) max=(0.80,1.69,36.80) size=(1.60,1.90,1.60) parent=ZoneLantern
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,-0.15,14.00) aabb=min=(-2.05,-0.46,11.95) max=(2.05,6.13,16.05) size=(4.10,6.59,4.10) parent=Spire_Peaks_stone
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.31,14.00) aabb=min=(-1.77,0.26,12.23) max=(1.77,10.25,15.77) size=(3.54,9.99,3.54) parent=Spire_Aged_copper
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,1.94,14.00) aabb=min=(-1.51,0.32,12.49) max=(1.51,5.82,15.51) size=(3.02,5.49,3.02) parent=Spire_Spire_slate
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,3.56,14.00) aabb=min=(-1.85,1.37,12.81) max=(1.85,7.96,15.44) size=(3.70,6.59,2.63) parent=Spire_Pattern_brass
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,1.86,15.24) aabb=min=(-0.59,1.49,14.87) max=(0.59,6.03,15.32) size=(1.18,4.55,0.46) parent=Spire_Window_shadow
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,2.62,15.36) aabb=min=(-1.82,2.25,13.87) max=(1.82,10.33,15.41) size=(3.64,8.08,1.53) parent=Spire_Sun_gold
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,3.25,15.34) aabb=min=(-0.42,3.12,14.68) max=(0.35,5.60,15.45) size=(0.78,2.48,0.78) parent=Spire_Star_silver
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-1.43,4.97,14.00) aabb=min=(-1.89,3.81,13.97) max=(2.05,6.08,14.03) size=(3.94,2.26,0.06) parent=Spire_Wind_banner
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.38,13.26) aabb=min=(-1.55,0.24,12.47) max=(1.18,2.35,15.35) size=(2.73,2.11,2.88) parent=Spire_Mountain_moss
+QA743 body zone=peaks name=SpirePlinth layer=1 shapes=1 enabled=1 pos=(0.00,-0.46,14.00) aabb=min=(-2.09,-0.46,11.91) max=(2.09,0.38,16.09) size=(4.18,0.84,4.19) parent=@Node3D@5577
+QA743 body zone=peaks name=SpireShaft layer=1 shapes=1 enabled=1 pos=(0.00,-0.46,14.00) aabb=min=(-1.32,0.49,12.68) max=(1.32,5.21,15.32) size=(2.65,4.72,2.65) parent=@Node3D@5577
+QA743 body zone=peaks name=SpireHead layer=1 shapes=1 enabled=1 pos=(0.00,-0.46,14.00) aabb=min=(-0.97,5.22,13.03) max=(0.97,7.85,14.97) size=(1.94,2.63,1.94) parent=@Node3D@5577
+QA743 body zone=peaks name=@StaticBody3D@5584 layer=2 shapes=1 enabled=1 pos=(0.00,4.06,16.23) aabb=min=(-1.35,1.36,15.62) max=(1.35,6.76,16.84) size=(2.70,5.40,1.22) parent=@Node3D@5577
+QA743 body zone=peaks name=@StaticBody3D@5610 layer=2 shapes=1 enabled=1 pos=(5.80,0.38,23.50) aabb=min=(5.22,-0.57,22.92) max=(6.38,1.33,24.08) size=(1.16,1.90,1.16) parent=Hourglass
+QA743 body zone=peaks name=@StaticBody3D@5620 layer=2 shapes=1 enabled=1 pos=(-4.20,0.59,3.00) aabb=min=(-4.85,-0.31,2.35) max=(-3.55,1.49,3.65) size=(1.30,1.80,1.30) parent=@Node3D@5613
+QA743 body zone=peaks name=@StaticBody3D@5628 layer=2 shapes=1 enabled=1 pos=(1.32,0.80,-17.16) aabb=min=(0.67,-0.10,-17.81) max=(1.97,1.70,-16.51) size=(1.30,1.80,1.30) parent=@Node3D@5621
+QA743 body zone=peaks name=@StaticBody3D@5636 layer=2 shapes=1 enabled=1 pos=(4.80,1.15,1.60) aabb=min=(4.15,0.25,0.95) max=(5.45,2.05,2.25) size=(1.30,1.80,1.30) parent=@Node3D@5629
+QA743 body zone=peaks name=@StaticBody3D@5638 layer=2 shapes=1 enabled=1 pos=(-16.00,0.17,29.50) aabb=min=(-17.14,-0.68,28.36) max=(-14.86,1.02,30.64) size=(2.28,1.70,2.28) parent=Friend0
+QA743 body zone=peaks name=@StaticBody3D@5640 layer=1 shapes=1 enabled=1 pos=(-16.00,-0.53,29.50) aabb=min=(-16.89,-0.53,28.61) max=(-15.11,0.97,30.39) size=(1.78,1.50,1.78) parent=Friend0
+QA743 body zone=peaks name=@StaticBody3D@5642 layer=2 shapes=1 enabled=1 pos=(22.00,0.12,30.00) aabb=min=(20.91,-0.73,28.91) max=(23.09,0.97,31.09) size=(2.17,1.70,2.17) parent=Friend1
+QA743 body zone=peaks name=@StaticBody3D@5644 layer=1 shapes=1 enabled=1 pos=(22.00,-0.58,30.00) aabb=min=(21.15,-0.58,29.15) max=(22.85,0.92,30.85) size=(1.69,1.50,1.69) parent=Friend1
+QA743 body zone=peaks name=@StaticBody3D@5646 layer=2 shapes=1 enabled=1 pos=(2.00,-0.10,-32.00) aabb=min=(0.97,-0.95,-33.03) max=(3.03,0.75,-30.97) size=(2.06,1.70,2.06) parent=Friend2
+QA743 body zone=peaks name=@StaticBody3D@5648 layer=1 shapes=1 enabled=1 pos=(2.00,-0.80,-32.00) aabb=min=(1.20,-0.80,-32.80) max=(2.80,0.70,-31.20) size=(1.61,1.50,1.61) parent=Friend2
+QA743 body zone=peaks name=CharacterBeatTarget layer=2 shapes=1 enabled=1 pos=(-22.05,0.57,22.94) aabb=min=(-23.08,-0.10,21.92) max=(-21.02,1.25,23.96) size=(2.06,1.35,2.04) parent=CharacterBeat
+QA743 body zone=peaks name=CharacterBeatBody layer=1 shapes=1 enabled=1 pos=(-22.20,-0.45,23.10) aabb=min=(-23.23,-0.44,22.08) max=(-21.17,0.41,24.12) size=(2.07,0.85,2.03) parent=CharacterBeat
+QA743 body zone=peaks name=@StaticBody3D@5681 layer=2 shapes=1 enabled=1 pos=(-9.90,-0.01,11.10) aabb=min=(-11.06,-0.73,9.94) max=(-8.74,0.72,12.26) size=(2.32,1.45,2.32) parent=Curio0
+QA743 body zone=peaks name=@StaticBody3D@5683 layer=1 shapes=1 enabled=1 pos=(-9.90,-0.56,11.10) aabb=min=(-10.27,-0.56,10.73) max=(-9.53,-0.06,11.47) size=(0.73,0.50,0.73) parent=Curio0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-9.90,-0.56,11.10) aabb=min=(-10.91,-0.59,10.10) max=(-8.89,-0.30,12.10) size=(2.02,0.29,1.99) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-9.90,-0.56,11.10) aabb=min=(-11.08,-0.68,10.00) max=(-8.82,-0.27,12.25) size=(2.26,0.41,2.25) parent=StaticBatch1
+QA743 body zone=peaks name=@StaticBody3D@5685 layer=2 shapes=1 enabled=1 pos=(-14.90,0.57,0.80) aabb=min=(-15.76,-0.16,-0.06) max=(-14.04,1.29,1.66) size=(1.73,1.45,1.73) parent=Curio1
+QA743 body zone=peaks name=@StaticBody3D@5687 layer=1 shapes=1 enabled=1 pos=(-14.90,-0.39,0.80) aabb=min=(-15.45,-0.39,0.25) max=(-14.35,0.51,1.35) size=(1.09,0.90,1.09) parent=Curio1
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-14.90,-0.39,0.80) aabb=min=(-15.22,-0.36,0.48) max=(-14.59,0.96,1.06) size=(0.63,1.32,0.58) parent=StaticBatch0
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-14.90,-0.39,0.80) aabb=min=(-15.64,-0.52,0.01) max=(-14.14,-0.17,1.62) size=(1.50,0.36,1.61) parent=StaticBatch3
+QA743 body zone=peaks name=@StaticBody3D@5689 layer=2 shapes=1 enabled=1 pos=(-6.00,0.46,-2.00) aabb=min=(-7.35,-0.49,-3.35) max=(-4.65,1.40,-0.65) size=(2.70,1.88,2.70) parent=Curio2
+QA743 body zone=peaks name=@StaticBody3D@5691 layer=1 shapes=1 enabled=1 pos=(-6.00,-0.32,-2.00) aabb=min=(-6.43,-0.32,-2.43) max=(-5.57,0.33,-1.57) size=(0.86,0.65,0.86) parent=Curio2
+QA743 body zone=peaks name=@StaticBody3D@5695 layer=2 shapes=1 enabled=1 pos=(-31.60,0.55,-3.70) aabb=min=(-32.40,-0.40,-4.44) max=(-30.80,1.50,-2.96) size=(1.60,1.90,1.48) parent=@Node3D@5088
+QA743 body zone=peaks name=@StaticBody3D@5748 layer=0 shapes=1 enabled=1 pos=(1.72,1.05,27.12) aabb=min=(1.24,0.64,26.69) max=(2.21,1.45,27.54) size=(0.97,0.81,0.85) parent=@Node3D@5714
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-0.96,0.33,18.00) aabb=min=(-1.11,-0.62,17.85) max=(-0.81,1.29,18.15) size=(0.30,1.91,0.30) parent=@MeshInstance3D@5751
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.96,0.33,18.00) aabb=min=(0.81,-0.62,17.85) max=(1.11,1.29,18.15) size=(0.30,1.91,0.30) parent=@MeshInstance3D@5753
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(0.00,0.85,18.00) aabb=min=(-1.13,0.38,17.89) max=(1.13,1.32,18.11) size=(2.27,0.94,0.22) parent=@MeshInstance3D@5755
+QA743 body zone=peaks name=@StaticBody3D@5770 layer=2 shapes=1 enabled=1 pos=(0.00,0.85,18.08) aabb=min=(-1.15,0.36,17.81) max=(1.15,1.34,18.35) size=(2.30,0.98,0.55) parent=QuestTarget
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-20.46,0.85,-9.09) aabb=min=(-20.66,-0.40,-9.29) max=(-20.25,2.10,-8.89) size=(0.40,2.50,0.40) parent=@MeshInstance3D@5827
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-19.54,0.85,-10.91) aabb=min=(-19.75,-0.40,-11.11) max=(-19.34,2.10,-10.71) size=(0.40,2.50,0.40) parent=@MeshInstance3D@5828
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-20.00,1.59,-10.00) aabb=min=(-20.83,0.32,-11.37) max=(-19.17,2.86,-8.63) size=(1.65,2.54,2.74) parent=@MeshInstance3D@5829
+QA743 body zone=peaks name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(-19.79,1.59,-9.90) aabb=min=(-20.44,0.43,-11.10) max=(-19.14,2.75,-8.69) size=(1.30,2.32,2.41) parent=@MeshInstance3D@5830
+QA743 body zone=peaks name=@StaticBody3D@5832 layer=2 shapes=1 enabled=1 pos=(-19.62,1.59,-9.81) aabb=min=(-20.36,0.43,-11.07) max=(-18.88,2.76,-8.55) size=(1.48,2.33,2.52) parent=@Node3D@5825
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=350.3
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 vane=1 braces=8 rail=8 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=2
+GROUP265 build=friends zone=falls ms=8
+GROUP265 build=curios zone=falls ms=24
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=394.0
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=falls t=7.0 lat=-3.6 why=bubble at=(-3.6, 25.0)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.6 why=bubble at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-3.6 why=bubble at=(-3.6, 23.8)
+AMBIENT680_SKIP zone=falls t=7.0 lat=-4.4 why=bubble at=(-4.4, 25.0)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-4.4 why=bubble at=(-4.4, 23.8)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-2.0 why=bubble at=(-2.0, 24.4)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.5 why=bubble at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=falls t=8.3 lat=-3.1 why=bubble at=(-3.1, 23.7)
+AMBIENT680_SKIP zone=falls t=6.9 lat=-3.1 why=bubble at=(-3.1, 25.1)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-1.9 why=bubble at=(-1.9, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-3.7 why=bubble at=(-3.7, 25.3)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-3.7 why=bubble at=(-3.7, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-1.9 why=taken at=(-1.9, 25.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-2.5 why=bubble at=(-2.5, 23.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-3.1 why=bubble at=(-3.1, 23.3)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-2.0 why=bubble at=(-2.0, 24.0)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-3.5 why=bubble at=(-3.5, 24.0)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-2.6 why=bubble at=(-2.6, 22.9)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-3.0 why=bubble at=(-3.0, 22.9)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-1.8 why=bubble at=(-1.8, 23.6)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-3.8 why=bubble at=(-3.8, 23.6)
+AMBIENT680 zone=falls hares=6 birds=4 draw_nodes=2
+QA743 scan zone=falls loaded
+QA743 scan zone=falls bodies=344
+QA743 body zone=falls name=@StaticBody3D@7677 layer=1 shapes=1 enabled=1 pos=(15.96,0.32,31.26) aabb=min=(15.45,0.09,30.75) max=(16.48,1.12,31.77) size=(1.03,1.03,1.03) parent=@Node3D@6006
+QA743 body zone=falls name=@StaticBody3D@6065 layer=1 shapes=1 enabled=1 pos=(16.00,0.24,15.00) aabb=min=(12.80,0.24,11.80) max=(19.20,0.54,18.20) size=(6.40,0.30,6.40) parent=falls-add
+QA743 body zone=falls name=@StaticBody3D@6070 layer=2 shapes=1 enabled=1 pos=(16.00,3.54,15.00) aabb=min=(15.39,3.08,14.23) max=(16.61,4.00,15.77) size=(1.22,0.92,1.55) parent=falls-add
+QA743 body zone=falls name=@StaticBody3D@6114 layer=2 shapes=1 enabled=1 pos=(11.34,0.91,17.62) aabb=min=(10.52,0.26,16.81) max=(12.15,1.56,18.44) size=(1.63,1.30,1.63) parent=LooseStone1
+QA743 body zone=falls name=@StaticBody3D@6120 layer=2 shapes=1 enabled=1 pos=(15.47,0.88,20.07) aabb=min=(14.65,0.23,19.25) max=(16.28,1.53,20.89) size=(1.63,1.30,1.63) parent=LooseStone2
+QA743 body zone=falls name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,0.24,15.00) aabb=min=(12.62,0.22,11.62) max=(19.38,4.33,18.38) size=(6.75,4.11,6.75) parent=StaticBatch0
+QA743 body zone=falls name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,0.24,15.00) aabb=min=(8.93,0.24,10.01) max=(20.18,4.02,21.61) size=(11.25,3.78,11.60) parent=StaticBatch1
+QA743 body zone=falls name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,0.24,15.00) aabb=min=(12.12,0.24,11.94) max=(19.06,3.87,18.52) size=(6.95,3.63,6.59) parent=StaticBatch2
+QA743 body zone=falls name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(16.00,0.24,15.00) aabb=min=(8.89,-0.08,10.06) max=(20.06,1.26,21.65) size=(11.17,1.34,11.59) parent=StaticBatch4
+QA743 body zone=falls name=LedgeBody layer=1 shapes=1 enabled=1 pos=(4.20,0.29,24.00) aabb=min=(3.17,0.29,23.08) max=(5.22,3.19,24.92) size=(2.05,2.90,1.85) parent=LedgeShelf
+QA743 body zone=falls name=WindPerchBody layer=1 shapes=1 enabled=1 pos=(14.00,0.22,24.00) aabb=min=(12.20,0.22,22.20) max=(15.80,6.62,25.80) size=(3.60,6.40,3.60) parent=WindPerch
+QA743 body zone=falls name=PerchRailBody layer=1 shapes=8 enabled=8 pos=(14.00,0.22,24.00) aabb=min=(12.20,6.62,22.20) max=(15.80,8.47,25.80) size=(3.60,1.85,3.60) parent=WindPerch
+QA743 body zone=falls name=CameraOccluder layer=128 shapes=1 enabled=1 pos=(11.00,3.67,24.00) aabb=min=(10.05,0.35,23.03) max=(11.95,6.99,24.97) size=(1.89,6.65,1.94) parent=@MeshInstance3D@7012
+QA743 body zone=falls name=@StaticBody3D@7124 layer=2 shapes=1 enabled=1 pos=(7.00,1.54,27.00) aabb=min=(6.42,0.59,26.42) max=(7.58,2.49,27.58) size=(1.16,1.90,1.16) parent=Hourglass
+QA743 body zone=falls name=@StaticBody3D@7223 layer=2 shapes=1 enabled=1 pos=(24.00,1.06,24.00) aabb=min=(22.74,0.21,22.74) max=(25.26,1.91,25.26) size=(2.53,1.70,2.53) parent=Friend1
+QA743 body zone=falls name=@StaticBody3D@7225 layer=1 shapes=1 enabled=1 pos=(24.00,0.36,24.00) aabb=min=(23.01,0.36,23.01) max=(24.99,1.86,24.99) size=(1.97,1.50,1.97) parent=Friend1
+QA743 body zone=falls name=@StaticBody3D@7399 layer=2 shapes=1 enabled=1 pos=(9.00,1.15,23.00) aabb=min=(8.24,0.15,22.24) max=(9.76,2.15,23.76) size=(1.51,2.00,1.51) parent=falls-paddle-two
+QA743 vis zone=falls node=@MeshInstance3D@7126 class=MeshInstance3D parent=IslandHour instances=1 centre=(12.50,2.92,25.00) aabb=min=(6.00,1.02,25.00) max=(19.00,4.82,25.00) size=(13.00,3.80,0.00)
+QA743 vis zone=falls node=@MeshInstance3D@7077 class=MeshInstance3D parent=PerchVane instances=1 centre=(15.50,7.55,25.50) aabb=min=(15.45,6.62,25.45) max=(15.55,8.47,25.55) size=(0.09,1.85,0.09)
+QA743 vis zone=falls node=@MeshInstance3D@7076 class=MeshInstance3D parent=PerchBeacon instances=1 centre=(16.55,8.52,24.00) aabb=min=(16.15,8.34,23.60) max=(16.95,8.70,24.40) size=(0.80,0.36,0.80)
+QA743 vis zone=falls node=@MeshInstance3D@7074 class=MeshInstance3D parent=PerchBeacon instances=1 centre=(16.55,7.90,24.00) aabb=min=(16.05,7.40,23.50) max=(17.05,8.40,24.50) size=(1.00,1.00,1.00)
+QA743 vis zone=falls node=@MeshInstance3D@7072 class=MeshInstance3D parent=PerchBeacon instances=1 centre=(16.55,3.92,24.00) aabb=min=(16.42,0.22,23.87) max=(16.68,7.62,24.13) size=(0.26,7.40,0.26)
+QA743 vis zone=falls node=@MeshInstance3D@7015 class=MeshInstance3D parent=WindColumn instances=1 centre=(11.00,5.69,24.00) aabb=min=(9.53,5.49,22.53) max=(12.47,5.88,25.47) size=(2.94,0.39,2.93)
+QA743 vis zone=falls node=@MeshInstance3D@7012 class=MeshInstance3D parent=WindColumn instances=1 centre=(11.00,3.67,24.00) aabb=min=(10.05,0.35,23.03) max=(11.95,6.99,24.97) size=(1.89,6.65,1.94)
+QA743 vis zone=falls node=@MeshInstance3D@7008 class=MeshInstance3D parent=WindPerch instances=1 centre=(14.00,6.27,24.00) aabb=min=(12.01,6.10,22.01) max=(15.99,6.44,25.99) size=(3.98,0.34,3.98)
+QA743 vis zone=falls node=@MeshInstance3D@6999 class=MeshInstance3D parent=WindPerch instances=1 centre=(15.60,5.92,25.60) aabb=min=(15.25,5.75,25.25) max=(15.95,6.09,25.95) size=(0.70,0.34,0.70)
+QA743 vis zone=falls node=@MeshInstance3D@6998 class=MeshInstance3D parent=WindPerch instances=1 centre=(15.60,3.48,25.60) aabb=min=(15.32,1.24,25.32) max=(15.88,5.72,25.88) size=(0.56,4.48,0.56)
+QA743 vis zone=falls node=@MeshInstance3D@6997 class=MeshInstance3D parent=WindPerch instances=1 centre=(15.60,5.92,22.40) aabb=min=(15.25,5.75,22.05) max=(15.95,6.09,22.75) size=(0.70,0.34,0.70)
+QA743 vis zone=falls node=@MeshInstance3D@6996 class=MeshInstance3D parent=WindPerch instances=1 centre=(15.60,3.48,22.40) aabb=min=(15.32,1.24,22.12) max=(15.88,5.72,22.68) size=(0.56,4.48,0.56)
+QA743 vis zone=falls node=@MeshInstance3D@6995 class=MeshInstance3D parent=WindPerch instances=1 centre=(12.40,5.92,25.60) aabb=min=(12.05,5.75,25.25) max=(12.75,6.09,25.95) size=(0.70,0.34,0.70)
+QA743 vis zone=falls node=@MeshInstance3D@6994 class=MeshInstance3D parent=WindPerch instances=1 centre=(12.40,3.48,25.60) aabb=min=(12.12,1.24,25.32) max=(12.68,5.72,25.88) size=(0.56,4.48,0.56)
+QA743 vis zone=falls node=@MeshInstance3D@6993 class=MeshInstance3D parent=WindPerch instances=1 centre=(12.40,5.92,22.40) aabb=min=(12.05,5.75,22.05) max=(12.75,6.09,22.75) size=(0.70,0.34,0.70)
+QA743 vis zone=falls node=@MeshInstance3D@6992 class=MeshInstance3D parent=WindPerch instances=1 centre=(12.40,3.48,22.40) aabb=min=(12.12,1.24,22.12) max=(12.68,5.72,22.68) size=(0.56,4.48,0.56)
+QA743 vis zone=falls node=@MeshInstance3D@6991 class=MeshInstance3D parent=WindPerch instances=1 centre=(14.00,3.48,24.00) aabb=min=(12.20,1.22,22.20) max=(15.80,5.75,25.80) size=(3.60,4.53,3.60)
+QA743 vis zone=falls node=@MeshInstance3D@6990 class=MeshInstance3D parent=WindPerch instances=1 centre=(14.00,0.99,24.00) aabb=min=(12.07,0.77,22.07) max=(15.93,1.22,25.93) size=(3.86,0.46,3.86)
+QA743 vis zone=falls node=@MeshInstance3D@6989 class=MeshInstance3D parent=WindPerch instances=1 centre=(14.00,0.50,24.00) aabb=min=(11.95,0.22,21.95) max=(16.05,0.77,26.05) size=(4.10,0.55,4.10)
+PASS: 743 scan finished
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=322.4
+ERROR: FAIL: the probe printed no engine SCRIPT ERROR (1 seen; first: res://world/roll_stand.gd:249 Invalid access to property or key 'process_frame' on a base object of type 'null instance'.)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _run (res://tools/qa/qa_base.gd:165)
+       [2] _shutdown (res://tools/qa/qa_base.gd:281)
+QA qa_743_scan: 3 check(s), 1 failure(s), 21 s
+exit=1 wall=28s

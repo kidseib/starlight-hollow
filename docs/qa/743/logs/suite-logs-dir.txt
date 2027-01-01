@@ -1,0 +1,2 @@
+QA_DIR=/c/Users/error/freebuff/build/743-suite-clone/godot/build/qa/743-suite
+log files: 128
