@@ -846,6 +846,14 @@ func _add_hollow_dress_727() -> void:
 		kerb.name = "Kerb%d" % i
 		kerb.rotation.y = -a3
 		kerb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# 742: one layer-1 body for the six orb seats and stems (12 shapes, no
+	# occluder, no light, no shadow caster, no mesh). A new body because no
+	# existing Hollow body holds these pieces.
+	var orb_solids := StaticBody3D.new()
+	orb_solids.name = "HollowOrbSolids742"
+	orb_solids.collision_layer = 1
+	orb_solids.collision_mask = 0
+	add_child(orb_solids)
 	for i in light_angles.size():
 		var a4 := deg_to_rad(light_angles[i])
 		var p4 := wish + Vector2(cos(a4), sin(a4)) * 7.3
@@ -863,6 +871,25 @@ func _add_hollow_dress_727() -> void:
 		var stem := Scenery.column(group, 0.035, 0.51, Vector3(p4.x, gy4 + 0.44, p4.y), stone, 6)
 		stem.name = "GlowStem%d" % i
 		stem.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# 742: the seat and its stem are solid (visible cylinder sizes, same
+		# centres). They stay below 0.70 m, under every camera query, so this
+		# body is not in camera_ignored_solids.
+		var seat_col := CollisionShape3D.new()
+		seat_col.name = "GlowSeatShape%d" % i
+		var seat_cyl := CylinderShape3D.new()
+		seat_cyl.radius = 0.16
+		seat_cyl.height = 0.05
+		seat_col.shape = seat_cyl
+		seat_col.position = Vector3(p4.x, gy4 + 0.165, p4.y)
+		orb_solids.add_child(seat_col)
+		var stem_col := CollisionShape3D.new()
+		stem_col.name = "GlowStemShape%d" % i
+		var stem_cyl := CylinderShape3D.new()
+		stem_cyl.radius = 0.035
+		stem_cyl.height = 0.51
+		stem_col.shape = stem_cyl
+		stem_col.position = Vector3(p4.x, gy4 + 0.44, p4.y)
+		orb_solids.add_child(stem_col)
 		var orb2 := Scenery.orb(group, 0.12, Vector3(p4.x, gy4 + 0.80, p4.y), glow)
 		orb2.name = "Glow%d" % i
 		orb2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -4176,6 +4203,43 @@ func _add_perch_dress() -> void:
 	for si in 2:
 		var streamer := Scenery.box(vane, Vector3(1.25, 0.14, 0.03), Vector3(0.62, 1.36 - float(si) * 0.20, 0), accent)
 		streamer.rotation.y = -0.50
+	# 742: the landing rail (boxes with the same transforms as the visible rail)
+	# and the vane's pole (cylinder r 0.045 h 1.85, same centre) are solid. One
+	# layer-1 body on the tower, in camera_ignored_solids so the chase arm never
+	# catches on the rail or pole; the sightline rule still stops the boom on
+	# the near side of the pole when it sits between the camera and the child.
+	# The WEST top bar (rail[5], rs = -1.74) has no collider: the wind column's
+	# ride (piece 162, qa_wind_lift) crosses the west rail line at capsule bottom
+	# 6.54 m local against a 7.02 m rail top. Any collider tall enough to stop a
+	# walking child (top at least 0.33 m over the cap) stops that glide-in at the
+	# rail face (measured: 38 wind releases, never lands), and the wind is the
+	# only way onto the perch. The four posts, the north, south and east bars
+	# and the pole are solid; the west bar stays visible decoration.
+	const WEST_BAR := 5
+	var rail_body := StaticBody3D.new()
+	rail_body.name = "PerchRailBody"
+	rail_body.collision_layer = 1
+	rail_body.collision_mask = 0
+	rail_body.add_to_group("camera_ignored_solids")
+	wind_perch.add_child(rail_body)
+	for i in rail.size():
+		if i == WEST_BAR:
+			continue
+		var rail_col := CollisionShape3D.new()
+		rail_col.name = "RailShape%d" % i
+		var rail_box := BoxShape3D.new()
+		rail_box.size = rail[i].basis.get_scale()
+		rail_col.shape = rail_box
+		rail_col.position = rail[i].origin
+		rail_body.add_child(rail_col)
+	var rod_col := CollisionShape3D.new()
+	rod_col.name = "VaneRodShape"
+	var rod_cyl := CylinderShape3D.new()
+	rod_cyl.radius = 0.045
+	rod_cyl.height = 1.85
+	rod_col.shape = rod_cyl
+	rod_col.position = vane.position + Vector3(0.0, 0.925, 0.0)
+	rail_body.add_child(rod_col)
 	print("PERCH_DRESS corbels=%d disc=1 beacon=1 vane=1 braces=8 rail=8 ground=%.2f" % [corbels.size(), at.y])
 
 

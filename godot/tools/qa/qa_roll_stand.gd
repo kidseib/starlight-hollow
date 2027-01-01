@@ -510,7 +510,7 @@ func _check_site_clear() -> void:
 			n += 1
 	own.sort()
 	_check(n == 0, "Clear trough corridor (1.8 x 9.4 m, layer 1): %d colliders besides the ground and the stand's own stone" % n)
-	_check(own == ["BallBody"], "Trough corridor holds only the stand's own stone body (found %s)" % str(own))
+	_check(own == ["BallBody", "StandRing"], "Trough corridor holds only the stand's own stone and ring bodies (found %s)" % str(own))
 	var nk: Vector3 = stand.nook_centre()
 	var nbox := BoxShape3D.new()
 	nbox.size = Vector3(1.7, 2.2, 1.7)

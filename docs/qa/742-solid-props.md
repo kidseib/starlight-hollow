@@ -1,0 +1,278 @@
+# Piece 742: solid props (raised hoop, perch rail and vane, Hollow glow seats and stems)
+
+Tree: `C:\Users\error\freebuff\projects\StarlightHollow`, branch `godot-development`.
+Base HEAD = origin = `78c6d2f7c75b5399c30c5983362a15f5fe342032`.
+Engine: `.toolchain/Godot_v4.7.2-stable_win64_console.exe` (version `godot-alpha.11.129`).
+VERSION is not bumped. Nothing was built or exported. No preset, pin, bar, threshold or
+test value was loosened; one test's expected-collider list had to be extended (see "Test
+edit").
+
+Problem: a child walked straight through the Grove roll stand's raised hoop (with its two
+posts and base ring), the Falls perch rail and vane pole, and Hollow's `GlowSeat0..5` /
+`GlowStem0..5`.
+
+## Commands (all logs in `docs/qa/742/logs/`)
+
+Probe: `godot/tools/qa/qa_742_solid_props.gd` (snapshot in
+`docs/qa/742/scripts/qa_742_solid_props.gd`). Modes: `walk` (headless, the suite entry),
+`pins` and `stills` (windowed). Env: `STARLIGHT_QA_742_STATE=before|after`,
+`STARLIGHT_QA_742_MODE=walk|pins|stills`.
+
+```
+G=.toolchain/Godot_v4.7.2-stable_win64_console.exe
+# walk (suite entry)
+STARLIGHT_QA_742_STATE=after "$G" --headless --audio-driver Dummy --path godot \
+  --script res://tools/qa/qa_742_solid_props.gd -- <outdir>
+# pins / stills (windowed)
+STARLIGHT_QA_GRABBER=0 STARLIGHT_QA_742_STATE=after STARLIGHT_QA_742_MODE=pins "$G" \
+  --audio-driver Dummy --resolution 1280x720 --qa-no-focus-pause --path godot \
+  --script res://tools/qa/qa_742_solid_props.gd -- <outdir>
+STARLIGHT_QA_GRABBER=0 STARLIGHT_QA_742_STATE=after STARLIGHT_QA_742_MODE=stills "$G" \
+  --audio-driver Dummy --resolution 1280x720 --qa-no-focus-pause --path godot \
+  --script res://tools/qa/qa_742_solid_props.gd -- C:/Users/error/freebuff/projects/StarlightHollow/docs/qa/742
+# pins + draws (the pinned tool, probe_731 mode world; copied in, run, removed)
+cp docs/qa/731/scripts/probe_731.gd godot/tools/qa/qa_731_probe.gd
+STARLIGHT_QA_GRABBER=0 STARLIGHT_QA_731_MODE=world STARLIGHT_QA_731_STATE=after STARLIGHT_QA_731_TAG=742 "$G" \
+  --audio-driver Dummy --resolution 1280x720 --qa-no-focus-pause --path godot \
+  --script res://tools/qa/qa_731_probe.gd -- <outdir>
+# 737 aim and 738 camscan on this tree
+TREE_ROOT=$PWD bash docs/qa/737/scripts/run-737-probe.sh 737 after aim <log>
+TREE_ROOT=$PWD bash docs/qa/738/scripts/run-738-probe.sh 738 after camscan <log>
+# wind lift
+"$G" --headless --audio-driver Dummy --path godot --script res://tools/qa/qa_wind_lift.gd
+```
+
+The "before" numbers were measured on the product files of HEAD (`git stash push --
+godot/world/roll_stand.gd godot/world/adventure/island_runtime.gd
+godot/tools/qa/qa_roll_stand.gd`, run, `git stash pop`; script
+`docs/qa/742/scripts/run-before-742.sh`).
+
+## 1. Before: the pass-through list (probe mode walk, state=before)
+
+74 checks, 19 failures, 76 s (`logs/probe_before.log`). Every prop in the brief let the
+child through; none of them already stopped her.
+
+| Prop | Walk | Before result |
+|---|---|---|
+| Raised hoop (Grove roll stand, ring axis at (34.0, 0.368, -5.0), ground 0.309) | hoop_n (-z from z -3) | through: closest approach 0.025 m from ring axis, end (34.0, 0.33, -5.18) |
+| | hoop_s (+z from z -7) | through: 0.025 m, end (34.0, 0.33, -4.82) |
+| | hoop_e (-x from x 36) | through: 0.024 m, end (33.82, 0.32, -5.0) |
+| | hoop_ne (diagonal) | through: 0.090 m, end (29.21, 0.08, -10.06) |
+| | running jump from 2.2 m (hoop_run_jump_220) | passed through: end z -13.80 (ring z -5.0), far side |
+| | dropped above the hoop band (hoop_land_unlit / hoop_land_lit) | fell through to y 0.35 / 0.36 (no landing) |
+| Perch rail (cap top 6.642, rail line 1.74 m from cap centre, rail top 7.241) | rail_n / rail_s / rail_e | through and off the cap: walked 8.392 / 8.310 / 8.471 m and fell (end y 0.37 / 0.56 / 0.28) |
+| | rail_ne (corner post and rails) | through: dx = dz 6.196 m, fell |
+| | rail_w | open (walked 8.393 m, fell); see section 2: still open by design |
+| Vane pole (axis (15.5, 25.5), r 0.045) | vane_w / vane_nw | through: closest approach 0.008 / 0.013 m to the pole axis, fell |
+| Glow seats + stems (Hollow) | seat0..5_in (inward) | through: closest approach to the seat axis 0.017 / 0.021 / 0.017 / 0.019 / 0.055 / 0.080 m |
+| | seat0..5_tan (along the ring) | through: 0.017 / 0.020 / 0.016 / 0.019 / 0.055 / 0.079 m |
+
+Seat positions (measured): seat0 (7.300, 8.700), seat1 (5.592, 13.392), seat2 (-7.300,
+8.700), seat3 (-5.592, 4.008), seat4 (3.650, 2.378), seat5 (6.860, 6.203).
+
+## 2. What was added
+
+All new shapes are on layer 1 (`collision_mask = 0`), shaped to the visible pieces.
+
+**Grove roll stand, `godot/world/roll_stand.gd`** (the only body that already holds the
+hoop is `BallBody`, which holds the rolling ball and its trough stone, not the ring): new
+`StaticBody3D` **`StandRing`** parented to `ring_node` (so it moves with the ring), in
+`camera_ignored_solids`:
+- 2 post boxes `0.06 x (POST_TOP 1.70 - BASE_RING_Y 0.22) x 0.06` at `(±0.78, 0.96, 0)`.
+- 12 base-ring boxes (`BASE_BOX_SEG`), radial 0.68..0.84, top at `BASE_COL_TOP = 0.50`.
+  The visible base band top is 0.30; a collider ending at 0.30 was climbed on a diagonal
+  approach (measured hover 0.190 m), so the collider runs to 0.50, where it meets the
+  capsule's vertical side.
+- 24 hoop boxes (`HoopBox`, `RING_BOX_SEG`), centre radius 0.78, radial 0.28, height 0.28
+  at `RING_Y = 1.74`; and 24 lit boxes (`HoopBoxLit`, x1.22 about the ring origin at
+  y 2.1228). `_apply_lit_look` enables one set and disables the other (`set_deferred`).
+- Trimesh was rejected: the capsule penetrated and rested inside the round tube (measured
+  resting y 2.09 against a tube top of 2.248).
+
+**Falls wind perch, `godot/world/adventure/island_runtime.gd` `_add_perch_dress`**: new
+`StaticBody3D` **`PerchRailBody`**, child of `wind_perch`, in `camera_ignored_solids`:
+- 7 boxes reusing the exact visible `rail[i]` transforms (basis scale as size, origin as
+  position; `HEIGHT = 6.40` local):
+  - 4 posts at `(±1.74, 6.71, ±1.74)`, 0.12 x 0.62 x 0.12 (top 7.02 local = 7.241 world).
+  - south bar `(0, 6.97, -1.74)` and north bar `(0, 6.97, 1.74)` (3.6 x 0.1 x 0.12).
+  - east bar `(1.74, 6.97, 0)` (0.12 x 0.1 x 3.6).
+  - **The west bar `rail[5]` `(-1.74, 6.97, 0)` has NO collider.** The wind column's ride
+    (piece 162, `qa_wind_lift`) leaves the column at (11.0, 6.754, 23.98) with the
+    capsule bottom at the origin (6.754) and the rail top at 7.241, i.e. the capsule
+    crosses the west rail line (x 12.26) about 0.5 m below the rail top. With a solid
+    west bar the glide-in is stopped at the rail face: measured `qa_wind_lift` 25 checks,
+    2 failures, releases 38 (third) / 7 (first), never lands on the cap. A west-bar
+    collider tall enough to stop a walking child on the cap (top above the standing
+    capsule's bottom sphere centre, 6.642 + 0.33 = 6.97) is also hit by the glider's
+    capsule (bottom 6.754 at exit), and the wind is the only way onto the perch. So the
+    west bar stays visible decoration. `qa_wind_lift` with the west bar open is 25
+    checks, 0 failures, 14 s, releases 1, end_y 6.64, `on_perch=true` (identical
+    before/after).
+- vane pole: cylinder r 0.045, h 1.85 at `vane.position + (0, 0.925, 0)` (world axis
+  (15.5, 25.5)).
+- The vane head above the pole (crossbar, arrow, fin, streamers) has NO collider: it sits
+  at capsule-head height over the south-east corner of the cap where the child can stand
+  under it; colliding it would shorten the chase boom there. Reported as not fixed.
+
+**Hollow, `island_runtime.gd` `_add_hollow_dress_727`**: the Hollow dress group holds no
+body of its own (`dress_bodies 0`), so a new `StaticBody3D` **`HollowOrbSolids742`** was
+added to the island root (not in `camera_ignored_solids`; it stays below camera height):
+- 6 seat cylinders r 0.16, h 0.05 at the visible seat centres (ground + 0.165).
+- 6 stem cylinders r 0.035, h 0.51 at ground + 0.44.
+
+**Body count**: Hollow bodies 198 -> **199** (the one new Hollow body; the Grove and Falls
+bodies are on other islands and carry the same 198 convention: `bodies_all` is counted per
+loaded island). Measured: pins before `bodies_all=198`, after `bodies_all=199`,
+`orb_bodies=1 orb_shapes=12`; `camera_ignored_group=6` in both (738/740 probe views
+unchanged).
+
+**Test edit (flagged)**: `godot/tools/qa/qa_roll_stand.gd` `_check_site_clear` expected
+list `["BallBody"]` -> `["BallBody", "StandRing"]`. `StandRing` sits inside the 1.8 x 2.6
+x 9.4 m trough corridor box, so the old exact list can no longer be satisfied. It is
+still an exact list, not a threshold; no distance or limit changed. `qa_roll_stand`: 116
+checks, 0 failures, 149 s (`logs/roll_stand_after.log`).
+
+**Suite entry**: `godot/tools/qa/run_suite.sh` line 54 `"solid_props742||tools/qa/qa_742_solid_props.gd"`,
+127 -> 128 entries.
+
+## 3. Walk numbers after (probe mode walk, state=after: 74 checks, 0 failures, 87 s)
+
+| Prop | Walk | After (before) |
+|---|---|---|
+| Hoop | hoop_n | stopped at flat 1.170 m from ring axis (before through, 0.025) |
+| | hoop_s | stopped 1.185 (0.025) |
+| | hoop_e | stopped 1.170 (0.024) |
+| | hoop_ne | stopped 1.193 (0.090) |
+| | hoop_run_jump_220 | rise 1.750, blocked at 1.170, far_side=false (before passed to z -13.80) |
+| Past hoop | hoop_past_050 / _150 (2.6 m walk at 0.5 / 1.5 m lateral) | full: along 2.748 m, short 0.000, lateral 0.000, hover 0.001 / 0.001 |
+| Perch rail | rail_n / rail_s / rail_e | stopped along 1.345 m, fell=false (before through 8.392 / 8.310 / 8.471, fell) |
+| | rail_ne | stopped dx = dz 1.235 (before 6.196, fell) |
+| | rail_w | open: along 8.393, fell (before 8.393) - not fixed, see section 2 |
+| Vane | vane_w / vane_nw | rod_min 0.377 / 0.375 m from pole axis, fell=false (before 0.008 / 0.013, fell) |
+| Past rail | rail_past_050 / _150 (1.70 m path at 0.5 / 1.5 m off the rail) | full: along 1.842, short 0.000, lateral 0.000, hover 0.000, cap_off <= 0.001 |
+| Past vane | vane_past_050 / _150 (0.90 / 0.80 m path at 0.5 / 1.5 m) | full: along 1.048 / 0.935, short 0.000, lateral 0.000, hover 0.000 |
+| Seats | seat0..5_in | blocked at axis_min 0.469 / 0.476 / 0.468 / 0.464 / 0.459 / 0.465 (before 0.017 / 0.021 / 0.017 / 0.019 / 0.055 / 0.080) |
+| | seat0..5_tan | blocked at 0.439 / 0.442 / 0.471 / 0.464 / 0.459 / 0.453 (before 0.017 / 0.020 / 0.016 / 0.019 / 0.055 / 0.079) |
+| Past seats | 12 walks (0.5 / 1.5 m, 2.20 m path each) | all full: short 0.000, lateral <= 0.017, hover <= 0.003 |
+| Not stuck / not pushed up | all walks above | no short walk (short 0.000), hover max: hoop 0.001 m, cap 0.001 m, Hollow 0.009 m (raw y on the bowl slope up to 0.132 m, height over terrain 0.002 m) |
+
+Hollow summary: `stop_min=0.439 hover_max=0.009`.
+
+## 4. Hoop jump and landing
+
+- `hoop_jump_hole`: standing jump in the hoop hole: rise 1.747, lands back flat 0.000
+  (before 1.747, flat 0.000; the earlier 1.146 was the old probe holding Space).
+- `hoop_run_jump_220`: blocked at flat 1.170, rises 1.750.
+- Hole vs hoop: the jump's feet rise is 1.747..1.750 m; the unlit hoop top is 2.248 world =
+  1.880 m above the ground at the ring (lit 2.661 = 2.293 m). So the child cannot jump up
+  onto the hoop from the ground; she can pass through the hoop hole under it (blocked at
+  1.170 = the base-ring/posts, so she no longer reaches the hole: the hoop hole is above
+  the opening between the posts; a running jump is stopped at 1.170, i.e. by the ring
+  bodies, not by the hole).
+- Landing on the hoop is proven only by the drop test: `hoop_land_unlit` rests at y 2.27
+  on the top (hoop_top 2.248, radial 0.780); `hoop_land_lit` rests at y 2.68 (lit top
+  2.681, radial 0.952). Before: fell through (y 0.35 / 0.36). Not tested: the child
+  cannot balance on the 0.55 m wide hoop top by walking (not reachable by jump).
+
+## 5. Camera (738 rule)
+
+742 probe sweep (chase camera, point query + ray per sample; `cam_inside_new` = camera
+centre inside a new solid; `new_between` = new solid on the cam->child segment; `within
+21cm` = camera sphere within 0.21 m of a new solid; `boom_short_by_rule` = the 737
+stone/occluder rule shortened the boom; `arm_caught_without_rule` = the chase arm
+(head->arm end) hit a new body but the arm ignores `camera_ignored_solids`):
+
+| Zone | heads / samples | before | after |
+|---|---|---|---|
+| Grove hoop | 40 / 4480 | all 0 (no new body) | cam_inside 0, new_between 0, within21cm 216, boom_short_by_rule 216, explained_by_new 216, unexplained 0, arm_caught_without_rule 519, cut_sum 753.37 m, cut_max 4.132 m |
+| Falls perch | 49 / 5488 | all 0 (no new body) | cam_inside 0, new_between 0, within21cm 90, boom_short_by_rule 95, explained_by_new 95, unexplained 0, arm_caught_without_rule 294, cut_sum 195.28 m, cut_max 4.468 m |
+| Hollow seats | 144 / 16128 | cam_inside 0, new_between 0, within21cm 0, boom_short 4, by_moon_stone 4, unexplained 0, arm_caught 8 | cam_inside 0, new_between 0, within21cm 0, boom_short 4, explained_by_new 0, by_moon_stone 4, unexplained 0, arm_caught 8 |
+
+The arm-caught counts in Grove and Falls are the new bodies being hit by the arm ray while
+in `camera_ignored_solids`: the arm rule did not shorten on them (`boom_short_by_rule` is
+the sightline rule only). First-person eye push (`explorer.camera_push`) over 5 mm: 0 on
+24 (grove) + 25 (falls) + 48 (hollow) stands, max_push 0.0000.
+
+738 camscan (probe_738 mode camscan, 108,864 samples around the six moon stones): before
+and after lines are identical (0 differences):
+- after: `cam_inside=0 stone_between=0 reachable_between=0 reachable_low_between=0
+  cam_sphere_touch=4861 cam_within_5cm_of_surface=246 cam_min_clear=0.003
+  cam_mean_clear=3.730`.
+- before (735 rule): `cam_inside=0 stone_between=4009 reachable=2162 reachable_low=760
+  cam_sphere_touch=699 cam_within_5cm_of_surface=136 cam_min_clear=0.000`;
+  `pullin_where_old_cam_clear=585`, all attributed to `MoonSolid0..5` ray_body / foot_rim,
+  none to the new Hollow orb body; `cut_sum=319.00 cut_max=1.349 m`.
+- 5 checks, 0 failures, 170 s before / 176 s after (`logs/camscan738_before.log`,
+  `logs/camscan738_after.log`).
+
+## 6. Aim (737 probe mode aim)
+
+322 `QA737 aim` lines, identical before and after (0 differences); 313 of them
+`fired=true`. 26 checks, 0 failures: before 227 s, after 226 s
+(`logs/aim737_before.log`, `logs/aim737_after.log`).
+
+## 7. Wind lift (qa_wind_lift)
+
+Before and after identical: 25 checks, 0 failures, 14 s. Third person: entered=true,
+catches=1, peak=6.73 (cap 6.99), over_cap_frames=0, released at (11.0, 6.754, 23.98),
+vy=1.25, to_perch=3.00, releases=1, end_y=6.64, `on_perch=true`. First person: peak=6.73,
+released at (11.018, 6.754, 24.001), releases=1, end_y=6.64, `on_perch=true`.
+(`logs/wind_lift_before.log`, `logs/wind_lift_after.log`.)
+
+## 8. Pins and draws (windowed, 1280x720, 1422x800 image)
+
+probe_731 mode world (`logs/world731_before.log`, `logs/world731_after.log`):
+
+| Pin | before | after | 739/740 pin |
+|---|---|---|---|
+| bodies_all (Hollow) | 198 | 199 | 198 -> the one new Hollow body, `HollowOrbSolids742` |
+| camera occluders | 122 | 122 | 122 |
+| lights | 9 | 9 | 9 |
+| shadow casters | 306 (Mesh 277, MultiMesh 6, Particles 6, Sprite 17) | 306 (same split) | 306 |
+| moon solids | 6 | 6 | 6 |
+| dress batches | 3 | 3 | 3 |
+| dress bodies / lights / shadow | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| draws arrival / mid / observatory / wishing / path | 374 / 161 / 214 / 277 / 393.5 | 374 / 161 / 214 / 275 / 393 | 374 / 161 / 214 / 275 / 393 |
+
+The after draws are the pins exactly: 374 / 161 / 214 / 275 / 393. Node, surface,
+instance, triangle and material counts are equal before/after and equal to the 740 pack
+log (328/342/4403/414701, 361/375/4436/465915, 328/342/4403/414701, 361/375/4436/465915,
+348/362/4423/455923). The before wish/path re-measure (277 / 393.5) is the 6-frame
+averaging jitter of the same probe.
+
+742 probe mode pins (independent placement, same counts):
+- before: `bodies_all=198 ... orb_bodies=0 camera_ignored_group=6`, draws 374 / 161 / 214 / 275 / 393.
+- after: `bodies_all=199 ... orb_bodies=1 orb_shapes=12 camera_ignored_group=6`, draws 374 / 161 / 216 / 275 / 393 (observatory 216 vs 214: instant count, +-2 frames).
+
+## 9. Stills (`docs/qa/742/`)
+
+First-person eye views at low-tide (day), taken before (HEAD) and after:
+- `hoop_before.png` / `hoop_after.png`: face-on from beyond the ring on the trough axis, 3.20 m from the ring axis; the raised hoop, its two posts, the base ring and the trough.
+- `perch_before.png` / `perch_after.png`: the child on the cap looking at the north-east rail corner and the vane pole.
+- `seat_before.png` / `seat_after.png`: Hollow `GlowSeat0` / `GlowStem0` from 1.60 m on the court side.
+
+Look: no mesh, material or size change in the product edits (only `StaticBody3D` /
+`CollisionShape3D` nodes). The before/after pairs show the same geometry; only animation
+(wind rings, bee, flutter) moves between shots. The hoop's lit/unlit look is the same
+code path as before (`_apply_lit_look` now also toggles the two box sets).
+
+## 10. Full suite (clean clone)
+
+(filled in after the clean-clone run)
+
+## 11. Not fixed, not proven
+
+- **Perch rail west bar: still walk-through.** Left without a collider so the wind ride
+  can land on the perch (measured above: a solid west bar fails `qa_wind_lift` 2 of 25
+  checks, releases 38 / 7). The child can still walk off the cap through the west bar.
+- **Vane head not collided** (crossbar, arrow, fin, streamers above the pole): would
+  collapse the chase camera at the south-east corner; the child can pass through the
+  crossbar/streamers.
+- The child cannot reach the top of the hoop by jumping (rise 1.750 vs 1.880); landing on
+  the hoop is proven only by the drop test, not by walking or jumping onto it.
+- Camera sweeps sample fixed stands and yaw/pitch grids (742 probe: 40 + 49 + 144 heads;
+  738 camscan: 108,864 samples around the moon stones); a pull-in at an unsampled stand
+  is not proven absent. The Grove/Falls `within 21 cm` pull-ins are the 737 sightline rule
+  acting on the new bodies (explained, cut_sum above), not the arm.
+- Frame time / performance with the new colliders was not measured (no cost run);
+  probe and focused-run wall times are reported only as run times.

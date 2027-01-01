@@ -150,6 +150,22 @@ var gate_body: StaticBody3D
 var gate_seam: MeshInstance3D
 var nook_gold: MultiMeshInstance3D
 var walls_body: StaticBody3D
+## 742: the hoop, its two posts and the base ring are solid. One layer-1 body
+## under Ring: two post boxes, a 12-box ring for the base band and a 24-box ring
+## for the hoop (unlit and lit size, one set enabled at a time). In
+## camera_ignored_solids so the chase arm never catches on the hoop; a sightline
+## rule in Explorer stops the boom on the near side of the hoop when it sits
+## between the camera and the child.
+const RING_BOX_SEG := 24
+const BASE_BOX_SEG := 12
+## 742: top of the base-ring collider. The visible band tops at 0.30 m above
+## the ring origin; the capsule's vertical side starts about 0.30 m above the
+## ring origin, so a 0.30 m top edge met the bottom sphere and let it ride up on
+## a diagonal approach (measured lift 0.19 m). 0.50 m meets the vertical side.
+const BASE_COL_TOP := 0.50
+var ring_body: StaticBody3D
+var hoop_boxes: Array[CollisionShape3D] = []
+var hoop_boxes_lit: Array[CollisionShape3D] = []
 var gold_mat: StandardMaterial3D
 var ring_lit_mat: StandardMaterial3D
 var lit_count := 0
@@ -425,6 +441,37 @@ func _build() -> void:
 	base_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	base_ring.position = Vector3(0.0, BASE_RING_Y, 0.0)
 	ring_node.add_child(base_ring)
+	# 742: collision shaped to the visible hoop, posts and base ring (same torus
+	# faces, same tube, same posts). Collision only: no mesh, no draw, no pin.
+	ring_body = StaticBody3D.new()
+	ring_body.name = "StandRing"
+	ring_body.collision_layer = 1
+	ring_body.collision_mask = 0
+	ring_body.add_to_group("camera_ignored_solids")
+	ring_node.add_child(ring_body)
+	for side: float in [-1.0, 1.0]:
+		var post_col := CollisionShape3D.new()
+		post_col.name = "PostShape"
+		var post_box := BoxShape3D.new()
+		post_box.size = Vector3(POST_W, POST_TOP - BASE_RING_Y, POST_W)
+		post_col.shape = post_box
+		post_col.position = Vector3(side * POST_R, (POST_TOP + BASE_RING_Y) * 0.5, 0.0)
+		ring_body.add_child(post_col)
+	# The base band: visible radial 0.68..0.84 m, y 0.14..0.30 m, collider up to
+	# BASE_COL_TOP.
+	_ring_boxes(ring_body, "BaseBox", BASE_BOX_SEG, (BASE_RING_INNER + BASE_RING_OUTER) * 0.5,
+		BASE_RING_OUTER - BASE_RING_INNER, BASE_COL_TOP - 0.14, (BASE_COL_TOP + 0.14) * 0.5, 1.0, [])
+	# The hoop: same tube centre radius 0.78 m, radial 0.64..0.92 m and height
+	# 1.60..1.88 m as the visible torus (unlit), scaled 1.22 about the ring
+	# origin when lit (the visible lit scale).
+	var hoop_inner: float = RING_R - RING_TUBE
+	var hoop_centre_r: float = (RING_R + hoop_inner) * 0.5
+	var hoop_radial: float = RING_R - hoop_inner
+	_ring_boxes(ring_body, "HoopBox", RING_BOX_SEG, hoop_centre_r, hoop_radial, hoop_radial, RING_Y, 1.0, hoop_boxes)
+	_ring_boxes(ring_body, "HoopBoxLit", RING_BOX_SEG, hoop_centre_r * 1.22, hoop_radial * 1.22, hoop_radial * 1.22,
+		RING_Y * 1.22, 1.0, hoop_boxes_lit)
+	for c in hoop_boxes_lit:
+		c.disabled = true
 	# 695: the short soft glow (light and colour only, never a marker or UI).
 	var glow := OmniLight3D.new()
 	glow.name = "RingGlow"
@@ -435,6 +482,24 @@ func _build() -> void:
 	glow.shadow_enabled = false
 	glow.position = Vector3(0.0, 0.45, 0.0)
 	ring_node.add_child(glow)
+
+
+## 742: one ring of small boxes that hugs a torus tube: each box is `radial`
+## wide along the radius and `height` tall at centre y `at_y`, `segs` around a
+## circle of radius `centre_r`. 12% tangential overlap closes the corners.
+func _ring_boxes(body: StaticBody3D, prefix: String, segs: int, centre_r: float, radial: float, height: float, at_y: float, grow: float, out: Array[CollisionShape3D]) -> void:
+	var tan_len: float = TAU * centre_r / float(segs) * 1.12
+	for i in segs:
+		var ang := TAU * float(i) / float(segs)
+		var cs := CollisionShape3D.new()
+		cs.name = "%s%d" % [prefix, i]
+		var box := BoxShape3D.new()
+		box.size = Vector3(radial, height, tan_len) * grow
+		cs.shape = box
+		cs.position = Vector3(cos(ang) * centre_r, at_y, sin(ang) * centre_r) * grow
+		cs.rotation.y = -ang
+		body.add_child(cs)
+		out.append(cs)
 
 
 # --- state --------------------------------------------------------------------
@@ -509,6 +574,11 @@ func _apply_lit_look() -> void:
 	if is_instance_valid(ring_mesh):
 		ring_mesh.scale = Vector3.ONE * (1.22 if lit else 1.0)
 		ring_mesh.material_override = ring_lit_mat if lit else gold_mat
+	# 742: the hoop collider follows the visible hoop: lit size only when lit.
+	for c in hoop_boxes:
+		c.set_deferred("disabled", lit)
+	for c2 in hoop_boxes_lit:
+		c2.set_deferred("disabled", not lit)
 	if gold_mat == null:
 		return
 	if lit:
