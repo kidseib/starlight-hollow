@@ -151,13 +151,22 @@ var gate_seam: MeshInstance3D
 var nook_gold: MultiMeshInstance3D
 var walls_body: StaticBody3D
 ## 742: the hoop, its two posts and the base ring are solid. One layer-1 body
-## under Ring: two post boxes, a 12-box ring for the base band and a 24-box ring
-## for the hoop (unlit and lit size, one set enabled at a time). In
+## under Ring: two post boxes, a base-band ring (7 of 12 boxes since 744) and a
+## 24-box ring for the hoop (unlit and lit size, one set enabled at a time). In
 ## camera_ignored_solids so the chase arm never catches on the hoop; a sightline
 ## rule in Explorer stops the boom on the near side of the hoop when it sits
 ## between the camera and the child.
+## 744: the base band had all 12 boxes, which made the ring a cage: a running
+## jump from the east could land inside the 0.68 m inner radius and the child
+## could not get out (743 audit). Boxes 4..8 are removed (the west half, toward
+## the nook): the band is open from 109.8 to 250.2 deg at its inner corners, a
+## 140.4 deg opening with the west post standing free in it. Every walk-in from
+## north, south, east and north-east still meets a solid base box; from inside
+## the child walks and jumps out on either side of the west post (measured end
+## 8.94 m from the axis). The visible base ring is unchanged.
 const RING_BOX_SEG := 24
 const BASE_BOX_SEG := 12
+const BASE_BOX_OPEN := [4, 5, 6, 7, 8]
 ## 742: top of the base-ring collider. The visible band tops at 0.30 m above
 ## the ring origin; the capsule's vertical side starts about 0.30 m above the
 ## ring origin, so a 0.30 m top edge met the bottom sphere and let it ride up on
@@ -458,9 +467,9 @@ func _build() -> void:
 		post_col.position = Vector3(side * POST_R, (POST_TOP + BASE_RING_Y) * 0.5, 0.0)
 		ring_body.add_child(post_col)
 	# The base band: visible radial 0.68..0.84 m, y 0.14..0.30 m, collider up to
-	# BASE_COL_TOP.
+	# BASE_COL_TOP. 744: boxes 4..8 are left out (open west side, no cage).
 	_ring_boxes(ring_body, "BaseBox", BASE_BOX_SEG, (BASE_RING_INNER + BASE_RING_OUTER) * 0.5,
-		BASE_RING_OUTER - BASE_RING_INNER, BASE_COL_TOP - 0.14, (BASE_COL_TOP + 0.14) * 0.5, 1.0, [])
+		BASE_RING_OUTER - BASE_RING_INNER, BASE_COL_TOP - 0.14, (BASE_COL_TOP + 0.14) * 0.5, 1.0, [], BASE_BOX_OPEN)
 	# The hoop: same tube centre radius 0.78 m, radial 0.64..0.92 m and height
 	# 1.60..1.88 m as the visible torus (unlit), scaled 1.22 about the ring
 	# origin when lit (the visible lit scale).
@@ -487,9 +496,12 @@ func _build() -> void:
 ## 742: one ring of small boxes that hugs a torus tube: each box is `radial`
 ## wide along the radius and `height` tall at centre y `at_y`, `segs` around a
 ## circle of radius `centre_r`. 12% tangential overlap closes the corners.
-func _ring_boxes(body: StaticBody3D, prefix: String, segs: int, centre_r: float, radial: float, height: float, at_y: float, grow: float, out: Array[CollisionShape3D]) -> void:
+## 744: indices in `skip` are left out (the base band's open west side).
+func _ring_boxes(body: StaticBody3D, prefix: String, segs: int, centre_r: float, radial: float, height: float, at_y: float, grow: float, out: Array[CollisionShape3D], skip: Array = []) -> void:
 	var tan_len: float = TAU * centre_r / float(segs) * 1.12
 	for i in segs:
+		if skip.has(i):
+			continue
 		var ang := TAU * float(i) / float(segs)
 		var cs := CollisionShape3D.new()
 		cs.name = "%s%d" % [prefix, i]

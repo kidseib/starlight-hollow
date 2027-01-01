@@ -276,6 +276,11 @@ func _grove742() -> void:
 			end.x, end.y, end.z, float(r["dmin"]), Vector2(end.x - R.x, end.z - R.z).length(), float(r["hover"]),
 			absf(end.y - (_gy(island, end.x, end.z) + 0.02)), float(r["moved"]), str(r["hit_end"]), str(through)])
 		_check(not through, "742 %s: the child is stopped before the hoop (closest flat approach %.3f m from the ring axis)" % [String(d[0]), float(r["dmin"])])
+		# 744: gap from the stop to the 0.84 m visible base ring outer edge (the
+		# 0.33 m capsule radius is already inside flat_min: 0.84 + 0.33 = 1.170).
+		var gap: float = float(r["dmin"]) - 0.84 - 0.33
+		print("QA742 %s walk_in gap=%.3f m to the visible base ring (stop %.3f m from the axis)" % [String(d[0]), gap, float(r["dmin"])])
+		_check(float(r["dmin"]) >= 1.0 and float(r["dmin"]) <= 1.30, "744 %s walk-in: the hoop base and posts stop the child at %.3f m from the ring axis (gap %.3f m to the 0.84 m base ring)" % [String(d[0]), float(r["dmin"]), gap])
 		_check(float(r["hover"]) <= 0.12, "742 %s: the new hoop, posts and base ring do not push the child up (max lift over the ground %.3f m)" % [String(d[0]), float(r["hover"])])
 		_check(absf(end.y - (_gy(island, end.x, end.z) + 0.02)) <= 0.15, "742 %s: the child ends on the ground (%.3f m above it)" % [String(d[0]), absf(end.y - (_gy(island, end.x, end.z) + 0.02))])
 	# Walk past the hoop at 0.5 m and 1.5 m beyond its visible outer edge (0.92 m).
@@ -313,6 +318,99 @@ func _grove742() -> void:
 		(r4["start"] as Vector3).x, (r4["start"] as Vector3).y, (r4["start"] as Vector3).z, float(r4["ymax"]), rise4,
 		e4.x, e4.y, e4.z, float(r4["dmin"]), str(e4.z < R.z - 0.3)])
 	_check(not (e4.z < R.z - 0.3), "742 hoop running jump from 2.2 m does not pass through the hoop to the far side (end z %.2f vs ring z %.2f)" % [e4.z, R.z])
+	# --- 744: the base ring must never enclose the child (743 audit cage) ---
+	# 1. East take-off scan, the same 16 cases the 743 audit ran: 11 distances
+	# 2.0..3.6 m with W + Space from frame 0, and 5 cases from 3.0 m with a jump
+	# delay of 0/4/8/12/16 frames. W is held for 150 frames, then 12 settle
+	# frames. inside = end flat distance < 0.58 m (the audit's inside_base_ring
+	# bar). Every inside end is then walked + jumped out (NW, 135 deg, 140
+	# frames): trapped = still inside after that. The check passes only when no
+	# landing is trapped (free from the ring).
+	var inside_count := 0
+	var scan_inside_ends: Array = []
+	for dist_m: float in [2.0, 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 3.0, 3.2, 3.4, 3.6]:
+		var sx6: float = R.x + dist_m
+		var gy6: float = _gy(island, sx6, R.z)
+		var yaw6 := _yaw_from(Vector3(sx6, 0, R.z), Vector3(R.x, 0, R.z))
+		await _place(sx6, gy6 + 0.06, R.z, yaw6)
+		var r6 := await _walk(150, yaw6, R, true, 0, Vector3.ZERO, island, false)
+		var e6b: Vector3 = r6["end"]
+		var flat6b: float = Vector2(e6b.x - R.x, e6b.z - R.z).length()
+		var in6: bool = flat6b < 0.58
+		if in6:
+			inside_count += 1
+			scan_inside_ends.append(e6b)
+		print("QA742 hoop_scan_e dist=%.2f start=(%.2f,%.2f,%.2f) peak_y=%.3f end=(%.2f,%.2f,%.2f) flat_end=%.3f inside=%s" % [
+			dist_m, sx6, gy6 + 0.06, R.z, float(r6["ymax"]), e6b.x, e6b.y, e6b.z, flat6b, str(in6)])
+	for delay: int in [0, 4, 8, 12, 16]:
+		var sx7: float = R.x + 3.0
+		var gy7: float = _gy(island, sx7, R.z)
+		var yaw7 := _yaw_from(Vector3(sx7, 0, R.z), Vector3(R.x, 0, R.z))
+		await _place(sx7, gy7 + 0.06, R.z, yaw7)
+		_key(KEY_W, true)
+		for k in delay:
+			await physics_frame
+		_key(KEY_SPACE, true)
+		Input.action_press("jump")
+		for k in 130:
+			if explorer.velocity.y < 0.0 and Input.is_action_pressed("jump"):
+				_key(KEY_SPACE, false)
+			await physics_frame
+		_key(KEY_W, false)
+		_key(KEY_SPACE, false)
+		Input.action_release("forward")
+		Input.action_release("jump")
+		await _frames(12)
+		var e7: Vector3 = explorer.global_position
+		var flat7: float = Vector2(e7.x - R.x, e7.z - R.z).length()
+		var in7: bool = flat7 < 0.58
+		if in7:
+			inside_count += 1
+			scan_inside_ends.append(e7)
+		print("QA742 hoop_scan_e_300 delay=%d start=(%.2f,%.2f,%.2f) end=(%.2f,%.2f,%.2f) flat_end=%.3f inside=%s" % [
+			delay, sx7, gy7 + 0.06, R.z, e7.x, e7.y, e7.z, flat7, str(in7)])
+	var trapped := 0
+	var escape_dirs2 := Vector2(-1.0, 1.0).normalized()
+	var yaw_esc := _yaw_from(Vector3(R.x, 0, R.z), Vector3(R.x + escape_dirs2.x, 0, R.z + escape_dirs2.y))
+	for ie: Vector3 in scan_inside_ends:
+		await _place(ie.x, ie.y, ie.z, yaw_esc)
+		var re := await _walk(140, yaw_esc, R, true, 0, Vector3.ZERO, island, false)
+		var ee: Vector3 = re["end"]
+		var fe := Vector2(ee.x - R.x, ee.z - R.z).length()
+		var out_e: bool = fe > 1.00
+		if not out_e:
+			trapped += 1
+		print("QA742 hoop_scan_e_followup start=(%.2f,%.2f,%.2f) end=(%.2f,%.2f,%.2f) flat=%.3f out=%s" % [ie.x, ie.y, ie.z, ee.x, ee.y, ee.z, fe, str(out_e)])
+	print("QA742 hoop_scan_e summary inside_landings=%d of 16 trapped=%d free_inside=%d" % [inside_count, trapped, inside_count - trapped])
+	_check(trapped == 0, "744 hoop east take-off scan: no run that ends inside the base ring is trapped (16 take-offs: %d end inside the footprint, %d leave in the follow-up, %d trapped)" % [inside_count, inside_count - trapped, trapped])
+	# 2. Inside escape: put the child inside the ring footprint at the ring
+	# centre, then walk + jump 140 frames in each of 8 directions. An end state
+	# is enclosed when it is still inside the footprint (flat < 0.58 m); an
+	# escape ends outside the ring (flat > 1.00 m, on the ground). The check
+	# passes only when she can leave (the ring has no closed pocket).
+	var escapes := 0
+	var inside_ends := 0
+	var best_flat := 0.0
+	for k in 8:
+		var ang8 := TAU * float(k) / 8.0
+		var dir8 := Vector2(cos(ang8), sin(ang8))
+		var yaw8 := _yaw_from(Vector3(R.x, 0, R.z), Vector3(R.x + dir8.x, 0, R.z + dir8.y))
+		await _place(R.x, gy + 0.06, R.z, yaw8)
+		var r8 := await _walk(140, yaw8, R, true, 0, Vector3.ZERO, island, false)
+		var e8: Vector3 = r8["end"]
+		var flat8: float = Vector2(e8.x - R.x, e8.z - R.z).length()
+		var out8: bool = flat8 > 1.00 and absf(e8.y - (_gy(island, e8.x, e8.z) + 0.02)) <= 0.15
+		var enc8: bool = flat8 < 0.58
+		if out8:
+			escapes += 1
+		if enc8:
+			inside_ends += 1
+		best_flat = maxf(best_flat, flat8)
+		print("QA742 hoop_escape dir=%d end=(%.2f,%.2f,%.2f) flat=%.3f peak_y=%.3f enclosed_end=%s escaped=%s" % [
+			k, e8.x, e8.y, e8.z, flat8, float(r8["ymax"]), str(enc8), str(out8)])
+	print("QA742 hoop_escape summary escape_dirs=%d of 8 best_flat=%.3f end_states_inside=%d trapped=%s" % [
+		escapes, best_flat, inside_ends, str(escapes == 0)])
+	_check(escapes >= 1 and best_flat > 1.00, "744 hoop inside escape: the child placed inside the ring footprint walks and jumps out (%d of 8 directions escape, best flat %.3f m, %d end states still inside the footprint)" % [escapes, best_flat, inside_ends])
 	# Drop onto the hoop from 0.75 m above its band (landing on the hoop, unlit).
 	var land_x: float = R.x + 0.78
 	var hoop_top: float = R.y + 1.88
