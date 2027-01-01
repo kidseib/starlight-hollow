@@ -1,0 +1,293 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.127 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=8
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=17
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=461
+CACHE221 miss zone=meadow mem_mb=183.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=43
+PERF warm unhidden=30 of 1376 radius=8
+PERF warm unhide=10
+PERF warm turn_pose yaw=-0.61 ms=30.7 draws=141 prims=254197 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=15.0 draws=148 prims=259762 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=49
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=4
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=373
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=8.1
+PERF warm sprites=0
+PERF warm sprites=14
+PERF warm hud=135
+PERF warm previews=88
+PERF warmup total=723
+PERF control total=4512 veil=723 started=10723
+END643 probe window=(1280, 720) renderer=forward_plus data_root=user://qa-1798776960-56669
+PASS: moss-ending loads its voice clip from the pack
+PASS: moss-ending is 12 words or fewer (9)
+PASS: moss-ending names no keyboard key: I came. You kept a light on for me.
+PASS: moss-ending reads the same on pad and touch (I came. You kept a light on for me. / I came. You kept a light on for me.)
+PASS: boat-ending-one loads its voice clip from the pack
+PASS: boat-ending-one is 12 words or fewer (9)
+PASS: boat-ending-one names no keyboard key: I am free! The dark has let me go.
+PASS: boat-ending-one reads the same on pad and touch (I am free! The dark has let me go. / I am free! The dark has let me go.)
+PASS: boat-ending-two loads its voice clip from the pack
+PASS: boat-ending-two is 12 words or fewer (9)
+PASS: boat-ending-two names no keyboard key: I will sail home across the stars. Thank you!
+PASS: boat-ending-two reads the same on pad and touch (I will sail home across the stars. Thank you! / I will sail home across the stars. Thank you!)
+PASS: old save loads its one lit lantern from the old shape (1)
+PASS: old save keeps its lit lantern and its opened way
+PASS: old save loads as not finished, so the ending is still owed to it
+ROUTE_RUN reset
+PASS: the real Meadow zone lantern starts dark
+STORY_NIGHT zone=meadow hour=dawn lit=1 fog=0.000625 ambient=0.572
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000625 ambient=fce7cd ambient_e=0.618 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.618 warmth=0.00 key=0
+FEEL331 RELIGHT zone=meadow opened=["grove"] hold=false sound=relight beat=0.00
+PASS: lighting the Meadow lantern counts one (1)
+PASS: one lantern does not start the ending
+PASS: six lit lantern flags count six (6)
+PASS: the five-Starberry key scene is armed on this save
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=305.1
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=3
+GROUP265 build=friends zone=hollow ms=6
+GROUP265 build=curios zone=hollow ms=46
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=331.3
+STORY_NIGHT zone=hollow hour=night lit=6 fog=0.000547 ambient=0.422
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3270 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3289 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: HollowDress727 44 meshes -> 3 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: the child arrives in the Hollow (zone=hollow)
+PASS: the Eater's hum runs over the dark Hollow lantern (-26.0 dB)
+PASS: the real Hollow zone lantern is dark
+END643 expect hour=dawn normal7 fog=0.000386 ambient=0.704 ending fog=0.000306 ambient=0.759
+STORY_NIGHT zone=hollow hour=night lit=7 fog=0.000496 ambient=0.435
+FEEL331 RELIGHT zone=hollow opened=[] hold=false sound=relight beat=0.00
+END643 start plays=1 source=relit lit=7 zone=hollow
+PASS: the ending starts from the relit beat without leaving the lantern's own tick (plays=1 zone=hollow)
+PASS: lighting the last lantern starts the ending once (plays=1)
+PASS: the live save records the ending finished
+PASS: the newest save file on disk lists story-ending (rev 8)
+END643 mark=start at=0.01 shot=0.00 plays=1 zone=hollow star=false hum_stopped=false card=false active=true
+CACHE221 stale zone=meadow
+CACHE227 stale zone=meadow differing=lantern_ways,stars,story
+CACHE227 field zone=meadow key=lantern_ways before={} after={"grove":true}
+CACHE227 field zone=meadow key=stars before={} after={"cove":true,"falls":true,"grove":true,"peaks":true,"words":true}
+CACHE227 field zone=meadow key=story before={} after={"lantern-cove":true,"lantern-falls":true,"lantern-grove":true,"lantern-hollow":true,"lantern-meadow":true,"lantern-peaks":true,"lantern-words":true,"leave-meadow":true,"opening-lantern-ask":true,"story-ending":true,"story-open-told":true}
+CACHE221 free zone=hollow why=unproved
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=2
+GROUP265 build=curios zone=meadow ms=8
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=372
+CACHE221 miss zone=meadow mem_mb=395.0
+STORY_NIGHT zone=meadow hour=dawn lit=7 fog=0.000306 ambient=0.759 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+END643 mark=tree at=4.72 shot=4.71 plays=1 zone=meadow star=false hum_stopped=false card=false active=true
+END643 mark=star at=6.23 shot=1.51 plays=1 zone=meadow star=true hum_stopped=true card=false active=true star_state light=5.20 fog=0.000306 ambient=0.759 star_visible=true hum_playing=false hum_db=-80.0 ending=true
+END643 mark=moss_line at=7.03 shot=0.81 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_one at=9.97 shot=2.94 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+END643 mark=boat_two at=13.87 shot=3.89 plays=1 zone=meadow star=true hum_stopped=true card=false active=true
+ROUTE_RUN reset
+END643 card text=✦   Starlight Hollow   ✦ | Every lantern is lit. The night is soft now. | You brought the light home. Come back any time. | Back to the title
+END643 mark=card at=17.47 shot=3.60 plays=1 zone=meadow star=true hum_stopped=true card=true active=false
+END643 title_restored title=true play=Play active=false ended=true
+PASS: the ending sends the child back to the Meadow (zone=meadow)
+PASS: she stands on the Star Tree lawn (7.00 m from the tree axis, stand 7.0)
+PASS: she lands on the real meadow ground (true, airborne frames 0)
+PASS: the tree's star lights (true, tree light 5.20, restored is 4.2)
+PASS: fog pulls back further than a normal 7-lantern relight (0.000306 vs 0.000386, ending 0.000306)
+PASS: ambient lifts further than a normal 7-lantern relight (0.759 vs 0.704, ending 0.759)
+PASS: the measured night is the ending pull-back (fog 0.000306, ambient 0.759)
+PASS: the Eater's hum stops (playing=false, -80.0 dB; was -26.0 dB over the dark Hollow)
+PASS: the armed key scene stays quiet while the ending owns the tree (stage 1: armed, not talking)
+PASS: Moss's closing line and the Paper Boat's two lines play in order (["The Hollow is lit. Listen. The wind has a hum in it.", "I came. You kept a light on for me.", "I am free! The dark has let me go.", "I will sail home across the stars. Thank you!"])
+PASS: the Hollow lantern's own line comes first (["The Hollow is lit. Listen. The wind has a hum in it.", "I came. You kept a light on for me.", "I am free! The dark has let me go.", "I will sail home across the stars. Thank you!"])
+PASS: no text box stops her moving: her controls stay live and no modal opens before the closing card (live=true modal=false)
+PASS: each new line is captioned while she has control
+PASS: she walks while a line is on screen (2.95 m in 0.45 s, caption 'I will sail home across the stars. Thank you!')
+PASS: no ending caption says Press E or Press Q
+PASS: caption shown: I came. You kept a light on for me.
+PASS: caption shown: I am free! The dark has let me go.
+PASS: caption shown: I will sail home across the stars. Thank you!
+PASS: the closing card shows
+PASS: the closing card reads its words (✦   Starlight Hollow   ✦ | Every lantern is lit. The night is soft now. | You brought the light home. Come back any time. | Back to the title)
+PASS: the closing card names no keyboard key
+PASS: the title comes back after the card
+PASS: the title is the real title (heading=Starlight Hollow, button=Play)
+PASS: the title holds the child inactive and the ending is over
+END643 times total=23.49 s shots={ "last_line_to_start": 0.033, "start_to_tree": 4.512, "tree_to_star": 1.706, "star_to_moss": 0.803, "moss_to_boat1": 2.94, "boat1_to_boat2": 3.892, "boat2_to_card": 3.599, "card_to_title": 6.002 }
+PASS: every shot is under 8 s ([])
+PASS: the whole ending is under 60 s (23.49 s)
+PASS: the ending started exactly once (plays=1)
+PERF control total=48811 veil=723 started=10723
+PASS: Play button leaves the title screen
+END643 mark=title at=23.47 shot=6.00 plays=1 zone=meadow star=true hum_stopped=true card=false active=false
+PASS: Play on the finished save returns to play
+SPEECH388 drop clip=honey-this-is-the-star-tree-i-have-bee-71b9ed46fbf3 playing=story-first-wick why=non_story_cuts_story
+PASS: the ending does not play again on the same save (plays=1)
+PASS: after the ending the armed key scene is free to start (stage 2)
+FEEL331 RELIGHT zone=hollow opened=[] hold=false sound=relight beat=0.00
+PASS: a second relit beat cannot start the ending again (plays=1)
+PASS: she can walk again after the title (2.66 m)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@4400 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@4884 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@4163 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@4163 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@4163 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=3
+GROUP265 build=friends zone=meadow ms=7
+GROUP265 build=curios zone=meadow ms=16
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=397
+CACHE221 miss zone=meadow mem_mb=304.0
+STORY_NIGHT zone=meadow hour=dawn lit=7 fog=0.000306 ambient=0.759 ending=1
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW skipped=qa window=1280x720 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: a fresh boot on the finished save opens on the title
+PASS: the reloaded save loads finished with seven lanterns (7)
+PASS: the reloaded save keeps the tree's star lit (5.20)
+PASS: the reloaded save boots with the Eater's hum stopped
+PASS: the reloaded meadow keeps the ending night (fog 0.000306, ambient 0.759)
+PASS: Play button leaves the title screen
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=39
+PERF warm unhidden=30 of 1380 radius=8
+PERF warm unhide=7
+PERF warm turn_pose yaw=-0.61 ms=12.4 draws=141 prims=254191 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=16.4 draws=148 prims=259756 variants=3 meshes_facing=11 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"], [1, "std:shade1,trans0,cull0,depth0:fmt0"]]
+PERF warm turn=32
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PERF warm labels_detail warmed=14 of 14 sizes={ 42: 8, 66: 6 }
+PERF warm labels=233
+PERF warm sprites_detail copies=0 of 20 tex_px=0 draws=151 ms=8.5
+PERF warm sprites=0
+PERF warm sprites=15
+PERF warm hud=84
+PERF warm previews=66
+PERF warmup total=511
+PERF control total=4059 veil=511 started=68662
+PASS: a reload does not replay the ending (plays=0 active=false card=false)
+PASS: the save file on disk still records the ending (7 lanterns)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+QA qa_643_ending: 69 check(s), 0 failure(s), 72 s
