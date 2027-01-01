@@ -1,0 +1,689 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon Graphics
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.128 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=6
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=418
+CACHE221 miss zone=meadow mem_mb=184.4
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+START_WINDOW before=1280x720 ask=(1920, 1044) got=1920x1044 ok=true screen=(1920, 1080) usable=(1920, 1044) mode=0 vsync=1
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+QA: Play button signal fallback
+PASS: Play button leaves the title screen
+LOOK_GAIN unmeasured (explorer inactive: the cold open still holds it)
+VEIL282 on stage=handover
+START294 on stage=handover
+SPLASH494 on stage=handover
+PERF warm audio=7
+PERF warm unhidden=30 of 1376 radius=8
+PERF warm unhide=10
+PERF warm turn_pose yaw=-0.61 ms=60.8 draws=139 prims=256729 variants=2 meshes_facing=10 keys=[[8, "std:shade1,trans0,cull0,depth0:fmt34896613383"], [2, "std:shade1,trans0,cull0,depth0,emit,rim:fmt0"]]
+PERF warm turn_pose yaw=0.61 ms=36.4 draws=138 prims=238178 variants=1 meshes_facing=4 keys=[[4, "std:shade1,trans0,cull0,depth0:fmt34896613383"]]
+PERF warm turn=101
+PERF warm ring_points=2 of 38 poses=0
+PERF warm ring_budget_ms=0 ring_skipped=0
+PERF warm ring=3
+PASS: The child is in control
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=282.3
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=2
+GROUP265 build=friends zone=grove ms=7
+GROUP265 build=curios zone=grove ms=33
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=295
+StaticGeometryBatch: @Node3D@3401 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3498 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3503 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3508 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3513 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3588 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3589 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3599 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3664 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3667 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3679 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3705 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3706 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3751 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=319.3
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PERF warm labels_detail warmed=9 of 9 sizes={ 42: 8, 66: 1 }
+PERF warm labels=3785
+PERF warm sprites_detail copies=0 of 55 tex_px=0 draws=191 ms=112.5
+PERF warm sprites=0
+PERF warm sprites=120
+PERF warm hud=469
+PERF warm previews=88
+PERF warmup total=4587
+PERF control total=4648 veil=4587 started=10007
+PASS: Letterleaf Grove is loaded for the roll run
+PASS: The Grove roll stand is in the world (group roll_stands)
+ROLL688 hold_gap=1.20 touch_gap=1.26
+PASS: The stand has its Ball, Ring, Gate and Nook
+PASS: The stone has a real body (StaticBody3D, sphere r 0.55, layer 1)
+PASS: First run: the stone sits at the trough head (s 0.000, 9.00 m from the ring)
+PASS: First run: the ring is dark and the stand is not homed
+PASS: First run: the gate is closed and solid
+PASS: Stand meshes: 9 draws (budget <= 10)
+PASS: Stand triangles: 1460 (budget <= 1,600)
+PASS: Stand shared materials: 3 (budget <= 3)
+ROLL688 mesh draws=9 tris=1460 materials=3
+PASS: First run: the ring is dark gold (no emission) and unscaled (emission=false scale=1.00)
+PASS: First run: the nook's gold shares the same per-stand material
+PASS: Clear trough corridor (1.8 x 9.4 m, layer 1): 0 colliders besides the ground and the stand's own stone
+PASS: Trough corridor holds only the stand's own stone body (found ["BallBody"])
+PASS: Clear nook interior (1.7 x 1.7 m, layer 1): 0 other colliders, stand boxes inside: []
+ROLL688 nook_walls back=["NookWalls"] left=["NookWalls"] right=["NookWalls"] inside=[] door_closed=["GateBody"]
+PASS: Nook walls stand at the back and both sides, turned with the nook
+PASS: Nook centre (pedestal spot) is clear of walls: []
+PASS: The closed gate fills the doorway on the ring side: ["GateBody"]
+PASS: The stand's two sounds (rustle on touch, place on seat) are in the existing sound bank
+COST688 view pairs=12 add_draws=5.92 add_prims=863.3 (stand on minus off, same camera)
+PASS: Same view: the stand adds 5.92 draw calls (budget +<= 10)
+PASS: Same view: the stand adds 863.3 primitives (budget +<= 2,000)
+COST688 tick outside_batches=[2.35,0.98,0.74] outside_mean_us=0.74 outside_worst_us=29.00 inside_batches=[1.91,1.31,1.22] inside_mean_us=1.22 inside_worst_us=101.00
+PASS: Tick inside 25 m: best-batch mean 1.22 us, worst 101.00 us (budget mean <= 50 us)
+PASS: Tick outside 25 m: best-batch mean 0.74 us, worst 29.00 us (range check only, no stand work)
+PASS: Tick work happens only within 25 m (outside 0.74 us < inside 1.22 us)
+ROLL688 side_contact s=0.000 gap_min=1.09 gap_max=1.13 max_line=0.0000 end_gap=1.20
+PASS: Side contact: the stone does not move (s 0.000)
+PASS: Side contact: the child is held at the hold ring, not through the stone (closest 1.09 m)
+PASS: Side contact: she ends outside the stone (gap 1.20 m)
+PASS: Side contact: the soft touch sound plays once from the sound bank (1 rustle)
+ROLL688 diagonal s=1.473 gap_min=1.12 gap_max=1.22 max_line=0.0000 spin=2.68
+PASS: Diagonal contact: the stone rolls forward along the trough (s 1.47)
+PASS: Diagonal contact: the child stays outside the stone (closest 1.12 m)
+PASS: Diagonal contact: the stone stays on the line and the ring stays dark
+ROUTE_RUN reset
+ROLL688 push_back from_s=1.47 end_s=0.000 min_s=0.000 gap_min=1.09 gap_max=1.16 max_line=0.0000
+PASS: Push-back: the stone rolls back toward the head (from 1.47 to min 0.00)
+PASS: Push-back: the stone stops at the trough head clamp (min s 0.000, end s 0.000)
+PASS: Push-back: the child stays on the stone's front face (gap 1.09-1.16 m)
+PASS: Push-back: the stone stays on the line and the ring stays dark
+ROLL688 wrong_side min_s=0.000 end_s=0.000 max_line=0.0000 gap_min=1.09
+PASS: Wrong-side push at the head: the stone stays at the trough head (min s 0.000, end s 0.000)
+PASS: Wrong-side push: the stone stays on the trough line (max 0.0000 m off)
+PASS: Wrong-side push: the child is held at the hold ring, not through the stone (closest 1.09 m)
+PASS: Wrong-side push: the ring stays dark and the gate stays shut
+ROLL688 nook_closed closest_to_nook=1.48 gate=0.0
+PASS: Closed gate: the child cannot enter the nook (closest 1.48 m from its centre)
+ROLL688 push_a touch_at=0.04 first_move_at=0.06 s=3.03 steady_speed=2.61 max_line=0.0000 gap_min=1.130 gap_max=1.220 spin=5.52 t05=250 t25=1017 rustles=4+5
+PASS: Walk-in push: the stone moves on first contact (touch 0.04 s, first move 0.06 s)
+PASS: Push speed between 0.5 m and 2.5 m: 2.61 m/s (cap 2.6)
+PASS: The stone follows the trough line (max 0.0000 m off)
+PASS: The stone rolls (turn 5.52 rad while it travels)
+PASS: While pushing, the child stays on the stone's back face (gap 1.13-1.22 m)
+PASS: First touch of the push plays the soft creak (rustle) once from the sound bank
+PASS: Mid-trough: the ring is still dark and the gate still shut
+PASS: She stops: the stone stops (s 3.245 -> 3.245 over 0.6 s)
+PASS: She leaves the stone: it stays where it stopped (s 3.245)
+PASS: Frame window: vsync is off while the seat frames are sampled
+ROLL688 seat lit_at=2.17 s first_lit_d=0.000 gate_at_lit=0.000 lit_while_far=false gap_min=1.09 gap_max=1.22 end_s=9.000 steady_speed=2.61 t45=517
+PASS: While pushing to the ring, the child stays on the stone's back face (gap 1.09-1.22 m)
+PASS: At the ring: the stone seats and the ring lights (at 2.17 s)
+PASS: The ring lights only when the stone is seated
+PASS: Measured by distance: 0.000 m from the ring centre when it lights (<= 0.25)
+PASS: The gate has not moved when the ring lights (open 0.000)
+PASS: The stone comes to rest in the ring (ring distance 0.000 m)
+PASS: The seat happens once (lit 1 time)
+PASS: Seat plays the soft chime (place) once from the sound bank
+PASS: Seat: the ring is lit (emissive gold, energy 1.38)
+PASS: Seat: the lit ring grows (scale 1.22 >= 1.20)
+PASS: The gate starts only after the ring lights (lit 38959 ms, gate 38959 ms)
+ROLL688 gate open_ms=899 drop=1.800 layer=0
+PASS: The gate sinks over about 0.9 s after the ring lights (measured 899 ms)
+PASS: The gate sinks 1.800 m (GATE_H 1.75 + 0.05 = 1.80, closes the lip)
+PASS: The open gate no longer blocks the nook
+PASS: Seat: the open gate top settles 0.05 m below the nook floor (no lip)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=17.36 after_mean_ms=16.68 p95_ms=17.12 max_ms=17.53 over_22_2=0
+PASS: Frames around the ring lighting and gate sinking (seat): p95 17.12 ms (<= 22.2), max 17.53 ms
+PASS: Frames around the ring lighting and gate sinking (seat): 0 frame(s) over 22.2 ms
+PASS: The nook is not empty: it has its warm gold floor ring and seed on the pedestal
+PASS: Open gate: the doorway on the ring side is clear ([])
+ROLL688 nook_enter closest=0.06 along_min=-0.67 final_along=-0.67 final_dist=0.67
+PASS: Open gate: the child walks in through the open doorway to the pedestal (reaches 0.06 m from the nook centre, 0.67 m inside the door line)
+PASS: Open gate: she stands on the nook floor (height -0.00 m above the nook ground)
+ROLL688 nook_side side=-1 closest=1.58
+PASS: Nook side wall (side -1): the child is blocked outside the nook (closest 1.58 m from its centre)
+ROLL688 nook_side side=1 closest=1.58
+PASS: Nook side wall (side 1): the child is blocked outside the nook (closest 1.58 m from its centre)
+PASS: Seating writes story[roll-grove] = true
+PASS: A save read back from disk keeps story[roll-grove]
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=384.0
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=17
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=288
+StaticGeometryBatch: @Node3D@5114 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5211 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5216 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5221 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@5226 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@5301 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5302 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5312 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@5377 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5380 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@5392 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5418 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@5419 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@5464 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=408.1
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Reload with the flag: stone seated at the ring, ring lit, gate open and passable
+PASS: Reload with the flag: the open gate top settles 0.05 m below the nook floor (no lip)
+PASS: Reload with the flag: the ring is lit (emissive gold, energy 1.38)
+PASS: Reload with the flag: the lit ring grows (scale 1.22 >= 1.20)
+ROLL688 barred station=10.3 (grove-bramble) portal=54.0 secret=16.4 (grove-book) glide_gap=52.2 ambient_home=41.1 hourglass=34.3
+PASS: The stone's whole trough stays 10.3 m from the nearest station/puzzle (grove-bramble; rule >= 8)
+PASS: The trough stays 54.0 m from the nearest portal/arch (rule >= 6)
+PASS: The trough stays 16.4 m from the nearest story prompt (grove-book; rule >= 10.5)
+PASS: The trough stays 52.2 m from the 686 glide gap (rule >= 6)
+PASS: The trough stays 41.1 m from the nearest ambient-life home (rule >= 4)
+PASS: The trough stays 34.3 m from the hourglass bubble (rule >= 4)
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=421.2
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=18
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=303
+StaticGeometryBatch: @Node3D@6725 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@6822 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6827 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6832 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6837 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@6912 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6913 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6923 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@6988 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@6991 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@7003 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@7029 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@7030 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@7075 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=443.1
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Reload with no flag: the stand is fresh again (stone at the head, ring dark, gate shut)
+ROLL688 touch_push s=3.94 spin=6.78 gap_min=1.13 gap_max=1.22 max_line=0.0000 finger=-1 thumb=(0.00,0.00)
+PASS: Touch push: the thumb pad released cleanly (finger -1, thumb (0.0, 0.0))
+PASS: Touch push: the thumb pad rolls the stone (s 3.94, spin 6.78 rad)
+PASS: Touch push: the child stays on the stone's face, stone on the line (gap 1.13-1.22 m)
+ROLL688 touch_back from_s=3.94 end_s=0.000 min_s=0.000 gap_min=1.09
+PASS: Touch push-back: the thumb pad rolls the stone back to the head (3.94 -> 0.00)
+PASS: Touch push-back: the child stays on its face (closest 1.09 m)
+ROLL688 pad_partial s=1.040 speed=0.95 gap_min=1.20 gap_max=1.20 max_line=0.0000
+PASS: Pad-equivalent partial stick (0.35): the stone moves at partial push (s 1.04 in 1.2 s)
+PASS: Pad-equivalent partial stick: speed 0.95 m/s is below the full 2.6 cap
+PASS: Pad-equivalent partial push: held on the face, on the line, the stone rolls (gap 1.20-1.20 m)
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=429.6
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=4
+GROUP265 build=friends zone=grove ms=3
+GROUP265 build=curios zone=grove ms=18
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=302
+StaticGeometryBatch: @Node3D@8336 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8433 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@8438 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@8443 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@8448 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@8523 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@8524 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8534 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@8599 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@8602 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@8614 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8640 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@8641 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@8686 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=450.6
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=429.7
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=4
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=302
+StaticGeometryBatch: @Node3D@9948 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10045 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10050 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10055 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@10060 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@10135 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@10136 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10146 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@10211 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@10214 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@10226 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10252 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10253 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10298 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=450.7
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+ROUTE_RUN reset
+PASS: Reload before the seat: the stone returns to the trough head (was s 3.72); the save does not keep its resting spot
+ROLL688 reduced_motion s_normal=3.722 s_calm=3.722 spin_normal=6.38 spin_calm=0.000
+PASS: Reduced motion: the push and travel are the same (3.72 m vs 3.72 m in 1.4 s)
+PASS: Reduced motion: the roll is a slide (spin 6.38 -> 0.000 rad)
+PASS: Reduced motion: push speed is still 2.61 m/s, capped at 2.6
+PASS: Reduced motion: the stone seats and the ring lights (0.000 m from the ring at lighting)
+PASS: Reduced motion: the gate is still shut at the lit frame (open 0.000)
+ROLL688 reduced_motion_gate open_frames=1 open=1.00 drop=1.800 layer=0
+PASS: Reduced motion: the gate still opens (in one step, 1 frame(s)), sunk 1.80 m, passable
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=429.6
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=4
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=18
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=289
+StaticGeometryBatch: @Node3D@11559 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11656 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@11661 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@11666 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@11671 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@11746 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@11747 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11757 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@11822 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@11825 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@11837 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11863 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@11864 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11909 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=450.6
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+ROLL688 reduced_touch s=9.00 lit_at=3.44 spin=0.000 gap_min=1.13 gate=1.00 drop=1.800 layer=0
+PASS: Reduced motion on touch: the thumb pad slides the stone to the seat (spin 0.000 rad, gap 1.13 m)
+PASS: Reduced motion on touch: the gate opens in one step, sunk 1.80 m, passable
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=429.7
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=289
+StaticGeometryBatch: @Node3D@13171 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13268 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13273 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13278 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@13283 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@13358 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13359 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13369 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@13434 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13437 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@13449 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13475 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@13476 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@13521 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=450.7
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+ROUTE_RUN reset
+ROLL688 reduced_pad s=9.00 lit_at=3.42 spin=0.000 gap_min=1.13 gate=1.00 drop=1.800 layer=0
+PASS: Reduced motion on the pad stick: the forward action slides the stone to the seat (spin 0.000 rad, gap 1.13 m)
+PASS: Reduced motion on the pad stick: the gate opens in one step, sunk 1.80 m, passable
+CACHE221 keep zone=grove cached=2 alive=2 mem_mb=429.7
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=3
+GROUP265 build=friends zone=grove ms=2
+GROUP265 build=curios zone=grove ms=17
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=324
+StaticGeometryBatch: @Node3D@14782 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@14879 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@14884 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@14889 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@14894 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@14969 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@14970 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@14980 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@15045 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@15048 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@15060 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@15086 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@15087 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@15132 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=450.7
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Final reload: the flag from the reduced-motion seat brings back the seated stone, lit ring and open gate
+PASS: Final reload: the ring is lit (emissive gold, energy 1.38)
+PASS: Final reload: the lit ring grows (scale 1.22 >= 1.20)
+PASS: The flag is in the save on disk at the end
+ROUTE_RUN reset
+ROUTE_RUN reset
+ROLL693 close_path mode=early child_exit=0 side={ "mode": "early", "pending_before_close": "true", "flag_before_close": "false", "rev_before_close": "2", "checkpoint": "2", "dev_console_present": "true" } disk_rev=3 disk_flag=true valid=2 tmp=0
+PASS: Close inside the 1.5 s delay: the child closed with a write pending and the flag not yet on disk (exit 0)
+PASS: Close inside the 1.5 s delay: the pending flag is on disk after the close (fresh process read, rev 3)
+ROUTE_RUN reset
+ROUTE_RUN reset
+ROLL693 close_path mode=late child_exit=0 side={ "mode": "late", "pending_before_close": "false", "flag_before_close": "true", "rev_before_close": "3", "checkpoint": "3", "dev_console_present": "true" } disk_rev=3 disk_flag=true valid=2 tmp=0
+PASS: Close after the 1.5 s delay: the timer had written the flag and it is on disk (rev 3)
+ROUTE_RUN reset
+ROUTE_RUN reset
+ROUTE_RUN reset
+ROLL693 close_path mode=idle child_exit=0 side={ "mode": "idle", "pending_before_close": "false", "flag_before_close": "false", "rev_before_close": "3", "checkpoint": "3", "dev_console_present": "true" } disk_rev=3 disk_flag=false valid=2 tmp=0
+PASS: Close with nothing pending: no extra write (disk rev 3, child checkpoint 3)
+ROUTE_RUN reset
+ROUTE_RUN reset
+ROLL693 close_path mode=devquit child_exit=0 side={ "mode": "devquit", "pending_before_close": "true", "flag_before_close": "false", "rev_before_close": "2", "checkpoint": "2", "dev_console_present": "true" } disk_rev=3 disk_flag=true valid=2 tmp=0
+PASS: Developer console quit inside the 1.5 s delay: the pending flag is on disk after the quit (rev 3)
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=387.9
+QA qa_roll_stand: 116 check(s), 0 failure(s), 198 s

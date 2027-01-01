@@ -1,5 +1,9 @@
 # Piece 735 - Hollow read fixes (11.128, no build)
 
+> Corrected 2027-01-01 for the 736 audit's record low items: the draw-jitter example,
+> the court-walk sentence, the `explorer.gd` line cites and the baseline camera height
+> now match the logs (`docs/qa/736-audit-735.md` section 7; `docs/qa/737-hollow-camera-aim-fixes.md`).
+
 Date: 2027-01-01 (UTC). Branch `godot-development`. Start HEAD
 `dc129616fa1258356c749ee965358ca52ce20d69` = `origin/godot-development` (pull: already
 up to date), tracked tree clean. The four Hollow low items from the 734 audit, in
@@ -36,23 +40,31 @@ Declared cost (measured, `after-731-world*.log` against `before-731-world.log`):
 shadow casters 306, moon solids 6, dress batches 3, dress bodies/lights/shadow 0/0/0:
 all unchanged from before (bodies and occluders stay at the 731 pin). Static draw drivers per view (nodes, surfaces, instances, materials,
 material keys) are identical before and after in all five views. Draw calls (6-frame
-average) stay at the 731 numbers 374 / 161 / 214 / 275 / 393: 4 after runs read
-214/215/214/214 and 275/277/275/277; the same +/-2 average jitter appears before
-(observatory read 214 in 2 runs and 216 in 1 run) and comes from dynamic frame content,
-not from a new draw node. No new draw node or material exists: the 12 pieces merge into
-the existing `HollowDressBatch*` stone batch.
+average) stay at the 731 numbers 374 / 161 / 214 / 275 / 393: the 4 after runs read
+214/215/214/214 (observatory) and 275/277/275/277 (wishing); the 3 kept before logs all
+read 214 and 275. The +/-2 average jitter is run-to-run, not a new draw node: the 736
+audit's own second run on the clean clone read 372/121/214/275/392 (the mid view moved
+40 draws with identical code), so draws are not stable at +-2 in every view. The
+conclusion holds: there is no new draw node or material, `HollowDressBatch*` is still 3,
+and the dress-on minus dress-off draw delta is the same in both trees (736 audit: +3 in
+arrival/observatory/path and +2 in mid/wishing).
 
 Geometry (`before-fixes.log`, `after-fixes.log`; dress pieces 44 -> 56):
 `Glow0..5` orb bottom +0.680 / top +0.920 (unchanged); every `GlowSeat` bottom +0.140,
 top +0.190; every `GlowStem` bottom +0.185, top +0.695; shadow 0 on all 12; material
 `#bd9c9e`; dress bodies 0, lights 0, shadow casters 0, material instances 3. No piece is
 below ground or at foot level (lowest new piece bottom +0.140 m = the existing kerb top).
-The stem sits at the kerb centre inside the ring; the court walk probes
-(`wish_court_from_path`, `wish_court_from_east`) still read 0 inside-foot frames.
+The stem sits at the kerb centre inside the ring. The 731 court walks
+(`wish_court_from_path`, `wish_court_from_east`) still read 0 inside-foot frames, but
+they do not watch the new seats or stems (the 731 watch list is `Moon*`, `MoonFoot*`,
+`Flag*` only). No collider was added: the seats and stems sit on the outer court ring
+kerbs, and a child who walks round to the outer side of the ring can clip the 0.19 m
+seat and the 0.51 m stem (open low item; 736 audit low 1).
 
 ### 1b. Inside-box moon aim facing test (734 low 2)
 
-`godot/player/explorer.gd` lines 386-391, 2037, 2041-2048: the opt-in
+`godot/player/explorer.gd` lines 381-391 (const block), 2037 (condition) and
+2044-2048 (`_faces_inside_target`) at commit `e1b697e`: the opt-in
 `inside_reachable` path (`_inside_zap_target()`) now returns the target only when
 `_faces_inside_target()` is true: the camera's real forward direction (`-camera.global_basis.z`,
 not the child's head) must be within **20 degrees** (`INSIDE_FACING_COS = 0.9396926`) of
@@ -93,8 +105,10 @@ Measured (`before-camera.log`, `after-camera.log`; chase camera settled, 18 fram
   cam-to-head **1.59 m**, `cam_safe=0.355`, `blocked=true`, camera centre ray hit the
   moon target at **0.67 m**; after cam `(11.88, 0.71, 30.36)`, cam-to-head **4.47 m**
   (full boom), `cam_safe=1.000`, `blocked=false`, camera angle to target **0.5 deg**
-  (was 12.0), camera centre ray hit at **3.38 m**. The camera position matches the 732
-  audit's pre-731 baseline `(11.88, 0.60, 30.38)` and the 3.38 m distance it measured.
+  (was 12.0), camera centre ray hit at **3.38 m**. The x/z `(11.88, 30.36)` matches the
+  732 audit's pre-731 baseline `(11.88, 30.38)` and the 3.38 m distance it measured; the
+  y is 0.71 in this chase log and 0.60 in the 731 aim-log reading `(11.88, 0.60, 30.38)`
+  (settle difference between the two probes).
 - `arc150` (already full boom): unchanged, cam `(3.71, 0.71, 26.86)`, 4.47 m,
   `blocked=false`, angle 0.5 deg.
 - `south_of_Moon3` boom crossing Moon3: before **0.70 m**, `cam_safe=0.156`,
