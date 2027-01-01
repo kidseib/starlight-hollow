@@ -1,0 +1,28 @@
+stills exit=0 pack_sha256=62e9468e6081e56fc1cdbff2984452c0bc702fb10dc6baefcdbab17802e6432e
+PASS: Play button leaves the title screen
+QA739 stills dir=C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\739-build packed=true version=godot-alpha.11.129 display=Windows
+PASS: Stills probe runs from the packed project (project.binary present, no project.godot)
+PASS: Pack project version string is godot-alpha.11.129 (godot-alpha.11.129)
+PASS: Stills folder exists (C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\739-build)
+PASS: 739 stills loaded hollow
+QA739 stills moon_centre=(10.00,1.51,23.00) moon_bottom=(10.00,-0.19,23.00) hourglass=(5.80,22.50)
+QA739 pose view=moon-aim-inside hour=low-tide third=false child=(10.00,-1.61,26.40) cam=(10.00,-0.19,26.40) cam_to_head=0.03 hourglass_to_child=5.73
+QA739 still 739-moon-aim-inside-day.png bytes=676
+PASS: Still saved 739-moon-aim-inside-day.png (676 KB)
+QA739 pose view=moon-stones hour=low-tide third=true child=(7.35,-1.63,30.70) cam=(8.89,0.63,34.82) cam_to_head=4.47 hourglass_to_child=8.35
+QA739 still 739-moon-stones-day.png bytes=760
+PASS: Still saved 739-moon-stones-day.png (760 KB)
+QA739 pose view=west-past-hourglass hour=low-tide third=true child=(2.00,-1.57,22.00) cam=(-2.22,1.25,22.50) cam_to_head=4.47 hourglass_to_child=3.83
+QA739 still 739-west-past-hourglass-day.png bytes=751
+PASS: Still saved 739-west-past-hourglass-day.png (751 KB)
+QA739 pose view=moon-aim-inside hour=green-noon third=false child=(10.00,-1.61,26.40) cam=(10.00,-0.19,26.40) cam_to_head=0.03 hourglass_to_child=5.73
+QA739 still 739-moon-aim-inside-noon.png bytes=669
+PASS: Still saved 739-moon-aim-inside-noon.png (669 KB)
+QA739 pose view=moon-stones hour=green-noon third=true child=(7.35,-1.63,30.70) cam=(8.89,0.63,34.82) cam_to_head=4.47 hourglass_to_child=8.35
+QA739 still 739-moon-stones-noon.png bytes=759
+PASS: Still saved 739-moon-stones-noon.png (759 KB)
+QA739 pose view=west-past-hourglass hour=green-noon third=true child=(2.00,-1.57,22.00) cam=(-2.22,1.25,22.50) cam_to_head=4.47 hourglass_to_child=3.83
+QA739 still 739-west-past-hourglass-noon.png bytes=751
+PASS: Still saved 739-west-past-hourglass-noon.png (751 KB)
+QA739 stills done
+QA probe_739_stills: 11 check(s), 0 failure(s), 22 s
