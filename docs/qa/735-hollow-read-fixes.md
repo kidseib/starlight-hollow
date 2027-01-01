@@ -3,6 +3,8 @@
 > Corrected 2027-01-01 for the 736 audit's record low items: the draw-jitter example,
 > the court-walk sentence, the `explorer.gd` line cites and the baseline camera height
 > now match the logs (`docs/qa/736-audit-735.md` section 7; `docs/qa/737-hollow-camera-aim-fixes.md`).
+> Piece 739 fixes one more quote in the draw paragraph (738 audit 6a.1): the dress-on
+> minus dress-off delta is +3 in mid too; only wishing is +2 (`docs/qa/738-audit-737.md`).
 
 Date: 2027-01-01 (UTC). Branch `godot-development`. Start HEAD
 `dc129616fa1258356c749ee965358ca52ce20d69` = `origin/godot-development` (pull: already
@@ -47,7 +49,8 @@ audit's own second run on the clean clone read 372/121/214/275/392 (the mid view
 40 draws with identical code), so draws are not stable at +-2 in every view. The
 conclusion holds: there is no new draw node or material, `HollowDressBatch*` is still 3,
 and the dress-on minus dress-off draw delta is the same in both trees (736 audit: +3 in
-arrival/observatory/path and +2 in mid/wishing).
+arrival/mid/observatory/path and +2 in wishing only (738 audit 6a.1; this piece's own world
+logs all read +3/+3/+3/+2/+3).
 
 Geometry (`before-fixes.log`, `after-fixes.log`; dress pieces 44 -> 56):
 `Glow0..5` orb bottom +0.680 / top +0.920 (unchanged); every `GlowSeat` bottom +0.140,
