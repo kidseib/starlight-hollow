@@ -1,0 +1,112 @@
+PROBE738 which=738 state=after mode=camera window=no merge=on tree=/c/Users/error/freebuff/build/738-audit/repo head=6070a9f
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.128 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=127
+CACHE221 miss zone=meadow mem_mb=189.5
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=7051
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=217.8
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=4
+GROUP265 build=curios zone=hollow ms=22
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=261.1
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3180 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3199 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: HollowDress727 56 meshes -> 3 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: 738 loaded Lantern Hollow (hollow)
+QA738 window state=after mode=camera image=3x3 display=headless version=godot-alpha.11.128 merge=on
+QA738 chase state=after label=lane_north child=(10.00,-1.61,26.40) cam=(11.88,0.60,30.38) cam_to_head=4.47 cam_to_target=6.57 cam_angle=0.0 cam_safe=1.000 blocked=false cam_in_stone= stone_between= centre_ray=@StaticBody3D@2860<@Node3D@2849@3.38
+PASS: 738 after chase lane_north: no stone inside or between camera and child
+PASS: 738 after chase lane_north keeps the full open boom (4.47 m, safe 1.000)
+QA738 chase state=after label=arc150 child=(7.40,-1.64,24.50) cam=(3.69,0.61,26.86) cam_to_head=4.47 cam_to_target=6.89 cam_angle=0.0 cam_safe=1.000 blocked=false cam_in_stone= stone_between= centre_ray=@StaticBody3D@2860<@Node3D@2849@3.54
+PASS: 738 after chase arc150: no stone inside or between camera and child
+PASS: 738 after chase arc150 keeps the full open boom (4.47 m, safe 1.000)
+QA738 chase state=after label=south_of_Moon3 child=(14.59,-1.55,24.20) cam=(14.78,0.30,25.08) cam_to_head=0.98 cam_to_target=4.88 cam_angle=78.4 cam_safe=0.219 blocked=true cam_in_stone= stone_between= centre_ray=MoonSolid2<HollowMoonSolids731@3.12
+PASS: 738 after chase south_of_Moon3: no stone inside or between camera and child
+QA738 chase state=after label=south_of_Moon0 child=(8.63,-1.16,16.40) cam=(8.84,0.72,17.37) cam_to_head=1.09 cam_to_target=6.81 cam_angle=169.0 cam_safe=0.243 blocked=true cam_in_stone= stone_between= centre_ray=@StaticBody3D@2918<Curio0<hollow-curios@9.02
+PASS: 738 after chase south_of_Moon0: no stone inside or between camera and child
+QA738 north_top_centre_ray state=after cam=(11.46,-0.81,30.57) aim_hit=none@-1.00 current=@StaticBody3D@2860<@Node3D@2849
+QA738 livecam state=after label=bad_stand stand=(11.63,17.88) yaw=30 pitch=0.00 child=(11.63,-1.33,17.88) cam=(12.07,0.41,18.37) cam_to_head=0.71 cam_in_stone= stone_between= cam_sphere_touch=Moon1 cam_clear=0.124 blocked=true safe=0.160
+QA738 eye_direct state=after child=(8.63,-0.97,17.23) cam=(8.63,0.45,17.23) push_len=0.000 dist_to_axis=0.65 (stone r 0.40 foot r 0.54)
+QA738 eye_live state=after stone=Moon0 child_axis_min=0.827 eye_axis_min=0.827 max_camera_push=0.000 cam=(8.63,0.22,17.05) child=(8.63,-1.21,17.05)
+PASS: 738 probe mode camera finished
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=300.2
+QA qa_738_probe: 9 check(s), 0 failure(s), 15 s
+exit=0
