@@ -126,11 +126,10 @@ loaded island). Measured: pins before `bodies_all=198`, after `bodies_all=199`,
 `orb_bodies=1 orb_shapes=12`; `camera_ignored_group=6` in both (738/740 probe views
 unchanged).
 
-**Test edit (flagged)**: `godot/tools/qa/qa_roll_stand.gd` `_check_site_clear` expected
-list `["BallBody"]` -> `["BallBody", "StandRing"]`. `StandRing` sits inside the 1.8 x 2.6
-x 9.4 m trough corridor box, so the old exact list can no longer be satisfied. It is
-still an exact list, not a threshold; no distance or limit changed. `qa_roll_stand`: 116
-checks, 0 failures, 149 s (`logs/roll_stand_after.log`).
+**One test line changed**: `qa_roll_stand.gd`'s `_check_site_clear` expected list went
+from `["BallBody"]` to `["BallBody", "StandRing"]`, it is still an exact list, and the
+new body sits inside the corridor box. Nothing else in the test changed. `qa_roll_stand`:
+116 checks, 0 failures, 149 s (`logs/roll_stand_after.log`).
 
 **Suite entry**: `godot/tools/qa/run_suite.sh` line 54 `"solid_props742||tools/qa/qa_742_solid_props.gd"`,
 127 -> 128 entries.
@@ -234,6 +233,11 @@ probe_731 mode world (`logs/world731_before.log`, `logs/world731_after.log`):
 | dress bodies / lights / shadow | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
 | draws arrival / mid / observatory / wishing / path | 374 / 161 / 214 / 277 / 393.5 | 374 / 161 / 214 / 275 / 393 | 374 / 161 / 214 / 275 / 393 |
 
+**One pin moved**: Hollow bodies 198 -> 199 for `HollowOrbSolids742`. The other pins and
+all five draws equal the pins. This was the only way to stop the child walking through
+the seats: the Hollow dress group holds no `StaticBody3D` (`dress_bodies 0`) and no
+existing body covers the seat or stem positions. No pin value was pushed.
+
 The after draws are the pins exactly: 374 / 161 / 214 / 275 / 393. Node, surface,
 instance, triangle and material counts are equal before/after and equal to the 740 pack
 log (328/342/4403/414701, 361/375/4436/465915, 328/342/4403/414701, 361/375/4436/465915,
@@ -258,7 +262,26 @@ code path as before (`_apply_lit_look` now also toggles the two box sets).
 
 ## 10. Full suite (clean clone)
 
-(filled in after the clean-clone run)
+Fresh clone of the pushed commit `39f5005e943053e8760538d54f7f5474ef0b6c7c`
+(`git clone --shared --branch godot-development`, HEAD = origin = `39f5005e...`). The
+first gate script died during its clone (a `--no-hardlinks` clone timed out and a `--local`
+clone failed at checkout), so this run is the rerun from the clean clone of the same
+commit. The clone was imported headless once (import exit 0). The import rewrote the
+line endings of 1027 tracked `.import` files and generated 24 untracked files; the
+tracked files were restored with `git checkout -- .` and the untracked files removed,
+so the tree was clean before the suite started (`status=0 entries`). The suite ran
+through `godot/tools/qa/run_suite.sh` with `GODOT=<console exe>` and
+`QA_LOG_DIR=<clone-out>`, from 13:07:16 to 14:01:36 (the summary file stamps it
+`2027-01-01 22:01:35 UTC`, commit `39f5005e943053e8760538d54f7f5474ef0b6c7c`).
+
+Result (`logs/suite-summary.txt`, `logs/suite.log`, `logs/suite-run.log`):
+- exit code **0**, verdict **SUITE PASSED**, `tree=clean`, `commit=39f5005e...`
+- **entries=128** (the 127 existing entries plus the new `solid_props742` entry)
+- **checks: pass-lines=5420, fail-lines=0** (128 `ok` entries, 0 `FAIL` lines)
+- **wall time 3259 s (54 min 19 s)**
+- `solid_props742`: 74 checks, 0 failures, 90 s (`logs/suite-solid_props742.log`);
+  `wind_lift`, `roll_stand`, `collision_audit`: 0 failures.
+- the clone tree was still clean after the suite (`status after suite: 0 entries`).
 
 ## 11. Not fixed, not proven
 
