@@ -1265,6 +1265,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_chase_camera(delta)
 	var cam_col: Object = null
+	var cam_raw_col: Object = null
+	var cam_ray_empty := true
 	var cam_hit_front := false
 	var cam_hit_pos := Vector3.ZERO
 	if third_person:
@@ -1292,6 +1294,8 @@ func _physics_process(delta: float) -> void:
 		var shot_len := 0.01
 		var cam_hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(
 			PhysicsRayQueryParameters3D.create(camera.global_position, reticle_end, aim.collision_mask, [get_rid()]))
+		cam_raw_col = cam_hit.get("collider")
+		cam_ray_empty = cam_hit.is_empty()
 		if not cam_hit.is_empty():
 			var hit_pos: Vector3 = cam_hit.position
 			if (hit_pos - head_now).dot(_look_dir()) > 0.0:
@@ -1352,6 +1356,34 @@ func _physics_process(delta: float) -> void:
 		if not using_whisk or named.has_meta("whisk"):
 			target = named
 			aim_blocked = false
+	# 731: the Hollow moon's 6.21 m target box can wrap the child, so her
+	# head-origin shot ray (third person) and her eye ray (first person) start
+	# inside it and report nothing. Only a target marked inside_reachable (the
+	# Hollow moon) answers a zap from inside: in third person when the reticle
+	# dot (camera centre ray) is on that target, or when the camera ray is empty
+	# (camera inside the same box or aimed at open sky); in first person when
+	# the eye is inside it. Outside the box nothing changes.
+	if target == null and not head_blocked:
+		if third_person:
+			if cam_raw_col is ZapTarget and (cam_raw_col as ZapTarget).inside_reachable:
+				target = cam_raw_col as ZapTarget
+				aim_blocked = false
+				aim_hit_valid = true
+				aim_point = cam_hit_pos if cam_hit_front else (target as Node3D).global_position
+			elif cam_ray_empty:
+				var inside_t: ZapTarget = _inside_zap_target()
+				if inside_t != null:
+					target = inside_t
+					aim_blocked = false
+					aim_hit_valid = true
+					aim_point = inside_t.global_position
+		else:
+			var inside_fp: ZapTarget = _inside_zap_target()
+			if inside_fp != null:
+				target = inside_fp
+				aim_blocked = false
+				aim_hit_valid = true
+				aim_point = inside_fp.global_position
 	# 491/579/585: a blocked centre ray (scenery or the ground before the focus)
 	# stops the shot on that surface. The near-miss cone may still run on such a
 	# frame, but only an assist target with a clear camera-to-target line of
@@ -1966,6 +1998,32 @@ func _zap_target_in_reach() -> ZapTarget:
 		return current_target
 	if zap_reach_left > 0.0 and is_instance_valid(zap_reach_target):
 		return zap_reach_target
+	return null
+
+
+## 731: the target that encloses the child's shot origin (head in third person,
+## eye in first person) when it is marked inside_reachable (only the Hollow
+## moon). Used only when the normal ray finds nothing because it starts inside
+## the target; every other target is untouched.
+func _inside_zap_target() -> ZapTarget:
+	if not is_inside_tree() or get_world_3d() == null:
+		return null
+	var origin: Vector3
+	if third_person:
+		origin = global_position + Vector3(0, 1.45, 0)
+	else:
+		origin = camera.global_position
+	var query := PhysicsPointQueryParameters3D.new()
+	query.position = origin
+	query.collision_mask = 2
+	query.collide_with_areas = false
+	query.collide_with_bodies = true
+	query.exclude = [get_rid()]
+	var hits := get_world_3d().direct_space_state.intersect_point(query, 8)
+	for hit: Dictionary in hits:
+		var col: Object = hit.get("collider")
+		if col is ZapTarget and (col as ZapTarget).inside_reachable:
+			return col as ZapTarget
 	return null
 
 

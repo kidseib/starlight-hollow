@@ -7,6 +7,11 @@ signal zapped
 ## explorer's walking body masks only layer 1 (terrain and world structure), so
 ## a target is never a walking obstacle. Keep that split explicit: a target is
 ## for the ray, not for the capsule.
+##
+## 731: a target whose box can wrap the child (the Hollow moon) sets
+## inside_reachable. Its eye/head-origin shot may then land on it from inside
+## the box; every other target keeps the old from-outside rule.
+var inside_reachable := false
 
 
 func _init(size := Vector3.ONE) -> void:

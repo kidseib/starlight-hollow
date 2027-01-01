@@ -738,10 +738,15 @@ func _batch_cove_actor_static() -> void:
 ## observatory, so it reads as a built place from the arrival lane; three flat
 ## flags leading to it from the lane; and a nine-stone kerb with six low moon
 ## lights around the WishingLights so the court reads as one ring, open where
-## the path and the walk enter. No collider, no Light3D and no shadow casting;
+## the path and the walk enter. No Light3D and no shadow casting;
 ## _hollow_static_batch merges the group into one draw per material and shares
 ## the court's materials. Nothing here is a target, a pickup, a safe key or a
 ## voiced line.
+## 731: the six tall moon stones are solid. Each stands in a low stone foot
+## (same base material, merged into the dress batch) and has one layer-1
+## cylinder body in the sibling group HollowMoonSolids731 (6 bodies, 6 shapes,
+## no occluder, no light, no shadow). The three flags are 2 cm slabs sunk to a
+## 4 mm proud top, and the six court orbs sit 0.80 m up over their kerbs.
 func _add_hollow_dress_727() -> void:
 	if not is_inside_tree() or id != "hollow":
 		return
@@ -765,6 +770,12 @@ func _add_hollow_dress_727() -> void:
 	var moon_angles: Array[float] = [255.0, 300.0, 345.0, 30.0, 75.0, 120.0]
 	var moon_heights: Array[float] = [2.2, 2.7, 3.0, 2.6, 2.2, 2.4]
 	var moon_radii: Array[float] = [0.40, 0.46, 0.50, 0.44, 0.38, 0.42]
+	# 731: the six tall stones are solid. Their bodies sit in a sibling group so
+	# the dress group stays meshes only; each body is one layer-1 cylinder that
+	# covers the foot and the stone (no occluder meta, no light).
+	var moon_solids := Node3D.new()
+	moon_solids.name = "HollowMoonSolids731"
+	add_child(moon_solids)
 	for i in moon_angles.size():
 		var a2 := deg_to_rad(moon_angles[i])
 		var p2 := obs + Vector2(cos(a2), sin(a2)) * 5.3
@@ -773,6 +784,22 @@ func _add_hollow_dress_727() -> void:
 		var moon_stone := Scenery.column(group, moon_radii[i], h, Vector3(p2.x, gy + h * 0.5 - 0.06, p2.y), base, 7)
 		moon_stone.name = "Moon%d" % i
 		moon_stone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# 731: a 0.24 m foot that stands on the ground (7 sides, base material).
+		var foot := Scenery.column(group, moon_radii[i] + 0.14, 0.24, Vector3(p2.x, gy + 0.12, p2.y), base, 7)
+		foot.name = "MoonFoot%d" % i
+		foot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var stone_body := StaticBody3D.new()
+		stone_body.name = "MoonSolid%d" % i
+		stone_body.collision_layer = 1
+		stone_body.collision_mask = 0
+		stone_body.position = Vector3(p2.x, gy + h * 0.5, p2.y)
+		var stone_shape := CollisionShape3D.new()
+		var stone_cyl := CylinderShape3D.new()
+		stone_cyl.radius = moon_radii[i] + 0.16
+		stone_cyl.height = h
+		stone_shape.shape = stone_cyl
+		stone_body.add_child(stone_shape)
+		moon_solids.add_child(stone_body)
 		var orb := Scenery.orb(group, 0.11, Vector3(p2.x, gy + h - 0.02, p2.y), glow)
 		orb.name = "GlowMoon%d" % i
 		orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -780,7 +807,9 @@ func _add_hollow_dress_727() -> void:
 	var flag_spots: Array[Vector2] = [Vector2(1.7, 24.7), Vector2(3.6, 24.35), Vector2(5.5, 23.95)]
 	for i in flag_spots.size():
 		var f: Vector2 = flag_spots[i]
-		var flag := Scenery.box(group, Vector3(1.5, 0.08, 0.9), Vector3(f.x, _ground_at(f.x, f.y) + 0.045, f.y), stone)
+		# 731: a 2 cm slab sunk to a 4 mm proud top (was 8 cm thick and 8.5 cm
+		# proud, which clipped the child's feet by 6.4-7.0 cm). Same material.
+		var flag := Scenery.box(group, Vector3(1.5, 0.02, 0.9), Vector3(f.x, _ground_at(f.x, f.y) - 0.006, f.y), stone)
 		flag.name = "Flag%d" % i
 		flag.rotation.y = 0.18
 		flag.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -799,7 +828,9 @@ func _add_hollow_dress_727() -> void:
 	for i in light_angles.size():
 		var a4 := deg_to_rad(light_angles[i])
 		var p4 := wish + Vector2(cos(a4), sin(a4)) * 7.3
-		var orb2 := Scenery.orb(group, 0.12, Vector3(p4.x, _ground_at(p4.x, p4.y) + 0.40, p4.y), glow)
+		# 731: raised to a 0.80 m centre (0.54 m above the 0.14 m kerb top) so it
+		# reads as light over its stone instead of a ball hovering at knee height.
+		var orb2 := Scenery.orb(group, 0.12, Vector3(p4.x, _ground_at(p4.x, p4.y) + 0.80, p4.y), glow)
 		orb2.name = "Glow%d" % i
 		orb2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -1735,6 +1766,9 @@ func _add_landmark() -> void:
 		var target := LandmarkArtBuilder.target(kind)
 		landmark_target = ZapTarget.new(target.size)
 		landmark_target.position = target.at
+		# 731: the moon's 6.21 m box can wrap the child at close approaches, so
+		# only the Hollow moon target answers a zap from inside its shape.
+		landmark_target.inside_reachable = kind == "moon"
 		landmark.add_child(landmark_target)
 		landmark_target.zapped.connect(_landmark_wonder)
 		RenderStyle.blob_shadow(landmark, 2.45, 0.20)
