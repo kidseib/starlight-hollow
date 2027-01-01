@@ -771,8 +771,9 @@ func _add_hollow_dress_727() -> void:
 	var moon_heights: Array[float] = [2.2, 2.7, 3.0, 2.6, 2.2, 2.4]
 	var moon_radii: Array[float] = [0.40, 0.46, 0.50, 0.44, 0.38, 0.42]
 	# 731: the six tall stones are solid. Their bodies sit in a sibling group so
-	# the dress group stays meshes only; each body is one layer-1 cylinder that
-	# covers the foot and the stone (no occluder meta, no light).
+	# the dress group stays meshes only; each body is one layer-1 solid that
+	# covers the foot and the stone (no occluder meta, no light). 737: two shapes
+	# per body, sized to the visible stone and foot instead of one oversized one.
 	var moon_solids := Node3D.new()
 	moon_solids.name = "HollowMoonSolids731"
 	add_child(moon_solids)
@@ -792,15 +793,33 @@ func _add_hollow_dress_727() -> void:
 		stone_body.name = "MoonSolid%d" % i
 		stone_body.collision_layer = 1
 		stone_body.collision_mask = 0
-		# 735: the chase and eye cameras ignore this solid (the child still hits it).
+		# 735/737: the chase arm ignores this solid; a sightline rule in Explorer
+		# stops the boom on the near side of a stone that would sit between the
+		# camera and the child. The child still hits it.
 		stone_body.add_to_group("camera_ignored_solids")
 		stone_body.position = Vector3(p2.x, gy + h * 0.5, p2.y)
+		# 737: two shapes that match the visible stone and foot exactly, so the
+		# third-person aim ray no longer hits an invisible oversized collar
+		# (was radius +0.16 m and 6 cm taller than the mesh). The stone shape is
+		# the visible column (centre 6 cm down, same radius and height); the foot
+		# shape is the visible 0.24 m foot ring (radius +0.14 m) that still holds
+		# the child's feet. Bodies stay 6.
 		var stone_shape := CollisionShape3D.new()
+		stone_shape.name = "StoneShape"
 		var stone_cyl := CylinderShape3D.new()
-		stone_cyl.radius = moon_radii[i] + 0.16
+		stone_cyl.radius = moon_radii[i]
 		stone_cyl.height = h
 		stone_shape.shape = stone_cyl
+		stone_shape.position = Vector3(0, -0.06, 0)
 		stone_body.add_child(stone_shape)
+		var foot_shape := CollisionShape3D.new()
+		foot_shape.name = "FootShape"
+		var foot_cyl := CylinderShape3D.new()
+		foot_cyl.radius = moon_radii[i] + 0.14
+		foot_cyl.height = 0.24
+		foot_shape.shape = foot_cyl
+		foot_shape.position = Vector3(0, 0.12 - h * 0.5, 0)
+		stone_body.add_child(foot_shape)
 		moon_solids.add_child(stone_body)
 		var orb := Scenery.orb(group, 0.11, Vector3(p2.x, gy + h - 0.02, p2.y), glow)
 		orb.name = "GlowMoon%d" % i

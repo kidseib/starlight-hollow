@@ -378,17 +378,23 @@ const CAM_MIN_BODY := 1.1
 ## the tall reed clumps. The child walks through them (her body mask is layer
 ## 1); the chase sphere cast below sees them too and pulls the camera in.
 const CAMERA_OCCLUDER_LAYER := 128
-## 735: layer-1 solids the walking body still hits but the chase and eye
-## cameras ignore (the six Hollow moon stones). They join the camera query
-## exclude list, so the boom and the first-person eye treat them like
-## walk-through scenery; the stones stay solid for feet and for the aim ray.
+## 735/737: layer-1 solids the walking body still hits but the chase arm cast
+## and eye camera ignore (the six Hollow moon stones). The boom stays open where
+## it only passes near a stone; a sightline rule (chase_camera_stone_fraction)
+## still stops it on the near side of a stone that would sit between the camera
+## and the child. The stones stay solid for feet and for the aim ray.
 const CAMERA_IGNORED_GROUP := "camera_ignored_solids"
-## 735: the inside-box path (below) fires only when the camera forward ray is
-## within 20 degrees of the target centre. Aimed approaches read 0.0-0.8 deg;
-## a camera turned away or sideways reads 23-152 deg. The 16 aimed approaches
-## are unchanged; a zap while the camera faces away no longer starts the wonder
-## or its 8 s cooldown.
+## 735/737: the inside-box path (below) fires only when the camera forward ray
+## hits the visible landmark geometry: the moon orb sphere and its ring orbs
+## (metadata set by LandmarkArt on the landmark). 737 replaced the 20-degree
+## cone around the invisible box centre, which missed most of the visible moon
+## in first person, with this real-geometry ray test. A camera turned away from
+## the visible moon fires nothing. INSIDE_FACING_COS is only the fallback cone
+## for an opt-in target that carries no visible-geometry metadata.
 const INSIDE_FACING_COS := 0.9396926
+## 737: ball radius padding for the visible aim spheres, covers an aimed shot
+## on the silhouette edge (the lower rim) and float error.
+const INSIDE_FACE_MARGIN := 0.05
 ## 489: the chase arm pulls in at once when scenery crosses the line of sight
 ## and eases back out over about a second. Before, the push-out snapped back
 ## in four frames, so turning past a post made the camera bounce in and out.
@@ -1388,9 +1394,21 @@ func _physics_process(delta: float) -> void:
 					aim_blocked = false
 					aim_hit_valid = true
 					aim_point = inside_t.global_position
-		else:
-			var inside_fp: ZapTarget = _inside_zap_target()
-			if inside_fp != null:
+	# 737: first person inside the box. The moon answers when the eye ray faces
+	# the visible moon face or a ring orb. If another zap target box is under
+	# the reticle (for example the Hourglass box behind a lower ring orb), the
+	# moon still wins when the visible moon or ring surface along the ray is
+	# nearer than that target's hit point; a target in front of the visible
+	# moon keeps the shot.
+	if not third_person and not head_blocked:
+		var inside_fp: ZapTarget = _inside_zap_target()
+		if inside_fp != null:
+			var take_fp := target == null
+			if not take_fp and target != inside_fp and aim.is_colliding():
+				var moon_dist := _inside_visible_distance(inside_fp, camera.global_position, -camera.global_basis.z)
+				if moon_dist >= 0.0 and moon_dist < camera.global_position.distance_to(aim.get_collision_point()) - 0.01:
+					take_fp = true
+			if take_fp:
 				target = inside_fp
 				aim_blocked = false
 				aim_hit_valid = true
@@ -2039,13 +2057,69 @@ func _inside_zap_target() -> ZapTarget:
 	return null
 
 
-## 735: true when the camera forward ray faces the inside_reachable target.
-## Measured from the camera's real position and forward, not the child's head.
+## 735/737: true when the camera forward ray hits the visible landmark the
+## inside_reachable target belongs to. 737: measured against the real visible
+## geometry (the moon orb sphere and every ring orb, from the landmark's
+## wonder_face_* metadata), not the invisible target box centre, so a shot at
+## any part of the visible moon face, its lower rim or a ring orb fires while a
+## camera turned away from the moon does not. Measured from the camera's real
+## position and forward, not the child's head.
 func _faces_inside_target(target: ZapTarget) -> bool:
-	var to := target.global_position - camera.global_position
+	var cam_pos := camera.global_position
+	var fwd := -camera.global_basis.z
+	var landmark := target.get_parent() as Node3D
+	if landmark != null and landmark.has_meta("wonder_face_centre") and landmark.has_meta("wonder_face_radius"):
+		return _inside_visible_distance(target, cam_pos, fwd) >= 0.0
+	var to := target.global_position - cam_pos
 	if to.length_squared() < 0.000001:
 		return true
-	return (-camera.global_basis.z).dot(to.normalized()) >= INSIDE_FACING_COS
+	return fwd.dot(to.normalized()) >= INSIDE_FACING_COS
+
+
+## 737: distance along the ray from `from` along `dir` to the nearest visible
+## moon surface: the moon orb sphere or any ring orb. -1 when the ray does not
+## hit the visible moon (including a ray that starts inside a sphere, which is
+## not a view of the moon's outside face). Used both as the facing test and to
+## keep a visible ring orb in front of a farther target box.
+func _inside_visible_distance(target: ZapTarget, from: Vector3, dir: Vector3) -> float:
+	var landmark := target.get_parent() as Node3D
+	if landmark == null or not landmark.has_meta("wonder_face_centre") or not landmark.has_meta("wonder_face_radius"):
+		return -1.0
+	var xf := landmark.global_transform
+	var scale := xf.basis.get_scale().x
+	var best := -1.0
+	var centre: Vector3 = xf * (landmark.get_meta("wonder_face_centre") as Vector3)
+	var face_r: float = float(landmark.get_meta("wonder_face_radius")) * scale + INSIDE_FACE_MARGIN
+	var face_d := _ray_sphere_distance(from, dir, centre, face_r)
+	if face_d >= 0.0:
+		best = face_d
+	if landmark.has_meta("wonder_face_orbs"):
+		var orbs: Array = landmark.get_meta("wonder_face_orbs")
+		for entry in orbs:
+			var orb: Dictionary = entry
+			var orb_at: Vector3 = xf * (orb.get("at", Vector3.ZERO) as Vector3)
+			var orb_r: float = float(orb.get("radius", 0.0)) * scale + INSIDE_FACE_MARGIN
+			var orb_d := _ray_sphere_distance(from, dir, orb_at, orb_r)
+			if orb_d >= 0.0 and (best < 0.0 or orb_d < best):
+				best = orb_d
+	return best
+
+
+## 737: distance to the front surface of the sphere (centre `centre`, radius
+## `radius`) hit by the ray from `from` along `dir`, or -1 when there is no hit
+## (a ray that starts inside the sphere does not count).
+static func _ray_sphere_distance(from: Vector3, dir: Vector3, centre: Vector3, radius: float) -> float:
+	var to := centre - from
+	var dist2 := to.length_squared()
+	if dist2 <= radius * radius:
+		return -1.0
+	var along := to.dot(dir)
+	if along <= 0.0:
+		return -1.0
+	var perp2 := dist2 - along * along
+	if perp2 > radius * radius:
+		return -1.0
+	return along - sqrt(radius * radius - perp2)
 
 
 func _assist_target() -> ZapTarget:
@@ -2237,7 +2311,9 @@ func _update_chase_camera(delta: float) -> void:
 	var desired := head + Basis(Vector3.UP, rotation.y) * offset
 	var cast_safe := 1.0
 	if is_inside_tree() and get_world_3d() != null:
-		cast_safe = chase_camera_safe_fraction(get_world_3d().direct_space_state, head, desired, _cam_sphere, _camera_exclude())
+		var cam_space := get_world_3d().direct_space_state
+		cast_safe = chase_camera_safe_fraction(cam_space, head, desired, _cam_sphere, _camera_exclude())
+		cast_safe = chase_camera_stone_fraction(cam_space, head, desired, cast_safe, _cam_sphere, [get_rid()])
 	# 489: pull in at once, ease back out. A wall that suddenly crosses the arm
 	# still shortens it on the same tick, so the camera never enters geometry;
 	# when the post clears, the arm grows back smoothly instead of snapping.
@@ -2308,9 +2384,39 @@ func _look_dir() -> Vector3:
 	return Basis(Vector3.UP, rotation.y) * Basis(Vector3.RIGHT, clampf(look_pitch, -LOOK_PITCH_LIMIT, LOOK_PITCH_LIMIT)) * Vector3(0, 0, -1)
 
 
-## 735: the camera query exclude list: the child itself plus any solid in
+## 737: the moon-stone sight rule. The chase arm cast ignores the six Hollow
+## moon stones (735), so the boom stays long where it only passes near a
+## stone. A stone must still never stand between the camera and the child:
+## a ray from the head to the wanted camera stops the arm on the near side of
+## the first stone it hits, keeping the camera sphere off the stone. The stone
+## colliders now match the visible stone (radius and height), so a stone that
+## only sits beside the arm does not shorten it. Empty group in every other
+## zone, so their boom is unchanged.
+static func chase_camera_stone_fraction(space: PhysicsDirectSpaceState3D, head: Vector3, desired: Vector3, safe: float, sphere: SphereShape3D, child_exclude: Array) -> float:
+	if space == null or sphere == null or safe <= 0.0:
+		return safe
+	var full := desired - head
+	var full_len := full.length()
+	if full_len < 0.05:
+		return safe
+	var end := head + full * safe
+	var ray := PhysicsRayQueryParameters3D.create(head, end, 1, child_exclude)
+	var hit := space.intersect_ray(ray)
+	if hit.is_empty():
+		return safe
+	var col: Object = hit.get("collider")
+	if not (col is PhysicsBody3D) or not (col as Node).is_in_group(CAMERA_IGNORED_GROUP):
+		return safe
+	var hit_pos: Vector3 = hit.position
+	var stop := (head.distance_to(hit_pos) - sphere.radius) / full_len
+	return clampf(minf(stop, safe), 0.0, 1.0)
+
+
+## 735/737: the camera query exclude list: the child itself plus any solid in
 ## CAMERA_IGNORED_GROUP (the six Hollow moon stones). Empty group in every
-## other zone, so their camera queries are unchanged.
+## other zone. The chase arm cast uses this and chase_camera_stone_fraction
+## then restores the stone sightline; the first-person eye keeps the stones
+## out of its push query.
 func _camera_exclude() -> Array:
 	var out: Array = [get_rid()]
 	for body in get_tree().get_nodes_in_group(CAMERA_IGNORED_GROUP):

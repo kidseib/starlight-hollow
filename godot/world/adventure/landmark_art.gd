@@ -439,9 +439,18 @@ static func _moon(landmark: Node3D, accent: Color, _cold: Material, _out: Parts)
 	var orbits := Node3D.new()
 	orbits.name = "MoonOrbits"
 	landmark.add_child(orbits)
+	var face_orbs: Array = []
 	for i in 7:
 		var angle := TAU * i / 7.0
-		Scenery.orb(orbits, 0.12, Vector3(cos(angle) * 2.52, 2.30 + sin(angle) * 2.52, 0), glow)
+		var ring_orb := Scenery.orb(orbits, 0.12, Vector3(cos(angle) * 2.52, 2.30 + sin(angle) * 2.52, 0), glow)
+		face_orbs.append({"at": orbits.transform * ring_orb.position, "radius": 0.12})
+	# 737: the visible moon face for the inside-box aim gate: the moon orb sphere
+	# and the seven ring orbs, in landmark-local space. Stored as metadata so
+	# the test still reads the real geometry after StaticBatch hides the source
+	# meshes (play has merging on). Only the moon landmark sets these.
+	landmark.set_meta("wonder_face_centre", Vector3(0, 2.30, 0))
+	landmark.set_meta("wonder_face_radius", 1.26)
+	landmark.set_meta("wonder_face_orbs", face_orbs)
 	var light := OmniLight3D.new()
 	light.light_color = Color("#ffdda0")
 	light.light_energy = 0.85
