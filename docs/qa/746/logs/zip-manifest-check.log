@@ -33,4 +33,7 @@ stills/746-hollow-observatory.png: OK
 stills/746-stand-ring.png: OK
 zip manifest exit=0 33 OK lines=33
 zip files=34 dirs=4 exe_bytes=208711088 exe_sha=eb84dde42a4669c46a5643e17e9e7f4452389ae66690cbefc81fdae6ed891a61
-zip record == repo record
+zip record == folder record (declared: repo record adds the archive size and hash)
+BUILD-NOTES zip == stamp == repo (corrected lines present)
+zip record lines with 123cdd5: 3
+zip notes lines with 123cdd5: 1

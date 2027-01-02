@@ -1,0 +1,34 @@
+reseal-748 start 2027-01-02 05:27:31 UTC
+exe /c/Users/error/freebuff/build/StarlightHollow-11.130-2027-01-01 bytes=208711088 sha256=eb84dde42a4669c46a5643e17e9e7f4452389ae66690cbefc81fdae6ed891a61
+exe /c/Users/error/Desktop/StarlightHollow-11.130-2027-01-01 bytes=208711088 sha256=eb84dde42a4669c46a5643e17e9e7f4452389ae66690cbefc81fdae6ed891a61
+record filled with folder bytes 211,332,373; recomputed stamp=211332373 desktop=211332373
+sums /c/Users/error/freebuff/build/StarlightHollow-11.130-2027-01-01 files=34 bytes=211332373 sums=33
+sums /c/Users/error/Desktop/StarlightHollow-11.130-2027-01-01 files=34 bytes=211332373 sums=33
+stamp sha check exit=0 33 OK
+seal  C:\Users\error\freebuff\build\StarlightHollow-11.130-2027-01-01
+present  logs/headless.log         14,339 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           16,437 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,788 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,120 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+stamp seal_check exit=0
+desktop sha check exit=0 33 OK
+seal  C:\Users\error\Desktop\StarlightHollow-11.130-2027-01-01
+present  logs/headless.log         14,339 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           16,437 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,788 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,120 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+desktop seal_check exit=0
+diff stamp vs desktop exit=0 lines=0
+old 11.130 ally zips removed: 1
+desktop: StarlightHollow-11.130-2027-01-01 
+desktop zip files: 0
+ally 11.130 zips in old-builds: 1
+reseal-748 end 2027-01-02 05:29:01 UTC

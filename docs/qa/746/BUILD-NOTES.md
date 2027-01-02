@@ -268,12 +268,21 @@ ally zip numbers; this copy is the seal-time item set (release docs,
   fallback.
 - **No rendered Hollow frame time.** `COST688` covers the Grove stand seat
   window and stand pair only; no Hollow view frame time was measured rendered.
-- **Carried open items (unchanged from 11.129):** the raised hoop has no
-  collider (700); the lit hoop at noon clips its red channel on the ridge (703);
-  the Peaks crystal at `(-12.6, 5.6)` is blocked by an existing scatter tree
-  (706); the Wishing court orb seats/stems have no collider and the outer side
-  of the ring can clip the 0.19 m seat and 0.51 m stem; `qa_362_words_check`
-  (59/1) and `qa_366_falls_check` (52/4) are not in `run_suite.sh`; the perch
-  rail and vane have no collider; a hard kill inside the 1.5 s save delay can
-  lose the seat flag (693); the nook gate corner snag (745 finding, 1 of 7,
-  pre-existing `GateBody`); inside = 3 of 16 take-offs accepted (all escape).
+- **Carried open items (colliders corrected after audit `123cdd5`; the 746 copy from 11.129 was false on the three collider lines):**
+  - the raised hoop **is solid** since 742 (`StandRing`: 24 unlit + 24 lit hoop
+    boxes, kept by 744); a child can land on it from above (drop-only, 742
+    record section 4);
+  - the Wishing court orb seats and stems **are solid** since 742
+    (`HollowOrbSolids742`: six seat cylinders + six stem cylinders, 12 shapes);
+    the outer side of the ring can still clip the visible 0.19 m seat and
+    0.51 m stem (visual clipping not tested);
+  - the Falls perch rail and vane: `PerchRailBody` is solid (4 posts, north /
+    south / east bars, vane pole = 8 shapes); only the **west top bar** and the
+    **vane head above the pole** have no collider (742 record section 11);
+  - still carried: the lit hoop at noon clips its red channel on the ridge (703);
+    the Peaks crystal at `(-12.6, 5.6)` is blocked by an existing scatter tree
+    (706); `qa_362_words_check` (59/1) and `qa_366_falls_check` (52/4) are not
+    in `run_suite.sh`; a hard kill inside the 1.5 s save delay can lose the seat
+    flag (693); the nook gate corner snag (745 finding: 1 of 7 run-jump attempts
+    after 744, 0 of 6 before, freed along the gate, never enclosed); inside = 3
+    of 16 take-offs accepted because all escape (745 audit).
