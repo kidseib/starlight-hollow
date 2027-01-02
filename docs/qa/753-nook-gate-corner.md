@@ -262,7 +262,26 @@ number and matches.
 
 ## 8. Full suite
 
-@@SUITE@@
+Runner `docs/qa/753/scripts/suite-753.sh` (same runner and full list as 750:
+`godot/tools/qa/run_suite.sh`, no `-Fast`, no threshold touched), background
+job, logs in `docs/qa/753/suite/logs/`, summary in
+`docs/qa/753/suite/suite-summary.txt`.
+
+- Start: 2027-01-02 11:51:40 UTC (from `suite-start-utc.txt`), end 12:47:24 UTC,
+  wall 3344 s (55 min 44 s). Logs: 128.
+- `suite-start.txt`: `head: 9f4a322...`, `version: godot-alpha.11.130`,
+  `branch: godot-development`, `tracked dirty before: 0`.
+- Summary: `entries=128`, `pass-lines=5426`, `fail-lines=0`, `exit=0`,
+  `verdict=SUITE PASSED`.
+- `guard_fixture` is the expected guarded crash fixture: its log holds the
+  expected `FAIL` lines and the runner does not count them; the summary's
+  `fail-lines=0` is the suite result.
+- The summary line `commit=1b7c661 tree=dirty` is the checkpoint commit of this
+  record made while the suite was running (the suite logs were staged then); the
+  product tree did not change: `tracked dirty before: 0` at `9f4a322`, and the
+  only files that differ after the run are `docs/qa/753/suite/*`.
+- The suite ran on the unchanged tree (no collider change), so it confirms the
+  base state at `9f4a322`.
 
 ## 9. What is not proven
 
