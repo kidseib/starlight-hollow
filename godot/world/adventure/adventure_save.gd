@@ -84,8 +84,6 @@ func _init(catalog: AdventureContent, path: String) -> void:
 			if revision > checkpoint and revision <= 1000000 and revision == floorf(revision):
 				checkpoint = int(revision)
 				latest = candidate
-	if latest.is_empty():
-		return
 	var station_ids := {"meadow-sundial": true, "peaks-trace": true}
 	var discovery_ids := known_discovery_ids()
 	var sparkle_ids := {}
@@ -152,6 +150,8 @@ func _init(catalog: AdventureContent, path: String) -> void:
 	quest_items = _known_ids(latest.get("quest_items"), quest_item_ids)
 	gates = _known_ids(latest.get("gates"), gate_ids)
 	story = _known_ids(latest.get("story"), story_ids)
+	# 752: flags recorded in the seat journal but not yet in a slot are kept.
+	_merge_story_journal(story_ids)
 	var way_ids := {}
 	for zone_id: String in content.zones:
 		way_ids[zone_id] = true
@@ -237,6 +237,87 @@ func write_pending() -> bool:
 	return _write_pending
 
 
+## 752: the seat's flag goes into a small companion journal the moment the
+## child sits (`<base>-seat.jsonl`, one JSON line per seat), so a hard kill
+## inside write_delayed's 1.5 s window cannot lose it. The handle is opened
+## when the roll stand is built and each seat appends one line and flushes it
+## (bench on this machine: 0.12-0.25 ms for the first line of a fresh file,
+## 0.02 ms later; no open, close or rename on the sit frame). The
+## full checkpoint still follows on write_delayed's timer; the journal is
+## merged on the next load and removed once a full write lands. The two slot
+## files keep their version 1 shape.
+var _journal_file: FileAccess = null
+
+
+func _journal_path() -> String:
+	return base + "-seat.jsonl"
+
+
+## Open (or create) the seat journal once, before any sit. Called from the
+## roll stand's _ready so the sit frame pays no open.
+func prepare_story_journal() -> void:
+	if _journal_file != null:
+		return
+	var path := _journal_path()
+	var existed := FileAccess.file_exists(path)
+	_journal_file = FileAccess.open(path, FileAccess.READ_WRITE if existed else FileAccess.WRITE_READ)
+	if _journal_file == null:
+		return
+	_journal_file.seek_end()
+	# A run killed inside an append can leave a last line with no newline;
+	# start a fresh line so the torn one stays unparsed and is ignored.
+	if existed and _journal_file.get_length() > 0:
+		_journal_file.seek(_journal_file.get_length() - 1)
+		var last_byte := _journal_file.get_8()
+		_journal_file.seek_end()
+		if last_byte != 10:
+			_journal_file.store_string("\n")
+			_journal_file.flush()
+
+
+## 752: set story[id] and record it in the seat journal right now. The flush
+## pushes the line to the OS, so a process kill keeps it; a power cut inside
+## the delay is covered by the full write and its flush at 1.5 s.
+func write_story_now(id: String) -> void:
+	story[id] = true
+	if _journal_file == null:
+		prepare_story_journal()
+	if _journal_file == null:
+		return
+	_journal_file.seek_end()
+	_journal_file.store_line(JSON.stringify({"version": 1, "story": id}))
+	_journal_file.flush()
+
+
+## Close the journal handle and drop the file once the full write that
+## carries its flags has landed on a slot.
+func _clear_story_journal() -> void:
+	if _journal_file != null:
+		_journal_file.close()
+		_journal_file = null
+	var path := _journal_path()
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+
+
+## Fold the seat journal into `story`: known ids only, a torn or hostile line
+## adds nothing.
+func _merge_story_journal(allowed: Dictionary) -> void:
+	var raw := FileAccess.get_file_as_string(_journal_path())
+	if raw.is_empty():
+		return
+	for line in raw.split("\n", false):
+		var parser := JSON.new()
+		if parser.parse(line) != OK or not parser.data is Dictionary:
+			continue
+		var entry: Dictionary = parser.data
+		if entry.get("version") != 1:
+			continue
+		var id: Variant = entry.get("story")
+		if id is String and allowed.has(id):
+			story[id] = true
+
+
 func write() -> void:
 	_write_serial += 1
 	_write_pending = false
@@ -264,6 +345,8 @@ func write() -> void:
 	if write_error != OK or DirAccess.rename_absolute(temp, dest) != OK:
 		push_warning("Could not save the adventure checkpoint.")
 		return
+	# 752: the slot now carries every flag the seat journal held.
+	_clear_story_journal()
 	QaFirstFive.mark("save.write", write_started)
 	var write_ms := float(Time.get_ticks_usec() - write_started) / 1000.0
 	if OS.get_cmdline_args().has("--qa-first-five") and write_ms > 2.0:

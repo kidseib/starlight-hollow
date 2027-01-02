@@ -224,6 +224,10 @@ func _ready() -> void:
 	ring_at = from_at + dir * length
 	_mid = from_at + dir * (length * 0.5)
 	homed = is_instance_valid(save) and bool(save.story.get(flag, false))
+	# 752: open the seat journal handle now (build time), so the sit frame only
+	# appends a line. A stand that is already homed can never seat again.
+	if not homed and is_instance_valid(save) and save.has_method("prepare_story_journal"):
+		save.prepare_story_journal()
 	s = length if homed else 0.0
 	lit = homed
 	gate_open = 1.0 if homed else 0.0
@@ -678,10 +682,16 @@ func _seat() -> void:
 	gate_start_msec = lit_msec
 	seat_distance = ring_distance()
 	if is_instance_valid(save):
-		save.story[flag] = true
-		# 690d: the save file write costs ~5.5 ms (measured on the seat frame);
-		# the flag is in `save.story` now and the file is written 1.5 s later, so
-		# the frame that lights the gold does no disk work.
+		# 752: the flag goes into the seat journal on this frame (one line
+		# appended to an already open file: 0.12-0.25 ms first line, 0.02 ms
+		# later, measured), so a hard kill inside
+		# the delay cannot lose it. The full checkpoint still follows 1.5 s
+		# later on the timer (690d), so the frame that lights the gold does no
+		# file open, close or rename.
+		if save.has_method("write_story_now"):
+			save.write_story_now(flag)
+		else:
+			save.story[flag] = true
 		if save.has_method("write_delayed"):
 			save.write_delayed(1.5)
 		else:
