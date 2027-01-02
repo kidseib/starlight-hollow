@@ -1380,16 +1380,31 @@ func _physics_process(delta: float) -> void:
 	# dot (camera centre ray) is on that target, or when the camera ray is empty
 	# (camera inside the same box or aimed at open sky); in first person when
 	# the eye is inside it. Outside the box nothing changes.
-	if target == null and not head_blocked:
+	# 750: third person inside the moon box. The child's head sits inside the
+	# 6.21 m box, so the shot ray from her head reports nothing, and the reticle
+	# ray is the camera's ray: a collider between the camera and the child (a
+	# moon stone, the Hourglass target box), a collider in front of her that is
+	# not a target (the MoonBase, the ground) or a shorter chase boom (the 737
+	# stone rule, the slope) took the shot away from the visible moon she faced.
+	# The moon now answers from inside its box when the camera OR her own look
+	# ray faces the visible moon face (the 737 first-person rule, run on the
+	# shot's own origin), and keeps the shot unless another target box under the
+	# reticle is nearer than the visible moon along the reticle ray.
+	if not head_blocked:
 		if third_person:
-			if cam_raw_col is ZapTarget and (cam_raw_col as ZapTarget).inside_reachable:
+			var inside_t: ZapTarget = _inside_zap_target()
+			if target == null and cam_raw_col is ZapTarget and (cam_raw_col as ZapTarget).inside_reachable:
 				target = cam_raw_col as ZapTarget
 				aim_blocked = false
 				aim_hit_valid = true
 				aim_point = cam_hit_pos if cam_hit_front else (target as Node3D).global_position
-			elif cam_ray_empty:
-				var inside_t: ZapTarget = _inside_zap_target()
-				if inside_t != null:
+			elif inside_t != null:
+				var take_inside := target == null
+				if not take_inside and target != inside_t and cam_hit_front and cam_col is ZapTarget:
+					var moon_d3: float = _inside_visible_distance(inside_t, camera.global_position, -camera.global_basis.z)
+					if moon_d3 >= 0.0 and moon_d3 < camera.global_position.distance_to(cam_hit_pos) - 0.01:
+						take_inside = true
+				if take_inside:
 					target = inside_t
 					aim_blocked = false
 					aim_hit_valid = true
@@ -2052,9 +2067,34 @@ func _inside_zap_target() -> ZapTarget:
 	var hits := get_world_3d().direct_space_state.intersect_point(query, 8)
 	for hit: Dictionary in hits:
 		var col: Object = hit.get("collider")
-		if col is ZapTarget and (col as ZapTarget).inside_reachable and _faces_inside_target(col as ZapTarget):
-			return col as ZapTarget
+		if not (col is ZapTarget) or not (col as ZapTarget).inside_reachable:
+			continue
+		var zt := col as ZapTarget
+		if _faces_inside_target(zt):
+			return zt
+		# 750: third person only. The same visible-face test run from the child's
+		# head, the shot's origin, along the reticle direction. The chase camera
+		# sits behind and beside her, and a shorter boom, or a camera that ends
+		# inside the moon orb, moves the camera's own hit off the moon while the
+		# reticle direction from her head still crosses the visible moon.
+		if third_person and _faces_inside_from_head(zt):
+			return zt
 	return null
+
+
+## 750: true when the ray from the child's head along the reticle direction
+## (the camera forward) hits the visible moon orb or a ring orb (the 737
+## visible-geometry test). Third person only.
+func _faces_inside_from_head(target: ZapTarget) -> bool:
+	var head := global_position + Vector3(0, 1.45, 0)
+	var dir := -camera.global_basis.z
+	var landmark := target.get_parent() as Node3D
+	if landmark != null and landmark.has_meta("wonder_face_centre") and landmark.has_meta("wonder_face_radius"):
+		return _inside_visible_distance(target, head, dir) >= 0.0
+	var to := target.global_position - head
+	if to.length_squared() < 0.000001:
+		return true
+	return dir.dot(to.normalized()) >= INSIDE_FACING_COS
 
 
 ## 735/737: true when the camera forward ray hits the visible landmark the
