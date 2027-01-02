@@ -343,7 +343,7 @@ Full record with logs, stills, pins and suite: `docs/qa/744-cage-fix.md`.
 
 - **What changed.** `StandRing`'s base band no longer has all 12 boxes: boxes 4..8 are
   left out (`BASE_BOX_OPEN` in `godot/world/roll_stand.gd`), the west half toward the
-  nook. The band is open from 109.8 to 250.2 deg at its inner corners (140.4 deg), with
+  nook. The band is open from 108.14 to 251.86 deg at its inner corners (143.72 deg), with
   the west post standing free in it. The 2 posts and the 24+24 hoop boxes stay solid and
   unchanged. The visible base ring, posts and hoop are untouched (collision only, same
   look).

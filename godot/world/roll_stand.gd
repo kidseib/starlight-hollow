@@ -159,8 +159,8 @@ var walls_body: StaticBody3D
 ## 744: the base band had all 12 boxes, which made the ring a cage: a running
 ## jump from the east could land inside the 0.68 m inner radius and the child
 ## could not get out (743 audit). Boxes 4..8 are removed (the west half, toward
-## the nook): the band is open from 109.8 to 250.2 deg at its inner corners, a
-## 140.4 deg opening with the west post standing free in it. Every walk-in from
+## the nook): the band is open from 108.14 to 251.86 deg at its inner corners, a
+## 143.72 deg opening with the west post standing free in it. Every walk-in from
 ## north, south, east and north-east still meets a solid base box; from inside
 ## the child walks and jumps out on either side of the west post (measured end
 ## 8.94 m from the axis). The visible base ring is unchanged.

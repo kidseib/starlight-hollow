@@ -248,6 +248,12 @@ status). Start 2027-01-02 02:12:15 UTC, end 03:06:45 UTC.
 Against 744's claim of 128 / 5426 / 0 / 3337 s: the counts match exactly. My wall
 time is 3158 s, 179 s less than 744's 3337 s (machine load), same order.
 
+**Confirmation for the 746 record:** the 128 / 5426 / 0 / 3337 s figure in 744 is
+confirmed by count (my own run: 128 entries, 5426 pass-lines, 0 fail-lines, exit
+0) with my own wall time 3158 s. The 737 aim probe and the 738 camscan probe are
+not in `run_suite.sh`; they were run separately in this audit, 26/0 (aim) and 5/0
+(camscan).
+
 Inside that suite:
 - `solid_props742.log`: 80 checks, 0 failures, 162 s; inside 3 of 16, escape
   2 of 8, best 8.945 (`suite-solid_props742.log`).

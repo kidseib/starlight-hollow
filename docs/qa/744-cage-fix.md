@@ -23,7 +23,8 @@ cleared the whole ring to the far side (flat 3.269 m).
 (`BASE_BOX_OPEN = [4, 5, 6, 7, 8]`, indices 120..240 deg, toward the nook). The 2 post
 boxes and the 24 + 24 hoop boxes stay solid and unchanged.**
 
-- The base band is open from 109.8 to 250.2 deg at its inner corners (140.4 deg); the
+- The base band is open from 108.14 to 251.86 deg at its inner corners (143.72 deg;
+  measured in the 745 audit from the inner corners of BaseBox3 and BaseBox9); the
   west post stands free in the opening.
 - Why not remove all 12 base boxes: the hoop is 1.66 m above the ground and the child
   capsule is 1.48 m high, so with no base band a ground walk from the north, south or
@@ -210,10 +211,31 @@ Result (`logs/suite-summary.txt`, `logs/suite-console.log`, `logs/suite-status-*
 
 - The east take-off inside count is 3 of 16 by the audit's flat < 0.58 measure (not 0)
   while the west post stays solid; 0 are trapped (section 3.1). A count of 0 needs the
-  west post collider removed (a product decision not taken here).
+  west post collider removed (product decision not taken here).
 - The other 742 "not fixed" items stand (Perch west bar walk-through, vane head not
   collided, hoop landing by drop only, pre-existing walk-through props listed in
   `docs/qa/742-solid-props.md` section 11).
 - The take-off scan and escape test use the probe's synthetic key events in headless
   runs; no hand-played windowed session was made.
 - Frame time / performance with the new colliders was not measured.
+
+## 7. Known findings (745 audit, commit `9bbecb0`)
+
+- **Decision on inside = 0: the 3 inside take-offs are accepted.** The 745 audit
+  (`docs/qa/745-audit.md`, commit `9bbecb0`) confirmed the 16-case east scan: 3 ends
+  inside the footprint (flat 0.404 m, against the west post), each escapes in 2 of 8
+  directions (NW 8.945 m, SW 8.943 m) and the 400-frame hold also leaves; trapped 0.
+  Inside = 0 would need the west post collider removed, which breaks the brief's
+  "keep both posts solid": the 745 diagnostic with the west post collider removed
+  reads inside 0 of 16 (the three runs end on ground at flat 1.100 m) while the
+  visible west post becomes walk-through. So the 3 landings that all escape are
+  accepted and the west post stays solid.
+- **Nook gate corner snag (non-blocking, pre-existing).** In the 745 wider trap
+  search (196 cases, 31 escape tests, 0 enclosed) 1 of 7 run-jump attempts after 744
+  (run-jump from 292.5 deg, 3.0 m, delay 4) wedged on the top corner of the
+  pre-existing nook gate at `(32.88, 0.82, -5.56)`, 0.555 m above ground; the gate
+  collider (`GateBody`, piece 688) is not touched by 742/744 and is 1.25 m from the
+  ring. She was freed by held input along the gate (2 of 8 held directions), and
+  6 of 6 repeats after 744 and 6 of 6 before 744 landed normally on the ground
+  (after: flat 1.129; before: flat 1.189). Never enclosed; recorded for a later
+  piece.
