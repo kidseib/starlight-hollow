@@ -1,0 +1,27 @@
+sha check exit=0 33 OK
+files=34 bytes=211319280 sums=33
+seal  C:\Users\error\freebuff\build\StarlightHollow-11.130-2027-01-01
+present  logs/headless.log         14,339 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           16,437 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,788 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,120 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+seal_check exit=0
+desktop sha exit=0 33 OK
+diff stamp vs desktop exit=0 lines=0
+seal  C:\Users\error\Desktop\StarlightHollow-11.130-2027-01-01
+present  logs/headless.log         14,339 bytes  the packed EXE's headless boot
+         headless.log lines: ERROR=0 SCRIPT ERROR=0
+present  logs/window.log           16,437 bytes  the packed EXE's windowed boot
+present  logs/gl-fallback.log       3,788 bytes  the packed EXE's gl_compatibility boot
+present  logs/build.log             2,120 bytes  the guarded build's console transcript
+         build.log lines: GATE OK=1 Built=1
+present  logs/suite-summary.txt  exit=0
+SEAL LOGS OK: headless, windowed, fallback, build console and the gate summary are all present
+desktop seal_check exit=0
+desktop files=34 bytes=211319280
+moved /c/Users/error/Desktop/StarlightHollow-11.129-2027-01-01 to /c/Users/error/freebuff/build/old-builds/StarlightHollow-11.129-2027-01-01
+desktop: StarlightHollow-11.130-2027-01-01 

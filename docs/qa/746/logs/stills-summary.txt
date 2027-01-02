@@ -1,0 +1,21 @@
+stills exit=0 pack_sha256=eb84dde42a4669c46a5643e17e9e7f4452389ae66690cbefc81fdae6ed891a61
+PASS: Play button leaves the title screen
+QA746 stills dir=C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\746-build packed=true version=godot-alpha.11.130 display=Windows
+PASS: 746 stills run from the packed project (project.binary present, no project.godot)
+PASS: 746 stills pack version is godot-alpha.11.130 (godot-alpha.11.130)
+PASS: 746 stills folder exists (C:\Users\error\freebuff\projects\StarlightHollow\docs\qa\746-build)
+PASS: 746 stills loaded grove
+PASS: 746 stills grove roll stand present
+QA746 stills ring_at=(34.00,0.37,-5.00) ground_at_ring=0.31
+QA746 pose view=grove-hoop-east child=(39.20,0.43,-5.00) cam=(42.36,4.82,-6.14) cam_to_head=4.47 look=(34.00,1.31,-5.00)
+QA746 still 746-grove-hoop-east.png bytes_kb=760
+PASS: Still saved 746-grove-hoop-east.png (760 KB)
+QA746 pose view=stand-ring child=(34.80,0.40,-1.80) cam=(36.51,5.56,0.00) cam_to_head=4.47 look=(34.00,1.16,-5.00)
+QA746 still 746-stand-ring.png bytes_kb=709
+PASS: Still saved 746-stand-ring.png (709 KB)
+PASS: 746 stills loaded hollow
+QA746 pose view=hollow-observatory child=(5.40,-1.65,26.20) cam=(3.00,1.98,29.27) cam_to_head=4.47 look=(10.00,0.28,23.00)
+QA746 still 746-hollow-observatory.png bytes_kb=755
+PASS: Still saved 746-hollow-observatory.png (755 KB)
+QA746 stills done
+QA probe_746_stills: 10 check(s), 0 failure(s), 21 s

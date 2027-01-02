@@ -1,0 +1,34 @@
+pack_probe_headless exit=12 pass_lines pack_sha256=eb84dde42a4669c46a5643e17e9e7f4452389ae66690cbefc81fdae6ed891a61
+PASS: Play button leaves the title screen
+QA746 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.130 engine=4.7.2-stable (official) display=headless image=3x3
+PASS: 746 runs from the packed project (project.binary present, no project.godot)
+PASS: 746 pack version string is godot-alpha.11.130 (godot-alpha.11.130)
+PASS: 746 pack loaded the Grove
+PASS: 746 pack Grove roll stand present
+PASS: 746 pack StandRing exists under Ring
+QA746 grove stand ring_at=(34.00,0.37,-5.00) StandRing total=57 posts=2 base=7 hoop=24 lit=24 other=[] base=["BaseBox0", "BaseBox1", "BaseBox10", "BaseBox11", "BaseBox2", "BaseBox3", "BaseBox9"] enabled=33 disabled=24 layer=1 mask=0 ignored=true
+PASS: 746 pack StandRing: 57 shapes = 2 posts + 7 base + 24 hoop + 24 lit, nothing else
+PASS: 746 pack base boxes are 0,1,2,3,9,10,11 (boxes 4..8 absent, open west band)
+PASS: 746 pack StandRing layer 1, mask 0, in camera_ignored_solids
+PASS: 746 pack StandRing rest state: 33 enabled (2 posts + 7 base + 24 hoop), 24 lit disabled
+PASS: 746 pack loaded Lantern Hollow
+QA746 hollow moon_solids=6 lights=9
+PASS: 746 pack Hollow: 6 MoonSolid bodies (6)
+QA probe_746_pack: 12 check(s), 0 failure(s), 9 s
+pack_probe_windowed pack_sha256=eb84dde42a4669c46a5643e17e9e7f4452389ae66690cbefc81fdae6ed891a61
+PASS: Play button leaves the title screen
+QA746 pack project_binary=true project_godot=false template=false version_setting=godot-alpha.11.130 engine=4.7.2-stable (official) display=Windows image=1422x800
+PASS: 746 runs from the packed project (project.binary present, no project.godot)
+PASS: 746 pack version string is godot-alpha.11.130 (godot-alpha.11.130)
+PASS: 746 pack loaded the Grove
+PASS: 746 pack Grove roll stand present
+PASS: 746 pack StandRing exists under Ring
+QA746 grove stand ring_at=(34.00,0.37,-5.00) StandRing total=57 posts=2 base=7 hoop=24 lit=24 other=[] base=["BaseBox0", "BaseBox1", "BaseBox10", "BaseBox11", "BaseBox2", "BaseBox3", "BaseBox9"] enabled=33 disabled=24 layer=1 mask=0 ignored=true
+PASS: 746 pack StandRing: 57 shapes = 2 posts + 7 base + 24 hoop + 24 lit, nothing else
+PASS: 746 pack base boxes are 0,1,2,3,9,10,11 (boxes 4..8 absent, open west band)
+PASS: 746 pack StandRing layer 1, mask 0, in camera_ignored_solids
+PASS: 746 pack StandRing rest state: 33 enabled (2 posts + 7 base + 24 hoop), 24 lit disabled
+PASS: 746 pack loaded Lantern Hollow
+QA746 hollow moon_solids=6 lights=9
+PASS: 746 pack Hollow: 6 MoonSolid bodies (6)
+QA probe_746_pack: 12 check(s), 0 failure(s), 18 s

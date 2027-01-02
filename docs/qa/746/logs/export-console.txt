@@ -1,0 +1,7 @@
+gate head: 37c8ec64bc780a6430efe5eb341356d6bfb9da4a
+clone head: 37c8ec64bc780a6430efe5eb341356d6bfb9da4a branch=godot-development
+version: godot-alpha.11.130
+status before export:
+flat files: 6
+export manifest check exit=0 11 OK
+moved export to /c/Users/error/freebuff/build/StarlightHollow-11.130-2027-01-01
