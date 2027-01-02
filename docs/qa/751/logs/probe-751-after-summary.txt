@@ -1,0 +1,66 @@
+probe_751_after exit=0 stderr_bytes=0
+PASS: Play button leaves the title screen
+PASS: 751 loaded Pattern Peaks
+QA751 window tag=after image=1422x800 logical=1152x648 display=Windows version=godot-alpha.11.130
+PASS: 751 nearest crystal to (-12.6, 5.6) is idx 4 at (-13.80,3.40) scale 1.35, 2.51 m from anchor
+QA751 crystal idx=0 pos=(-11.50,-0.59,20.50) scale=1.55 dist_anchor=14.94
+QA751 crystal idx=1 pos=(11.30,-0.64,20.20) scale=1.60 dist_anchor=28.01
+QA751 crystal idx=2 pos=(-12.80,-0.77,29.00) scale=1.45 dist_anchor=23.40
+QA751 crystal idx=3 pos=(12.00,-0.82,27.00) scale=1.40 dist_anchor=32.61
+QA751 crystal idx=4 pos=(-13.80,-0.41,3.40) scale=1.35 dist_anchor=2.51 <- target
+QA751 crystal idx=5 pos=(12.80,-0.42,0.40) scale=1.35 dist_anchor=25.93
+QA751 crystal idx=6 pos=(-8.60,-0.44,-13.20) scale=1.35 dist_anchor=19.22
+QA751 crystal idx=7 pos=(7.60,-0.63,-19.50) scale=1.30 dist_anchor=32.22
+QA751 tree near=1 body=@StaticBody3D@3334 species=PineTree_4 pos=(-11.29,-0.42,5.88) scale=1.155 r=0.393 h=3.926 dist_crystal_anchor=1.34
+QA751 trees total=22
+QA751 counts solids_bodies=186 solids_shapes=189 crystals=8 crystal_bodies=0 dress_bodies=0 parts=["Snow:6", "Shards:20", "Boulders:8", "Grass:211", "Blooms:30", "Posts:2"]
+QA751 ground tag=after checked=285 floating_gt_0.30=0 sink_lt_-1.20=0 worst_gap=0.01 at=PeaksDressBlooms@(-10.5,29.3) lowest_gap=-0.74
+PASS: 751 no Peaks dress/crystal prop floats (worst bottom gap 0.01 m at PeaksDressBlooms@(-10.5,29.3))
+QA751 block label=PeaksDressBoulders at=(-10.50,2.00) radius=1.51
+QA751 block label=Crystals at=(-13.80,3.40) radius=0.90
+QA751 overlap tag=after blocks=18 overlaps=0 min_gap=0.46 pair=PeaksDressBoulders@(-10.6,28.0) / Crystals@(-12.8,29.0)
+PASS: 751 no drawn crystal/boulder/post overlaps (min gap 0.46 m: PeaksDressBoulders@(-10.6,28.0) / Crystals@(-12.8,29.0))
+QA751 cand at=(-12.60,3.20) block_gap=-0.59 (Crystals@(-13.8,3.4)) crystal_to_tree=1.69 lane_clear=1.96 north_clear=2.26 west_clear=2.26 south_clear=0.59
+QA751 cand at=(-12.60,2.80) block_gap=-0.47 (Crystals@(-13.8,3.4)) crystal_to_tree=2.05 lane_clear=2.36 north_clear=2.63 west_clear=2.63 south_clear=0.59
+QA751 cand at=(-13.20,3.20) block_gap=-1.18 (Crystals@(-13.8,3.4)) crystal_to_tree=2.00 lane_clear=1.96 north_clear=2.57 west_clear=2.57 south_clear=1.19
+QA751 cand at=(-13.60,3.20) block_gap=-1.53 (Crystals@(-13.8,3.4)) crystal_to_tree=2.24 lane_clear=1.96 north_clear=2.82 west_clear=2.82 south_clear=1.59
+QA751 cand at=(-13.80,3.40) block_gap=-1.81 (Crystals@(-13.8,3.4)) crystal_to_tree=2.23 lane_clear=1.76 north_clear=2.81 west_clear=2.81 south_clear=1.79
+QA751 cand at=(-14.00,3.00) block_gap=-1.36 (Crystals@(-13.8,3.4)) crystal_to_tree=2.66 lane_clear=2.16 north_clear=3.24 west_clear=3.24 south_clear=1.99
+QA751 cand at=(-11.80,2.60) block_gap=-0.98 (PeaksDressBoulders@(-10.5,2.0)) crystal_to_tree=2.03 lane_clear=2.56 north_clear=2.60 west_clear=2.60 south_clear=-0.21
+QA751 cand at=(-12.60,8.20) block_gap=3.14 (Crystals@(-13.8,3.4)) crystal_to_tree=1.36 lane_clear=1.59 north_clear=0.59 west_clear=1.94 south_clear=1.94
+QA751 stats tag=after view=arrival hour=golden nodes=328 surfaces=338 instances=4148 tris=318904 materials=223 material_keys=164 frame_draws=323.0 frame_prims=266080.0
+QA751 reach tag=after side=lane crystal=(-13.80,3.40) start=(-4.00,3.40) frames=77 stall=0 max_stall=0 at160=1.56 f160=75 stop_dist=1.34 end=(-12.64,3.63) end_dist=1.19 collected=true
+PASS: 751 reach lane: collected=true end 1.19 m, stall 0
+QA751 reach tag=after side=north crystal=(-13.80,3.40) start=(-13.80,-2.60) frames=44 stall=0 max_stall=0 at160=1.53 f160=42 stop_dist=1.32 end=(-13.44,2.29) end_dist=1.17 collected=true
+PASS: 751 reach north: collected=true end 1.17 m, stall 0
+PASS: 751 north reach is at or below 1.43 m (1.17 m)
+QA751 reach tag=after side=west crystal=(-13.80,3.40) start=(-19.80,3.40) frames=44 stall=0 max_stall=0 at160=1.53 f160=42 stop_dist=1.32 end=(-14.91,3.04) end_dist=1.17 collected=true
+PASS: 751 reach west: collected=true end 1.17 m, stall 0
+PASS: 751 west reach is at or below 1.51 m (1.17 m)
+QA751 reach tag=after side=south crystal=(-13.80,3.40) start=(-13.80,9.40) frames=44 stall=0 max_stall=0 at160=1.53 f160=42 stop_dist=1.32 end=(-14.16,4.51) end_dist=1.17 collected=true
+PASS: 751 reach south: collected=true end 1.17 m, stall 0
+PASS: 751 south reach is at or below 1.35 m (1.17 m)
+QA751 tree_target body=@StaticBody3D@3334 species=PineTree_4 pos=(-11.29,-0.42,5.88) scale=1.155 r=0.393 h=3.926 dist_old_spot=0.01 dist_crystal=3.53
+QA751 treewalk tag=after side=lane_east tree=(-11.29,5.88) r=0.393 start=(-7.29,5.88) frames=121 stall=90 max_stall=90 stop_dist=0.729 min_dist=0.729 feet_inside=false capsule_gap=0.007
+PASS: 751 tree lane_east: child stopped at 0.73 m from trunk centre (r 0.39), feet outside
+QA751 treewalk tag=after side=north tree=(-11.29,5.88) r=0.393 start=(-11.29,1.88) frames=121 stall=90 max_stall=90 stop_dist=0.729 min_dist=0.729 feet_inside=false capsule_gap=0.006
+PASS: 751 tree north: child stopped at 0.73 m from trunk centre (r 0.39), feet outside
+QA751 treewalk tag=after side=south tree=(-11.29,5.88) r=0.393 start=(-11.29,9.88) frames=121 stall=90 max_stall=90 stop_dist=0.730 min_dist=0.730 feet_inside=false capsule_gap=0.007
+PASS: 751 tree south: child stopped at 0.73 m from trunk centre (r 0.39), feet outside
+QA751 lanewalk tag=after frames=501 stall=0 max_stall=0 moved=54.95 stuck_at= legs=["(0.0,17.5)->(-0.09,18.03) f=117 st=0 arr=true", "(4.0,15.0)->(3.41,14.90) f=42 st=0 arr=true", "(3.0,11.0)->(2.53,11.35) f=33 st=0 arr=true", "(0.0,5.6)->(-0.23,6.09) f=53 st=0 arr=true", "(0.0,0.0)->(-0.41,0.40) f=51 st=0 arr=true", "(3.5,-6.5)->(2.97,-6.19) f=66 st=0 arr=true", "(4.5,-10.0)->(3.94,-9.84) f=34 st=0 arr=true", "(4.5,-17.0)->(4.12,-16.67) f=61 st=0 arr=true", "(0.0,-20.0)->(0.04,-19.43) f=44 st=0 arr=true"]
+PASS: 751 full lane walk: 501 frames, 54.9 m, 0 stall, no stuck point
+QA751 straightlane tag=after crystal_z=5.60 start=(0.00,9.60) end=(-0.35,1.42) frames=73 stall=0 moved=8.03
+PASS: 751 straight lane walk through z 5.60: 8.0 m, 0 stall
+QA751 straightlane tag=after crystal_z=3.40 start=(0.00,7.40) end=(-0.35,-0.78) frames=73 stall=0 moved=8.03
+PASS: 751 straight lane walk through z 3.40: 8.0 m, 0 stall
+QA751 width tag=after row=fixed z=5.60 west=10.65 (@StaticBody3D@3334) east=26.65 (@StaticBody3D@3336) width=37.30
+PASS: 751 lane width at row fixed z 5.60: 37.30 m (west 10.65, east 26.65)
+QA751 width tag=after row=crystal z=3.40 west=-1.00 () east=-1.00 () width=>=60.00
+PASS: 751 lane width at row crystal z 3.40: >=60.00 m (west -1.00, east open 30+)
+QA751 acrosslane tag=after z=5.60 start=(-5.50,5.60) end=(5.63,5.38) frames=99 stall=0 crossed=true
+PASS: 751 cross-lane walk at z 5.60 from x -5.5 to 5.63 passes with 0 stall
+QA751 acrosslane tag=after z=3.40 start=(-5.50,3.40) end=(5.63,3.18) frames=99 stall=0 crossed=true
+PASS: 751 cross-lane walk at z 3.40 from x -5.5 to 5.63 passes with 0 stall
+QA751 still saved 751-after-crystal-lane-noon.png
+QA751 still saved 751-after-crystal-north-noon.png
+QA probe_751: 22 check(s), 0 failure(s), 46 s

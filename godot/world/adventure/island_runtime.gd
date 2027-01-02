@@ -3378,9 +3378,12 @@ func _add_peaks_read_364() -> void:
 	# 444: 8 of the 16 cleared spots stay. 706: the two spots at |x| 4.2 beside
 	# the spawn move out to the mid flanks, and all 8 clusters grow to 1.30..1.60
 	# so they read as landmark crystals instead of small lane-edge props.
+	# 751: the (-12.6, 5.6) cluster moves 2.5 m to (-13.8, 3.4); the scatter pine
+	# at (-11.29, 5.88) stood between the lane and that stone and blocked the
+	# lane-side walk. Same scale, same flank; the tree, lane and colliders stay.
 	for spot: Array in [
 		[-11.5, 20.5, 1.55], [11.3, 20.2, 1.60], [-12.8, 29.0, 1.45], [12.0, 27.0, 1.40],
-		[-12.6, 5.6, 1.35], [12.8, 0.4, 1.35], [-8.6, -13.2, 1.35], [7.6, -19.5, 1.30],
+		[-13.8, 3.4, 1.35], [12.8, 0.4, 1.35], [-8.6, -13.2, 1.35], [7.6, -19.5, 1.30],
 	]:
 		var cx: float = float(spot[0])
 		var cz: float = float(spot[1])
