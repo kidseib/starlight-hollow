@@ -1,0 +1,112 @@
+SCRIPT ERROR: Parse Error: Identifier "cam_fwd" not declared in the current scope.
+   at: GDScript::reload (res://player/explorer.gd:1404)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://world/qa_first_five.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://world/adventure/adventure_save.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://world/adventure/island_keepsake.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://world/meadow.gd:0)
+ERROR: Failed to load script "res://world/meadow.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Trying to assign value of type 'CharacterBody3D' to a variable of type 'explorer.gd'.
+   at: @implicit_ready (res://world/meadow.gd:17)
+   GDScript backtrace (most recent call first):
+       [0] @implicit_ready (res://world/meadow.gd:17)
+       [1] _boot (res://tools/qa/qa_base.gd:213)
+       [2] _run (res://tools/qa/qa_base.gd:150)
+SCRIPT ERROR: Invalid assignment of property or key 'visible' with value of type 'bool' on a base object of type 'Nil'.
+   at: _ready (res://world/meadow.gd:304)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://world/meadow.gd:304)
+       [1] _boot (res://tools/qa/qa_base.gd:213)
+       [2] _run (res://tools/qa/qa_base.gd:150)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'enter_button' on a base object of type 'Nil'.
+   at: _press_play (res://tools/qa/qa_base.gd:230)
+   GDScript backtrace (most recent call first):
+       [0] _press_play (res://tools/qa/qa_base.gd:230)
+       [1] _boot (res://tools/qa/qa_base.gd:217)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _process (res://world/meadow.gd:2585)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://world/meadow.gd:2585)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _scenario (res://tools/qa/qa_750_probe.gd:67)
+   GDScript backtrace (most recent call first):
+       [0] _scenario (res://tools/qa/qa_750_probe.gd:67)
+       [1] _skip_cinematic (res://tools/qa/qa_base.gd:262)
+       [2] _frames (res://tools/qa/qa_base.gd:295)
+ERROR: FAIL: the probe reached its own end (no script error aborted it)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _run (res://tools/qa/qa_base.gd:159)
+       [2] _scenario (res://tools/qa/qa_750_probe.gd:67)
+       [3] _skip_cinematic (res://tools/qa/qa_base.gd:262)
+       [4] _frames (res://tools/qa/qa_base.gd:295)
+SCRIPT ERROR: Invalid call. Nonexistent function 'set_active' in base 'Nil'.
+   at: _shutdown (res://tools/qa/qa_base.gd:268)
+   GDScript backtrace (most recent call first):
+       [0] _shutdown (res://tools/qa/qa_base.gd:268)
+       [1] _run (res://tools/qa/qa_base.gd:160)
+       [2] _scenario (res://tools/qa/qa_750_probe.gd:67)
+       [3] _skip_cinematic (res://tools/qa/qa_base.gd:262)
+       [4] _frames (res://tools/qa/qa_base.gd:295)
+ERROR: FAIL: the probe printed no engine SCRIPT ERROR (16 seen; first: res://world/meadow.gd:17 Trying to assign value of type 'CharacterBody3D' to a variable of type 'explorer.gd'.)
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _check (res://tools/qa/qa_base.gd:640)
+       [1] _run (res://tools/qa/qa_base.gd:165)
+       [2] _scenario (res://tools/qa/qa_750_probe.gd:67)
+       [3] _skip_cinematic (res://tools/qa/qa_base.gd:262)
+       [4] _frames (res://tools/qa/qa_base.gd:295)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _physics_process (res://world/meadow.gd:2433)
+   GDScript backtrace (most recent call first):
+       [0] _physics_process (res://world/meadow.gd:2433)
+SCRIPT ERROR: Invalid access to property or key 'active' on a base object of type 'Nil'.
+   at: _process (res://world/meadow.gd:2585)
+   GDScript backtrace (most recent call first):
+       [0] _process (res://world/meadow.gd:2585)

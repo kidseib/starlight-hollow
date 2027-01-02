@@ -1,0 +1,16 @@
+tree head: a6b5c3e787f43bf75442cdf980963e4bb570cb9f
+tree version: godot-alpha.11.130
+tracked dirty: 0
+seat run 1 exit=0 sec=186 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=8.58 add_prims=1561.2 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.51 lit_frame_ms=16.82 after_mean_ms=16.68 p95_ms=17.06 max_ms=17.30 over_22_2=0
+seat run 2 exit=0 sec=198 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=5.67 add_prims=695.7 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=16.65 after_mean_ms=16.67 p95_ms=17.11 max_ms=17.69 over_22_2=0
+seat run 3 exit=0 sec=196 PASS=116 FAIL=0
+ROLL688 mesh draws=9 tris=1460 materials=3
+COST688 view pairs=12 add_draws=8.92 add_prims=1576.0 (stand on minus off, same camera)
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.52 lit_frame_ms=16.76 after_mean_ms=16.68 p95_ms=17.14 max_ms=17.65 over_22_2=0
+SEATDONE
