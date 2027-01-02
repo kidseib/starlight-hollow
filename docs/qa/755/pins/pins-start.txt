@@ -1,0 +1,28 @@
+pins755 head=5543fb3685befad2f6515686150a024687059253 start_utc=2027-01-02T14:37:29Z
+solid_props742_pins exit=0 sec=25 PASS=4 FAIL=0
+probe731_world exit=0 sec=23
+residue: 0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+QA742 pins state=after display=Windows bodies_all=199 camera_occ=122 lights=9 shadow_casters=306 moon_solids=6 dress_batches=3 dress_list=[HollowDressBatch0 HollowDressBatch1 HollowDressBatch2] dress_bodies=0 dress_lights=0 dress_shadow=0 orb_bodies=1 orb_shapes=12 camera_ignored_group=6
+PASS: 742 pins (after): Hollow bodies 199, occluders 122, lights 9, moon solids 6, dress batches 3, orb body 1
+PASS: 742 pins (after): Hollow shadow casters 306 at the pins frame
+QA742 stats tag=hollow-arrival state=after nodes=328 surfaces=342 instances=4403 tris=414701 materials=201 material_keys=177 frame_draws=373.0 frame_prims=324371.0
+QA742 stats tag=hollow-mid state=after nodes=361 surfaces=375 instances=4436 tris=465915 materials=207 material_keys=181 frame_draws=122.0 frame_prims=262146.0
+QA742 stats tag=hollow-observatory state=after nodes=328 surfaces=342 instances=4403 tris=414701 materials=201 material_keys=177 frame_draws=213.0 frame_prims=289426.0
+QA742 stats tag=hollow-wishing state=after nodes=361 surfaces=375 instances=4436 tris=465915 materials=207 material_keys=181 frame_draws=277.0 frame_prims=296652.0
+QA742 stats tag=hollow-path state=after nodes=348 surfaces=362 instances=4423 tris=455923 materials=203 material_keys=178 frame_draws=393.0 frame_prims=361417.0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+QA731 stats tag=755 state=after view=hollow-arrival-dress-on hour=low-tide nodes=328 surfaces=342 instances=4403 tris=414701 materials=201 material_keys=177 frame_draws=374.0 frame_prims=324335.0
+QA731 stats tag=755 state=after view=hollow-arrival-dress-off hour=low-tide nodes=325 surfaces=339 instances=4400 tris=408989 materials=200 material_keys=176 frame_draws=371.0 frame_prims=318623.0
+QA731 stats tag=755 state=after view=hollow-mid-dress-on hour=low-tide nodes=361 surfaces=375 instances=4436 tris=465915 materials=207 material_keys=181 frame_draws=161.0 frame_prims=269444.0
+QA731 stats tag=755 state=after view=hollow-mid-dress-off hour=low-tide nodes=358 surfaces=372 instances=4433 tris=460203 materials=206 material_keys=180 frame_draws=158.0 frame_prims=263732.0
+QA731 stats tag=755 state=after view=hollow-observatory-dress-on hour=low-tide nodes=328 surfaces=342 instances=4403 tris=414701 materials=201 material_keys=177 frame_draws=216.0 frame_prims=289162.0
+QA731 stats tag=755 state=after view=hollow-observatory-dress-off hour=low-tide nodes=325 surfaces=339 instances=4400 tris=408989 materials=200 material_keys=176 frame_draws=213.0 frame_prims=283450.0
+QA731 stats tag=755 state=after view=hollow-wishing-dress-on hour=low-tide nodes=361 surfaces=375 instances=4436 tris=465915 materials=207 material_keys=181 frame_draws=275.0 frame_prims=295932.0
+QA731 stats tag=755 state=after view=hollow-wishing-dress-off hour=low-tide nodes=358 surfaces=372 instances=4433 tris=460203 materials=206 material_keys=180 frame_draws=273.0 frame_prims=291192.0
+QA731 stats tag=755 state=after view=hollow-path-dress-on hour=low-tide nodes=348 surfaces=362 instances=4423 tris=455923 materials=203 material_keys=178 frame_draws=393.0 frame_prims=361417.0
+QA731 stats tag=755 state=after view=hollow-path-dress-off hour=low-tide nodes=345 surfaces=359 instances=4420 tris=450211 materials=202 material_keys=177 frame_draws=390.0 frame_prims=355705.0

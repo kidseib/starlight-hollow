@@ -1,0 +1,174 @@
+PROBE755 tag=before mode=hoop2 tree=/c/Users/error/freebuff/build/audit755/before start_utc=2027-01-02T14:34:54Z
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.130 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=14
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=178
+CACHE221 miss zone=meadow mem_mb=189.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=7623
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=217.9
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=35
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=149
+StaticGeometryBatch: @Node3D@3403 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3500 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3505 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3510 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3515 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3590 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3591 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3601 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3666 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3669 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3681 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3707 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3708 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3753 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=253.3
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+QA755 geo tag=before engine=DEFAULT ring=(34.000,0.368,-5.000) nook=(31.400,0.221,-5.000) yaw=-1.5708 gate_aabb=(32.290,0.221,-6.010)-(32.550,1.971,-3.990) gate_layer=1 gate_open=0.00 corner=(32.550,1.971,-5.560)
+QA755 geom tag=before name=PostShape angle=180.0 radial=0.7500..0.8100 y=0.2200..1.7000 tangent=0.0600
+QA755 geom tag=before name=@CollisionShape3D@3793 angle=0.0 radial=0.7500..0.8100 y=0.2200..1.7000 tangent=0.0600
+QA755 geom tag=before name=BaseBox0 angle=0.0 radial=0.6800..0.8400 y=0.1400..0.5000 tangent=0.4457
+QA755 geom tag=before name=HoopBox0 angle=0.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox1 angle=15.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox2 angle=30.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox3 angle=45.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox4 angle=60.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox5 angle=75.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox6 angle=90.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox7 angle=105.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox8 angle=120.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox9 angle=135.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox10 angle=150.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox11 angle=165.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox12 angle=180.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox13 angle=195.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox14 angle=210.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox15 angle=225.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox16 angle=240.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox17 angle=255.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox18 angle=270.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox19 angle=285.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox20 angle=300.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox21 angle=315.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox22 angle=330.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBox23 angle=345.0 radial=0.6400..0.9200 y=1.6000..1.8800 tangent=0.2287
+QA755 geom tag=before name=HoopBoxLit0 angle=0.0 radial=0.7808..1.1224 y=1.9520..2.2936 tangent=0.2790
+QA755 geom tag=before name=HoopBoxLit9 angle=135.0 radial=0.7808..1.1224 y=1.9520..2.2936 tangent=0.2790
+QA755 geom tag=before name=HoopBoxLit12 angle=180.0 radial=0.7808..1.1224 y=1.9520..2.2936 tangent=0.2790
+QA755 ring tag=before base_boxes=7 post_boxes=2 hoop_boxes=24 hoop_lit=24 open_from=108.1445 open_to=251.8555 open_deg=143.7110 shapes=57
+QA755 hoopline tag=before core_x=32.880 z=(-5.990,-4.010) nearest=HoopBox12 at=(33.080,-5.114) dist=0.2000
+QA755 hoop2geo tag=before ring=(34.000,0.368,-5.000) hoop_bot=1.968 hoop_top=2.248
+QA755 hoopdrop2 tag=before ang=150.0 drop_r=0.92 end=(33.203,2.268,-4.540) flat=0.920 above_ground=1.975 sink_below_top=-0.000 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=180.0 drop_r=0.90 end=(33.100,2.268,-5.000) flat=0.900 above_ground=1.987 sink_below_top=-0.000 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=180.0 drop_r=0.92 end=(33.080,2.268,-5.000) flat=0.920 above_ground=1.988 sink_below_top=-0.000 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=180.0 drop_r=0.95 end=(33.050,2.267,-5.000) flat=0.950 above_ground=1.988 sink_below_top=0.001 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=180.0 drop_r=1.00 end=(33.000,2.258,-5.000) flat=1.000 above_ground=1.981 sink_below_top=0.010 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=180.0 drop_r=1.05 end=(32.950,2.241,-5.000) flat=1.050 above_ground=1.966 sink_below_top=0.026 on_hoop=true on_ground=false
+ROUTE_RUN reset
+QA755 hoopdrop2 tag=before ang=210.0 drop_r=0.92 end=(33.203,2.268,-5.460) flat=0.920 above_ground=1.993 sink_below_top=-0.000 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=0.0 drop_r=0.92 end=(34.920,2.268,-5.000) flat=0.920 above_ground=1.934 sink_below_top=-0.000 on_hoop=true on_ground=false
+QA755 hoopdrop2 tag=before ang=0.0 drop_r=1.00 end=(35.000,2.258,-5.000) flat=1.000 above_ground=1.921 sink_below_top=0.010 on_hoop=true on_ground=false
+QA755 pass2 tag=before id=pass2_z4.60 start=(32.750,1.300,-4.600) end=(33.448,0.327,-4.348) end_r=0.854 band_min_r=1.192 band_max_x=33.002 min_r=0.854 crossed_outer=0.92=false crossed_shell=0.64=false frozen_frames=3 floor=true cols=[StandRing@(33.777,0.868,-4.320)n(-1.00,0.00,-0.09)]
+QA755 pass2 tag=before id=pass2_z5.56 start=(32.700,1.300,-5.560) end=(33.448,0.301,-5.655) end_r=0.857 band_min_r=1.191 band_max_x=33.005 min_r=0.857 crossed_outer=0.92=false crossed_shell=0.64=false frozen_frames=3 floor=true cols=[StandRing@(33.777,0.868,-5.680)n(-1.00,-0.00,0.08)]
+QA755 pass2 tag=before id=pass2_z4.60_low start=(32.750,0.900,-4.600) end=(33.450,0.326,-4.389) end_r=0.822 band_min_r=1.159 band_max_x=33.015 min_r=0.822 crossed_outer=0.92=false crossed_shell=0.64=false frozen_frames=9 floor=true cols=[Walkable_col@(33.461,0.305,-4.382)n(-0.03,1.00,-0.02)]
+QA755 runjump2 tag=before id=corridor_del0 start=(32.88,0.32,-5.56) peak_above=0.666 max_x=33.431 band_max_x=33.120 band_min_r=1.159 crossed_outer=false crossed_shell=false end=(33.431,0.298,-5.754) flat=0.945 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(33.442,0.278,-5.748)n(-0.03,1.00,-0.02)]
+QA755 runjump2 tag=before id=corridor_del2 start=(32.88,0.32,-5.56) peak_above=0.256 max_x=34.348 band_max_x=33.168 band_min_r=1.016 crossed_outer=false crossed_shell=false end=(34.348,0.338,-5.096) flat=0.361 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(34.357,0.317,-5.089)n(-0.03,1.00,-0.02)]
+QA755 runjump2 tag=before id=corridor_del4 start=(32.88,0.32,-5.56) peak_above=0.210 max_x=34.348 band_max_x=-99.000 band_min_r=99.000 crossed_outer=false crossed_shell=false end=(34.348,0.338,-5.095) flat=0.361 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(34.357,0.317,-5.088)n(-0.03,1.00,-0.02)]
+QA755 runjump2 tag=before id=corridor_del6 start=(32.88,0.32,-5.56) peak_above=0.204 max_x=34.348 band_max_x=-99.000 band_min_r=99.000 crossed_outer=false crossed_shell=false end=(34.348,0.338,-5.095) flat=0.361 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(34.358,0.317,-5.088)n(-0.03,1.00,-0.02)]
+QA755 runjump2 tag=before id=corridor_del8 start=(32.88,0.32,-5.56) peak_above=0.200 max_x=34.348 band_max_x=-99.000 band_min_r=99.000 crossed_outer=false crossed_shell=false end=(34.348,0.338,-5.096) flat=0.361 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(34.357,0.317,-5.089)n(-0.03,1.00,-0.02)]
+QA755 runjump2 tag=before id=corridor_del10 start=(32.88,0.32,-5.56) peak_above=0.288 max_x=34.352 band_max_x=34.352 band_min_r=0.282 crossed_outer=true crossed_shell=true end=(34.349,0.341,-4.910) flat=0.361 above_ground=0.020 floor=true wall=true cols=[Walkable_col@(34.358,0.321,-4.903)n(-0.03,1.00,-0.02)]
+QA755 gatestate tag=before gate_layer=0 lit=false gate_open=1.00
+QA755 runjump2 tag=before id=nook_del0 start=(31.50,0.27,-5.56) peak_above=1.717 max_x=40.545 band_max_x=35.788 band_min_r=1.249 crossed_outer=false crossed_shell=false end=(40.702,0.417,-6.272) flat=6.821 above_ground=0.020 floor=true wall=false cols=[Walkable_col@(40.706,0.397,-6.263)n(-0.01,1.00,-0.03)]
+QA755 runjump2 tag=before id=nook_del2 start=(31.50,0.27,-5.56) peak_above=1.717 max_x=40.850 band_max_x=36.092 band_min_r=1.248 crossed_outer=false crossed_shell=false end=(41.006,0.420,-6.275) flat=7.121 above_ground=0.020 floor=true wall=false cols=[Walkable_col@(41.010,0.401,-6.266)n(-0.01,1.00,-0.03)]
+QA755 runjump2 tag=before id=nook_del4 start=(31.50,0.27,-5.56) peak_above=1.719 max_x=41.279 band_max_x=36.635 band_min_r=1.247 crossed_outer=false crossed_shell=false end=(41.436,0.426,-6.266) flat=7.543 above_ground=0.020 floor=true wall=false cols=[Walkable_col@(41.440,0.406,-6.258)n(-0.01,1.00,-0.03)]
+QA755 runjump2 tag=before id=nook_del6 start=(31.50,0.27,-5.56) peak_above=1.724 max_x=41.509 band_max_x=36.865 band_min_r=1.245 crossed_outer=false crossed_shell=false end=(41.666,0.429,-6.264) flat=7.769 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(41.670,0.409,-6.255)n(-0.01,1.00,-0.03)]
+QA755 runjump2 tag=before id=nook_del8 start=(31.50,0.27,-5.56) peak_above=1.728 max_x=41.736 band_max_x=37.092 band_min_r=1.246 crossed_outer=false crossed_shell=false end=(41.893,0.432,-6.260) flat=7.993 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(41.897,0.412,-6.252)n(-0.01,1.00,-0.03)]
+QA755 runjump2 tag=before id=nook_del10 start=(31.50,0.27,-5.56) peak_above=1.730 max_x=41.959 band_max_x=37.314 band_min_r=1.246 crossed_outer=false crossed_shell=false end=(42.116,0.435,-6.258) flat=8.213 above_ground=0.021 floor=true wall=false cols=[Walkable_col@(42.120,0.415,-6.250)n(-0.01,1.00,-0.03)]
+PASS: 755 hoop2 done
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=1 mem_mb=261.3
+QA qa_755_probe: 2 check(s), 0 failure(s), 50 s
+exit=0 end_utc=2027-01-02T14:35:49Z

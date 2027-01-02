@@ -1,0 +1,905 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.130 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=3
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=130
+CACHE221 miss zone=meadow mem_mb=187.3
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=6598
+PASS: Seven authored hours are loaded
+PASS: The hour ring validates its own keys
+PASS: Unknown hours are rejected
+PASS: The hour ring wraps from night to dawn
+PASS: Meadow has its hourglass
+PASS: Meadow starts at its authored dawn
+ERROR: LandmarkArt: KINDS.book must declare rotor_rest
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] rotor_rest (res://world/adventure/landmark_art.gd:95)
+       [1] _run (res://tests/island_hours_smoke.gd:91)
+       [2] _frames (res://tests/island_hours_smoke.gd:1004)
+PASS: A missing rotor_rest reports loudly and is refused, not silently zeroed
+ERROR: LandmarkArt: refusing to expose a wheel with no authored rest angle
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] configure_rotor (res://world/adventure/landmark_art.gd:109)
+       [1] expose_rotor (res://world/adventure/landmark_art.gd:119)
+       [2] _run (res://tests/island_hours_smoke.gd:95)
+       [3] _frames (res://tests/island_hours_smoke.gd:1004)
+PASS: A missing rotor declaration exposes no rotor and cannot become a working zero-angle wheel
+PASS: The wheel keeps its authored 0.18 rest angle
+PASS: The hourglass is a standard layer-2 zap target
+PASS: The walking body does not collide with the hourglass target
+PASS: The aim ray still sees the hourglass target
+PASS: The hourglass has a physical stand
+PASS: The explorer capsule sweeps through the hourglass
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PASS: Hour dawn has a distinct sky, fog, sun and lamp mood
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+PASS: Hour green-noon has a distinct sky, fog, sun and lamp mood
+STORY_NIGHT zone=meadow hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=meadow hour=mist fog=e7f0f1 fog_density=0.001425 ambient=efedde ambient_e=0.626 sky_top=4b98c7 sky_horizon=f5e9cf sun=ffefb8 sun_e=0.69 sun_rot=(-22, -100)
+ZONE_LIGHT zone=meadow ambient=0.626 warmth=0.00 key=0
+PASS: Hour mist has a distinct sky, fog, sun and lamp mood
+STORY_NIGHT zone=meadow hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=meadow hour=golden fog=f1eadd fog_density=0.000855 ambient=fce5c5 ambient_e=0.540 sky_top=578fc4 sky_horizon=ffe0ae sun=ffd992 sun_e=0.83 sun_rot=(-10, -35)
+ZONE_LIGHT zone=meadow ambient=0.540 warmth=0.00 key=0
+PASS: Hour golden has a distinct sky, fog, sun and lamp mood
+STORY_NIGHT zone=meadow hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=meadow hour=dusk fog=e3d8de fog_density=0.001140 ambient=dac8ca ambient_e=0.432 sky_top=4383b9 sky_horizon=ffd5b3 sun=ffd19a sun_e=0.62 sun_rot=(-3, -28)
+ZONE_LIGHT zone=meadow ambient=0.432 warmth=0.00 key=0
+PASS: Hour dusk has a distinct sky, fog, sun and lamp mood
+STORY_NIGHT zone=meadow hour=low-tide lit=0 fog=0.000570 ambient=0.560
+ZONE_AIR zone=meadow hour=low-tide fog=e7f2f3 fog_density=0.000570 ambient=f1f0df ambient_e=0.605 sky_top=4597ce sky_horizon=f8f0d2 sun=fff0b6 sun_e=1.03 sun_rot=(-58, -10)
+ZONE_LIGHT zone=meadow ambient=0.605 warmth=0.00 key=0
+PASS: Hour low-tide has a distinct sky, fog, sun and lamp mood
+STORY_NIGHT zone=meadow hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=meadow hour=night fog=bac2ca fog_density=0.000855 ambient=bab3b7 ambient_e=0.367 sky_top=377aab sky_horizon=c2baa9 sun=eae2c6 sun_e=0.43 sun_rot=(-24, 150)
+ZONE_LIGHT zone=meadow ambient=0.367 warmth=0.00 key=0
+PASS: Hour night has a distinct sky, fog, sun and lamp mood
+PASS: All seven hours produce distinct moods
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PASS: The Moon Kettle is authored as a night-only secret
+PASS: The Moon Kettle names its authored baked line
+PASS: The Moon Kettle line has a shipped recording
+PASS: The Moon Kettle exists before it is found
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PASS: The Moon Kettle is hidden during the day
+STORY_NIGHT zone=meadow hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=meadow hour=night fog=bac2ca fog_density=0.000855 ambient=bab3b7 ambient_e=0.367 sky_top=377aab sky_horizon=c2baa9 sun=eae2c6 sun_e=0.43 sun_rot=(-24, 150)
+ZONE_LIGHT zone=meadow ambient=0.367 warmth=0.00 key=0
+PASS: The Moon Kettle appears at night
+PASS: The Sun Teacup is authored for two daytime hours
+PASS: The Sun Teacup line has a shipped recording
+PASS: The Sun Teacup exists before it is found
+PASS: The Sun Teacup sleeps at night
+SPEECH388 drop clip=secret-meadow-kettle playing=story-open-three why=non_story_cuts_story
+SPEECH388 drop clip=call-site-648cb2db playing=story-open-three why=non_story_cuts_story
+PASS: Reaching the Moon Kettle records the discovery
+PASS: The found Moon Kettle leaves the world
+PASS: A reload keeps the Moon Kettle discovery
+PASS: The found Moon Kettle leaves the camera
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PASS: The Sun Teacup appears at dawn
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+PASS: The Sun Teacup stays through green noon
+STORY_NIGHT zone=meadow hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=meadow hour=mist fog=e7f0f1 fog_density=0.001425 ambient=efedde ambient_e=0.626 sky_top=4b98c7 sky_horizon=f5e9cf sun=ffefb8 sun_e=0.69 sun_rot=(-22, -100)
+ZONE_LIGHT zone=meadow ambient=0.626 warmth=0.00 key=0
+PASS: The Sun Teacup hides outside its two hours
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+SPEECH388 drop clip=secret-meadow-teacup playing=story-open-three why=non_story_cuts_story
+PASS: Reaching the Sun Teacup records the discovery
+PASS: The found Sun Teacup leaves the world
+PASS: Honey's nest is built under the Star Tree
+PASS: The Meadow hub owns the nest's visibility on other islands
+PASS: The nest's sixteen twigs share one draw batch
+PASS: Honey's nest is a named ordinary layer-2 zap target
+PASS: Honey's nest is not a walking obstacle
+PASS: The aim ray sees Honey's nest
+PASS: Honey's nest line has a shipped recording
+PASS: Honey's nest caption is exact
+PASS: Honey's nest starts unread
+PASS: Honey's nest is dark before the page is earned
+PASS: The nest page only appears after the discovery
+SPEECH388 park clip=story-honey-nest playing=story-open-three
+PASS: Zapping the nest records the character story flag
+PASS: Zapping the nest earns exactly one story page
+PASS: The story page does not pay a treasure
+PASS: The earned page leaves the nest warm, lit and holding its page
+PASS: Reduced motion holds the nest light steady without motes
+PASS: Reduced motion holds the story page still
+PASS: A reload keeps Honey's nest page
+SPEECH388 drop clip=story-honey-nest playing=story-open-three why=story_waits
+SPEECH388 park clip=story-honey-nest playing=story-open-three
+PASS: Re-reading the nest never pays a second page
+PASS: Every authored secret hour window names real hours
+PASS: A well-formed multi-hour window is valid
+PASS: A bare string is not a valid hour window
+PASS: A blank hour window entry is rejected
+PASS: The treasure ledger counts every authored secret
+PASS: The shelf keepsakes are a separate, smaller set
+PASS: The Codex renders every treasure against the real total
+PASS: The Codex keeps the thirteen shelf keepsakes separate
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PASS: Travelled to meadow
+PASS: meadow has an hourglass
+PASS: meadow starts at its saved or authored hour
+PASS: meadow hour line has a shipped recording
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+SPEECH388 drop clip=hour-green-noon playing=story-open-three why=non_story_cuts_story
+PASS: meadow hourglass advances the hour
+PASS: meadow hour choice is saved
+PASS: meadow new hour line has a shipped recording
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=217.3
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=31
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=123
+StaticGeometryBatch: @Node3D@3433 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3530 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3535 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3540 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3545 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3620 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3621 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3631 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3696 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3699 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3711 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3737 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3738 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3783 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=252.7
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: Travelled to grove
+PASS: grove has an hourglass
+PASS: grove starts at its saved or authored hour
+PASS: The Between Bell is authored for dawn and dusk
+PASS: The Between Bell line has a shipped recording
+PASS: The Between Bell exists before it is found
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PASS: The Between Bell is hidden at green noon
+STORY_NIGHT zone=grove hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=grove hour=dawn fog=d8dcc9 fog_density=0.000898 ambient=949a87 ambient_e=0.385 sky_top=437673 sky_horizon=d4dbd1 sun=e8ce9d sun_e=0.70 sun_rot=(-14, -58)
+ZONE_LIGHT zone=grove ambient=0.385 warmth=0.35 key=0
+PASS: The Between Bell appears at dawn
+STORY_NIGHT zone=grove hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=grove hour=dusk fog=c3a9c4 fog_density=0.001482 ambient=776b98 ambient_e=0.200 sky_top=464981 sky_horizon=d4a6c8 sun=ff998d sun_e=0.36 sun_rot=(-6, -28)
+ZONE_LIGHT zone=grove ambient=0.200 warmth=0.35 key=0
+PASS: The Between Bell rings again at dusk
+PASS: Reaching the Between Bell records the discovery
+PASS: The found Between Bell leaves the world
+PASS: A reload keeps the Between Bell discovery
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PASS: The Grove landmark uses the storybook shrine (old book model retired)
+PASS: Landmark wind parts move when reduced motion is off
+PASS: Reduced motion stills the landmark wind parts
+PASS: The Moonribbon is authored for night
+PASS: The Moonribbon line has a shipped recording
+PASS: The Moonribbon exists before it is found
+STORY_NIGHT zone=grove hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=grove hour=dusk fog=c3a9c4 fog_density=0.001482 ambient=776b98 ambient_e=0.200 sky_top=464981 sky_horizon=d4a6c8 sun=ff998d sun_e=0.36 sun_rot=(-6, -28)
+ZONE_LIGHT zone=grove ambient=0.200 warmth=0.35 key=0
+PASS: The Moonribbon is hidden at dusk
+STORY_NIGHT zone=grove hour=night lit=0 fog=0.000855 ambient=0.340
+ZONE_AIR zone=grove hour=night fog=556b85 fog_density=0.000983 ambient=304367 ambient_e=0.187 sky_top=182f4a sky_horizon=3c5c7c sun=acc3ff sun_e=0.32 sun_rot=(-24, 150)
+ZONE_LIGHT zone=grove ambient=0.187 warmth=0.20 key=0
+PASS: The Moonribbon appears at night
+PASS: Reaching the Moonribbon records the discovery
+PASS: The found Moonribbon leaves the world
+PASS: A reload keeps the Moonribbon discovery
+PASS: The Moonribbon increments the treasure ledger
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PASS: grove hour line has a shipped recording
+STORY_NIGHT zone=grove hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=grove hour=mist fog=d3decf fog_density=0.001500 ambient=749186 ambient_e=0.360 sky_top=4b7670 sky_horizon=ccd7cc sun=e6e7d1 sun_e=0.34 sun_rot=(-30, -100)
+ZONE_LIGHT zone=grove ambient=0.360 warmth=0.40 key=0
+PASS: grove hourglass advances the hour
+PASS: grove hour choice is saved
+PASS: grove new hour line has a shipped recording
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=272.0
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 vane=1 braces=8 rail=8 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=7
+GROUP265 build=curios zone=falls ms=19
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=325.1
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=falls t=7.0 lat=-3.6 why=bubble at=(-3.6, 25.0)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.6 why=bubble at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-3.6 why=bubble at=(-3.6, 23.8)
+AMBIENT680_SKIP zone=falls t=7.0 lat=-4.4 why=bubble at=(-4.4, 25.0)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-4.4 why=bubble at=(-4.4, 23.8)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-2.0 why=bubble at=(-2.0, 24.4)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.5 why=bubble at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=falls t=8.3 lat=-3.1 why=bubble at=(-3.1, 23.7)
+AMBIENT680_SKIP zone=falls t=6.9 lat=-3.1 why=bubble at=(-3.1, 25.1)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-1.9 why=bubble at=(-1.9, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-3.7 why=bubble at=(-3.7, 25.3)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-3.7 why=bubble at=(-3.7, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-1.9 why=taken at=(-1.9, 25.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-2.5 why=bubble at=(-2.5, 23.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-3.1 why=bubble at=(-3.1, 23.3)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-2.0 why=bubble at=(-2.0, 24.0)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-3.5 why=bubble at=(-3.5, 24.0)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-2.6 why=bubble at=(-2.6, 22.9)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-3.0 why=bubble at=(-3.0, 22.9)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-1.8 why=bubble at=(-1.8, 23.6)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-3.8 why=bubble at=(-3.8, 23.6)
+AMBIENT680 zone=falls hares=6 birds=4 draw_nodes=2
+PASS: Travelled to falls
+PASS: falls has an hourglass
+PASS: falls starts at its saved or authored hour
+PASS: Wick's Almost-Works Bench is built beside the Falls mill
+PASS: The bench crank is a named ordinary layer-2 zap target
+PASS: The island exposes the bench target for real-ray checks
+PASS: The bench target is not a walking obstacle
+PASS: The aim ray sees the bench crank
+PASS: The bench starts unearned, dark and holding no page
+PASS: Wick's bench line has a shipped recording
+PASS: Wick's bench caption is exact
+PASS: Wick's bench starts unread
+PASS: The bench crank is visible from its ordinary approach
+SPEECH388 park clip=story-wick-bench playing=story-falls-arrive
+SPEECH388 drop clip=wick-first playing=story-falls-arrive why=non_story_cuts_story
+PASS: The bench records its character story flag
+PASS: The bench earns one additional story page
+PASS: The bench story page does not pay a treasure
+PASS: The earned bench flips its sign, shows its page and lights its lamp
+PASS: Reduced motion holds the bench gear and bird
+PASS: The earned bench gear turns
+SPEECH388 drop clip=story-wick-bench playing=story-falls-arrive why=story_waits
+SPEECH388 park clip=story-wick-bench playing=story-falls-arrive
+PASS: Re-zapping the bench never pays a second page
+PASS: A reload keeps Wick's bench page
+PASS: The Falls landmark uses the authored mill wheel
+PASS: The authored wheel is merged to 14 meshes (got 14)
+PASS: The authored wheel has plinth, pier, gantry and disc collision
+PASS: The wheel collides with both authored post rows
+PASS: Every wheel collision body belongs to the landmark
+PASS: The wheel keeps its spoken wonder
+PASS: The wheel uses its authored rest angle
+PASS: The broken mill wheel stays still
+PASS: The repaired mill wheel turns
+PASS: The repaired mill wheel turns about its axle
+PASS: Reduced motion stills the mill wheel
+PASS: The Last Drop is authored for dusk and night
+PASS: The Last Drop line has a shipped recording
+PASS: The Last Drop exists before it is found
+STORY_NIGHT zone=falls hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=falls hour=green-noon fog=f2f8f7 fog_density=0.000418 ambient=dbf3ed ambient_e=0.621 sky_top=389fcd sky_horizon=e9fbf7 sun=fafaef sun_e=1.06 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.621 warmth=0.00 key=0
+PASS: The Last Drop is hidden at green noon
+STORY_NIGHT zone=falls hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=falls hour=dusk fog=efebee fog_density=0.001140 ambient=b8bbd8 ambient_e=0.460 sky_top=3085b4 sky_horizon=f0e2de sun=fad0c3 sun_e=0.62 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.460 warmth=0.00 key=0
+PASS: The Last Drop appears at dusk
+SPEECH388 drop clip=secret-falls-lastdrop playing=story-falls-arrive why=non_story_cuts_story
+PASS: Reaching the Last Drop records the discovery
+PASS: The found Last Drop leaves the world
+PASS: A reload keeps the Last Drop discovery
+PASS: The Last Drop increments the treasure ledger
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PASS: falls hour line has a shipped recording
+STORY_NIGHT zone=falls hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=falls hour=golden fog=f6f4ee fog_density=0.000855 ambient=e7e2d1 ambient_e=0.575 sky_top=4390bf sky_horizon=f0ecda sun=fadbba sun_e=0.83 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.575 warmth=0.00 key=0
+SPEECH388 drop clip=hour-golden playing=story-falls-arrive why=non_story_cuts_story
+PASS: falls hourglass advances the hour
+PASS: falls hour choice is saved
+PASS: falls new hour line has a shipped recording
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=355.9
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 9 meshes -> 2 draw(s)
+StaticGeometryBatch: Puzzle0Step1 13 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Closed 56 meshes -> 15 draw(s)
+StaticGeometryBatch: Puzzle1Open 53 meshes -> 13 draw(s)
+StageStaticBatch zone=peaks: 5 group(s), 147 source mesh(es) -> 40 draw(s)
+PEAKS_DRESS clumps=211 snow=6 shards=20 boulders=8 kerb=0 kerb_removed=28 blooms=30 posts=2
+PEAKS_READ_364 crown=false crystals=8 kerb_removed=29 (444: crown retired, 8 clusters)
+GROUP265 build=island_hour zone=peaks ms=2
+GROUP265 build=friends zone=peaks ms=8
+GROUP265 build=curios zone=peaks ms=13
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=peaks ms=0
+CACHE221 miss zone=peaks mem_mb=377.7
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PUFF287 zone=peaks anchor=(-11.0, -1.0, 19.0) props=8
+StaticGeometryBatch: peaks-ab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-ab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-aab 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-aab zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory3 43 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-memory3 zone=peaks sources=43 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-shape 37 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-shape zone=peaks sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-memory4 39 meshes -> 6 draw(s)
+STATIC263 lesson=peaks-memory4 zone=peaks sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-bridge 35 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-bridge zone=peaks sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: peaks-lift 39 meshes -> 8 draw(s)
+STATIC263 lesson=peaks-lift zone=peaks sources=39 batches=8 items_sources=0 items_batches=0
+PASS: Travelled to peaks
+PASS: peaks has an hourglass
+PASS: peaks starts at its saved or authored hour
+PASS: The Peaks landmark uses the authored spire and its wind vane
+PASS: The authored spire is merged to 12 meshes (got 12)
+PASS: The spire collides at plinth, shaft and lantern head
+PASS: Every spire collision body belongs to the landmark
+PASS: The spire keeps its spoken wonder
+PASS: The spire vane turns in the wind
+PASS: Reduced motion holds the spire vane at its current angle
+PASS: The Cloud Button is authored for dusk and night
+PASS: The Cloud Button line has a shipped recording
+PASS: The Cloud Button exists before it is found
+STORY_NIGHT zone=peaks hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=peaks hour=green-noon fog=e2ebf4 fog_density=0.000355 ambient=b9cff5 ambient_e=0.648 sky_top=4483cc sky_horizon=dbeff7 sun=f7f4ef sun_e=1.00 sun_rot=(-66, -18)
+ZONE_LIGHT zone=peaks ambient=0.648 warmth=0.20 key=0
+PASS: The Cloud Button hides at green noon
+STORY_NIGHT zone=peaks hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=peaks hour=dusk fog=cda9ce fog_density=0.001311 ambient=9079c4 ambient_e=0.360 sky_top=463b86 sky_horizon=e0a3c7 sun=ff9bb1 sun_e=0.39 sun_rot=(-5, -24)
+ZONE_LIGHT zone=peaks ambient=0.360 warmth=0.15 key=0
+PASS: The Cloud Button appears at dusk
+SPEECH388 drop clip=secret-peaks-cloudbutton playing=story-peaks-arrive why=non_story_cuts_story
+PASS: Reaching the Cloud Button records the discovery
+PASS: The found Cloud Button leaves the world
+PASS: A reload keeps the Cloud Button discovery
+PASS: The Cloud Button increments the treasure ledger
+STORY_NIGHT zone=peaks hour=golden lit=0 fog=0.000855 ambient=0.500
+ZONE_AIR zone=peaks hour=golden fog=e5e3ee fog_density=0.000855 ambient=b1b3ee ambient_e=0.575 sky_top=5761b9 sky_horizon=eae2e2 sun=ebe1dc sun_e=0.64 sun_rot=(-42, -35)
+ZONE_LIGHT zone=peaks ambient=0.575 warmth=0.00 key=0
+PASS: peaks hour line has a shipped recording
+STORY_NIGHT zone=peaks hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=peaks hour=dusk fog=cda9ce fog_density=0.001311 ambient=9079c4 ambient_e=0.360 sky_top=463b86 sky_horizon=e0a3c7 sun=ff9bb1 sun_e=0.39 sun_rot=(-5, -24)
+ZONE_LIGHT zone=peaks ambient=0.360 warmth=0.15 key=0
+SPEECH388 drop clip=hour-dusk playing=story-peaks-arrive why=non_story_cuts_story
+PASS: peaks hourglass advances the hour
+PASS: peaks hour choice is saved
+PASS: peaks new hour line has a shipped recording
+CACHE221 keep zone=peaks cached=3 alive=2 mem_mb=384.0
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=99 bushes=6 kerb=30 blooms=56 posts=4 hue=4 lanterns=4
+WORDS_TRAILS routes=10 kerb=88 straw=101 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=2
+GROUP265 build=friends zone=words ms=6
+GROUP265 build=curios zone=words ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=125
+CACHE221 miss zone=words mem_mb=424.8
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@7006 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@7006 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PASS: Travelled to words
+PASS: words has an hourglass
+PASS: words starts at its saved or authored hour
+PASS: The Words landmark uses the authored stage and its wind pennant
+PASS: The authored stage is merged to 11 meshes (got 11)
+ERROR: LandmarkArt: authored model is missing required part StagePennantMissing
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] find_required_part (res://world/adventure/landmark_art.gd:132)
+       [1] _run (res://tests/island_hours_smoke.gd:541)
+       [2] _frames (res://tests/island_hours_smoke.gd:1004)
+PASS: A missing authored wind part reports loudly and returns no part
+PASS: The explorer capsule cannot sweep through the stage backdrop
+PASS: Every stage collision body belongs to the landmark
+PASS: The stage keeps its spoken wonder and ray target
+PASS: The stage pennant turns in the wind
+PASS: Reduced motion holds the stage pennant at its current angle
+PASS: The Curtain Call is authored for dusk and night
+PASS: The Curtain Call line has a shipped recording
+PASS: The Curtain Call exists before it is found
+STORY_NIGHT zone=words hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=words hour=green-noon fog=efebd8 fog_density=0.000376 ambient=f3edca ambient_e=0.648 sky_top=6894b7 sky_horizon=faf2d6 sun=fff5d4 sun_e=1.00 sun_rot=(-64, -20)
+ZONE_LIGHT zone=words ambient=0.648 warmth=0.80 key=0
+PASS: The Curtain Call hides at green noon
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PASS: The Curtain Call appears at dusk
+SPEECH388 drop clip=secret-words-curtaincall playing=opening-lantern-words why=non_story_cuts_story
+PASS: Reaching the Curtain Call records the discovery
+PASS: The found Curtain Call leaves the world
+PASS: A reload keeps the Curtain Call discovery
+PASS: The Curtain Call increments the treasure ledger
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PASS: Page Puff's story stand is built beside her in the Grove
+PASS: The Grove keeps its authored Page Puff
+PASS: The story choice starts unmade
+PASS: Two picture endings are offered
+PASS: The sleepy ending has a shipped recording
+PASS: The daring ending has a shipped recording
+PASS: The sleepy caption is exact
+PASS: The daring caption is exact
+PASS: Both ending cards are ordinary layer-2 targets
+PASS: The ending cards are not walking obstacles
+PASS: The aim ray sees the ending cards
+PASS: The ending shelf, page, frame, page art and lamp start dark
+PAGE647F sleepy approach dot_off=0.008 steps=14 cam_hit=true aim_hit=true current=true blocked=false on_screen=true
+PASS: The sleepy ending is visible from the ordinary approach
+PASS: The story stand is solid furniture at the approach
+PASS: Picking the sleepy ending plays the exact sleepy line and caption
+PASS: Picking the sleepy card remembers the sleepy ending
+PASS: The sleepy line stays on the channel after the nearby lesson tick
+PASS: The stand sits outside every lesson prompt radius
+PASS: The choice header clears for the framed page
+PASS: The choice earns exactly one Story page
+PASS: The choice records its character story flag
+PASS: The unpicked ending is not recorded as a page
+PASS: The story choice does not pay a treasure
+PASS: The sleepy ending changes the shelf, page, frame, page art and lamp
+PASS: The stand names the chosen ending
+PASS: Both choice cards leave the stand after the decision
+PASS: The unpicked card can never be chosen by accident
+PASS: The chosen ending can be retold through an ordinary target
+PASS: The unpicked ending cannot rewrite the remembered choice
+PASS: Reduced motion holds the sleepy moth still
+PASS: Reduced motion keeps the earned page and light
+SPEECH388 park clip=story-page-mossy playing=story-page-mossy
+PASS: Retelling the ending never pays a second page
+PASS: A reload keeps the chosen ending
+PASS: The Codex shows the new Story page in its existing total
+PASS: The Codex names Page Puff's chosen ending
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=399.7
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=125
+CACHE221 miss zone=meadow mem_mb=406.3
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+CACHE221 stale zone=words
+CACHE227 stale zone=words differing=discoveries,story,story_pages
+CACHE227 field zone=words key=discoveries before={"falls-lastdrop":true,"grove-between-bell":true,"grove-moonribbon":true,"meadow-kettle":true,"meadow-teacup":true,"peaks-cloudbutton":true} after={"falls-lastdrop":true,"grove-between-bell":true,"grove-moonribbon":true,"meadow-kettle":true,"meadow-teacup":true,"peaks-cloudbutton":true,"words-mask":true}
+CACHE227 field zone=words key=story before={"honey-nest":true,"opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"wick-bench":true} after={"grove-story-mossy":true,"honey-nest":true,"opening-lantern-ask":true,"story-falls-arrive":true,"story-open-told":true,"story-peaks-arrive":true,"wick-bench":true}
+CACHE227 field zone=words key=story_pages before={"honey-nest":true,"wick-bench":true} after={"grove-story-mossy":true,"honey-nest":true,"wick-bench":true}
+CACHE221 keep zone=meadow cached=3 alive=2 mem_mb=343.1
+RIM_WALL island=words vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StageDressing: Puzzle2Closed replaced 2 plate(s)
+StageDressing: Puzzle2Open replaced 2 plate(s)
+StageDressing: Puzzle4Closed replaced 1 plate(s)
+StageDressing: Puzzle4Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 23 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle0Open 24 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle1Closed 14 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle1Open 4 meshes -> 3 draw(s)
+StaticGeometryBatch: Puzzle2Closed 31 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle2Open 29 meshes -> 10 draw(s)
+StageStaticBatch zone=words: 6 group(s), 125 source mesh(es) -> 39 draw(s)
+OPENING_LAMP build id=words made=true at=(-2.0, 0.0, 25.0)
+WORDS_DRESS clumps=99 bushes=6 kerb=30 blooms=56 posts=4 hue=4 lanterns=4
+WORDS_TRAILS routes=10 kerb=88 straw=101 boulders=10 posts=6 lanterns=3 lights=3
+WORDS_READ_362 arch=true poles=2 ropes=24 flags=23 pebbles=118
+GROUP265 build=island_hour zone=words ms=1
+GROUP265 build=friends zone=words ms=2
+GROUP265 build=curios zone=words ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=words ms=101
+CACHE221 miss zone=words mem_mb=360.9
+STORY_NIGHT zone=words hour=dusk lit=0 fog=0.001140 ambient=0.400
+ZONE_AIR zone=words hour=dusk fog=d8afb4 fog_density=0.001311 ambient=ae8cb4 ambient_e=0.440 sky_top=5f457e sky_horizon=ffc0a2 sun=ffa476 sun_e=0.52 sun_rot=(-7, -30)
+ZONE_LIGHT zone=words ambient=0.440 warmth=0.75 key=0
+PUFF287 zone=words anchor=(-27.0, 0.0, 4.0) props=7
+StaticGeometryBatch: words-sound 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-sound zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhyme 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-rhyme zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-cat 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-cat zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-clap 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-clap zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-animals 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-animals zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-dog 29 meshes -> 6 draw(s)
+STATIC263 lesson=words-dog zone=words sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: @Node3D@9104 31 meshes -> 6 draw(s)
+STATIC263 lesson=@Node3D@9104 zone=words sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-path 37 meshes -> 8 draw(s)
+STATIC263 lesson=words-path zone=words sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: words-rhythm 35 meshes -> 6 draw(s)
+STATIC263 lesson=words-rhythm zone=words sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-story 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-story zone=words sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: words-library 39 meshes -> 6 draw(s)
+STATIC263 lesson=words-library zone=words sources=39 batches=6 items_sources=0 items_batches=0
+PASS: A rebuilt Grove restores the chosen ending
+PASS: A rebuilt Grove restores the shelf, page, frame, page art and lamp
+PASS: A rebuilt Grove keeps the unchosen card gone
+PASS: words hour line has a shipped recording
+STORY_NIGHT zone=words hour=low-tide lit=0 fog=0.000570 ambient=0.560
+ZONE_AIR zone=words hour=low-tide fog=f1edde fog_density=0.000513 ambient=efeed8 ambient_e=0.728 sky_top=7993ad sky_horizon=f9f6e6 sun=fff5d6 sun_e=0.97 sun_rot=(-56, -12)
+ZONE_LIGHT zone=words ambient=0.728 warmth=0.90 key=0
+PASS: words hourglass advances the hour
+PASS: words hour choice is saved
+PASS: words new hour line has a shipped recording
+CACHE221 keep zone=words cached=3 alive=2 mem_mb=343.3
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 16 plate(s)
+StageDressing: Puzzle0Open replaced 16 plate(s)
+StageDressing: Puzzle1Closed replaced 1 plate(s)
+StageDressing: Puzzle1Open replaced 1 plate(s)
+StaticGeometryBatch: Puzzle0Closed 201 meshes -> 18 draw(s)
+StaticGeometryBatch: Puzzle0Open 169 meshes -> 16 draw(s)
+StaticGeometryBatch: Puzzle1Closed 18 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle1Open 19 meshes -> 6 draw(s)
+StageStaticBatch zone=cove: 4 group(s), 407 source mesh(es) -> 45 draw(s)
+GROUP265 build=island_hour zone=cove ms=1
+GROUP265 build=friends zone=cove ms=8
+GROUP265 build=curios zone=cove ms=8
+StaticGeometryBatch: Curio0 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=cove ms=0
+COVE_JETTY_652 deck_top=-0.140 local_x=[-5.94, 5.94] local_z=[-1.18, 1.18] area=24.92 bodies=1
+RIM_WALL island=cove vertices=3673 lip=96 points=96 walls=1
+COVE_JETTY_652 deck_x=[2.82, 5.18] rim_opening x=[2.77, 6.46] z=[-55.94, -44.06] guard_free_centres=[2.82, 6.13]
+COVE_READ_356 shelves=12 rocks=12 drift=4 weed=4 shell=4 nets=3
+CACHE221 miss zone=cove mem_mb=367.3
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PUFF287 zone=cove anchor=(-13.0, 1.0, 19.0) props=8
+StaticGeometryBatch: @Node3D@10968 8 meshes -> 4 draw(s)
+StaticGeometryBatch: @Node3D@10977 9 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@10985 10 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@10996 6 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@11003 3 meshes -> 1 draw(s)
+StaticGeometryBatch: cove-count 33 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-add 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-take 34 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-match 32 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-more 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-memory 31 meshes -> 6 draw(s)
+StaticGeometryBatch: cove-pebbles 33 meshes -> 7 draw(s)
+StaticGeometryBatch: cove-tide 36 meshes -> 7 draw(s)
+PASS: Travelled to cove
+PASS: cove has an hourglass
+PASS: cove starts at its saved or authored hour
+PASS: The Cove landmark uses the authored lighthouse
+PASS: The authored lighthouse is merged to 7 meshes (got 7)
+PASS: Every lighthouse collision body belongs to the landmark
+PASS: The lighthouse ray target sits forward of its solid shaft
+PASS: The explorer capsule cannot sweep through the lighthouse tower
+PASS: The Cove stage art is merged to at most 60 draws (got 45)
+PASS: The Cove stage batches exactly 407 authored source meshes (got 407)
+PASS: All 443 authored stage meshes remain after batching (got 443)
+PASS: No authored stage prop is freed by batching
+PASS: Every merged stage surface uses one of its source materials (got 45 of 45)
+PASS: Merged stage surfaces preserve cast shadows (got 45)
+PASS: The Cove still attaches its authored mechanisms
+PASS: Opening a merged mechanism still toggles closed to open
+PASS: Closing a merged mechanism still toggles open to closed
+PASS: Turning batching off restores every authored island source
+PASS: Turning batching off hides every merged island draw
+PASS: Turning batching on restores every merged island draw
+PASS: Turning batching on hides every merged island source
+StaticGeometryBatch: @Node3D@11461 2 meshes -> 1 draw(s)
+PASS: A parent with a visible child is not merged (got 2 sources)
+PASS: Shader, transparent and parent-with-child props stay authored
+PASS: A single-mesh group is settled as already batched without a batch node (sources=0 meta=true children=1 visible=true)
+PASS: A group with one mergeable mesh and a shader piece is not settled (meta=false)
+PASS: Every Cove lesson base is batched (got 8 of 8)
+PASS: Every Cove friend keeps its animated root and batches its pieces (got 4 of 4)
+PASS: Admiral Pinch's animated bucket parts are batched
+PASS: Reduced motion leaves merged stage geometry where it was
+PASS: Normal motion leaves merged static stage geometry where it was
+PASS: The lighthouse keeps its spoken wonder
+PASS: The Tide Mail is authored for low tide
+PASS: The Tide Mail line has a shipped recording
+PASS: The Tide Mail exists before it is found
+STORY_NIGHT zone=cove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+PASS: The Tide Mail hides outside low tide
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PASS: The Tide Mail appears at low tide
+PASS: Reaching the Tide Mail records the discovery
+PASS: The found Tide Mail leaves the world
+PASS: A reload keeps the Tide Mail discovery
+PASS: The Tide Mail increments the treasure ledger
+STORY_NIGHT zone=cove hour=low-tide lit=0 fog=0.000570 ambient=0.560
+PASS: cove hour line has a shipped recording
+STORY_NIGHT zone=cove hour=night lit=0 fog=0.000855 ambient=0.340
+PASS: cove hourglass advances the hour
+PASS: cove hour choice is saved
+PASS: cove new hour line has a shipped recording
+CACHE221 keep zone=cove cached=3 alive=2 mem_mb=350.6
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=5
+GROUP265 build=curios zone=hollow ms=29
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=376.8
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@12303 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@12322 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: HollowDress727 56 meshes -> 3 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Travelled to hollow
+PASS: hollow has an hourglass
+PASS: hollow starts at its saved or authored hour
+PASS: hollow hour line has a shipped recording
+STORY_NIGHT zone=hollow hour=dawn lit=0 fog=0.000665 ambient=0.550
+PASS: hollow hourglass advances the hour
+PASS: hollow hour choice is saved
+PASS: hollow new hour line has a shipped recording
+PASS: A reload restores the chosen hour
+PASS: An invented hour is rejected
+PASS: The hourglass hint has a shipped recording
+CACHE221 free zone=hollow why=unproved
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=1
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=10
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=142
+CACHE221 miss zone=meadow mem_mb=422.7
+STORY_NIGHT zone=meadow hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=meadow hour=green-noon fog=e8f3f0 fog_density=0.000418 ambient=f3f1da ambient_e=0.583 sky_top=4c9ed3 sky_horizon=f8f0ce sun=fff0ba sun_e=1.06 sun_rot=(-64, -22)
+ZONE_LIGHT zone=meadow ambient=0.583 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: Walking near the hourglass fires the hint line
+PASS: The island relays the hint to the meadow's speech queue
+PASS: The hint queues behind speech already playing
+CACHE234 drop cached=2 mem_mb=263.2
+Island hours smoke: 0 failure(s)
