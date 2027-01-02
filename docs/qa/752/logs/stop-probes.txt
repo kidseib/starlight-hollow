@@ -1,0 +1,10 @@
+start=10:20:32 UTC
+storage_recovery exit=0 Storage recovery smoke: 0 failure(s)
+old_save exit=0 Old save smoke: 0 failure(s)
+bridge_lantern exit=0 Bridge lantern save smoke: 0 failure(s)
+storage_paths exit=0 Storage paths smoke: 0 failure(s)
+roll rc=0
+ROLL752 tag=stop run=1 exit=0 COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=17.63 after_mean_ms=16.68 p95_ms=17.12 max_ms=17.63 over_22_2=0
+QA qa_roll_stand: 116 check(s), 0 failure(s), 153 s
+end=10:23:15 UTC
+done

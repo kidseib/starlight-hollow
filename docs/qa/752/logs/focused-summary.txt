@@ -1,0 +1,4 @@
+slice exit=0 PASS=20 FAIL=0
+look_cuts_3 exit=0 PASS=28 FAIL=0
+QA445 hollow materials instances=195 keys=173
+QA qa_445_look_cuts_3: 28 check(s), 0 failure(s), 10 s

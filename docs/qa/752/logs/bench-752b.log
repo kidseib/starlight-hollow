@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BENCH752 opened=true err=0
+BENCH752 append_flush_open_handle n=40 min=0.007 med=0.010 mean=0.032 max=0.683 ms
+BENCH752 append_noflush_open_handle n=40 min=0.008 med=0.012 mean=0.012 max=0.025 ms
+BENCH752 open_rw_append_flush n=20 min=4.805 med=6.076 mean=6.626 max=10.700 ms
+BENCH752 open_write_append_flush_close n=20 min=0.213 med=0.468 mean=0.684 max=5.142 ms
+BENCH752 rename_only n=20 min=0.639 med=0.971 mean=1.084 max=1.995 ms
+BENCH752 remove_alone n=20 min=0.563 med=0.839 mean=0.883 max=1.657 ms
+BENCH752 journal_bytes=35 lines=1

@@ -1,0 +1,18 @@
+PROBE752 mode=kill tag=after root=user://qa752-after tree=/c/Users/error/freebuff/projects/StarlightHollow commit=af20d8fc437f46fb102e982268497144d44a0f20 start_utc=2027-01-02T09:01:48Z
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DRV752 tag=after mode=kill root=C:/Users/error/AppData/Roaming/Godot/app_userdata/Starlight Hollow/qa752-after
+KILL752 tag=after point=right_after_sit planned_ms=0 seat_call_ms=0.316 kill_after_seat_ms=12 seat_flag_memory=true pending_at_seat=true journal_at_seat=true journal_at_seat_text=[{"story":"roll-grove","version":1}]
+KILL752 tag=after point=right_after_sit disk_after_kill=slots=[0:rev=2,ver=1.0,story=2,roll=false, 1:rev=1,ver=1.0,story=1,roll=false] tmp=[] journal=[yes,35B,lines=1,ok=1,bad=0,ids=["roll-grove"]] fresh_load=[checkpoint=2 story=3 roll=true solved=0 stars=0]
+KILL752 tag=after point=right_after_sit next_boot_exit=0 load=[LOAD752 checkpoint=3 story=3 roll=true journal=false] boot=[BOOT752 flag=true stand_homed=true stand_lit=true checkpoint=3 story=3 stars=0 solved=0 journal=false tmp=false slots=[0:rev=2,story=2, 1:rev=3,story=3] pending=false] qa=[QA qa_752: 3 check(s), 0 failure(s), 7 s] script_errors=0
+KILL752 tag=after point=mid_delay planned_ms=750 seat_call_ms=0.516 kill_after_seat_ms=751 seat_flag_memory=true pending_at_seat=true journal_at_seat=true journal_at_seat_text=[{"story":"roll-grove","version":1}]
+KILL752 tag=after point=mid_delay disk_after_kill=slots=[0:rev=2,ver=1.0,story=2,roll=false, 1:rev=1,ver=1.0,story=1,roll=false] tmp=[] journal=[yes,35B,lines=1,ok=1,bad=0,ids=["roll-grove"]] fresh_load=[checkpoint=2 story=3 roll=true solved=0 stars=0]
+KILL752 tag=after point=mid_delay next_boot_exit=0 load=[LOAD752 checkpoint=3 story=3 roll=true journal=false] boot=[BOOT752 flag=true stand_homed=true stand_lit=true checkpoint=3 story=3 stars=0 solved=0 journal=false tmp=false slots=[0:rev=2,story=2, 1:rev=3,story=3] pending=false] qa=[QA qa_752: 3 check(s), 0 failure(s), 7 s] script_errors=0
+KILL752 tag=after point=before_write planned_ms=1450 seat_call_ms=0.452 kill_after_seat_ms=1450 seat_flag_memory=true pending_at_seat=true journal_at_seat=true journal_at_seat_text=[{"story":"roll-grove","version":1}]
+KILL752 tag=after point=before_write disk_after_kill=slots=[0:rev=2,ver=1.0,story=2,roll=false, 1:rev=1,ver=1.0,story=1,roll=false] tmp=[] journal=[yes,35B,lines=1,ok=1,bad=0,ids=["roll-grove"]] fresh_load=[checkpoint=2 story=3 roll=true solved=0 stars=0]
+KILL752 tag=after point=before_write next_boot_exit=0 load=[LOAD752 checkpoint=3 story=3 roll=true journal=false] boot=[BOOT752 flag=true stand_homed=true stand_lit=true checkpoint=3 story=3 stars=0 solved=0 journal=false tmp=false slots=[0:rev=2,story=2, 1:rev=3,story=3] pending=false] qa=[QA qa_752: 3 check(s), 0 failure(s), 7 s] script_errors=0
+KILL752 tag=after point=after_write planned_ms=1750 seat_call_ms=0.584 kill_after_seat_ms=1752 seat_flag_memory=true pending_at_seat=true journal_at_seat=true journal_at_seat_text=[{"story":"roll-grove","version":1}]
+KILL752 tag=after point=after_write disk_after_kill=slots=[0:rev=2,ver=1.0,story=2,roll=false, 1:rev=3,ver=1.0,story=3,roll=true] tmp=[] journal=[none] fresh_load=[checkpoint=3 story=3 roll=true solved=0 stars=0]
+KILL752 tag=after point=after_write next_boot_exit=0 load=[LOAD752 checkpoint=4 story=3 roll=true journal=false] boot=[BOOT752 flag=true stand_homed=true stand_lit=true checkpoint=4 story=3 stars=0 solved=0 journal=false tmp=false slots=[0:rev=4,story=3, 1:rev=3,story=3] pending=false] qa=[QA qa_752: 3 check(s), 0 failure(s), 7 s] script_errors=0
+exit=0 end_utc=2027-01-02T09:03:23Z
+PROBE_RC=0

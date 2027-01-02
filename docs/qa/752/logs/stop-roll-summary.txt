@@ -1,0 +1,2 @@
+ROLL752 tag=stop run=1 exit=0 COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.53 lit_frame_ms=17.63 after_mean_ms=16.68 p95_ms=17.12 max_ms=17.63 over_22_2=0
+QA qa_roll_stand: 116 check(s), 0 failure(s), 153 s

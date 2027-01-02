@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BENCH752 save_bytes=793 story_keys=1
+BENCH752 save_write_full n=40 min=1.085 med=1.851 mean=1.855 max=2.939 ms
+BENCH752 json_full n=40 min=0.028 med=0.039 mean=0.037 max=0.068 ms
+BENCH752 small_noflush_rename n=40 min=0.895 med=1.279 mean=1.297 max=1.834 ms
+BENCH752 small_flush_rename n=40 min=0.703 med=1.224 mean=1.220 max=2.231 ms
+BENCH752 full_noflush_rename n=40 min=0.908 med=1.294 mean=1.324 max=2.111 ms
+BENCH752 full_flush_rename n=40 min=0.813 med=1.441 mean=1.515 max=2.467 ms
+BENCH752 small_json_stringify n=40 min=0.005 med=0.006 mean=0.007 max=0.032 ms
+BENCH752 remove_small n=40 min=0.114 med=0.135 mean=0.184 max=1.191 ms

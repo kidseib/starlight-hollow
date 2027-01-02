@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: The test can write an 11.16-era save
+PASS: The old save keeps its revision
+PASS: The old words-cat solve is kept
+PASS: The old Meadow solve is kept
+PASS: The old discovery is kept
+PASS: The old story flag is kept
+PASS: The old basket is kept
+PASS: The old learning record is kept
+PASS: The old solved ledger is not inflated
+PASS: The old save does not invent hollow-lantern-pattern
+PASS: The old save does not invent hollow-wish-count
+PASS: The old save does not invent hollow-moon-word
+PASS: The old save does not invent hollow-lantern-count
+PASS: The old save does not invent hollow-bell-sequence
+PASS: The old save does not invent hollow-moth-word
+KNOWN words-cat collision: one legacy key pays both rows (6 + 8); with the old Meadow solve this save reads 20 sparkles. Not migrated.
+PASS: The reload advances the checkpoint exactly once
+PASS: The reload keeps the same solved ids
+PASS: The reload keeps the same discoveries
+PASS: The reload keeps the same story flags
+PASS: The reload pays no additional legacy reward
+PASS: The reload keeps the same basket
+PASS: The reload keeps the same learning record
+PASS: The old zone is kept because its progress is still present
+PASS: The test can write an old completed save
+PASS: The old completed campaign keeps its five stars and ending
+PASS: The old completed campaign keeps every solved lesson
+PASS: The old completed campaign keeps its five return lights
+PASS: The old completed campaign keeps every quest
+PASS: The pre-11.17 completed save does not invent a finished Hollow festival
+PASS: The completed save does not invent hollow-lantern-pattern
+PASS: The completed save does not invent hollow-wish-count
+PASS: The completed save does not invent hollow-moon-word
+PASS: The completed save does not invent hollow-lantern-count
+PASS: The completed save does not invent hollow-bell-sequence
+PASS: The completed save does not invent hollow-moth-word
+PASS: The completed save still ends after a disk reload
+PASS: The completed save pays no additional reward on reload
+Old save smoke: 0 failure(s)

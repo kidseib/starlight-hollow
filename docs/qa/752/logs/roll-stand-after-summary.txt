@@ -1,0 +1,6 @@
+ROLL752 tag=after run=1 exit=0 COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.56 lit_frame_ms=18.07 after_mean_ms=16.67 p95_ms=17.12 max_ms=18.07 over_22_2=0
+QA qa_roll_stand: 116 check(s), 0 failure(s), 153 s
+ROLL752 tag=after run=2 exit=0 COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=17.29 after_mean_ms=16.68 p95_ms=17.15 max_ms=17.79 over_22_2=0
+QA qa_roll_stand: 116 check(s), 0 failure(s), 164 s
+ROLL752 tag=after run=3 exit=0 COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.54 lit_frame_ms=18.50 after_mean_ms=16.69 p95_ms=17.29 max_ms=18.50 over_22_2=0
+QA qa_roll_stand: 116 check(s), 0 failure(s), 164 s
