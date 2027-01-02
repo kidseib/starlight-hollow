@@ -227,7 +227,23 @@ values. The 742 pins-mode log also reads 374 / 161 / 214 / 275 / 393.
 
 ## 8. Full suite from a clean tree
 
-@@SUITE@@
+Runner `docs/qa/754/scripts/suite-754.sh` (same runner and full list as 750:
+`godot/tools/qa/run_suite.sh`, no `-Fast`, no threshold touched), background
+job, logs in `docs/qa/754/suite/logs/`, summary in
+`docs/qa/754/suite/suite-summary.txt`. The suite ran after the fix commit
+`751e67b`, so the tree was clean (`tracked dirty before: 0`, `tracked dirty
+after: 0`; the product change is in the suite tree).
+
+- Start 2027-01-02 13:10:15 UTC, end 14:05:34 UTC, wall 3319 s (55 min 19 s).
+  Logs: 128.
+- `suite-start.txt`: `head: 751e67b...`, `version: godot-alpha.11.130`,
+  `branch: godot-development`, `tracked dirty before: 0`, `tracked dirty after: 0`.
+- Summary: `entries=128`, `pass-lines=5426`, `fail-lines=0`, `exit=0`,
+  `verdict=SUITE PASSED`. The summary line `tree=dirty` is the runner's label
+  for any uncommitted file in the worktree; the only untracked files are the
+  suite logs themselves under `docs/qa/754/suite/logs/`.
+- `guard_fixture` is the expected guarded crash fixture; its log holds the
+  expected `FAIL` lines and the runner does not count them.
 
 ## 9. What is not proven
 
@@ -256,4 +272,5 @@ values. The 742 pins-mode log also reads 374 / 161 / 214 / 275 / 393.
 
 All items of this piece are done: the fix, the two 20-case scans, the 7-sample
 table, the stop test, the four checks, the pins and draws, the full suite from a
-clean tree, the record, commit and push. Open points are in section 9.
+clean tree (128 entries, 0 fail lines), the record, commit and push. Open points
+are in section 9.
