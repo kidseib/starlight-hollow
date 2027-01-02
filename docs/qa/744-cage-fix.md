@@ -185,7 +185,26 @@ total). 321 of the 322 aim-state lines are byte-identical to
 
 ## 5. Full suite from a clean clone
 
-suite: see result below.
+`docs/qa/744/scripts/gate-744.sh`: fresh `git clone --shared` of the pushed commit
+`260f5e3c7dc6e7f2509519f18ba2ce79f32fc371` into
+`C:/Users/error/freebuff/build/744-suite-clone` (clone HEAD = expected HEAD; tracked tree
+clean), imported headless once, tracked files restored (`git checkout -f -- .`), then
+`godot/tools/qa/run_suite.sh` with `GODOT=<console exe>` and
+`QA_LOG_DIR=<clone>/godot/build/qa/744-suite`.
+
+Result (`logs/suite-summary.txt`, `logs/suite-console.log`, `logs/suite-status-*.txt`):
+- exit code **0**, verdict **SUITE PASSED**, `tree=clean`,
+  `commit=260f5e3c7dc6e7f2509519f18ba2ce79f32fc371`
+- **entries=128** (128 `ok`, 0 `FAIL`), **pass-lines=5426, fail-lines=0** (the 742 run
+  had 5420 pass lines; `solid_props742` grew from 74 to 80 checks, +6)
+- **wall time 3337 s (55 min 37 s)**, 2027-01-01 23:59:51 UTC to 2027-01-02 00:57:31 UTC
+- `solid_props742`: 80 checks, 0 failures, 164 s (`logs/suite-solid_props742.log`);
+  `hoop_scan_e summary inside_landings=3 of 16 trapped=0 free_inside=3`;
+  `hoop_escape summary escape_dirs=2 of 8 best_flat=8.945 end_states_inside=6
+  trapped=false`.
+- `roll_stand`: 116 checks, 0 failures, 162 s (`logs/suite-roll_stand.log`);
+  `wind_lift`: 25 checks, 0 failures, 14 s (`logs/suite-wind_lift.log`).
+- clone status before and after the suite: empty (tracked tree clean).
 
 ## 6. Not fixed / not proven
 

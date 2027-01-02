@@ -85,6 +85,7 @@ hoop is `BallBody`, which holds the rolling ball and its trough stone, not the r
 `camera_ignored_solids`:
 - 2 post boxes `0.06 x (POST_TOP 1.70 - BASE_RING_Y 0.22) x 0.06` at `(±0.78, 0.96, 0)`.
 - 12 base-ring boxes (`BASE_BOX_SEG`), radial 0.68..0.84, top at `BASE_COL_TOP = 0.50`.
+  **744: 7 of 12 remain; boxes 4..8 (the west half) are removed, see section 12.**
   The visible base band top is 0.30; a collider ending at 0.30 was climbed on a diagonal
   approach (measured hover 0.190 m), so the collider runs to 0.50, where it meets the
   capsule's vertical side.
@@ -371,6 +372,8 @@ Full record with logs, stills, pins and suite: `docs/qa/744-cage-fix.md`.
   product tree 80 checks, 2 failures (`logs/probe_pre744.log`), the two new cage checks.
   The probe's suite entry is still `solid_props742`, now 80 checks.
 - **Pins and draws** unchanged: 199 / 122 / 9 / 306 / 6 / 3, draws 374 / 161 / 214 /
-  275 / 393; `qa_wind_lift` 25 checks 0 failures; 737 aim and 738 camscan equal to 742;
+  275 / 393; `qa_wind_lift` 25 checks 0 failures; 737 aim 26 checks 0 failures (322 aim
+  lines, 307 fired=true; 321 of 322 lines byte-identical to 742, one extra ambient
+  line), 738 camscan 5 checks 0 failures and every number equal to 742;
   stills `docs/qa/744/hoop_before.png` / `hoop_after.png` look the same (0.273 % of
   pixels differ by more than 13/255, animation only).
