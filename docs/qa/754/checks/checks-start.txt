@@ -1,0 +1,9 @@
+head: 40dd89dbeb10a4883caeaaa68b81a731746d7101
+branch: godot-development
+tracked dirty: 2
+solid_props742 exit=0 PASS=80 FAIL=0 t=168s
+roll_stand exit=0 PASS=116 FAIL=0 t=184s
+COST688 frames_seat frames=195 vsync_off=1 before_mean_ms=16.52 lit_frame_ms=17.60 after_mean_ms=16.68 p95_ms=17.17 max_ms=17.60 over_22_2=0
+slice exit=0 PASS=20 FAIL=0 t=20s
+look_cuts_3 exit=0 PASS=28 FAIL=0 t=16s
+QA445 hollow materials instances=195 keys=173

@@ -1,0 +1,419 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROBE_BIN mode=project engine=C:/Users/error/freebuff/projects/StarlightHollow/.toolchain/Godot_v4.7.2-stable_win64.exe engine_sha256=ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424 pack=- pack_sha256=- version=godot-alpha.11.130 engine_version=4.7.2-stable (official)
+POND_RIM_BUILD spots=22 mesh=yes
+POND_RIM_GROUND stones=22 clamped_to_water=8
+PLACES191 market_lamp=(6.9, 0.0, 4.4) pennants=6 beacon=(-17.6, 0.0, 2.8)
+READE228 valance tabs=28
+READ346 market_dressing lane_discs=0 static_sources=102 valance=28
+AFF334 focal=(7.0, 4.0, 11.0) apex_y=4.08 poles=717cut
+READE228 bell=(5.0, 2.0, 6.0)
+READE228 arch=(-17.0, -1.0, 2.0) far_end=(-16.0, -1.0, 4.0) ground=-1.63 lantern=(-17.0, 1.0, 2.0)
+AFF334 hang lanterns=4 fruit=0 strips=6
+StaticGeometryBatch: @Node3D@318 12 meshes -> 2 draw(s)
+StaticGeometryBatch: MarketRead346 111 meshes -> 9 draw(s)
+StaticGeometryBatch: MarketFocal334 23 meshes -> 7 draw(s)
+StaticGeometryBatch: MarketBell 6 meshes -> 3 draw(s)
+StaticGeometryBatch: PondBridgeRead 62 meshes -> 7 draw(s)
+StaticGeometryBatch: BridgeArchLantern 3 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@802 19 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@81 69 meshes -> 11 draw(s)
+StaticGeometryBatch: @Node3D@81 55 meshes -> 17 draw(s)
+StaticGeometryBatch: @Node3D@81 85 meshes -> 25 draw(s)
+STATIC263 merge=on groups=10 sources=445 batches=89 kept=star_tree_alpha8,PondBridge,VillageStall0,VillageStall1,VillageStall2,VillageProp_crate_73_37,VillageProp_basket_50_30,VillageProp_pot_61_25,VillageProp_sack_76_63,VillageProp_bucket_50_70,VillageProp_cloth_53_86,VillageProp_crate_65_70,VillageProp_basket_73_25
+MEADOW_READ_370 gate=true at=(0.550,-0.852,14.200) scale=1.000 daisies=10
+MARKET_READ_372 spire=true at=(4.600,-0.581,-1.400) scale=1.000 jars=16
+POND_READ_374 lilies=14 seed=0x3741 water_top=-1.690
+FAR_READ_376 waystars=10 seed=0x3761
+ROUTE_LURE points=19 span=59.1
+ROUTE_LURE crest=(-14.0, -1.0, -4.0) view=0.90
+OPENING_LAMP build id=meadow made=true at=(-9.0, 0.0, 11.0)
+GROUP265 build=island_hour zone=meadow ms=2
+GROUP265 build=friends zone=meadow ms=4
+GROUP265 build=curios zone=meadow ms=11
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=meadow ms=115
+CACHE221 miss zone=meadow mem_mb=189.6
+STORY_NIGHT zone=meadow hour=dawn lit=0 fog=0.000665 ambient=0.550
+ZONE_AIR zone=meadow hour=dawn fog=eeece8 fog_density=0.000665 ambient=fce7cd ambient_e=0.594 sky_top=4f9ccf sky_horizon=ffe6d1 sun=ffdd9b sun_e=0.87 sun_rot=(-18, -50)
+ZONE_LIGHT zone=meadow ambient=0.594 warmth=0.00 key=0
+PUFF287 zone=meadow anchor=(-3.0, -1.0, 18.0) props=8
+StaticGeometryBatch: LanternColumn346 19 meshes -> 3 draw(s)
+StaticGeometryBatch: meadow-color 37 meshes -> 8 draw(s)
+STATIC263 lesson=meadow-color zone=meadow sources=37 batches=8 items_sources=0 items_batches=0
+PERF control total=0 veil=-1 started=6351
+PASS: Play button leaves the title screen
+LOOK_GAIN per_px=0.002952 source=measured window_scale=0.0001 sensitivity=2.00
+QA742 window state=after mode=walk display=headless image=3x3 version=godot-alpha.11.130
+CACHE221 keep zone=meadow cached=2 alive=2 mem_mb=218.1
+StageDressing: Puzzle1Closed replaced 6 plate(s)
+StageDressing: Puzzle1Open replaced 6 plate(s)
+StaticGeometryBatch: Puzzle0Closed 48 meshes -> 8 draw(s)
+StaticGeometryBatch: Puzzle1Closed 46 meshes -> 14 draw(s)
+StaticGeometryBatch: Puzzle1Open 43 meshes -> 13 draw(s)
+StageStaticBatch zone=grove: 3 group(s), 137 source mesh(es) -> 35 draw(s)
+GROVE_ANSWER spot=(-3.0, 2.0, 23.0)
+OPENING_LAMP build id=grove made=true at=(-2.0, 0.0, 24.0)
+GROVE_READ_351 shrine=(-5.0, 0.0, 1.0) yaw=0.160
+GROVE_READ_351 caps=11
+GROUP265 build=island_hour zone=grove ms=1
+GROUP265 build=friends zone=grove ms=8
+GROUP265 build=curios zone=grove ms=22
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 11 meshes -> 4 draw(s)
+StaticGeometryBatch: Curio2 121 meshes -> 11 draw(s)
+StaticGeometryBatch: SqueakPuff0 4 meshes -> 3 draw(s)
+StaticGeometryBatch: SqueakPuff1 4 meshes -> 3 draw(s)
+StaticGeometryBatch: CrouchCover0 5 meshes -> 1 draw(s)
+GROUP265 build=fun_pass zone=grove ms=114
+StaticGeometryBatch: @Node3D@3403 56 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3500 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3505 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3510 4 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@3515 35 meshes -> 6 draw(s)
+StaticGeometryBatch: @Node3D@3590 5 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3591 4 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3601 25 meshes -> 7 draw(s)
+StaticGeometryBatch: @Node3D@3666 6 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3669 7 meshes -> 3 draw(s)
+StaticGeometryBatch: @Node3D@3681 24 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3707 15 meshes -> 5 draw(s)
+StaticGeometryBatch: @Node3D@3708 27 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@3753 7 meshes -> 1 draw(s)
+CACHE221 miss zone=grove mem_mb=253.6
+STORY_NIGHT zone=grove hour=green-noon lit=0 fog=0.000418 ambient=0.540
+ZONE_AIR zone=grove hour=green-noon fog=d9eacf fog_density=0.000523 ambient=769780 ambient_e=0.335 sky_top=367672 sky_horizon=c6e1b3 sun=ffe0a1 sun_e=0.78 sun_rot=(-38, -22)
+ZONE_LIGHT zone=grove ambient=0.335 warmth=0.55 key=0
+PUFF287 zone=grove anchor=(-20.0, 0.0, 25.0) props=8
+StaticGeometryBatch: grove-b 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-b zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-f 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-f zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sun 29 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sun zone=grove sources=29 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-m 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-m zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-cat 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-cat zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-bramble 37 meshes -> 8 draw(s)
+STATIC263 lesson=grove-bramble zone=grove sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: grove-sounds 31 meshes -> 6 draw(s)
+STATIC263 lesson=grove-sounds zone=grove sources=31 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.6 why=taken at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=grove t=7.6 lat=-3.5 why=taken at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=grove t=8.3 lat=-3.1 why=taken at=(-3.1, 23.7)
+AMBIENT680 zone=grove hares=6 birds=4 draw_nodes=2
+PASS: 742 loaded Grove (grove)
+PASS: 742 found the Grove roll stand
+QA742 hoop stand ring_at=(34.000,0.368,-5.000) from_at=(34.000,0.368,4.000) ground_at_ring=0.309 lit=false homed=false
+QA742 hoop_n start=(34.00,0.36,-3.00) end=(34.00,0.35,-3.83) flat_min=1.170 flat_end=1.17 hover=0.001 end_above_ground=0.000 moved=0.83 hit_end=false through=false
+PASS: 742 hoop_n: the child is stopped before the hoop (closest flat approach 1.170 m from the ring axis)
+QA742 hoop_n walk_in gap=0.000 m to the visible base ring (stop 1.170 m from the axis)
+PASS: 744 hoop_n walk-in: the hoop base and posts stop the child at 1.170 m from the ring axis (gap 0.000 m to the 0.84 m base ring)
+PASS: 742 hoop_n: the new hoop, posts and base ring do not push the child up (max lift over the ground 0.001 m)
+PASS: 742 hoop_n: the child ends on the ground (0.000 m above it)
+QA742 hoop_s start=(34.00,0.29,-7.00) end=(34.00,0.31,-6.18) flat_min=1.185 flat_end=1.18 hover=0.001 end_above_ground=0.001 moved=0.82 hit_end=false through=false
+PASS: 742 hoop_s: the child is stopped before the hoop (closest flat approach 1.185 m from the ring axis)
+QA742 hoop_s walk_in gap=0.015 m to the visible base ring (stop 1.185 m from the axis)
+PASS: 744 hoop_s walk-in: the hoop base and posts stop the child at 1.185 m from the ring axis (gap 0.015 m to the 0.84 m base ring)
+PASS: 742 hoop_s: the new hoop, posts and base ring do not push the child up (max lift over the ground 0.001 m)
+PASS: 742 hoop_s: the child ends on the ground (0.001 m above it)
+QA742 hoop_e start=(36.00,0.38,-5.00) end=(35.17,0.36,-5.00) flat_min=1.170 flat_end=1.17 hover=0.001 end_above_ground=0.000 moved=0.83 hit_end=false through=false
+PASS: 742 hoop_e: the child is stopped before the hoop (closest flat approach 1.170 m from the ring axis)
+QA742 hoop_e walk_in gap=0.000 m to the visible base ring (stop 1.170 m from the axis)
+PASS: 744 hoop_e walk-in: the hoop base and posts stop the child at 1.170 m from the ring axis (gap 0.000 m to the 0.84 m base ring)
+PASS: 742 hoop_e: the new hoop, posts and base ring do not push the child up (max lift over the ground 0.001 m)
+PASS: 742 hoop_e: the child ends on the ground (0.000 m above it)
+QA742 hoop_ne start=(35.42,0.39,-3.70) end=(34.90,0.37,-4.22) flat_min=1.193 flat_end=1.19 hover=0.001 end_above_ground=0.001 moved=0.73 hit_end=false through=false
+PASS: 742 hoop_ne: the child is stopped before the hoop (closest flat approach 1.193 m from the ring axis)
+QA742 hoop_ne walk_in gap=0.023 m to the visible base ring (stop 1.193 m from the axis)
+PASS: 744 hoop_ne walk-in: the hoop base and posts stop the child at 1.193 m from the ring axis (gap 0.023 m to the 0.84 m base ring)
+PASS: 742 hoop_ne: the new hoop, posts and base ring do not push the child up (max lift over the ground 0.001 m)
+PASS: 742 hoop_ne: the child ends on the ground (0.001 m above it)
+QA742 hoop_past_050 path=2.60 start=(35.42,0.39,-3.70) target=(35.42,-6.30) end=(35.42,0.34,-6.45) along=2.748 short=0.000 lateral=0.000 rise=0.000 hover=0.001 end_above_ground=0.001 cap_off=0.336 moved=2.59 hit_end=true
+PASS: 742 hoop past at 0.5 m: the child walks the whole 3.6 m path (0.000 m short, 0.000 m drift)
+PASS: 742 hoop past at 0.5 m: no upward push (rise 0.000, lift over ground 0.001)
+PASS: 742 hoop past at 0.5 m: the child stays on the ground (0.001 m above)
+QA742 hoop_past_150 path=2.60 start=(36.42,0.41,-3.70) target=(36.42,-6.30) end=(36.42,0.36,-6.45) along=2.748 short=0.000 lateral=0.000 rise=0.000 hover=0.001 end_above_ground=0.001 cap_off=0.356 moved=2.59 hit_end=true
+PASS: 742 hoop past at 1.5 m: the child walks the whole 3.6 m path (0.000 m short, 0.000 m drift)
+PASS: 742 hoop past at 1.5 m: no upward push (rise 0.000, lift over ground 0.001)
+PASS: 742 hoop past at 1.5 m: the child stays on the ground (0.001 m above)
+ROUTE_RUN reset
+QA742 hoop_jump_hole start=(34.00,0.33,-5.00) peak_y=2.077 rise=1.747 end=(34.00,0.33,-5.00) flat_end=0.000 end_above_ground=0.000
+PASS: 742 hoop jump through the hole from the ring centre rises the full jump (1.747 m)
+PASS: 742 hoop jump through the hole lands back in the base ring (flat 0.000, 0.000 m above ground)
+QA742 hoop_run_jump_220 start=(34.00,0.37,-2.80) peak_y=2.116 rise=1.750 end=(34.00,0.35,-3.83) flat_min=1.170 far_side=false
+PASS: 742 hoop running jump from 2.2 m does not pass through the hoop to the far side (end z -3.83 vs ring z -5.00)
+QA742 hoop_scan_e dist=2.00 start=(36.00,0.42,-5.00) peak_y=2.129 end=(35.17,0.36,-5.00) flat_end=1.170 inside=false
+QA742 hoop_scan_e dist=2.20 start=(36.20,0.42,-5.00) peak_y=2.133 end=(35.17,0.36,-5.00) flat_end=1.170 inside=false
+QA742 hoop_scan_e dist=2.40 start=(36.40,0.43,-5.00) peak_y=2.137 end=(35.17,0.36,-5.00) flat_end=1.170 inside=false
+QA742 hoop_scan_e dist=2.50 start=(36.50,0.43,-5.00) peak_y=2.277 end=(30.73,0.22,-5.00) flat_end=3.269 inside=false
+QA742 hoop_scan_e dist=2.60 start=(36.60,0.43,-5.00) peak_y=2.278 end=(33.60,0.32,-5.00) flat_end=0.404 inside=true
+QA742 hoop_scan_e dist=2.70 start=(36.70,0.43,-5.00) peak_y=2.278 end=(33.60,0.32,-5.00) flat_end=0.404 inside=true
+QA742 hoop_scan_e dist=2.80 start=(36.80,0.43,-5.00) peak_y=2.281 end=(30.73,0.22,-5.00) flat_end=3.269 inside=false
+QA742 hoop_scan_e dist=3.00 start=(37.00,0.44,-5.00) peak_y=2.280 end=(30.73,0.22,-5.00) flat_end=3.269 inside=false
+QA742 hoop_scan_e dist=3.20 start=(37.20,0.44,-5.00) peak_y=2.285 end=(30.73,0.22,-5.00) flat_end=3.269 inside=false
+QA742 hoop_scan_e dist=3.40 start=(37.40,0.44,-5.00) peak_y=2.276 end=(30.73,0.22,-5.00) flat_end=3.269 inside=false
+QA742 hoop_scan_e dist=3.60 start=(37.60,0.45,-5.00) peak_y=2.285 end=(30.73,0.22,-5.00) flat_end=3.270 inside=false
+QA742 hoop_scan_e_300 delay=0 start=(37.00,0.44,-5.00) end=(30.73,0.22,-5.00) flat_end=3.269 inside=false
+QA742 hoop_scan_e_300 delay=4 start=(37.00,0.44,-5.00) end=(33.60,0.32,-5.00) flat_end=0.404 inside=true
+QA742 hoop_scan_e_300 delay=8 start=(37.00,0.44,-5.00) end=(35.17,0.36,-5.00) flat_end=1.170 inside=false
+QA742 hoop_scan_e_300 delay=12 start=(37.00,0.44,-5.00) end=(35.17,0.36,-5.00) flat_end=1.171 inside=false
+QA742 hoop_scan_e_300 delay=16 start=(37.00,0.44,-5.00) end=(35.17,0.36,-5.00) flat_end=1.171 inside=false
+QA742 hoop_scan_e_followup start=(33.60,0.32,-5.00) end=(25.19,0.11,4.09) flat=12.663 out=true
+QA742 hoop_scan_e_followup start=(33.60,0.32,-5.00) end=(25.29,0.11,4.00) flat=12.528 out=true
+QA742 hoop_scan_e_followup start=(33.60,0.32,-5.00) end=(25.21,0.11,4.07) flat=12.632 out=true
+QA742 hoop_scan_e summary inside_landings=3 of 16 trapped=0 free_inside=3
+PASS: 744 hoop east take-off scan: no run that ends inside the base ring is trapped (16 take-offs: 3 end inside the footprint, 3 leave in the follow-up, 0 trapped)
+QA742 hoop_escape dir=0 end=(34.35,0.34,-5.00) flat=0.350 peak_y=2.079 enclosed_end=true escaped=false
+QA742 hoop_escape dir=1 end=(34.25,0.34,-4.74) flat=0.359 peak_y=2.079 enclosed_end=true escaped=false
+QA742 hoop_escape dir=2 end=(34.00,0.34,-4.65) flat=0.350 peak_y=2.079 enclosed_end=true escaped=false
+QA742 hoop_escape dir=3 end=(27.82,0.18,1.47) flat=8.946 peak_y=2.079 enclosed_end=false escaped=true
+QA742 hoop_escape dir=4 end=(33.58,0.32,-5.00) flat=0.419 peak_y=2.079 enclosed_end=true escaped=false
+QA742 hoop_escape dir=5 end=(27.82,-0.01,-11.47) flat=8.943 peak_y=2.079 enclosed_end=false escaped=true
+QA742 hoop_escape dir=6 end=(34.00,0.32,-5.35) flat=0.349 peak_y=2.079 enclosed_end=true escaped=false
+QA742 hoop_escape dir=7 end=(34.25,0.33,-5.25) flat=0.360 peak_y=2.079 enclosed_end=true escaped=false
+QA742 hoop_escape summary escape_dirs=2 of 8 best_flat=8.946 end_states_inside=6 trapped=false
+PASS: 744 hoop inside escape: the child placed inside the ring footprint walks and jumps out (2 of 8 directions escape, best flat 8.946 m, 6 end states still inside the footprint)
+QA742 hoop_land_unlit start_y=2.998 hoop_top=2.248 end=(34.78,2.27,-5.00) flat=0.780 on_hoop=true
+PASS: 742 hoop landing: the child dropped above the hoop band lands on the hoop top (2.268 vs 2.268)
+QA742 hoop_land_lit start_y=3.409 lit_top=2.661 lit_r=0.952 end=(34.95,2.68,-5.00) flat=0.952 on_hoop=true
+PASS: 742 hoop landing (lit, seated): the child lands on the lit hoop top (2.682 vs 2.681 at radial 0.952 vs 0.952)
+QA742 camscan label=grove_hoop state=after heads=40 total=4480 group=1 rule=true solids=["StandRing"] cam_inside_new=0 new_between_cam_and_child=0 cam_within_21cm_of_new=213 boom_short_by_rule=216 explained_by_new=216 by_moon_stone=0 unexplained=0 arm_caught_without_rule=517 cut_sum=753.37 cut_max=4.132 m
+PASS: 742 grove_hoop: the chase camera is never inside a new solid or on the far side of one from the child (0 inside, 0 between, 4480 samples)
+PASS: 742 grove_hoop: every boom shortened by the sightline rule is a new solid on the head-to-camera ray (216 of 4480, unexplained 0)
+QA742 eye label=grove_hoop state=after stands=24 eye_push_over_5mm=0 max_push=0.0000 worst=
+PASS: 742 grove_hoop: the first-person eye is never pushed by the new solids (0 of 24 stands, max 0.0000 m)
+CACHE221 keep zone=grove cached=3 alive=2 mem_mb=272.7
+RIM_WALL island=falls vertices=3673 lip=96 points=96 walls=1
+StageDressing: Puzzle0Closed replaced 2 plate(s)
+StageDressing: Puzzle0Open replaced 2 plate(s)
+StageDressing: Puzzle1Closed replaced 4 plate(s)
+StageDressing: Puzzle1Open replaced 4 plate(s)
+StageDressing: Puzzle2Closed replaced 6 plate(s)
+StageDressing: Puzzle2Open replaced 6 plate(s)
+StageDressing: Puzzle4Closed replaced 3 plate(s)
+StageDressing: Puzzle4Open replaced 3 plate(s)
+StageDressing: Puzzle5Closed replaced 15 plate(s)
+StageDressing: Puzzle5Open replaced 15 plate(s)
+StaticGeometryBatch: Puzzle0Closed 63 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle0Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step3 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle0Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle0Open 64 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle1Closed 65 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step1 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step2 61 meshes -> 9 draw(s)
+StaticGeometryBatch: Puzzle1Step3 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Step4 62 meshes -> 10 draw(s)
+StaticGeometryBatch: Puzzle1Open 66 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle2Closed 14 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle3Closed 16 meshes -> 5 draw(s)
+StaticGeometryBatch: Puzzle3Open 31 meshes -> 6 draw(s)
+StaticGeometryBatch: Puzzle4Closed 64 meshes -> 11 draw(s)
+StaticGeometryBatch: Puzzle4Open 65 meshes -> 12 draw(s)
+StaticGeometryBatch: Puzzle5Closed 25 meshes -> 4 draw(s)
+StaticGeometryBatch: Puzzle5Open 5 meshes -> 2 draw(s)
+StageStaticBatch zone=falls: 19 group(s), 969 source mesh(es) -> 163 draw(s)
+FALLS_DRESS grass=191 boulders=7 kerb=0 kerb_removed=23 flowers=19 ring=7 posts=4 apron=24 shrubs=2 pool=1
+PERCH_DRESS corbels=16 disc=1 beacon=1 vane=1 braces=8 rail=8 ground=0.22
+FALLS_READ_366 cascade=true scale=0.92 plumes=7 kerb_removed=23
+GROUP265 build=island_hour zone=falls ms=1
+GROUP265 build=friends zone=falls ms=5
+GROUP265 build=curios zone=falls ms=15
+StaticGeometryBatch: Curio0 51 meshes -> 10 draw(s)
+StaticGeometryBatch: Curio1 19 meshes -> 5 draw(s)
+GROUP265 build=fun_pass zone=falls ms=0
+RAMP243 entry foot=(6.80,0.19,16.90) head=(6.80,0.48,15.60) rise=0.29 run=1.30
+RAMP243 exit foot=(6.80,0.48,9.80) head=(6.80,0.18,8.50) rise=-0.30 run=1.30
+CACHE221 miss zone=falls mem_mb=325.8
+STORY_NIGHT zone=falls hour=mist lit=0 fog=0.001425 ambient=0.580
+ZONE_AIR zone=falls hour=mist fog=f1f7f8 fog_density=0.001425 ambient=d5eef3 ambient_e=0.667 sky_top=3899c2 sky_horizon=e6f4f9 sun=faf8eb sun_e=0.69 sun_rot=(-34, -100)
+ZONE_LIGHT zone=falls ambient=0.667 warmth=0.00 key=0
+PUFF287 zone=falls anchor=(-27.0, 0.0, 3.0) props=7
+StaticGeometryBatch: falls-count 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-count zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-add 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-add zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-more 34 meshes -> 8 draw(s)
+STATIC263 lesson=falls-more zone=falls sources=34 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-order 31 meshes -> 6 draw(s)
+STATIC263 lesson=falls-order zone=falls sources=31 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-sub 37 meshes -> 8 draw(s)
+STATIC263 lesson=falls-sub zone=falls sources=37 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-steps 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-steps zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-twenty 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-twenty zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-spouts 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-spouts zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-fives 39 meshes -> 6 draw(s)
+STATIC263 lesson=falls-fives zone=falls sources=39 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-bridge 35 meshes -> 6 draw(s)
+STATIC263 lesson=falls-bridge zone=falls sources=35 batches=6 items_sources=0 items_batches=0
+StaticGeometryBatch: falls-cairn 47 meshes -> 6 draw(s)
+STATIC263 lesson=falls-cairn zone=falls sources=47 batches=6 items_sources=0 items_batches=0
+AMBIENT680_SKIP zone=falls t=7.0 lat=-3.6 why=bubble at=(-3.6, 25.0)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.6 why=bubble at=(-3.6, 24.4)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-3.6 why=bubble at=(-3.6, 23.8)
+AMBIENT680_SKIP zone=falls t=7.0 lat=-4.4 why=bubble at=(-4.4, 25.0)
+AMBIENT680_SKIP zone=falls t=8.2 lat=-4.4 why=bubble at=(-4.4, 23.8)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-2.0 why=bubble at=(-2.0, 24.4)
+AMBIENT680_SKIP zone=falls t=7.6 lat=-3.5 why=bubble at=(-3.5, 24.4)
+AMBIENT680_SKIP zone=falls t=8.3 lat=-3.1 why=bubble at=(-3.1, 23.7)
+AMBIENT680_SKIP zone=falls t=6.9 lat=-3.1 why=bubble at=(-3.1, 25.1)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-1.9 why=bubble at=(-1.9, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-3.7 why=bubble at=(-3.7, 25.3)
+AMBIENT680_SKIP zone=falls t=8.5 lat=-3.7 why=bubble at=(-3.7, 23.5)
+AMBIENT680_SKIP zone=falls t=6.7 lat=-1.9 why=taken at=(-1.9, 25.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-2.5 why=bubble at=(-2.5, 23.3)
+AMBIENT680_SKIP zone=falls t=8.7 lat=-3.1 why=bubble at=(-3.1, 23.3)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-2.0 why=bubble at=(-2.0, 24.0)
+AMBIENT680_SKIP zone=falls t=8.0 lat=-3.5 why=bubble at=(-3.5, 24.0)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-2.6 why=bubble at=(-2.6, 22.9)
+AMBIENT680_SKIP zone=falls t=9.1 lat=-3.0 why=bubble at=(-3.0, 22.9)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-1.8 why=bubble at=(-1.8, 23.6)
+AMBIENT680_SKIP zone=falls t=8.4 lat=-3.8 why=bubble at=(-3.8, 23.6)
+AMBIENT680 zone=falls hares=6 birds=4 draw_nodes=2
+PASS: 742 loaded Falls (falls)
+PASS: 742 found the Falls wind perch
+QA742 perch at=(14.00,24.00) top_meta=6.621 cap_stand_y=6.642 disc_top=6.695 rail_top_local=7.02 rail_top_world=7.241
+QA742 rail_n start=(14.00,6.64,24.00) end=(14.00,6.64,25.34) along=1.345 rail_line=1.74 fell_off=false
+PASS: 742 rail_n: the rail stops the child on the cap (along 1.345 m, rail line at 1.74 m, fell=false)
+QA742 rail_s start=(14.00,6.64,24.00) end=(14.00,6.64,22.66) along=1.345 rail_line=1.74 fell_off=false
+PASS: 742 rail_s: the rail stops the child on the cap (along 1.345 m, rail line at 1.74 m, fell=false)
+QA742 rail_e start=(14.00,6.64,24.00) end=(15.35,6.64,24.00) along=1.345 rail_line=1.74 fell_off=false
+PASS: 742 rail_e: the rail stops the child on the cap (along 1.345 m, rail line at 1.74 m, fell=false)
+QA742 rail_w start=(14.00,6.64,24.00) end=(5.61,0.30,24.00) along=8.393 rail_line=1.74 fell_off=true
+PASS: 742 rail_w: the west rail line stays open for the wind ride (along 8.393 m, fell=true); NOT fixed: the wind ride crosses it at 6.54 m vs a 7.02 m rail top
+QA742 rail_ne end=(15.23,6.64,25.23) dx=1.235 dz=1.235 fell_off=false
+PASS: 742 rail_ne: the corner post and rails stop the child on the cap (dx 1.235, dz 1.235)
+QA742 vane_w start=(14.60,6.64,25.35) end=(15.35,6.64,25.15) rod_min=0.377 rod_end=0.377 fell_off=false
+PASS: 742 vane_w: the vane pole stops the child on the cap (closest approach 0.377 m to the pole axis, fell=false)
+ROUTE_RUN reset
+QA742 vane_nw start=(14.80,6.64,24.80) end=(15.23,6.64,25.23) rod_min=0.375 rod_end=0.375 fell_off=false
+PASS: 742 vane_nw: the vane pole stops the child on the cap (closest approach 0.375 m to the pole axis, fell=false)
+QA742 rail_past_050 path=1.70 start=(13.10,6.64,25.24) target=(14.80,25.24) end=(14.94,6.64,25.24) along=1.842 short=0.000 lateral=0.000 rise=0.000 hover=0.000 end_above_ground=6.387 cap_off=0.001 moved=1.69 hit_end=true
+PASS: 742 rail past at 0.5 m: on the cap, full path, no push (short 0.000, lateral 0.000, cap off 0.001, rise 0.000)
+QA742 rail_past_150 path=1.70 start=(13.10,6.64,24.24) target=(14.80,24.24) end=(14.94,6.64,24.24) along=1.842 short=0.000 lateral=0.000 rise=0.000 hover=0.000 end_above_ground=6.400 cap_off=0.000 moved=1.69 hit_end=true
+PASS: 742 rail past at 1.5 m: on the cap, full path, no push (short 0.000, lateral 0.000, cap off 0.000, rise 0.000)
+QA742 vane_past_050 path=0.90 start=(15.00,6.64,24.00) target=(15.00,24.90) end=(15.00,6.64,25.05) along=1.048 short=0.000 lateral=0.000 rise=0.000 hover=0.000 end_above_ground=6.390 cap_off=0.001 moved=0.89 hit_end=true
+PASS: 742 vane_past_050: past the vane pole, full path, no push (short 0.000, lateral 0.000, cap off 0.001, rise 0.000)
+QA742 vane_past_150 path=0.80 start=(14.00,6.64,24.20) target=(14.00,25.00) end=(14.00,6.64,25.13) along=0.935 short=0.000 lateral=0.000 rise=0.000 hover=0.000 end_above_ground=6.382 cap_off=0.001 moved=0.78 hit_end=true
+PASS: 742 vane_past_150: past the vane pole, full path, no push (short 0.000, lateral 0.000, cap off 0.001, rise 0.000)
+QA742 camscan label=falls_perch state=after heads=49 total=5488 group=1 rule=true solids=["PerchRailBody"] cam_inside_new=0 new_between_cam_and_child=0 cam_within_21cm_of_new=90 boom_short_by_rule=95 explained_by_new=95 by_moon_stone=0 unexplained=0 arm_caught_without_rule=294 cut_sum=195.28 cut_max=4.468 m
+PASS: 742 falls_perch: the chase camera is never inside a new solid or on the far side of one from the child (0 inside, 0 between, 5488 samples)
+PASS: 742 falls_perch: every boom shortened by the sightline rule is a new solid on the head-to-camera ray (95 of 5488, unexplained 0)
+QA742 eye label=falls_perch state=after stands=25 eye_push_over_5mm=0 max_push=0.0000 worst=
+PASS: 742 falls_perch: the first-person eye is never pushed by the new solids (0 of 25 stands, max 0.0000 m)
+CACHE221 keep zone=falls cached=3 alive=2 mem_mb=355.3
+StageDressing: Puzzle0Closed replaced 4 plate(s)
+StageDressing: Puzzle0Open replaced 4 plate(s)
+StaticGeometryBatch: Puzzle0Closed 46 meshes -> 8 draw(s)
+StageStaticBatch zone=hollow: 1 group(s), 46 source mesh(es) -> 8 draw(s)
+GROUP265 build=island_hour zone=hollow ms=1
+GROUP265 build=friends zone=hollow ms=6
+GROUP265 build=curios zone=hollow ms=29
+StaticGeometryBatch: Curio0 121 meshes -> 11 draw(s)
+StaticGeometryBatch: Curio3 11 meshes -> 4 draw(s)
+GROUP265 build=fun_pass zone=hollow ms=0
+CACHE221 miss zone=hollow mem_mb=389.5
+STORY_NIGHT zone=hollow hour=night lit=0 fog=0.000855 ambient=0.340
+PUFF287 zone=hollow anchor=(-24.0, -1.0, 11.0) props=8
+StaticGeometryBatch: WishingCourt 5 meshes -> 1 draw(s)
+StaticGeometryBatch: @Node3D@6551 12 meshes -> 2 draw(s)
+StaticGeometryBatch: @Node3D@6570 5 meshes -> 3 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: wishing_lantern 12 meshes -> 2 draw(s)
+StaticGeometryBatch: HollowDress727 56 meshes -> 3 draw(s)
+StaticGeometryBatch: MoonOrbits 7 meshes -> 1 draw(s)
+StaticGeometryBatch: hollow 184 meshes -> 33 draw(s)
+HollowTerrainBatch sources=184 nodes=33
+HollowMaterials shared=214
+StaticGeometryBatch: hollow-lantern-pattern 80 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-pattern zone=hollow sources=80 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-wish-count 97 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-wish-count zone=hollow sources=97 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon-word 35 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon-word zone=hollow sources=35 batches=8 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-lantern-count 82 meshes -> 12 draw(s)
+STATIC263 lesson=hollow-lantern-count zone=hollow sources=82 batches=12 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-bell-sequence 44 meshes -> 10 draw(s)
+STATIC263 lesson=hollow-bell-sequence zone=hollow sources=44 batches=10 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moth-word 41 meshes -> 11 draw(s)
+STATIC263 lesson=hollow-moth-word zone=hollow sources=41 batches=11 items_sources=0 items_batches=0
+StaticGeometryBatch: hollow-moon 37 meshes -> 8 draw(s)
+STATIC263 lesson=hollow-moon zone=hollow sources=37 batches=8 items_sources=0 items_batches=0
+PASS: 742 loaded Hollow (hollow)
+QA742 seat0 at=(7.300,8.700) gy=-0.506 seat_centre_y=-0.341 stem_centre_y=-0.066
+QA742 seat1 at=(5.592,13.392) gy=-0.848 seat_centre_y=-0.683 stem_centre_y=-0.408
+QA742 seat2 at=(-7.300,8.700) gy=-0.499 seat_centre_y=-0.334 stem_centre_y=-0.059
+QA742 seat3 at=(-5.592,4.008) gy=-0.337 seat_centre_y=-0.172 stem_centre_y=0.103
+QA742 seat4 at=(3.650,2.378) gy=-0.335 seat_centre_y=-0.170 stem_centre_y=0.105
+QA742 seat5 at=(6.860,6.203) gy=-0.377 seat_centre_y=-0.212 stem_centre_y=0.063
+QA742 seat0_in start=(8.40,-0.55,8.70) end=(7.77,-0.51,8.70) axis_min=0.469 axis_end=0.469 hover=0.002 end_above_ground=0.002 through=false
+QA742 seat0_tan start=(7.30,-0.42,7.60) end=(7.30,-0.46,8.26) axis_min=0.439 axis_end=0.444 hover=0.009 through=false
+PASS: 742 seat0: the seat and its stem stop the child (closest 0.469 m in, 0.439 m along the ring)
+PASS: 742 seat0: no upward push (max lift over the ground 0.002 m in, 0.009 m along the ring)
+QA742 seat0_past_050 path=2.20 start=(6.80,-0.40,7.60) target=(6.80,9.80) end=(6.80,-0.54,9.89) along=2.291 short=0.000 lateral=0.000 rise=0.000 hover=0.002 end_above_ground=0.002 cap_off=7.181 moved=2.13 hit_end=true
+PASS: 742 seat0 past at 0.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.000, lift over ground 0.002, above 0.002)
+QA742 seat0_past_150 path=2.20 start=(5.80,-0.37,7.60) target=(5.80,9.80) end=(5.80,-0.49,9.89) along=2.292 short=0.000 lateral=0.000 rise=0.000 hover=0.002 end_above_ground=0.002 cap_off=7.136 moved=2.14 hit_end=true
+PASS: 742 seat0 past at 1.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.000, lift over ground 0.002, above 0.002)
+QA742 seat1_in start=(6.43,-0.92,14.10) end=(5.97,-0.87,13.69) axis_min=0.476 axis_end=0.476 hover=0.003 end_above_ground=0.003 through=false
+QA742 seat1_tan start=(6.30,-0.76,12.55) end=(5.86,-0.80,13.04) axis_min=0.442 axis_end=0.442 hover=0.003 through=false
+PASS: 742 seat1: the seat and its stem stop the child (closest 0.476 m in, 0.442 m along the ring)
+PASS: 742 seat1: no upward push (max lift over the ground 0.003 m in, 0.003 m along the ring)
+QA742 seat1_past_050 path=2.20 start=(5.92,-0.71,12.23) target=(4.50,13.91) end=(4.42,-0.85,14.00) along=2.316 short=0.000 lateral=0.005 rise=0.000 hover=0.003 end_above_ground=0.003 cap_off=7.496 moved=2.22 hit_end=true
+PASS: 742 seat1 past at 0.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.005, lift over ground 0.003, above 0.003)
+QA742 seat1_past_150 path=2.20 start=(5.15,-0.62,11.59) target=(3.74,13.27) end=(3.66,-0.76,13.36) along=2.316 short=0.000 lateral=0.005 rise=0.000 hover=0.003 end_above_ground=0.003 cap_off=7.398 moved=2.22 hit_end=true
+PASS: 742 seat1 past at 1.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.005, lift over ground 0.003, above 0.003)
+QA742 seat2_in start=(-8.40,-0.53,8.70) end=(-7.77,-0.50,8.70) axis_min=0.468 axis_end=0.468 hover=0.002 end_above_ground=0.002 through=false
+QA742 seat2_tan start=(-7.30,-0.56,9.80) end=(-7.30,-0.51,9.17) axis_min=0.471 axis_end=0.471 hover=0.003 through=false
+PASS: 742 seat2: the seat and its stem stop the child (closest 0.468 m in, 0.471 m along the ring)
+PASS: 742 seat2: no upward push (max lift over the ground 0.002 m in, 0.003 m along the ring)
+QA742 seat2_past_050 path=2.20 start=(-6.80,-0.53,9.80) target=(-6.80,7.60) end=(-6.80,-0.39,7.51) along=2.291 short=0.000 lateral=0.002 rise=0.132 hover=0.002 end_above_ground=0.000 cap_off=7.036 moved=2.13 hit_end=true
+PASS: 742 seat2 past at 0.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.002, lift over ground 0.002, above 0.000)
+QA742 seat2_past_150 path=2.20 start=(-5.80,-0.49,9.80) target=(-5.80,7.60) end=(-5.80,-0.36,7.51) along=2.291 short=0.000 lateral=0.001 rise=0.119 hover=0.003 end_above_ground=0.001 cap_off=7.005 moved=2.13 hit_end=true
+PASS: 742 seat2 past at 1.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.001, lift over ground 0.003, above 0.001)
+QA742 seat3_in start=(-6.43,-0.32,3.30) end=(-5.96,-0.32,3.72) axis_min=0.464 axis_end=0.464 hover=0.001 end_above_ground=0.000 through=false
+QA742 seat3_tan start=(-6.30,-0.32,4.85) end=(-5.88,-0.32,4.37) axis_min=0.464 axis_end=0.464 hover=0.001 through=false
+PASS: 742 seat3: the seat and its stem stop the child (closest 0.464 m in, 0.464 m along the ring)
+PASS: 742 seat3: no upward push (max lift over the ground 0.001 m in, 0.001 m along the ring)
+QA742 seat3_past_050 path=2.20 start=(-5.92,-0.32,5.17) target=(-4.50,3.49) end=(-4.42,-0.31,3.40) along=2.320 short=0.000 lateral=0.005 rise=0.007 hover=0.001 end_above_ground=0.001 cap_off=6.956 moved=2.22 hit_end=true
+PASS: 742 seat3 past at 0.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.005, lift over ground 0.001, above 0.001)
+QA742 seat3_past_150 path=2.20 start=(-5.15,-0.32,5.81) target=(-3.74,4.13) end=(-3.65,-0.31,4.04) along=2.320 short=0.000 lateral=0.005 rise=0.007 hover=0.001 end_above_ground=0.001 cap_off=6.956 moved=2.22 hit_end=true
+PASS: 742 seat3 past at 1.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.005, lift over ground 0.001, above 0.001)
+QA742 seat4_in start=(4.20,-0.31,1.43) end=(1.53,-0.31,5.18) axis_min=0.459 axis_end=3.516 hover=0.001 end_above_ground=0.001 through=false
+QA742 seat4_tan start=(2.70,-0.31,1.83) end=(7.43,-0.35,5.07) axis_min=0.459 axis_end=4.642 hover=0.001 through=false
+PASS: 742 seat4: the seat and its stem stop the child (closest 0.459 m in, 0.459 m along the ring)
+PASS: 742 seat4: no upward push (max lift over the ground 0.001 m in, 0.001 m along the ring)
+QA742 seat4_past_050 path=2.20 start=(2.45,-0.31,2.26) target=(4.35,3.36) end=(4.44,-0.31,3.43) along=2.313 short=0.000 lateral=0.013 rise=0.000 hover=0.000 end_above_ground=0.000 cap_off=6.956 moved=2.21 hit_end=true
+PASS: 742 seat4 past at 0.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.013, lift over ground 0.000, above 0.000)
+QA742 seat4_past_150 path=2.20 start=(1.95,-0.31,3.13) target=(3.85,4.23) end=(3.94,-0.31,4.29) along=2.313 short=0.000 lateral=0.013 rise=0.000 hover=0.000 end_above_ground=0.000 cap_off=6.956 moved=2.21 hit_end=true
+PASS: 742 seat4 past at 1.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.013, lift over ground 0.000, above 0.000)
+QA742 seat5_in start=(7.89,-0.38,5.83) end=(3.88,-0.34,7.75) axis_min=0.465 axis_end=3.358 hover=0.003 end_above_ground=0.000 through=false
+QA742 seat5_tan start=(6.48,-0.33,5.17) end=(8.80,-0.69,10.27) axis_min=0.453 axis_end=4.506 hover=0.006 through=false
+PASS: 742 seat5: the seat and its stem stop the child (closest 0.465 m in, 0.453 m along the ring)
+PASS: 742 seat5: no upward push (max lift over the ground 0.003 m in, 0.006 m along the ring)
+ROUTE_RUN reset
+QA742 seat5_past_050 path=2.20 start=(6.01,-0.33,5.34) target=(6.77,7.41) end=(6.80,-0.40,7.51) along=2.304 short=0.000 lateral=0.001 rise=0.000 hover=0.003 end_above_ground=0.001 cap_off=7.042 moved=2.18 hit_end=true
+PASS: 742 seat5 past at 0.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.001, lift over ground 0.003, above 0.001)
+QA742 seat5_past_150 path=2.20 start=(5.07,-0.32,5.68) target=(5.83,7.75) end=(5.88,-0.38,7.85) along=2.307 short=0.000 lateral=0.017 rise=0.000 hover=0.001 end_above_ground=0.001 cap_off=7.024 moved=2.19 hit_end=true
+PASS: 742 seat5 past at 1.5 m: full 2.2 m path, no push, on the ground (short 0.000, lateral 0.017, lift over ground 0.001, above 0.001)
+QA742 hollow summary stop_min=0.439 hover_max=0.009
+QA742 camscan label=hollow_seats state=after heads=144 total=16128 group=6 rule=true solids=["HollowOrbSolids742"] cam_inside_new=0 new_between_cam_and_child=0 cam_within_21cm_of_new=0 boom_short_by_rule=4 explained_by_new=0 by_moon_stone=4 unexplained=0 arm_caught_without_rule=8 cut_sum=3.51 cut_max=1.207 m
+PASS: 742 hollow_seats: the chase camera is never inside a new solid or on the far side of one from the child (0 inside, 0 between, 16128 samples)
+PASS: 742 hollow_seats: every boom shortened by the sightline rule is a new solid on the head-to-camera ray (0 of 16128, unexplained 0)
+QA742 eye label=hollow_seats state=after stands=48 eye_push_over_5mm=0 max_push=0.0000 worst=
+PASS: 742 hollow_seats: the first-person eye is never pushed by the new solids (0 of 48 stands, max 0.0000 m)
+PASS: 742 probe mode walk finished
+QA_TURN_INJECTIONS=0 PITCH_INJECTIONS=0 LOOK_FALLBACKS=0 MOVE_FALLBACKS=0 TURN_CLOSURES=0
+CACHE234 drop cached=2 mem_mb=312.8
+QA qa_742_solid_props: 80 check(s), 0 failure(s), 164 s

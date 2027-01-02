@@ -172,6 +172,16 @@ const BASE_BOX_OPEN := [4, 5, 6, 7, 8]
 ## ring origin, so a 0.30 m top edge met the bottom sphere and let it ride up on
 ## a diagonal approach (measured lift 0.19 m). 0.50 m meets the vertical side.
 const BASE_COL_TOP := 0.50
+## 754: the seven unlit hoop boxes that face the closed nook gate (135..225 deg,
+## indices 9..15).  They keep their inner face on the art inner radius (0.64 m)
+## but stop at radial 0.66 m on the outside: a child capsule flush against the
+## closed gate face (x 32.55) has its core at x 32.88, and with the full 0.92 m
+## outer radius the nearest box corners sat 0.33..0.38 m from her core and
+## pinched her (capsule 0.33 + box margin 0.04).  At 0.66 m the nearest corner
+## is 0.453 m from that core line.  The other 17 hoop boxes, the 24 lit-hoop
+## boxes, the posts and the base boxes are unchanged; the art is unchanged.
+const HOOP_GATE_BOXES := [9, 10, 11, 12, 13, 14, 15]
+const HOOP_GATE_OUTER := 0.66
 var ring_body: StaticBody3D
 var hoop_boxes: Array[CollisionShape3D] = []
 var hoop_boxes_lit: Array[CollisionShape3D] = []
@@ -481,6 +491,13 @@ func _build() -> void:
 	var hoop_centre_r: float = (RING_R + hoop_inner) * 0.5
 	var hoop_radial: float = RING_R - hoop_inner
 	_ring_boxes(ring_body, "HoopBox", RING_BOX_SEG, hoop_centre_r, hoop_radial, hoop_radial, RING_Y, 1.0, hoop_boxes)
+	for gi: int in HOOP_GATE_BOXES:
+		var gcs: CollisionShape3D = hoop_boxes[gi]
+		var gshape: BoxShape3D = gcs.shape
+		gshape.size = Vector3(HOOP_GATE_OUTER - hoop_inner, hoop_radial, gshape.size.z)
+		var ga: float = TAU * float(gi) / float(RING_BOX_SEG)
+		var gcr: float = (hoop_inner + HOOP_GATE_OUTER) * 0.5
+		gcs.position = Vector3(cos(ga) * gcr, RING_Y, sin(ga) * gcr)
 	_ring_boxes(ring_body, "HoopBoxLit", RING_BOX_SEG, hoop_centre_r * 1.22, hoop_radial * 1.22, hoop_radial * 1.22,
 		RING_Y * 1.22, 1.0, hoop_boxes_lit)
 	for c in hoop_boxes_lit:
